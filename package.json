@@ -3,15 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/get-port.js",
+    "dev:killall": "sudo netstat -tunlp  | grep next | awk -F' ' '{print $7}' | awk -F'/' '{print $1}' | xargs -I {} kill -9 {} && sudo netstat -tunlpd | grep next",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "fmt": "prettier --write .",
+    "fmt:check": "prettier --check .",
+    "type-check": "tsc --noEmit",
+    "clean:tests": "pnpm dlx rimraf ./coverage ./test-results",
+    "clean:next": "pnpm dlx rimraf .next",
+    "clean:node": "pnpm dlx rimraf pnpm-lock.yaml node_modules && pnpm install",
+    "clean:all": "pnpm dlx rimraf ./coverage ./test-results .next pnpm-lock.yaml node_modules && pnpm install",
+    "clean:logs": "rimraf logs/",
+    "clean:uploads": "rimraf uploads/"
   },
   "dependencies": {
     "next": "16.1.1",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "zod": "^4.3.5",
+    "zustand": "^5.0.10"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -20,7 +33,10 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
+    "prettier": "^3.7.4",
+    "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "pnpm@10.28.0"
 }

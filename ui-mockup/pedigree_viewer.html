@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedigree: Rhosyn Ezy Peezie | Rhosyn German Shepherds</title>
+    <meta name="description" content="5-generation pedigree chart for Rhosyn Ezy Peezie with linebreeding analysis.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+
+    <style>
+        /* ================================================
+           CSS CUSTOM PROPERTIES - RHOSYN DESIGN SYSTEM
+           ================================================ */
+        :root {
+            /* Rhosyn Red */
+            --rhosyn-red: #B22234;
+            --rhosyn-crimson: #8B0000;
+            --rhosyn-rose: #DC143C;
+            --rhosyn-light: #E8505B;
+
+            /* GSD Colors */
+            --gsd-black: #0d0d0d;
+            --gsd-charcoal: #1a1a1a;
+            --gsd-tan: #C4A35A;
+
+            /* Gold */
+            --gold: #D4AF37;
+            --gold-light: #E5C158;
+            --gold-dark: #B8960C;
+
+            /* Health */
+            --green-health: #228B22;
+
+            /* Neutrals */
+            --cream: #FDF5E6;
+            --cream-light: #FFFAF0;
+            --rose-tint: #FFF5F5;
+            --soft-gray: #F5F0EB;
+
+            /* Text */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6a6a6a;
+            --text-light: #888888;
+            --text-on-dark: #F5F0EB;
+
+            /* Typography */
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 5rem;
+
+            /* Animation */
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-elegant: cubic-bezier(0.23, 1, 0.32, 1);
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+        }
+
+        /* ================================================
+           RESET & BASE
+           ================================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--gsd-charcoal);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s var(--ease-smooth);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ================================================
+           HEADER
+           ================================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: var(--space-md) 0;
+            background: rgba(253, 245, 230, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header__inner {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header__logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .header__logo-icon {
+            width: 45px;
+            height: 45px;
+        }
+
+        .header__logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header__logo-name {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .header__logo-tagline {
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .header__actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            transition: all 0.3s var(--ease-smooth);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn--primary {
+            background: var(--rhosyn-red);
+            color: white;
+        }
+
+        .btn--primary:hover {
+            background: var(--rhosyn-crimson);
+        }
+
+        .btn--secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-primary);
+        }
+
+        .btn--secondary:hover {
+            background: var(--text-primary);
+            color: white;
+        }
+
+        .btn--ghost {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn--ghost:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ================================================
+           PAGE HEADER
+           ================================================ */
+        .page-header {
+            padding-top: 120px;
+            padding-bottom: var(--space-lg);
+            background: linear-gradient(135deg, var(--gsd-charcoal) 0%, rgba(45,20,20,0.98) 100%);
+            position: relative;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(178, 34, 52, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.15) 0%, transparent 50%);
+        }
+
+        .page-header__inner {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header__breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: var(--space-md);
+        }
+
+        .page-header__breadcrumb a {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .page-header__breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .page-header__title {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 600;
+            color: white;
+            margin-bottom: var(--space-xs);
+        }
+
+        .page-header__subtitle {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--gsd-tan);
+        }
+
+        .page-header__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .page-header__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-sm);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 2px;
+            background: rgba(212,175,55,0.15);
+            color: var(--gold);
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+
+        /* ================================================
+           PEDIGREE CONTROLS
+           ================================================ */
+        .pedigree-controls {
+            background: var(--gsd-black);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: var(--space-md) 0;
+            position: sticky;
+            top: 77px;
+            z-index: 100;
+        }
+
+        .pedigree-controls__inner {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .pedigree-controls__info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .pedigree-controls__label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .pedigree-controls__value {
+            font-weight: 600;
+            color: white;
+        }
+
+        .pedigree-controls__actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        /* ================================================
+           PEDIGREE CONTAINER
+           ================================================ */
+        .pedigree-container {
+            background: linear-gradient(180deg, var(--gsd-charcoal) 0%, var(--gsd-black) 100%);
+            min-height: calc(100vh - 200px);
+            padding: var(--space-xl) 0;
+            overflow-x: auto;
+        }
+
+        .pedigree-wrapper {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        /* ================================================
+           PEDIGREE TREE
+           ================================================ */
+        .pedigree-tree {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            min-width: max-content;
+            padding: var(--space-lg) 0;
+        }
+
+        .pedigree-generation {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            position: relative;
+        }
+
+        /* Generation 0 - Target Dog */
+        .pedigree-gen-0 {
+            min-width: 280px;
+        }
+
+        /* Generation 1 - Parents */
+        .pedigree-gen-1 {
+            min-width: 220px;
+        }
+
+        /* Generation 2 - Grandparents */
+        .pedigree-gen-2 {
+            min-width: 200px;
+        }
+
+        /* Generation 3 - Great-grandparents */
+        .pedigree-gen-3 {
+            min-width: 180px;
+        }
+
+        /* Generation 4 - Great-great-grandparents */
+        .pedigree-gen-4 {
+            min-width: 160px;
+        }
+
+        /* Generation 5 - Great-great-great-grandparents */
+        .pedigree-gen-5 {
+            min-width: 140px;
+        }
+
+        /* ================================================
+           PEDIGREE CARDS - BASE
+           ================================================ */
+        .pedigree-card {
+            position: relative;
+            margin: 4px 0;
+            padding-right: var(--space-md);
+            transition: all 0.3s var(--ease-smooth);
+        }
+
+        .pedigree-card::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            width: var(--space-md);
+            height: 1px;
+            background: rgba(212,175,55,0.3);
+        }
+
+        .pedigree-gen-5 .pedigree-card::after {
+            display: none;
+        }
+
+        .pedigree-card__inner {
+            display: block;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.3s var(--ease-smooth);
+        }
+
+        .pedigree-card__inner:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(212,175,55,0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+
+        .pedigree-card--male .pedigree-card__inner {
+            border-left: 3px solid #4A90D9;
+        }
+
+        .pedigree-card--female .pedigree-card__inner {
+            border-left: 3px solid var(--rhosyn-light);
+        }
+
+        .pedigree-card--unknown .pedigree-card__inner {
+            border-left: 3px solid rgba(255,255,255,0.2);
+            opacity: 0.5;
+        }
+
+        .pedigree-card--linebreeding .pedigree-card__inner {
+            border-color: var(--gold);
+            background: rgba(212,175,55,0.08);
+        }
+
+        /* ================================================
+           TARGET DOG (Gen 0) - Full Card
+           ================================================ */
+        .pedigree-card--target {
+            padding-right: var(--space-lg);
+        }
+
+        .pedigree-card--target .pedigree-card__inner {
+            background: rgba(178,34,52,0.15);
+            border: 2px solid var(--rhosyn-red);
+            padding: var(--space-md);
+        }
+
+        .pedigree-card--target .pedigree-card__photo {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 2px;
+            margin-bottom: var(--space-md);
+        }
+
+        .pedigree-card--target .pedigree-card__name {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: var(--space-xs);
+        }
+
+        .pedigree-card--target .pedigree-card__titles {
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: var(--space-sm);
+        }
+
+        .pedigree-card--target .pedigree-card__health {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .pedigree-card--target .pedigree-card__health-item {
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            background: rgba(34,139,34,0.2);
+            color: #4ADE80;
+            border-radius: 2px;
+        }
+
+        /* ================================================
+           GEN 1 - Full Mini Cards with Photo
+           ================================================ */
+        .pedigree-gen-1 .pedigree-card__inner {
+            display: flex;
+            gap: var(--space-sm);
+            padding: var(--space-sm);
+        }
+
+        .pedigree-gen-1 .pedigree-card__photo {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .pedigree-gen-1 .pedigree-card__content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pedigree-gen-1 .pedigree-card__name {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .pedigree-gen-1 .pedigree-card__titles {
+            font-size: 0.7rem;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .pedigree-gen-1 .pedigree-card__health {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .pedigree-gen-1 .pedigree-card__health-item {
+            font-size: 0.6rem;
+            padding: 1px 4px;
+            background: rgba(34,139,34,0.2);
+            color: #4ADE80;
+            border-radius: 2px;
+        }
+
+        /* ================================================
+           GEN 2 - Smaller Mini Cards with Photo
+           ================================================ */
+        .pedigree-gen-2 .pedigree-card__inner {
+            display: flex;
+            gap: var(--space-xs);
+            padding: var(--space-xs);
+        }
+
+        .pedigree-gen-2 .pedigree-card__photo {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .pedigree-gen-2 .pedigree-card__content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pedigree-gen-2 .pedigree-card__name {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .pedigree-gen-2 .pedigree-card__titles {
+            font-size: 0.65rem;
+            color: var(--gold);
+            margin-bottom: 2px;
+        }
+
+        .pedigree-gen-2 .pedigree-card__health {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+
+        .pedigree-gen-2 .pedigree-card__health-item {
+            font-size: 0.55rem;
+            padding: 1px 3px;
+            background: rgba(34,139,34,0.2);
+            color: #4ADE80;
+            border-radius: 2px;
+        }
+
+        /* ================================================
+           GEN 3 - Text Only (No Photo)
+           ================================================ */
+        .pedigree-gen-3 .pedigree-card__inner {
+            padding: var(--space-xs) var(--space-sm);
+        }
+
+        .pedigree-gen-3 .pedigree-card__name {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .pedigree-gen-3 .pedigree-card__titles {
+            font-size: 0.6rem;
+            color: var(--gold);
+            margin-bottom: 2px;
+        }
+
+        .pedigree-gen-3 .pedigree-card__health {
+            font-size: 0.55rem;
+            color: #4ADE80;
+        }
+
+        /* ================================================
+           GEN 4 - Smaller Text
+           ================================================ */
+        .pedigree-gen-4 .pedigree-card__inner {
+            padding: 4px 8px;
+        }
+
+        .pedigree-gen-4 .pedigree-card__name {
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1px;
+            line-height: 1.2;
+        }
+
+        .pedigree-gen-4 .pedigree-card__titles {
+            font-size: 0.55rem;
+            color: var(--gold);
+            margin-bottom: 1px;
+        }
+
+        .pedigree-gen-4 .pedigree-card__health {
+            font-size: 0.5rem;
+            color: #4ADE80;
+        }
+
+        /* ================================================
+           GEN 5 - Name Only
+           ================================================ */
+        .pedigree-gen-5 .pedigree-card__inner {
+            padding: 3px 6px;
+        }
+
+        .pedigree-gen-5 .pedigree-card__name {
+            font-family: var(--font-display);
+            font-size: 0.6rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.2;
+        }
+
+        /* ================================================
+           LINEBREEDING INDICATOR
+           ================================================ */
+        .pedigree-card__lb {
+            position: absolute;
+            top: 4px;
+            right: 20px;
+            padding: 2px 6px;
+            background: var(--gold);
+            color: var(--gsd-black);
+            font-size: 0.55rem;
+            font-weight: 700;
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        /* ================================================
+           UNKNOWN ANCESTOR
+           ================================================ */
+        .pedigree-card--unknown .pedigree-card__name {
+            color: rgba(255,255,255,0.4);
+            font-style: italic;
+        }
+
+        /* ================================================
+           CONNECTION LINES
+           ================================================ */
+        .pedigree-connector {
+            position: relative;
+        }
+
+        .pedigree-connector::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(212,175,55,0.3);
+        }
+
+        /* ================================================
+           LINEBREEDING SUMMARY
+           ================================================ */
+        .linebreeding-summary {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 4px;
+            padding: var(--space-lg);
+            margin-top: var(--space-xl);
+            max-width: 800px;
+        }
+
+        .linebreeding-summary__title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .linebreeding-summary__title svg {
+            width: 24px;
+            height: 24px;
+            color: var(--gold);
+        }
+
+        .linebreeding-summary__list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .linebreeding-summary__item {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-sm);
+            background: rgba(212,175,55,0.1);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 2px;
+        }
+
+        .linebreeding-summary__name {
+            font-size: 0.85rem;
+            color: white;
+        }
+
+        .linebreeding-summary__gen {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* ================================================
+           FOOTER
+           ================================================ */
+        .footer {
+            background: var(--gsd-black);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: var(--space-lg) 0;
+        }
+
+        .footer__inner {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-md);
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer__inner {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .footer__brand {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .footer__logo {
+            width: 36px;
+            height: 36px;
+        }
+
+        .footer__text {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: white;
+        }
+
+        .footer__copyright {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ================================================
+           RESPONSIVE
+           ================================================ */
+        @media (max-width: 1200px) {
+            .pedigree-tree {
+                transform: scale(0.9);
+                transform-origin: top left;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pedigree-tree {
+                transform: scale(0.75);
+            }
+
+            .pedigree-controls__info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-sm);
+            }
+        }
+
+        /* ================================================
+           ICONS
+           ================================================ */
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header__inner">
+            <a href="/" class="header__logo">
+                <svg class="header__logo-icon" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#B22234"/>
+                    <text x="50" y="65" text-anchor="middle" fill="white" font-family="Georgia" font-size="40" font-weight="600">R</text>
+                </svg>
+                <div class="header__logo-text">
+                    <span class="header__logo-name">Rhosyn</span>
+                    <span class="header__logo-tagline">German Shepherds</span>
+                </div>
+            </a>
+
+            <div class="header__actions">
+                <a href="/dogs/rhosyn-ezy-peezie" class="btn btn--secondary">
+                    <svg class="icon" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back to Profile
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="page-header__inner">
+            <nav class="page-header__breadcrumb">
+                <a href="/">Home</a>
+                <span>›</span>
+                <a href="/dogs">Our Dogs</a>
+                <span>›</span>
+                <a href="/dogs/rhosyn-ezy-peezie">Rhosyn Ezy Peezie</a>
+                <span>›</span>
+                <span style="color: var(--gold);">Pedigree</span>
+            </nav>
+
+            <h1 class="page-header__title">5-Generation Pedigree</h1>
+            <p class="page-header__subtitle">Rhosyn Ezy Peezie BSC 'A' 'Z' Ex (F)</p>
+
+            <div class="page-header__meta">
+                <span class="page-header__badge">
+                    <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    62 Ancestors Loaded
+                </span>
+                <span class="page-header__badge">
+                    <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    3 Linebreeding Occurrences
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pedigree Controls -->
+    <div class="pedigree-controls">
+        <div class="pedigree-controls__inner">
+            <div class="pedigree-controls__info">
+                <div>
+                    <span class="pedigree-controls__label">Viewing:</span>
+                    <span class="pedigree-controls__value">Rhosyn Ezy Peezie</span>
+                </div>
+                <div>
+                    <span class="pedigree-controls__label">Generations:</span>
+                    <span class="pedigree-controls__value">5</span>
+                </div>
+            </div>
+            <div class="pedigree-controls__actions">
+                <button class="btn btn--ghost">
+                    <svg class="icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+                    Reset View
+                </button>
+                <button class="btn btn--ghost">
+                    <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Copy Link
+                </button>
+                <a href="/pedigree/rhosyn-ezy-peezie/pdf" class="btn btn--primary">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download PDF
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pedigree Container -->
+    <main class="pedigree-container">
+        <div class="pedigree-wrapper">
+            <!-- Pedigree Tree -->
+            <div class="pedigree-tree">
+                <!-- Generation 0 - Target Dog -->
+                <div class="pedigree-generation pedigree-gen-0">
+                    <div class="pedigree-card pedigree-card--target pedigree-card--female">
+                        <a href="/dogs/rhosyn-ezy-peezie" class="pedigree-card__inner">
+                            <img src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=300&q=80" alt="Rhosyn Ezy Peezie" class="pedigree-card__photo">
+                            <div class="pedigree-card__name">Rhosyn Ezy Peezie</div>
+                            <div class="pedigree-card__titles">BSC 'A' 'Z' Ex</div>
+                            <div class="pedigree-card__health">
+                                <span class="pedigree-card__health-item">'A' Hips</span>
+                                <span class="pedigree-card__health-item">'Z' Elbows</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Generation 1 - Parents (Full cards with photos) -->
+                <div class="pedigree-generation pedigree-gen-1">
+                    <!-- Sire -->
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="/dogs/vadim-v-huhnegrab" class="pedigree-card__inner">
+                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=150&q=80" alt="Vadim v Huhnegrab" class="pedigree-card__photo">
+                            <div class="pedigree-card__content">
+                                <div class="pedigree-card__name">Vadim v Huhnegrab</div>
+                                <div class="pedigree-card__titles">SchH3 'a' 'Z' Ex</div>
+                                <div class="pedigree-card__health">
+                                    <span class="pedigree-card__health-item">'a' Hips</span>
+                                    <span class="pedigree-card__health-item">'Z' Elbows</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Dam -->
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="/dogs/rhosyn-uber-dancer" class="pedigree-card__inner">
+                            <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=150&q=80" alt="Rhosyn Uber Dancer" class="pedigree-card__photo">
+                            <div class="pedigree-card__content">
+                                <div class="pedigree-card__name">Rhosyn Uber Dancer</div>
+                                <div class="pedigree-card__titles">'A' 'Z' Ex</div>
+                                <div class="pedigree-card__health">
+                                    <span class="pedigree-card__health-item">'A' Hips</span>
+                                    <span class="pedigree-card__health-item">'Z' Elbows</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Generation 2 - Grandparents (Smaller cards with photos) -->
+                <div class="pedigree-generation pedigree-gen-2">
+                    <!-- Sire's Sire -->
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <img src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?w=100&q=80" alt="Enosch v Amasis" class="pedigree-card__photo">
+                            <div class="pedigree-card__content">
+                                <div class="pedigree-card__name">Enosch v Amasis</div>
+                                <div class="pedigree-card__titles">SchH3 Ex</div>
+                                <div class="pedigree-card__health">
+                                    <span class="pedigree-card__health-item">'a'</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Sire's Dam -->
+                    <div class="pedigree-card pedigree-card--female pedigree-card--linebreeding">
+                        <span class="pedigree-card__lb">3-4</span>
+                        <a href="#" class="pedigree-card__inner">
+                            <img src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=100&q=80" alt="Vegas Hart Hanseat" class="pedigree-card__photo">
+                            <div class="pedigree-card__content">
+                                <div class="pedigree-card__name">Vegas Hart Hanseat</div>
+                                <div class="pedigree-card__titles">'a' Ex</div>
+                                <div class="pedigree-card__health">
+                                    <span class="pedigree-card__health-item">'a'</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Dam's Sire -->
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=100&q=80" alt="Haus D'Arriens" class="pedigree-card__photo">
+                            <div class="pedigree-card__content">
+                                <div class="pedigree-card__name">Haus D'Arriens</div>
+                                <div class="pedigree-card__titles">SchH2 Ex</div>
+                                <div class="pedigree-card__health">
+                                    <span class="pedigree-card__health-item">'a'</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Dam's Dam -->
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=100&q=80" alt="Rhosyn Tantalize" class="pedigree-card__photo">
+                            <div class="pedigree-card__content">
+                                <div class="pedigree-card__name">Rhosyn Tantalize</div>
+                                <div class="pedigree-card__titles">'A' Ex</div>
+                                <div class="pedigree-card__health">
+                                    <span class="pedigree-card__health-item">'A'</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Generation 3 - Great-grandparents (Text only, no photo) -->
+                <div class="pedigree-generation pedigree-gen-3">
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Quantum v Arminius</div>
+                            <div class="pedigree-card__titles">SchH3 Ex</div>
+                            <div class="pedigree-card__health">'a' 'Z'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Dina v Haus Gero</div>
+                            <div class="pedigree-card__titles">'a' Ex</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male pedigree-card--linebreeding">
+                        <span class="pedigree-card__lb">4-4</span>
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Haus D'Arriens</div>
+                            <div class="pedigree-card__titles">SchH2 Ex</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Karma Uhlmshorse</div>
+                            <div class="pedigree-card__titles">'a' VG</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Orex v Holtkamper</div>
+                            <div class="pedigree-card__titles">SchH3 Ex</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female pedigree-card--linebreeding">
+                        <span class="pedigree-card__lb">4-5</span>
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Vegas Hart Hanseat</div>
+                            <div class="pedigree-card__titles">'a' Ex</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Donar v Dotzauer</div>
+                            <div class="pedigree-card__titles">SchH1 VG</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Rhosyn Sinnamon</div>
+                            <div class="pedigree-card__titles">'A' Ex</div>
+                            <div class="pedigree-card__health">'A'</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Generation 4 - Great-great-grandparents (Smaller text) -->
+                <div class="pedigree-generation pedigree-gen-4">
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Nando v Arminius</div>
+                            <div class="pedigree-card__titles">SchH3</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Binka v Arminius</div>
+                            <div class="pedigree-card__titles">Ex</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Yago v Wildsteiger</div>
+                            <div class="pedigree-card__titles">SchH3</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Flora v Haus Gero</div>
+                            <div class="pedigree-card__titles">VG</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Lasso di Val Sole</div>
+                            <div class="pedigree-card__titles">SchH3</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Xira D'Arriens</div>
+                            <div class="pedigree-card__titles">VG</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Uran v Wildsteiger</div>
+                            <div class="pedigree-card__titles">SchH3</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female pedigree-card--linebreeding">
+                        <span class="pedigree-card__lb">5</span>
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Karma Uhlmshorse</div>
+                            <div class="pedigree-card__titles">VG</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Quando Arminius</div>
+                            <div class="pedigree-card__titles">SchH3</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Palma Holtkamper</div>
+                            <div class="pedigree-card__titles">VG</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Timo v Berzbach</div>
+                            <div class="pedigree-card__titles">SchH3</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Xara Hart Hanseat</div>
+                            <div class="pedigree-card__titles">VG</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Eiko Kirschental</div>
+                            <div class="pedigree-card__titles">SchH2</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Beka v Dotzauer</div>
+                            <div class="pedigree-card__titles">VG</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--male">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Donar Dotzauer</div>
+                            <div class="pedigree-card__titles">SchH1</div>
+                            <div class="pedigree-card__health">'a'</div>
+                        </a>
+                    </div>
+                    <div class="pedigree-card pedigree-card--female">
+                        <a href="#" class="pedigree-card__inner">
+                            <div class="pedigree-card__name">Rhosyn Persuasion</div>
+                            <div class="pedigree-card__titles">Ex</div>
+                            <div class="pedigree-card__health">'A'</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Generation 5 - Great-great-great-grandparents (Name only) -->
+                <div class="pedigree-generation pedigree-gen-5">
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Fedor v Arminius</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Quana Arminius</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Odin v Tannenmeise</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Afra Arminius</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Visum Arminius</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Connie Wildsteiger</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Fedor Arminius</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Britta Haus Gero</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Dux Caremma</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Cora Val Sole</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Lasso Val Sole</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Sana D'Arriens</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Timo Bergerland</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Nanni Wildsteiger</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Dux Caremma</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Ascha Uhlmshorse</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Odin Tannenmeise</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Xara Arminius</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Natz Holtkamper</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Ora Holtkamper</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Kimon Berzbach</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Ora Berzbach</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Quin Arminius</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Tina Hart Hanseat</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Ando Altenburg</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Dana Kirschental</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Nero Nobachtal</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Ascha Dotzauer</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Nero Nobachtal</div></a></div>
+                    <div class="pedigree-card pedigree-card--female"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Ascha Dotzauer</div></a></div>
+                    <div class="pedigree-card pedigree-card--male"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Donar Dotzauer</div></a></div>
+                    <div class="pedigree-card pedigree-card--female pedigree-card--unknown"><a href="#" class="pedigree-card__inner"><div class="pedigree-card__name">Unknown</div></a></div>
+                </div>
+            </div>
+
+            <!-- Linebreeding Summary -->
+            <div class="linebreeding-summary">
+                <h3 class="linebreeding-summary__title">
+                    <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    Linebreeding Analysis
+                </h3>
+                <div class="linebreeding-summary__list">
+                    <div class="linebreeding-summary__item">
+                        <span class="linebreeding-summary__name">Vegas Hart Hanseat</span>
+                        <span class="linebreeding-summary__gen">3-4, 5-5</span>
+                    </div>
+                    <div class="linebreeding-summary__item">
+                        <span class="linebreeding-summary__name">Haus D'Arriens</span>
+                        <span class="linebreeding-summary__gen">4-4</span>
+                    </div>
+                    <div class="linebreeding-summary__item">
+                        <span class="linebreeding-summary__name">Karma Uhlmshorse</span>
+                        <span class="linebreeding-summary__gen">4-5, 5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__brand">
+                <svg class="footer__logo" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="#B22234"/>
+                    <text x="50" y="65" text-anchor="middle" fill="white" font-family="Georgia" font-size="40" font-weight="600">R</text>
+                </svg>
+                <span class="footer__text">Rhosyn German Shepherds</span>
+            </div>
+            <p class="footer__copyright">© 2002–2026 Rhosyn Kennels. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Click to recenter (demo - would navigate to that dog's pedigree)
+        document.querySelectorAll('.pedigree-card:not(.pedigree-card--target)').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('a')) {
+                    // Let links work normally, but could intercept for AJAX loading
+                    // e.preventDefault();
+                    // const dogName = card.querySelector('.pedigree-card__name').textContent;
+                    // console.log('Recenter on:', dogName);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

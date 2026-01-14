@@ -1,0 +1,70 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+Rhosyn German Shepherds kennel website — a migration from legacy PHP/MariaDB to Next.js 16 + PostgreSQL + PayloadCMS. The database contains ~53,000 animal records with 5-generation pedigree data.
+
+## Commands
+
+```bash
+pnpm dev        # Start development server at localhost:3000
+pnpm build      # Production build
+pnpm lint       # Run ESLint
+pnpm start      # Start production server
+```
+
+## Architecture
+
+**Tech Stack:**
+- Next.js 16 (App Router, React 19, TypeScript strict mode)
+- Tailwind CSS v4 with PostCSS
+- PostgreSQL (schema at `reference/schema.sql`)
+- PayloadCMS for content management
+- ValKey (Redis fork) for caching
+- Docker Compose deployment
+
+**Key Directories:**
+- `app/` — Next.js App Router pages and layouts
+- `reference/` — Database schemas, migration scripts, legacy system documentation
+- `.beads/` — Issue tracker configuration
+
+**Database Design:**
+- `dogs` table: 53k records with name-based parent links (sire/dam as VARCHAR, not FK)
+- Featured flags: `is_stud_dog`, `is_female`, `is_upcoming` booleans
+- PayloadCMS collections: users, media, articles, news, FAQ, encyclopedia, legal pages
+- Name normalization function handles German variants (von/v/vom/vd)
+
+**Rendering Strategy:**
+- SSG for stable pages (legal, FAQ)
+- SSR/ISR for dogs and dynamic content
+
+## Key Files
+
+- `SPEC.md` — Complete feature specification with requirements and decisions
+- `reference/schema.sql` — PostgreSQL schema with indexes, views, and functions
+- `reference/pedigree-with-lb.sql` — Recursive CTE for pedigree with linebreeding analysis
+- `reference/rhosyngs_dogdb.sql` — Legacy MariaDB schema for migration reference
+
+## Issue Tracking (Beads)
+
+This project uses `bd` (beads) for issue tracking:
+
+```bash
+bd ready              # Find available work
+bd show <id>          # View issue details
+bd update <id> --status in_progress  # Claim work
+bd close <id>         # Complete work
+bd sync               # Sync with git
+```
+
+## Session Completion
+
+Before ending any session, complete this checklist:
+1. Run quality gates if code changed (build, lint)
+2. Update issue status (`bd close` for finished work)
+3. Push all changes: `git pull --rebase && bd sync && git push`
+4. Verify `git status` shows "up to date with origin"
+
+Work is NOT complete until `git push` succeeds.
