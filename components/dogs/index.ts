@@ -11,4 +11,6 @@ export { DogCardSkeleton } from './DogCardSkeleton';
 export { DogCardGrid } from './DogCardGrid';
 export { DogPhoto } from './DogPhoto';
 export { FeaturedBadge } from './FeaturedBadge';
+export { ProgenyList } from './ProgenyList';
+export { SiblingsList } from './SiblingsList';
 export type { BadgeVariant } from './FeaturedBadge';

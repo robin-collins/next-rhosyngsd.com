@@ -249,6 +249,63 @@ export const DogSearchResultSchema = z.object({
 });
 
 /**
+ * Sibling Category Schema
+ * Defines the type of sibling relationship
+ */
+export const SiblingCategorySchema = z.enum(["full", "paternal", "maternal"], {
+  errorMap: () => ({
+    message:
+      "Sibling category must be 'full' (same sire and dam), 'paternal' (same sire), or 'maternal' (same dam)",
+  }),
+});
+
+/**
+ * Sibling Entry Schema
+ * Represents a dog's sibling with relationship information
+ */
+export const SiblingEntrySchema = z.object({
+  dog: DogSchema,
+  category: SiblingCategorySchema,
+  shared_sire: z.string().nullable().optional(),
+  shared_dam: z.string().nullable().optional(),
+});
+
+/**
+ * Siblings Response Schema
+ * Full response for sibling search endpoint
+ */
+export const SiblingsResponseSchema = z.object({
+  target_dog: z.object({
+    id: z.number(),
+    name: z.string(),
+    sire: z.string().nullable().optional(),
+    dam: z.string().nullable().optional(),
+  }),
+  full_siblings: z.array(DogSchema),
+  paternal_half_siblings: z.array(DogSchema),
+  maternal_half_siblings: z.array(DogSchema),
+  counts: z.object({
+    full: z.number().int().min(0),
+    paternal: z.number().int().min(0),
+    maternal: z.number().int().min(0),
+    total: z.number().int().min(0),
+  }),
+});
+
+/**
+ * Progeny Response Schema
+ * Response format for the progeny API endpoint
+ */
+export const ProgenyResponseSchema = z.object({
+  progeny: z.array(DogSchema),
+  total: z.number().int().min(0),
+  page: z.number().int().min(1),
+  limit: z.number().int().min(1).max(100),
+  totalPages: z.number().int().min(0),
+  cached: z.boolean().optional(),
+});
+
+/**
  * Type Exports - Infer TypeScript types from schemas
  */
 export type DogSex = z.infer<typeof DogSexSchema>;
@@ -262,3 +319,7 @@ export type DogPhoto = z.infer<typeof DogPhotoSchema>;
 export type DogCreate = z.infer<typeof DogCreateSchema>;
 export type DogUpdate = z.infer<typeof DogUpdateSchema>;
 export type DogSearchResult = z.infer<typeof DogSearchResultSchema>;
+export type SiblingCategory = z.infer<typeof SiblingCategorySchema>;
+export type SiblingEntry = z.infer<typeof SiblingEntrySchema>;
+export type SiblingsResponse = z.infer<typeof SiblingsResponseSchema>;
+export type ProgenyResponse = z.infer<typeof ProgenyResponseSchema>;
