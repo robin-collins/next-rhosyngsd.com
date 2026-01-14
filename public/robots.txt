@@ -1,0 +1,72 @@
+# Robots.txt for rhosyngsd.com
+# German Shepherd breeding kennel website
+
+# Allow all search engine bots
+User-agent: *
+Allow: /
+
+# Specifically allow public pages and assets
+Allow: /dogs
+Allow: /pedigree
+Allow: /stud-dogs
+Allow: /females
+Allow: /excellent
+Allow: /for-sale
+Allow: /encyclopedia
+Allow: /articles
+Allow: /news
+Allow: /about
+Allow: /faq
+Allow: /legal
+Allow: /search
+Allow: /newsletter
+Allow: *.css$
+Allow: *.js$
+Allow: *.json$
+Allow: *.svg$
+Allow: *.png$
+Allow: *.jpg$
+Allow: *.jpeg$
+Allow: *.gif$
+Allow: *.webp$
+Allow: /images/
+
+# Disallow admin and private routes
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin/*
+
+# Disallow PayloadCMS API endpoint (authenticated operations)
+Disallow: /(payload)/api/
+
+# Disallow internal contact/newsletter processing endpoints that should not be indexed
+Disallow: /api/contact/verify
+Disallow: /api/contact/resend
+Disallow: /api/newsletter/confirm
+Disallow: /api/newsletter/subscribe
+Disallow: /api/newsletter/unsubscribe
+
+# Allow public-facing API endpoints that provide data for pedigree/search
+Allow: /api/dogs
+Allow: /api/pedigree
+Allow: /api/search
+Allow: /api/stud-dogs
+Allow: /api/females
+Allow: /api/excellent
+Allow: /api/for-sale
+Allow: /api/featured-dogs
+Allow: /api/articles
+Allow: /api/news
+Allow: /api/faq
+Allow: /api/encyclopedia
+Allow: /api/about
+Allow: /api/health
+Allow: /api/latest-news
+Allow: /api/legal
+Allow: /api/linebreeding
+
+# Crawl delay and request rate (optional, adjust as needed)
+Crawl-delay: 1
+
+# Sitemap reference
+Sitemap: https://rhosyngsd.com/sitemap.xml
