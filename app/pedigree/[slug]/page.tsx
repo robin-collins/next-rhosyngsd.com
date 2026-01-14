@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import Link from "next/link";
 import PedigreeViewerDynamic from "@/components/pedigree/PedigreeViewerDynamic";
 import LinebreedingReportDynamic from "@/components/linebreeding/LinebreedingReportDynamic";
 
@@ -86,8 +87,31 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
       <div className="container mx-auto" style={{ maxWidth: "1600px" }}>
         {/* Page header */}
         <div className="mb-8">
-          <div className="section-label mb-4">
-            Pedigree Analysis
+          <div className="flex items-start justify-between gap-4 mb-4">
+            <div className="section-label">
+              Pedigree Analysis
+            </div>
+            <Link
+              href={`/api/pedigree/${slug}/pdf`}
+              target="_blank"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-rhosyn-red hover:bg-rhosyn-crimson text-white font-medium rounded-lg transition-colors duration-200"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+              Download PDF
+            </Link>
           </div>
           <h1 className="font-display text-h2 text-gsd-black mb-3">
             {dogName}
