@@ -1,11 +1,12 @@
 import type { CollectionConfig } from 'payload'
+import { slugify } from '../lib/slugify'
 
 export const LegalPages: CollectionConfig = {
   slug: 'legal-pages',
   admin: {
     useAsTitle: 'title',
     description: 'Legal documents (Terms of Use, Privacy Policy, Cookie Policy)',
-    defaultColumns: ['title', 'type', 'updatedAt'],
+    defaultColumns: ['title', 'type', 'effectiveDate', 'updatedAt'],
   },
   access: {
     read: () => true,
@@ -24,6 +25,19 @@ export const LegalPages: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      admin: {
+        description: 'URL-friendly version of title (auto-generated if empty)',
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value, data }) => {
+            if (!value && data?.title) {
+              return slugify(data.title)
+            }
+            return value
+          },
+        ],
+      },
     },
     {
       name: 'type',
@@ -40,6 +54,31 @@ export const LegalPages: CollectionConfig = {
       name: 'content',
       type: 'richText',
       required: true,
+    },
+    // SEO Fields
+    {
+      name: 'seo',
+      type: 'group',
+      label: 'SEO',
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          label: 'Meta Title',
+          admin: {
+            description: 'Override the default meta title (defaults to page title)',
+          },
+        },
+        {
+          name: 'description',
+          type: 'textarea',
+          label: 'Meta Description',
+          maxLength: 160,
+          admin: {
+            description: 'Brief description for search engines (max 160 characters)',
+          },
+        },
+      ],
     },
     {
       name: 'effectiveDate',

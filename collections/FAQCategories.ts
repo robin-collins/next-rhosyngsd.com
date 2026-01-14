@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { slugify } from '../lib/slugify'
 
 export const FAQCategories: CollectionConfig = {
   slug: 'faq-categories',
@@ -24,6 +25,19 @@ export const FAQCategories: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      admin: {
+        description: 'URL-friendly version of name (auto-generated if empty)',
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value, data }) => {
+            if (!value && data?.name) {
+              return slugify(data.name)
+            }
+            return value
+          },
+        ],
+      },
     },
     {
       name: 'description',

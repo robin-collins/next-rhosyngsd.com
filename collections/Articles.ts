@@ -1,11 +1,12 @@
 import type { CollectionConfig } from 'payload'
+import { slugify } from '../lib/slugify'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
   admin: {
     useAsTitle: 'title',
     description: 'Educational breed articles (health, dentition, standards)',
-    defaultColumns: ['title', 'category', 'publishedAt', 'status'],
+    defaultColumns: ['title', 'category', 'author', 'publishedAt', 'status'],
   },
   access: {
     read: ({ req: { user } }) => {
@@ -35,7 +36,17 @@ export const Articles: CollectionConfig = {
       required: true,
       unique: true,
       admin: {
-        description: 'URL-friendly version of title',
+        description: 'URL-friendly version of title (auto-generated if empty)',
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value, data }) => {
+            if (!value && data?.title) {
+              return slugify(data.title)
+            }
+            return value
+          },
+        ],
       },
     },
     {
@@ -65,6 +76,40 @@ export const Articles: CollectionConfig = {
       name: 'featuredImage',
       type: 'upload',
       relationTo: 'media',
+    },
+    {
+      name: 'author',
+      type: 'relationship',
+      relationTo: 'users',
+      required: true,
+      admin: {
+        description: 'Article author',
+      },
+    },
+    // SEO Fields
+    {
+      name: 'seo',
+      type: 'group',
+      label: 'SEO',
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          label: 'Meta Title',
+          admin: {
+            description: 'Override the default meta title (defaults to article title)',
+          },
+        },
+        {
+          name: 'description',
+          type: 'textarea',
+          label: 'Meta Description',
+          maxLength: 160,
+          admin: {
+            description: 'Brief description for search engines (max 160 characters)',
+          },
+        },
+      ],
     },
     {
       name: 'status',

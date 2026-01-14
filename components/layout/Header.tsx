@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import MobileNav from './MobileNav';
+import { SearchBar, SearchResults } from '@/components/search';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -16,6 +17,7 @@ const navLinks = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [showSearchResults, setShowSearchResults] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,6 +68,18 @@ export default function Header() {
                 </span>
               </div>
             </Link>
+
+            {/* Search Bar - Desktop */}
+            <div className="hidden lg:block flex-1 max-w-md mx-8 relative">
+              <SearchBar
+                onResultsOpen={() => setShowSearchResults(true)}
+                onResultsClose={() => setShowSearchResults(false)}
+              />
+              <SearchResults
+                isOpen={showSearchResults}
+                onClose={() => setShowSearchResults(false)}
+              />
+            </div>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-8">

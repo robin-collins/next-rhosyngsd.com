@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { X } from 'lucide-react';
+import { X, Search } from 'lucide-react';
+import { SearchModal } from '@/components/search';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -11,6 +12,8 @@ interface MobileNavProps {
 }
 
 export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps) {
+  const [showSearchModal, setShowSearchModal] = useState(false);
+
   // Close on escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -22,6 +25,11 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
       return () => document.removeEventListener('keydown', handleEscape);
     }
   }, [isOpen, onClose]);
+
+  const handleSearchClick = () => {
+    setShowSearchModal(true);
+    onClose();
+  };
 
   return (
     <>
@@ -75,6 +83,19 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
 
         {/* Navigation Links */}
         <nav className="px-8 py-8 flex flex-col gap-2">
+          {/* Search Button */}
+          <button
+            onClick={handleSearchClick}
+            className="font-display text-2xl font-medium text-white hover:text-gold transition-colors py-3 border-b border-white/5 flex items-center gap-3"
+            style={{
+              animation: isOpen ? 'fadeInRight 0.3s ease-out 0s forwards' : 'none',
+              opacity: isOpen ? 1 : 0,
+            }}
+          >
+            <Search className="w-6 h-6" />
+            <span>Search</span>
+          </button>
+
           {navLinks.map((link, index) => (
             <Link
               key={link.href}
@@ -83,7 +104,7 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
               className="font-display text-2xl font-medium text-white hover:text-gold transition-colors py-3 border-b border-white/5"
               style={{
                 animation: isOpen
-                  ? `fadeInRight 0.3s ease-out ${index * 0.05}s forwards`
+                  ? `fadeInRight 0.3s ease-out ${(index + 1) * 0.05}s forwards`
                   : 'none',
                 opacity: isOpen ? 1 : 0,
               }}
@@ -106,6 +127,12 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
           </a>
         </div>
       </div>
+
+      {/* Search Modal */}
+      <SearchModal
+        isOpen={showSearchModal}
+        onClose={() => setShowSearchModal(false)}
+      />
     </>
   );
 }

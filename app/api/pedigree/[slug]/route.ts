@@ -1,0 +1,283 @@
+import { NextRequest, NextResponse } from "next/server";
+import { query } from "@/lib/db";
+import { cache, pedigreeKey, CACHE_TTL } from "@/lib/cache";
+import { PedigreeResponseSchema, type PedigreeResponse } from "@/lib/schemas/dog";
+
+/**
+ * GET /api/pedigree/[slug]
+ * Fetch 5-generation pedigree with linebreeding analysis
+ * Uses recursive CTE from reference/pedigree-with-lb.sql
+ */
+export async function GET(
+  _request: NextRequest,
+  context: { params: Promise<{ slug: string }> }
+) {
+  try {
+    const { slug } = await context.params;
+
+    // Convert slug to dog name (replace hyphens with spaces)
+    const dogName = slug.replace(/-/g, " ");
+
+    // Try to get from cache first
+    const cacheKey = pedigreeKey(slug);
+    const cached = await cache.get<PedigreeResponse>(cacheKey);
+
+    if (cached) {
+      return NextResponse.json(cached);
+    }
+
+    // Execute recursive CTE query for pedigree with linebreeding
+    const pedigreeQuery = `
+      WITH RECURSIVE pedigree AS (
+        -- BASE CASE: Target dog (generation 0)
+        SELECT
+          id,
+          name,
+          sex,
+          date_of_birth,
+          sire,
+          dam,
+          registration_number,
+          titles,
+          obedience,
+          grade,
+          hip_score,
+          elbow_score,
+          classification,
+          certifications,
+          hneg,
+          ''::TEXT AS path,
+          0 AS gen,
+          name AS ancestor_name,
+          NULL::INTEGER AS primary_photo_id
+        FROM dogs
+        WHERE normalize_dog_name(name) = normalize_dog_name($1)
+          AND activated = TRUE
+        LIMIT 1
+
+        UNION ALL
+
+        -- RECURSIVE CASE 1: Sires (paternal line)
+        SELECT
+          s.id,
+          s.name,
+          s.sex,
+          s.date_of_birth,
+          s.sire,
+          s.dam,
+          s.registration_number,
+          s.titles,
+          s.obedience,
+          s.grade,
+          s.hip_score,
+          s.elbow_score,
+          s.classification,
+          s.certifications,
+          s.hneg,
+          p.path || 'S' AS path,
+          p.gen + 1 AS gen,
+          s.name AS ancestor_name,
+          NULL::INTEGER AS primary_photo_id
+        FROM pedigree p
+        INNER JOIN dogs s ON normalize_dog_name(p.sire) = normalize_dog_name(s.name)
+        WHERE p.gen < 5
+          AND p.sire IS NOT NULL
+          AND p.sire != ''
+          AND s.activated = TRUE
+
+        UNION ALL
+
+        -- RECURSIVE CASE 2: Dams (maternal line)
+        SELECT
+          d.id,
+          d.name,
+          d.sex,
+          d.date_of_birth,
+          d.sire,
+          d.dam,
+          d.registration_number,
+          d.titles,
+          d.obedience,
+          d.grade,
+          d.hip_score,
+          d.elbow_score,
+          d.classification,
+          d.certifications,
+          d.hneg,
+          p.path || 'D' AS path,
+          p.gen + 1 AS gen,
+          d.name AS ancestor_name,
+          NULL::INTEGER AS primary_photo_id
+        FROM pedigree p
+        INNER JOIN dogs d ON normalize_dog_name(p.dam) = normalize_dog_name(d.name)
+        WHERE p.gen < 5
+          AND p.dam IS NOT NULL
+          AND p.dam != ''
+          AND d.activated = TRUE
+      ),
+
+      -- Identify common ancestors (appearing multiple times)
+      common_ancestors AS (
+        SELECT
+          ancestor_name AS name,
+          normalize_dog_name(ancestor_name) AS name_normalized,
+          COUNT(*) AS occurrence_count,
+          STRING_AGG(DISTINCT gen::TEXT, '-' ORDER BY gen::TEXT) AS lb_gens,
+          MIN(gen) AS min_gen,
+          ARRAY_AGG(path ORDER BY path) AS paths,
+          SUM(POWER(0.5, gen + 1)) AS coi_contribution
+        FROM pedigree
+        WHERE gen > 0
+        GROUP BY ancestor_name, normalize_dog_name(ancestor_name)
+        HAVING COUNT(*) > 1
+      ),
+
+      -- Linebreeding summary
+      linebreeding_summary AS (
+        SELECT
+          CASE
+            WHEN COUNT(*) = 0 THEN 'None detected'
+            ELSE STRING_AGG(
+              name || ' (gen ' || lb_gens || ', ' || occurrence_count || 'x)',
+              ', '
+              ORDER BY min_gen, occurrence_count DESC
+            )
+          END AS summary,
+          COALESCE(SUM(coi_contribution), 0) AS total_coi
+        FROM common_ancestors
+      )
+
+      -- Main query
+      SELECT
+        p.gen,
+        p.path,
+        p.id,
+        p.name,
+        p.sex,
+        TO_CHAR(p.date_of_birth, 'YYYY-MM-DD') AS date_of_birth,
+        p.registration_number,
+        p.titles,
+        p.obedience,
+        p.grade,
+        p.classification,
+        p.certifications,
+        p.hip_score,
+        p.elbow_score,
+        p.hneg,
+        p.sire,
+        p.dam,
+        p.primary_photo_id,
+        CASE
+          WHEN ca.name IS NOT NULL THEN TRUE
+          ELSE FALSE
+        END AS is_common_ancestor,
+        ca.occurrence_count,
+        ca.lb_gens AS appears_in_generations,
+        ls.summary AS linebreeding_summary
+      FROM pedigree p
+      LEFT JOIN common_ancestors ca ON normalize_dog_name(p.name) = ca.name_normalized
+      CROSS JOIN linebreeding_summary ls
+      WHERE p.gen <= 5
+      ORDER BY p.gen, p.path;
+    `;
+
+    const rows = await query<any>(pedigreeQuery, [dogName]);
+
+    if (rows.length === 0) {
+      return NextResponse.json(
+        { error: "Dog not found" },
+        { status: 404 }
+      );
+    }
+
+    // Extract target dog (gen 0)
+    const targetRow = rows.find((r) => r.gen === 0);
+    if (!targetRow) {
+      return NextResponse.json(
+        { error: "Invalid pedigree data" },
+        { status: 500 }
+      );
+    }
+
+    // Extract ancestors (gen 1-5)
+    const ancestors = rows
+      .filter((r) => r.gen > 0)
+      .map((r) => ({
+        id: r.id,
+        name: r.name,
+        sex: r.sex,
+        date_of_birth: r.date_of_birth ? new Date(r.date_of_birth) : null,
+        registration_number: r.registration_number,
+        titles: r.titles,
+        obedience: r.obedience,
+        grade: r.grade,
+        classification: r.classification,
+        certifications: r.certifications,
+        hip_score: r.hip_score,
+        elbow_score: r.elbow_score,
+        hneg: r.hneg,
+        sire: r.sire,
+        dam: r.dam,
+        path: r.path,
+        gen: r.gen,
+        primary_photo_id: r.primary_photo_id,
+      }));
+
+    // Extract linebreeding information
+    const linebreeding = rows
+      .filter((r) => r.is_common_ancestor && r.gen > 0)
+      .reduce((acc: any[], r) => {
+        // Only add each unique ancestor once
+        if (!acc.find((a) => a.name === r.name)) {
+          acc.push({
+            name: r.name,
+            lb_gens: r.appears_in_generations || "",
+            min_gen: r.gen,
+          });
+        }
+        return acc;
+      }, []);
+
+    const response: PedigreeResponse = {
+      target: {
+        id: targetRow.id,
+        name: targetRow.name,
+        sex: targetRow.sex,
+        date_of_birth: targetRow.date_of_birth
+          ? new Date(targetRow.date_of_birth)
+          : null,
+        registration_number: targetRow.registration_number,
+        titles: targetRow.titles,
+        obedience: targetRow.obedience,
+        grade: targetRow.grade,
+        classification: targetRow.classification,
+        certifications: targetRow.certifications,
+        hip_score: targetRow.hip_score,
+        elbow_score: targetRow.elbow_score,
+        hneg: targetRow.hneg,
+        sire: targetRow.sire,
+        dam: targetRow.dam,
+        path: targetRow.path,
+        gen: targetRow.gen,
+        primary_photo_id: targetRow.primary_photo_id,
+      },
+      ancestors,
+      linebreeding,
+      linebreeding_summary: targetRow.linebreeding_summary || "None detected",
+    };
+
+    // Validate response with Zod schema
+    const validated = PedigreeResponseSchema.parse(response);
+
+    // Cache for 24 hours
+    await cache.set(cacheKey, validated, CACHE_TTL.LONG);
+
+    return NextResponse.json(validated);
+  } catch (error) {
+    console.error("[API] Error fetching pedigree:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch pedigree data" },
+      { status: 500 }
+    );
+  }
+}

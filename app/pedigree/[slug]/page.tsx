@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { PedigreeViewer } from "@/components/pedigree/PedigreeViewer";
+import { LinebreedingReport } from "@/components/linebreeding";
 
 interface PedigreePageProps {
   params: Promise<{
@@ -11,79 +12,63 @@ export async function generateMetadata({
   params,
 }: PedigreePageProps): Promise<Metadata> {
   const { slug } = await params;
-
-  // TODO: Fetch dog data from database
   const dogName = slug.replace(/-/g, " ");
 
   return {
-    title: `Pedigree - ${dogName}`,
-    description: `5-generation pedigree with linebreeding analysis for ${dogName}`,
+    title: `Pedigree - ${dogName} | Rhosyn German Shepherds`,
+    description: `Interactive 5-generation pedigree with linebreeding analysis for ${dogName}. View ancestry, common ancestors, and coefficient of inbreeding.`,
   };
 }
 
 export default async function PedigreePage({ params }: PedigreePageProps) {
   const { slug } = await params;
-
-  // TODO: Fetch pedigree data from database using recursive CTE
-  // const pedigree = await getPedigreeWithLinebreeding(slug);
-  // if (!pedigree) notFound();
-
   const dogName = slug.replace(/-/g, " ");
 
   return (
-    <div className="min-h-screen bg-zinc-50 px-8 py-16 dark:bg-zinc-900">
-      <div className="mx-auto max-w-7xl">
+    <div className="min-h-screen bg-cream-light px-4 py-12 md:px-8 md:py-16">
+      <div className="container mx-auto" style={{ maxWidth: "1600px" }}>
+        {/* Page header */}
         <div className="mb-8">
-          <h1 className="mb-2 text-4xl font-bold text-zinc-900 dark:text-zinc-50">
-            Pedigree: {dogName}
+          <div className="section-label mb-4">
+            Pedigree Analysis
+          </div>
+          <h1 className="font-display text-h2 text-gsd-black mb-3">
+            {dogName}
           </h1>
-          <p className="text-zinc-600 dark:text-zinc-400">
-            5-generation pedigree with linebreeding coefficient analysis
+          <p className="text-text-secondary text-base md:text-lg max-w-3xl">
+            Interactive 5-generation pedigree with linebreeding coefficient analysis.
+            Click on any ancestor to view their detailed profile.
           </p>
         </div>
 
-        <div className="rounded-lg border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-950">
-          <div className="space-y-6">
-            <div>
-              <h2 className="mb-4 text-xl font-semibold text-zinc-900 dark:text-zinc-50">
-                Pedigree Tree
-              </h2>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Interactive pedigree visualization showing 5 generations
-              </p>
-              <div className="mt-4 rounded border border-dashed border-zinc-300 p-8 text-center dark:border-zinc-700">
-                <p className="text-sm text-zinc-500 dark:text-zinc-500">
-                  Pedigree tree component - Implementation pending
-                </p>
-              </div>
-            </div>
+        {/* Pedigree viewer component */}
+        <PedigreeViewer slug={slug} />
 
-            <div>
-              <h2 className="mb-4 text-xl font-semibold text-zinc-900 dark:text-zinc-50">
-                Linebreeding Analysis
-              </h2>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Coefficient of inbreeding (COI) and common ancestors
-              </p>
-              <div className="mt-4 space-y-2 text-sm">
-                <div className="flex justify-between rounded bg-zinc-50 p-3 dark:bg-zinc-900">
-                  <span className="text-zinc-700 dark:text-zinc-300">
-                    5-Generation COI:
-                  </span>
-                  <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-50">
-                    ---%
-                  </span>
-                </div>
-                <div className="flex justify-between rounded bg-zinc-50 p-3 dark:bg-zinc-900">
-                  <span className="text-zinc-700 dark:text-zinc-300">
-                    Common ancestors:
-                  </span>
-                  <span className="font-mono font-semibold text-zinc-900 dark:text-zinc-50">
-                    ---
-                  </span>
-                </div>
-              </div>
-            </div>
+        {/* Linebreeding Analysis Section */}
+        <div className="mt-12 pt-12 border-t-2 border-[var(--rhosyn-red)]">
+          <LinebreedingReport dogName={dogName} />
+        </div>
+
+        {/* Information panel */}
+        <div className="mt-12 rounded-lg border border-gray-200 bg-white p-6 text-sm text-gray-600">
+          <h3 className="mb-3 font-semibold text-gray-900">
+            About Pedigree Analysis
+          </h3>
+          <div className="space-y-2">
+            <p>
+              This pedigree chart shows up to 5 generations of ancestors. Common
+              ancestors appearing multiple times in the pedigree are highlighted
+              with a gold "LB" badge (indicating linebreeding).
+            </p>
+            <p>
+              <strong>Path notation:</strong> 'S' represents the sire (father) line,
+              'D' represents the dam (mother) line. For example, 'SSD' means
+              "sire's sire's dam" (paternal great-grandmother on the sire's side).
+            </p>
+            <p>
+              <strong>Health scores:</strong> HD = Hip Dysplasia, ED = Elbow Dysplasia.
+              Lower scores indicate better joint health.
+            </p>
           </div>
         </div>
       </div>

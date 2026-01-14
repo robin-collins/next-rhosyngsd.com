@@ -1,0 +1,14 @@
+/**
+ * Dog Components Barrel Export
+ * Simplifies imports from the dogs component directory
+ *
+ * Usage:
+ * import { DogCard, DogCardGrid, DogCardSkeleton } from '@/components/dogs'
+ */
+
+export { DogCard } from './DogCard';
+export { DogCardSkeleton } from './DogCardSkeleton';
+export { DogCardGrid } from './DogCardGrid';
+export { DogPhoto } from './DogPhoto';
+export { FeaturedBadge } from './FeaturedBadge';
+export type { BadgeVariant } from './FeaturedBadge';

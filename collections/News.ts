@@ -1,11 +1,12 @@
 import type { CollectionConfig } from 'payload'
+import { slugify } from '../lib/slugify'
 
 export const News: CollectionConfig = {
   slug: 'news',
   admin: {
     useAsTitle: 'title',
     description: 'News announcements and historical archives since 2002',
-    defaultColumns: ['title', 'publishedAt', 'status'],
+    defaultColumns: ['title', 'author', 'publishedAt', 'status'],
   },
   access: {
     read: ({ req: { user } }) => {
@@ -33,6 +34,19 @@ export const News: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      admin: {
+        description: 'URL-friendly version of title (auto-generated if empty)',
+      },
+      hooks: {
+        beforeValidate: [
+          ({ value, data }) => {
+            if (!value && data?.title) {
+              return slugify(data.title)
+            }
+            return value
+          },
+        ],
+      },
     },
     {
       name: 'excerpt',
@@ -50,6 +64,40 @@ export const News: CollectionConfig = {
       name: 'featuredImage',
       type: 'upload',
       relationTo: 'media',
+    },
+    {
+      name: 'author',
+      type: 'relationship',
+      relationTo: 'users',
+      required: true,
+      admin: {
+        description: 'News author',
+      },
+    },
+    // SEO Fields
+    {
+      name: 'seo',
+      type: 'group',
+      label: 'SEO',
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          label: 'Meta Title',
+          admin: {
+            description: 'Override the default meta title (defaults to news title)',
+          },
+        },
+        {
+          name: 'description',
+          type: 'textarea',
+          label: 'Meta Description',
+          maxLength: 160,
+          admin: {
+            description: 'Brief description for search engines (max 160 characters)',
+          },
+        },
+      ],
     },
     {
       name: 'publishedAt',
