@@ -41,5 +41,9 @@ yarn-error.log*
 next-env.d.ts
 reference/
 
+# PayloadCMS
+/uploads/
+payload-types.ts
+
 # Claude chat ledger
 .chatledger/
