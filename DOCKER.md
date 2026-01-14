@@ -303,6 +303,103 @@ docker cp rhosyngsd_web:/app/uploads "$BACKUP_DIR/uploads_$DATE"
 find "$BACKUP_DIR" -name "*.sql.gz" -mtime +30 -delete
 ```
 
+## Maintenance Mode
+
+The application includes a branded static maintenance page that can be served by nginx when the application container is down or during scheduled maintenance.
+
+### Maintenance Page Location
+- **File**: `public/maintenance.html`
+- **Nginx path**: `/usr/share/nginx/html/maintenance.html`
+
+### Enabling Maintenance Mode
+
+There are two methods to enable maintenance mode:
+
+#### Method 1: Using the Complete Config (Recommended)
+
+1. Copy the maintenance page to nginx html directory:
+   ```bash
+   # Copy maintenance page to nginx container or server
+   docker cp public/maintenance.html nginx:/usr/share/nginx/html/
+   # OR if using host nginx
+   sudo cp public/maintenance.html /usr/share/nginx/html/
+   ```
+
+2. Edit your nginx configuration (`nginx/rhosyngsd.conf`):
+   ```nginx
+   # Find this line and uncomment it:
+   set $maintenance_mode 1;
+   ```
+
+3. Reload nginx:
+   ```bash
+   nginx -s reload
+   # OR if using Docker
+   docker exec nginx nginx -s reload
+   ```
+
+#### Method 2: Using Maintenance Config Snippet
+
+Include the maintenance configuration snippet in your nginx config:
+
+```nginx
+server {
+    # ... your existing config ...
+
+    # Include maintenance mode configuration
+    include /etc/nginx/conf.d/maintenance.conf;
+
+    # ... rest of your config ...
+}
+```
+
+### Disabling Maintenance Mode
+
+1. Edit nginx configuration and comment out:
+   ```nginx
+   # set $maintenance_mode 1;
+   ```
+
+2. Reload nginx:
+   ```bash
+   nginx -s reload
+   ```
+
+### Testing Maintenance Mode
+
+```bash
+# Test that maintenance page is served
+curl -I https://rhosyngsd.com
+
+# Should return:
+# HTTP/1.1 503 Service Temporarily Unavailable
+# Retry-After: 3600
+
+# View the maintenance page
+curl https://rhosyngsd.com
+```
+
+### Maintenance Page Features
+
+- Branded with Rhosyn colors and styling
+- Mobile-responsive design
+- Contact information for urgent inquiries
+- Proper HTTP 503 status code (tells search engines it's temporary)
+- Retry-After header (suggests when to check back)
+- No caching headers (ensures visitors see updates)
+
+### Customizing Contact Information
+
+Edit `public/maintenance.html` to update:
+- Email address (replace `info@rhosyngsd.com`)
+- Phone number (replace `+61 XXX XXX XXX`)
+
+### Configuration Files
+
+- `nginx/maintenance.conf` - Maintenance mode configuration snippet
+- `nginx/rhosyngsd.conf` - Complete nginx server block with maintenance mode toggle
+- `public/maintenance.html` - Static maintenance page with brand styling
+
 ## Architecture
 
 ```
