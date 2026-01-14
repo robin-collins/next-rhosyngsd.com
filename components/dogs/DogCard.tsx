@@ -17,6 +17,7 @@ import Link from 'next/link';
 import { Dog } from '@/lib/schemas/dog';
 import { DogPhoto } from './DogPhoto';
 import { FeaturedBadge, BadgeVariant } from './FeaturedBadge';
+import { ExcellenceBadge } from './ExcellenceBadge';
 
 interface DogCardProps {
   dog: Dog;
@@ -89,8 +90,13 @@ export const DogCard: React.FC<DogCardProps> = ({
         />
 
         {/* Featured Badges Overlay */}
-        {featuredBadges.length > 0 && (
+        {(featuredBadges.length > 0 || dog.grade) && (
           <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+            {/* Excellence Badge */}
+            {dog.grade && (
+              <ExcellenceBadge grade={dog.grade} variant="overlay" className="shadow-md" />
+            )}
+            {/* Featured Badges */}
             {featuredBadges.map((variant) => (
               <FeaturedBadge
                 key={variant}

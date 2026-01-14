@@ -17,13 +17,22 @@ const DB_CONFIG = {
   database: process.env.DB_NAME ?? "rhosyn_gsd",
   user: process.env.DB_USER ?? "postgres",
   password: process.env.DB_PASSWORD ?? "",
-  // Connection pool settings
-  max: parseInt(process.env.DB_POOL_MAX ?? "10", 10),
+  // Connection pool settings optimized for 53k dog database
+  max: parseInt(process.env.DB_POOL_MAX ?? "20", 10), // Increased from 10
+  min: parseInt(process.env.DB_POOL_MIN ?? "5", 10), // Minimum idle connections
   idleTimeoutMillis: parseInt(process.env.DB_IDLE_TIMEOUT ?? "30000", 10),
   connectionTimeoutMillis: parseInt(
-    process.env.DB_CONNECTION_TIMEOUT ?? "2000",
+    process.env.DB_CONNECTION_TIMEOUT ?? "3000",
     10
-  ),
+  ), // Increased from 2s
+  // Performance optimizations
+  statement_timeout: parseInt(process.env.DB_STATEMENT_TIMEOUT ?? "10000", 10), // 10s max query time
+  query_timeout: parseInt(process.env.DB_QUERY_TIMEOUT ?? "10000", 10),
+  // Enable connection keep-alive
+  keepAlive: true,
+  keepAliveInitialDelayMillis: 10000,
+  // Application name for monitoring
+  application_name: "rhosyn_web",
 } as const;
 
 /**

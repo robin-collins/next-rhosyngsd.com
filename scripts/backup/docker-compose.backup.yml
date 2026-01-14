@@ -1,0 +1,87 @@
+# Docker Compose Backup Service
+#
+# This file adds an automated backup service to the main docker-compose.yml
+#
+# Usage:
+#   # Start with backup service
+#   docker compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml --profile backup up -d
+#
+#   # Start all services including backup
+#   docker compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml up -d backup
+#
+#   # View backup logs
+#   docker logs -f rhosyngsd_backup
+#
+#   # Manual backup
+#   docker exec rhosyngsd_backup /scripts/backup-database.sh --email
+
+version: '3.9'
+
+services:
+  backup:
+    image: postgres:16-alpine
+    container_name: rhosyngsd_backup
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Database connection
+      POSTGRES_DB: ${POSTGRES_DB:-rhosyngsd}
+      POSTGRES_USER: ${POSTGRES_USER:-rhosyn}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+
+      # Backup configuration
+      BACKUP_DIR: /backups
+      KEEP_BACKUPS: ${KEEP_BACKUPS:-4}
+
+      # Email notifications (optional)
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM: ${SMTP_FROM:-backup@rhosyngsd.com}
+      BACKUP_EMAIL_TO: ${BACKUP_EMAIL_TO:-admin@rhosyngsd.com}
+
+      # Timezone for accurate backup timestamps
+      TZ: ${TZ:-America/New_York}
+    volumes:
+      # Mount backup scripts (read-only)
+      - ./scripts/backup:/scripts:ro
+      # Persistent backup storage
+      - backup_data:/backups
+    command: >
+      sh -c "
+        echo 'Installing cron and email tools...' &&
+        apk add --no-cache dcron swaks &&
+
+        echo 'Setting up weekly backup schedule...' &&
+        echo '0 2 * * 0 /scripts/backup-database.sh --email >> /var/log/backup.log 2>&1' > /etc/crontabs/root &&
+
+        echo 'Creating log file...' &&
+        touch /var/log/backup.log &&
+
+        echo 'Backup service started. Schedule: Weekly on Sunday at 2:00 AM' &&
+        echo 'View logs: docker logs -f rhosyngsd_backup' &&
+        echo 'Manual backup: docker exec rhosyngsd_backup /scripts/backup-database.sh --email' &&
+
+        echo 'Starting cron daemon...' &&
+        crond -f -l 2
+      "
+    networks:
+      - rhosyngsd_network
+    profiles:
+      - backup
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep crond || exit 1"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  backup_data:
+    name: rhosyngsd_backup_data
+    driver: local

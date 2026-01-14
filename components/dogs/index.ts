@@ -13,4 +13,8 @@ export { DogPhoto } from './DogPhoto';
 export { FeaturedBadge } from './FeaturedBadge';
 export { ProgenyList } from './ProgenyList';
 export { SiblingsList } from './SiblingsList';
+export { RelatedDogs } from './RelatedDogs';
+export { DogProfile } from './DogProfile';
+export { HealthScores } from './HealthScores';
+export { ShowResults } from './ShowResults';
 export type { BadgeVariant } from './FeaturedBadge';

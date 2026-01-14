@@ -1,0 +1,14 @@
+<svg width="200" height="50" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .watermark-text {
+        font-family: 'Georgia', serif;
+        font-size: 18px;
+        font-weight: 600;
+        fill: #ffffff;
+        letter-spacing: 0.5px;
+      }
+    </style>
+  </defs>
+  <text x="10" y="32" class="watermark-text">rhosyngsd.com</text>
+</svg>

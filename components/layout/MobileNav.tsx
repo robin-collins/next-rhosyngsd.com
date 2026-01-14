@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { X, Search } from 'lucide-react';
+import { X, Search, Phone } from 'lucide-react';
 import { SearchModal } from '@/components/search';
+import { CONTACT_INFO } from '@/lib/contact';
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -114,16 +115,24 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
           ))}
         </nav>
 
-        {/* Footer Info */}
-        <div className="absolute bottom-8 left-8 right-8 px-6 py-4 bg-white/5 rounded-md border border-white/10">
-          <p className="font-body text-sm text-text-on-dark/70 mb-1">
-            Contact Us
-          </p>
+        {/* Prominent Call Button */}
+        <div className="absolute bottom-8 left-8 right-8">
           <a
-            href="tel:+1234567890"
-            className="font-body text-sm text-gold hover:text-gold-light transition-colors"
+            href={CONTACT_INFO.phone.href}
+            className="flex items-center justify-center gap-3 w-full py-5 px-6 bg-rhosyn-red text-white rounded-md hover:bg-rhosyn-red-dark transition-all duration-200 shadow-lg hover:shadow-xl group"
+            style={{
+              minHeight: '64px', // Large touch target for mobile
+            }}
           >
-            (123) 456-7890
+            <Phone className="w-6 h-6 group-hover:scale-110 group-hover:animate-pulse transition-transform" />
+            <div className="flex flex-col items-start">
+              <span className="font-body text-xs text-white/70 uppercase tracking-wider">
+                Call Us Now
+              </span>
+              <span className="font-display text-lg font-semibold">
+                {CONTACT_INFO.phone.display}
+              </span>
+            </div>
           </a>
         </div>
       </div>

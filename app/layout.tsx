@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import Script from "next/script";
+import { getAnalyticsConfig } from "@/lib/analytics";
+import { WebVitals } from "@/components/analytics/WebVitals";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -18,6 +21,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://rhosyngsd.com"),
   title: {
     default: "Rhosyn German Shepherds - Premium German Shepherd Breeding",
     template: "%s | Rhosyn German Shepherds",
@@ -45,6 +49,14 @@ export const metadata: Metadata = {
     description:
       "Professional breeding of champion German Shepherd dogs with comprehensive pedigree database.",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rhosyn German Shepherds - Premium German Shepherd Breeding",
+    description:
+      "Professional breeding of champion German Shepherd dogs with comprehensive pedigree database.",
+    creator: "@rhosyngsd",
+    site: "@rhosyngsd",
+  },
   robots: {
     index: true,
     follow: true,
@@ -63,12 +75,31 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const analytics = getAnalyticsConfig();
+
   return (
     <html lang="en">
       <body
         className={`${cormorant.variable} ${montserrat.variable} antialiased`}
       >
         {children}
+
+        {/* Web Vitals Performance Monitoring */}
+        <WebVitals
+          enabled={true}
+          debug={process.env.NODE_ENV === "development"}
+        />
+
+        {/* Privacy-focused Analytics (GDPR-compliant, cookie-free) */}
+        {analytics.enabled && (
+          <Script
+            async
+            src={analytics.scriptUrl}
+            data-website-id={analytics.websiteId}
+            data-domains={analytics.domains}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

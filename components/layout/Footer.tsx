@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Facebook, Instagram, Mail, Phone, MapPin, Send } from 'lucide-react';
+import { CONTACT_INFO } from '@/lib/contact';
 
 const quickLinks = [
   { href: '/dogs', label: 'Our Dogs' },
@@ -10,12 +11,12 @@ const quickLinks = [
   { href: '/about', label: 'About Us' },
   { href: '/contact', label: 'Contact' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/privacy', label: 'Privacy Policy' },
+  { href: '/legal/privacy', label: 'Privacy Policy' },
 ];
 
 const socialLinks = [
-  { href: 'https://facebook.com', icon: Facebook, label: 'Facebook' },
-  { href: 'https://instagram.com', icon: Instagram, label: 'Instagram' },
+  { href: CONTACT_INFO.social.facebook, icon: Facebook, label: 'Facebook' },
+  { href: CONTACT_INFO.social.instagram, icon: Instagram, label: 'Instagram' },
 ];
 
 export default function Footer() {
@@ -114,25 +115,25 @@ export default function Footer() {
             {/* Contact Info */}
             <div className="space-y-4">
               <a
-                href="tel:+1234567890"
-                className="font-body text-base text-text-on-dark/70 hover:text-gold transition-colors flex items-center gap-3"
+                href={CONTACT_INFO.phone.href}
+                className="font-body text-base text-text-on-dark/70 hover:text-gold transition-colors flex items-center gap-3 group"
               >
-                <Phone className="w-5 h-5" />
-                (123) 456-7890
+                <Phone className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                <span className="font-medium">{CONTACT_INFO.phone.display}</span>
               </a>
               <a
-                href="mailto:info@rhosyngsd.com"
-                className="font-body text-base text-text-on-dark/70 hover:text-gold transition-colors flex items-center gap-3"
+                href={CONTACT_INFO.email.href}
+                className="font-body text-base text-text-on-dark/70 hover:text-gold transition-colors flex items-center gap-3 group"
               >
-                <Mail className="w-5 h-5" />
-                info@rhosyngsd.com
+                <Mail className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                {CONTACT_INFO.email.address}
               </a>
               <div className="font-body text-base text-text-on-dark/70 flex items-start gap-3">
                 <MapPin className="w-5 h-5 mt-1 flex-shrink-0" />
                 <span>
-                  123 Shepherd Lane
+                  {CONTACT_INFO.address.street}
                   <br />
-                  Anytown, ST 12345
+                  {CONTACT_INFO.address.city}, {CONTACT_INFO.address.state} {CONTACT_INFO.address.postcode}
                 </span>
               </div>
             </div>
@@ -176,16 +177,22 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-6">
             <Link
-              href="/terms"
+              href="/legal/terms"
               className="font-body text-sm text-text-on-dark/50 hover:text-gold transition-colors"
             >
               Terms of Service
             </Link>
             <Link
-              href="/privacy"
+              href="/legal/privacy"
               className="font-body text-sm text-text-on-dark/50 hover:text-gold transition-colors"
             >
               Privacy Policy
+            </Link>
+            <Link
+              href="/legal/cookies"
+              className="font-body text-sm text-text-on-dark/50 hover:text-gold transition-colors"
+            >
+              Cookies
             </Link>
           </div>
         </div>

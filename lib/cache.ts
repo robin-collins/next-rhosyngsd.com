@@ -325,8 +325,15 @@ export function searchKey(query: string): string {
 /**
  * Generate cache key for featured dogs
  */
-export function featuredDogsKey(type?: "stud" | "female" | "upcoming"): string {
+export function featuredDogsKey(type?: "stud" | "female" | "upcoming" | "excellent"): string {
   return `${CACHE_KEYS.FEATURED_DOGS}${type ?? "all"}`;
+}
+
+/**
+ * Generate cache key for progeny
+ */
+export function progenyKey(slug: string, sex: string = "all", page: number = 1, limit: number = 20): string {
+  return `${CACHE_KEYS.DOG_SEARCH}progeny:${slug}:${sex}:${page}:${limit}`;
 }
 
 /**

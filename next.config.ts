@@ -11,10 +11,18 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days for dog photos
+    // Enable blur placeholders for better perceived performance
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       {
         protocol: "https",
         hostname: "rhosyngsd.com",
+      },
+      {
+        protocol: "http",
+        hostname: "localhost",
       },
     ],
   },
@@ -45,6 +53,24 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/api/dogs/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        source: "/api/pedigree/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
     ];
   },
 
@@ -53,16 +79,23 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
 
-  // ESLint during build
-  eslint: {
-    ignoreDuringBuilds: false,
-  },
-
   // Experimental features for Next.js 16
   experimental: {
     // Enable optimizePackageImports for better bundle size
-    optimizePackageImports: ["zod", "zustand"],
+    optimizePackageImports: ["zod", "zustand", "lucide-react"],
   },
+
+  // Performance monitoring
+  poweredByHeader: false,
 };
 
-export default withPayload(nextConfig);
+// Bundle analyzer support (run with ANALYZE=true pnpm build)
+let config = nextConfig;
+if (process.env.ANALYZE === "true") {
+  const withBundleAnalyzer = require("@next/bundle-analyzer")({
+    enabled: true,
+  });
+  config = withBundleAnalyzer(config);
+}
+
+export default withPayload(config);

@@ -1,0 +1,58 @@
+# Example Crontab Configuration for rhosyngsd.com Database Backups
+#
+# Installation:
+#   1. Copy these lines to your crontab:
+#      crontab -e
+#   2. Update paths and credentials
+#   3. Save and exit
+#
+# View current crontab:
+#   crontab -l
+#
+# Crontab format:
+#   * * * * * command
+#   │ │ │ │ │
+#   │ │ │ │ └─── Day of week (0-7, Sunday = 0 or 7)
+#   │ │ │ └───── Month (1-12)
+#   │ │ └─────── Day of month (1-31)
+#   │ └───────── Hour (0-23)
+#   └─────────── Minute (0-59)
+
+# Weekly backup (Recommended)
+# Every Sunday at 2:00 AM with email notification
+0 2 * * 0 POSTGRES_PASSWORD="your_password_here" /absolute/path/to/scripts/backup/backup-database.sh --email >> /var/log/rhosyngsd-backup.log 2>&1
+
+# Alternative schedules (uncomment one if preferred):
+
+# Daily backup at 2:00 AM
+# 0 2 * * * POSTGRES_PASSWORD="your_password_here" /absolute/path/to/scripts/backup/backup-database.sh --email >> /var/log/rhosyngsd-backup.log 2>&1
+
+# Twice weekly (Sunday and Wednesday) at 2:00 AM
+# 0 2 * * 0,3 POSTGRES_PASSWORD="your_password_here" /absolute/path/to/scripts/backup/backup-database.sh --email >> /var/log/rhosyngsd-backup.log 2>&1
+
+# Monthly backup (1st of each month) at 2:00 AM
+# 0 2 1 * * POSTGRES_PASSWORD="your_password_here" /absolute/path/to/scripts/backup/backup-database.sh --email >> /var/log/rhosyngsd-backup.log 2>&1
+
+# Daily with custom retention (keep 7 days)
+# 0 2 * * * POSTGRES_PASSWORD="your_password_here" KEEP_BACKUPS=7 /absolute/path/to/scripts/backup/backup-database.sh --email >> /var/log/rhosyngsd-backup.log 2>&1
+
+# Important notes:
+# 1. Replace "your_password_here" with your actual database password
+# 2. Replace "/absolute/path/to" with the actual absolute path to your scripts directory
+# 3. Ensure the scripts are executable: chmod +x scripts/backup/*.sh
+# 4. Create log directory: sudo mkdir -p /var/log && sudo touch /var/log/rhosyngsd-backup.log
+# 5. Set log permissions: sudo chmod 644 /var/log/rhosyngsd-backup.log
+# 6. Configure SMTP environment variables for email notifications to work
+# 7. Test manually before relying on cron: ./scripts/backup/backup-database.sh --email
+
+# Backup log rotation (optional but recommended)
+# Add to /etc/logrotate.d/rhosyngsd-backup:
+#
+# /var/log/rhosyngsd-backup.log {
+#     weekly
+#     rotate 4
+#     compress
+#     delaycompress
+#     notifempty
+#     create 644 root root
+# }

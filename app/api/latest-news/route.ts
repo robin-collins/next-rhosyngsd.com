@@ -1,0 +1,119 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { cache, CACHE_TTL, CACHE_KEYS } from '@/lib/cache';
+import { getPayloadHMR } from '@payloadcms/next/utilities';
+import config from '@payload-config';
+
+/**
+ * Cache key for latest news
+ */
+function latestNewsKey(limit: number): string {
+  return `${CACHE_KEYS.CONTENT}latest-news:${limit}`;
+}
+
+/**
+ * Format news item for API response
+ */
+function formatNewsItem(doc: any) {
+  return {
+    id: doc.id,
+    title: doc.title,
+    slug: doc.slug,
+    excerpt: doc.excerpt || null,
+    publishedAt: doc.publishedAt,
+    featuredImage: doc.featuredImage
+      ? {
+          id: doc.featuredImage.id,
+          url: doc.featuredImage.url || `/api/media/${doc.featuredImage.filename}`,
+          alt: doc.featuredImage.alt || doc.title,
+          width: doc.featuredImage.width,
+          height: doc.featuredImage.height,
+        }
+      : null,
+    author: doc.author
+      ? {
+          id: doc.author.id,
+          name: doc.author.name || 'Rhosyn Team',
+        }
+      : null,
+  };
+}
+
+/**
+ * GET /api/latest-news
+ * Fetch latest published news items from PayloadCMS
+ *
+ * Query params:
+ * - limit: number of items to return (default: 3, max: 10)
+ */
+export async function GET(request: NextRequest) {
+  try {
+    const searchParams = request.nextUrl.searchParams;
+    const limit = Math.min(
+      Math.max(1, parseInt(searchParams.get('limit') || '3', 10)),
+      10
+    );
+
+    // Try to get from cache first
+    const cacheKey = latestNewsKey(limit);
+    const cached = await cache.get<any>(cacheKey);
+
+    if (cached) {
+      return NextResponse.json({
+        ...cached,
+        cached: true,
+      });
+    }
+
+    // Get PayloadCMS instance
+    const payload = await getPayloadHMR({ config });
+
+    // Fetch latest published news from PayloadCMS
+    const { docs, totalDocs } = await payload.find({
+      collection: 'news',
+      where: {
+        status: {
+          equals: 'published',
+        },
+      },
+      sort: '-publishedAt',
+      limit,
+      depth: 2, // Include author and featured image relations
+    });
+
+    // Transform news items
+    const news = docs.map(formatNewsItem);
+
+    // Prepare response
+    const response = {
+      news,
+      total: totalDocs,
+      limit,
+    };
+
+    // Cache results for 1 hour
+    await cache.set(cacheKey, response, CACHE_TTL.MEDIUM);
+
+    return NextResponse.json({
+      ...response,
+      cached: false,
+    });
+  } catch (error) {
+    console.error('[API] Latest news error:', error);
+
+    // Provide helpful error message if PayloadCMS is not configured
+    if (error instanceof Error && error.message.includes('getPayloadHMR')) {
+      return NextResponse.json(
+        {
+          error: 'PayloadCMS not configured',
+          message: 'PayloadCMS instance could not be initialized. Please check your configuration.',
+        },
+        { status: 503 }
+      );
+    }
+
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+}

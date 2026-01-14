@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { PedigreeViewer } from "@/components/pedigree/PedigreeViewer";
-import { LinebreedingReport } from "@/components/linebreeding";
+import Script from "next/script";
+import PedigreeViewerDynamic from "@/components/pedigree/PedigreeViewerDynamic";
+import LinebreedingReportDynamic from "@/components/linebreeding/LinebreedingReportDynamic";
 
 interface PedigreePageProps {
   params: Promise<{
@@ -14,9 +15,32 @@ export async function generateMetadata({
   const { slug } = await params;
   const dogName = slug.replace(/-/g, " ");
 
+  const title = `Pedigree - ${dogName}`;
+  const description = `Interactive 5-generation pedigree with linebreeding analysis for ${dogName}. View ancestry, common ancestors, and coefficient of inbreeding (COI).`;
+
   return {
-    title: `Pedigree - ${dogName} | Rhosyn German Shepherds`,
-    description: `Interactive 5-generation pedigree with linebreeding analysis for ${dogName}. View ancestry, common ancestors, and coefficient of inbreeding.`,
+    title,
+    description,
+    keywords: [
+      "German Shepherd pedigree",
+      dogName,
+      "linebreeding",
+      "coefficient of inbreeding",
+      "ancestry",
+      "5-generation pedigree",
+      "Rhosyn",
+    ],
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: `https://rhosyngsd.com/pedigree/${slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
 
@@ -24,8 +48,41 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
   const { slug } = await params;
   const dogName = slug.replace(/-/g, " ");
 
+  // Breadcrumb structured data
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://rhosyngsd.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Dogs",
+        item: `https://rhosyngsd.com/dogs/${slug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: `Pedigree - ${dogName}`,
+        item: `https://rhosyngsd.com/pedigree/${slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-cream-light px-4 py-12 md:px-8 md:py-16">
+      {/* JSON-LD Structured Data */}
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       <div className="container mx-auto" style={{ maxWidth: "1600px" }}>
         {/* Page header */}
         <div className="mb-8">
@@ -41,12 +98,12 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
           </p>
         </div>
 
-        {/* Pedigree viewer component */}
-        <PedigreeViewer slug={slug} />
+        {/* Pedigree viewer component (dynamically loaded) */}
+        <PedigreeViewerDynamic slug={slug} />
 
-        {/* Linebreeding Analysis Section */}
+        {/* Linebreeding Analysis Section (dynamically loaded) */}
         <div className="mt-12 pt-12 border-t-2 border-[var(--rhosyn-red)]">
-          <LinebreedingReport dogName={dogName} />
+          <LinebreedingReportDynamic dogName={dogName} />
         </div>
 
         {/* Information panel */}

@@ -2,14 +2,16 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 import MobileNav from './MobileNav';
 import { SearchBar, SearchResults } from '@/components/search';
+import { CONTACT_INFO } from '@/lib/contact';
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/dogs', label: 'Our Dogs' },
   { href: '/pedigree', label: 'Pedigree' },
+  { href: '/encyclopedia', label: 'Encyclopedia' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -93,6 +95,15 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
+
+            {/* Phone Number - Desktop Only */}
+            <a
+              href={CONTACT_INFO.phone.href}
+              className="hidden lg:flex items-center gap-2 px-4 py-2 bg-rhosyn-red text-white rounded-sm hover:bg-rhosyn-red-dark transition-all duration-200 font-body text-sm font-medium group ml-6"
+            >
+              <Phone className="w-4 h-4 group-hover:animate-pulse" />
+              <span>{CONTACT_INFO.phone.display}</span>
+            </a>
 
             {/* Mobile Menu Button */}
             <button
