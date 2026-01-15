@@ -12,6 +12,7 @@ Automated PostgreSQL backup system with retention management, email notification
 ### 1. Backup Scripts
 
 #### `backup-database.sh`
+
 - Creates compressed PostgreSQL dumps using pg_dump
 - Automatic retention management (keeps last N backups)
 - Email notification support via SMTP
@@ -22,6 +23,7 @@ Automated PostgreSQL backup system with retention management, email notification
 - Permissions: 755 (executable)
 
 **Features:**
+
 - Gzip compression for space efficiency
 - Timestamp-based naming: `rhosyngsd_YYYY-MM-DD_HHMMSS.sql.gz`
 - Automatic cleanup of old backups
@@ -30,6 +32,7 @@ Automated PostgreSQL backup system with retention management, email notification
 - Clean/if-exists flags for reliable restores
 
 #### `restore-database.sh`
+
 - Restores database from compressed backup
 - Safety confirmation prompts
 - Drop/recreate database option
@@ -39,6 +42,7 @@ Automated PostgreSQL backup system with retention management, email notification
 - Permissions: 755 (executable)
 
 **Features:**
+
 - Gunzip decompression
 - ON_ERROR_STOP for reliability
 - Connection verification
@@ -48,6 +52,7 @@ Automated PostgreSQL backup system with retention management, email notification
 ### 2. Docker Integration
 
 #### `docker-compose.backup.yml`
+
 - Standalone backup service using PostgreSQL Alpine image
 - Automated cron scheduling (weekly by default)
 - Email tool installation (swaks)
@@ -57,6 +62,7 @@ Automated PostgreSQL backup system with retention management, email notification
 - File: `/home/tech/projects/rhosyngsd.com/scripts/backup/docker-compose.backup.yml`
 
 **Configuration:**
+
 - Service name: `backup`
 - Schedule: Sundays at 2:00 AM
 - Volume: `rhosyngsd_backup_data`
@@ -66,6 +72,7 @@ Automated PostgreSQL backup system with retention management, email notification
 ### 3. Documentation
 
 #### `README.md` (Comprehensive Guide)
+
 - Complete usage documentation
 - Configuration reference
 - Docker and cron setup instructions
@@ -77,6 +84,7 @@ Automated PostgreSQL backup system with retention management, email notification
 - File: `/home/tech/projects/rhosyngsd.com/scripts/backup/README.md`
 
 #### `QUICKSTART.md` (5-Minute Setup)
+
 - Fast deployment guide
 - Step-by-step instructions
 - Common commands reference
@@ -84,6 +92,7 @@ Automated PostgreSQL backup system with retention management, email notification
 - File: `/home/tech/projects/rhosyngsd.com/scripts/backup/QUICKSTART.md`
 
 #### `crontab.example`
+
 - Ready-to-use crontab entries
 - Multiple schedule examples
 - Commented configuration
@@ -93,6 +102,7 @@ Automated PostgreSQL backup system with retention management, email notification
 ### 4. Environment Configuration
 
 Updated `.env.example` with backup variables:
+
 - `KEEP_BACKUPS` - Number of backups to retain (default: 4)
 - `BACKUP_EMAIL_TO` - Email recipient for notifications
 - `TZ` - Timezone for accurate timestamps
@@ -139,6 +149,7 @@ Updated `.env.example` with backup variables:
 ### Email Notifications
 
 Uses SMTP configuration from main application:
+
 - Supports swaks (recommended), mail, or sendmail
 - STARTTLS encryption (port 587)
 - LOGIN authentication
@@ -148,6 +159,7 @@ Uses SMTP configuration from main application:
 ### Scheduling
 
 **Docker Compose (Recommended):**
+
 - Uses dcron in Alpine Linux container
 - Crontab entry: `0 2 * * 0` (Sunday 2:00 AM)
 - Logs to stdout (viewable via docker logs)
@@ -155,6 +167,7 @@ Uses SMTP configuration from main application:
 - Profile-based activation for optional deployment
 
 **System Cron:**
+
 - Standard Unix cron format
 - Logs to file system
 - Requires manual environment variable setup
@@ -166,7 +179,7 @@ Uses SMTP configuration from main application:
 
 ```bash
 # Start backup service
-docker compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml --profile backup up -d
+docker-compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml --profile backup up -d
 
 # Manual backup
 docker exec rhosyngsd_backup /scripts/backup-database.sh --email
@@ -270,11 +283,13 @@ Before using in production:
 ## Support & Maintenance
 
 **Documentation:**
+
 - Quick Start: `scripts/backup/QUICKSTART.md`
 - Full Guide: `scripts/backup/README.md`
 - Cron Examples: `scripts/backup/crontab.example`
 
 **Common Commands:**
+
 ```bash
 # List backups
 ls -lh /backups/rhosyngsd_*.sql.gz
@@ -302,6 +317,7 @@ Status: Complete
 Implementation includes all requirements plus additional features (restore script, Docker integration, comprehensive documentation).
 
 Close issue with:
+
 ```bash
 bd close cch
 ```
@@ -309,6 +325,7 @@ bd close cch
 ## Files Created/Modified
 
 ### New Files
+
 1. `/home/tech/projects/rhosyngsd.com/scripts/backup/backup-database.sh`
 2. `/home/tech/projects/rhosyngsd.com/scripts/backup/restore-database.sh`
 3. `/home/tech/projects/rhosyngsd.com/scripts/backup/README.md`
@@ -318,6 +335,7 @@ bd close cch
 7. `/home/tech/projects/rhosyngsd.com/scripts/backup/IMPLEMENTATION_SUMMARY.md`
 
 ### Modified Files
+
 1. `/home/tech/projects/rhosyngsd.com/.env.example` - Added backup configuration section
 
 Total: 7 new files, 1 modified file

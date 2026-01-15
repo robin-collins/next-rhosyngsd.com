@@ -17,6 +17,8 @@
  *   --all                  Migrate all (default)
  *   --batch-size=N         Number of records per batch (default: 500)
  *   --continue-on-error    Continue on errors instead of stopping
+ *   --resume               Force resume from checkpoint (explicit)
+ *   --fresh                Force fresh start, ignore checkpoint
  *
  * Environment Variables:
  *   SOURCE_DB_HOST         Source MariaDB host (default: localhost)
@@ -41,6 +43,12 @@
  *   # Full migration with verbose output
  *   pnpm tsx scripts/migration/index.ts --all --verbose
  *
+ *   # Resume from checkpoint after interruption
+ *   pnpm tsx scripts/migration/index.ts --resume
+ *
+ *   # Start fresh, ignoring any checkpoint
+ *   pnpm tsx scripts/migration/index.ts --fresh
+ *
  *   # Validate migration
  *   pnpm tsx scripts/migration/index.ts --validate
  */
@@ -50,6 +58,7 @@ import { migrateDogs } from './migrate-dogs';
 import { migratePhotos, exportPhotoFileMapping } from './migrate-photos';
 import { migrateContent } from './migrate-content';
 import { validateMigration } from './validate';
+import { loadCheckpoint, clearCheckpoint, formatCheckpointInfo } from './checkpoint';
 
 interface CliOptions {
   dryRun: boolean;
@@ -61,6 +70,8 @@ interface CliOptions {
   all: boolean;
   batchSize: number;
   continueOnError: boolean;
+  resume: boolean;
+  fresh: boolean;
 }
 
 /**
@@ -79,6 +90,8 @@ function parseArgs(): CliOptions {
     all: false,
     batchSize: 500,
     continueOnError: false,
+    resume: false,
+    fresh: false,
   };
 
   for (const arg of args) {
@@ -90,6 +103,8 @@ function parseArgs(): CliOptions {
     else if (arg === '--validate') options.validate = true;
     else if (arg === '--all') options.all = true;
     else if (arg === '--continue-on-error') options.continueOnError = true;
+    else if (arg === '--resume') options.resume = true;
+    else if (arg === '--fresh') options.fresh = true;
     else if (arg.startsWith('--batch-size=')) {
       options.batchSize = parseInt(arg.split('=')[1]);
     } else if (arg === '--help' || arg === '-h') {
@@ -100,6 +115,12 @@ function parseArgs(): CliOptions {
       console.error('Use --help for usage information');
       process.exit(1);
     }
+  }
+
+  // Validate resume and fresh are mutually exclusive
+  if (options.resume && options.fresh) {
+    console.error('Error: --resume and --fresh are mutually exclusive');
+    process.exit(1);
   }
 
   // Default to --all if no specific migration specified
@@ -130,6 +151,8 @@ Options:
   --all                  Migrate all (default)
   --batch-size=N         Number of records per batch (default: 500)
   --continue-on-error    Continue on errors instead of stopping
+  --resume               Force resume from checkpoint (explicit)
+  --fresh                Force fresh start, ignore checkpoint
   --help, -h             Show this help message
 
 Environment Variables:
@@ -155,6 +178,12 @@ Examples:
   # Full migration with verbose output
   pnpm tsx scripts/migration/index.ts --all --verbose
 
+  # Resume from checkpoint after interruption
+  pnpm tsx scripts/migration/index.ts --resume
+
+  # Start fresh, ignoring any checkpoint
+  pnpm tsx scripts/migration/index.ts --fresh
+
   # Validate migration
   pnpm tsx scripts/migration/index.ts --validate
 `);
@@ -173,6 +202,8 @@ function printConfig(config: ReturnType<typeof getConfig>, options: CliOptions):
   console.log(`Verbose:      ${options.verbose ? 'YES' : 'NO'}`);
   console.log(`Batch Size:   ${options.batchSize}`);
   console.log(`Continue on Error: ${options.continueOnError ? 'YES' : 'NO'}`);
+  console.log(`Resume Mode:  ${config.options.resumeFromCheckpoint ? 'ENABLED' : 'DISABLED'}`);
+  console.log(`Checkpoint:   ${config.options.checkpointPath}`);
   console.log('='.repeat(60));
   console.log();
 }
@@ -190,11 +221,33 @@ async function main(): Promise<void> {
   config.options.batchSize = options.batchSize;
   config.options.continueOnError = options.continueOnError;
 
+  // Handle resume/fresh options
+  if (options.fresh) {
+    config.options.resumeFromCheckpoint = false;
+    // Clear existing checkpoint
+    await clearCheckpoint({ checkpointPath: config.options.checkpointPath });
+    console.log('🗑️  Cleared existing checkpoint - starting fresh\n');
+  } else if (options.resume) {
+    config.options.resumeFromCheckpoint = true;
+  }
+  // Otherwise, use default (resume if checkpoint exists)
+
   // Set environment variables for child processes
   if (options.dryRun) process.env.DRY_RUN = 'true';
   if (options.verbose) process.env.VERBOSE = 'true';
 
   console.log('\n🚀 Rhosyn GSD Data Migration Tool\n');
+
+  // Show checkpoint status if resumption is enabled
+  if (config.options.resumeFromCheckpoint && !options.validate) {
+    const checkpoint = await loadCheckpoint('dogs', {
+      checkpointPath: config.options.checkpointPath,
+    });
+    if (checkpoint) {
+      console.log('📍 Checkpoint Status:');
+      console.log(formatCheckpointInfo(checkpoint));
+    }
+  }
 
   printConfig(config, options);
 

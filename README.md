@@ -15,17 +15,17 @@ A professional German Shepherd breeding kennel website showcasing Rhosyn Kennels
 
 ## Tech Stack
 
-| Category | Technology |
-|----------|------------|
-| Framework | Next.js 16 (App Router, React 19) |
-| Language | TypeScript (strict mode) |
-| Styling | Tailwind CSS v4 |
-| Database | PostgreSQL with recursive CTEs |
-| CMS | PayloadCMS 3.x with Lexical editor |
-| Caching | ValKey (Redis fork) |
-| Validation | Zod |
-| State | Zustand |
-| Deployment | Docker Compose |
+| Category   | Technology                         |
+| ---------- | ---------------------------------- |
+| Framework  | Next.js 16 (App Router, React 19)  |
+| Language   | TypeScript (strict mode)           |
+| Styling    | Tailwind CSS v4                    |
+| Database   | PostgreSQL with recursive CTEs     |
+| CMS        | PayloadCMS 3.x with Lexical editor |
+| Caching    | ValKey (Redis fork)                |
+| Validation | Zod                                |
+| State      | Zustand                            |
+| Deployment | Docker Compose                     |
 
 ## Prerequisites
 
@@ -59,17 +59,17 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Start development server |
-| `pnpm build` | Production build |
-| `pnpm start` | Start production server |
-| `pnpm lint` | Run ESLint |
-| `pnpm type-check` | TypeScript type checking |
-| `pnpm db:init` | Initialize database schema |
-| `pnpm migrate` | Run data migration from legacy system |
-| `pnpm migrate:dry-run` | Test migration without writing data |
-| `pnpm analyze` | Bundle size analysis |
+| Command                | Description                           |
+| ---------------------- | ------------------------------------- |
+| `pnpm dev`             | Start development server              |
+| `pnpm build`           | Production build                      |
+| `pnpm start`           | Start production server               |
+| `pnpm lint`            | Run ESLint                            |
+| `pnpm type-check`      | TypeScript type checking              |
+| `pnpm db:init`         | Initialize database schema            |
+| `pnpm migrate`         | Run data migration from legacy system |
+| `pnpm migrate:dry-run` | Test migration without writing data   |
+| `pnpm analyze`         | Bundle size analysis                  |
 
 ## Project Structure
 
@@ -119,13 +119,13 @@ See [`.env.example`](.env.example) for required environment variables:
 
 ```bash
 # Production deployment
-docker compose up -d
+docker-compose up -d
 
 # With analytics (Umami)
-docker compose --profile analytics up -d
+docker-compose --profile analytics up -d
 
 # With backups
-docker compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml --profile backup up -d
+docker-compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml --profile backup up -d
 ```
 
 See [`docs/DOCKER.md`](docs/DOCKER.md) for detailed deployment instructions.

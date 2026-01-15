@@ -27,7 +27,7 @@ Start the backup service with your existing stack:
 
 ```bash
 # Start backup service
-docker compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml --profile backup up -d
+docker-compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml --profile backup up -d
 
 # Verify it's running
 docker ps | grep rhosyngsd_backup
@@ -131,6 +131,7 @@ ls /backups/rhosyngsd_*.sql.gz
 ## Backup Schedule
 
 By default, backups run:
+
 - **When**: Every Sunday at 2:00 AM
 - **Retention**: Last 4 backups (1 month for weekly)
 - **Location**: `/backups/` directory (Docker volume: `rhosyngsd_backup_data`)
@@ -152,8 +153,9 @@ echo '0 2 1 * * /scripts/backup-database.sh --email' > /etc/crontabs/root
 ```
 
 Then restart the backup service:
+
 ```bash
-docker compose --profile backup restart backup
+docker-compose --profile backup restart backup
 ```
 
 ## Monitoring
@@ -178,6 +180,7 @@ echo '0 2 * * 0 /scripts/backup-database.sh --email' > /etc/crontabs/root
 ```
 
 Email includes:
+
 - Backup completion status
 - File size and duration
 - Number of backups retained

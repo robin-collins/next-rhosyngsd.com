@@ -24,6 +24,8 @@ export interface MigrationConfig {
     verbose: boolean;
     batchSize: number;
     continueOnError: boolean;
+    checkpointPath: string;
+    resumeFromCheckpoint: boolean;
   };
 }
 
@@ -51,6 +53,8 @@ export function getConfig(): MigrationConfig {
       verbose: process.env.VERBOSE === 'true',
       batchSize: parseInt(process.env.BATCH_SIZE || '500'),
       continueOnError: process.env.CONTINUE_ON_ERROR === 'true',
+      checkpointPath: process.env.CHECKPOINT_PATH || './scripts/migration/checkpoint.json',
+      resumeFromCheckpoint: process.env.RESUME_FROM_CHECKPOINT !== 'false', // Default to true
     },
   };
 }

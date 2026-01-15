@@ -4,10 +4,10 @@
 #
 # Usage:
 #   # Start with backup service
-#   docker compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml --profile backup up -d
+#   docker-compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml --profile backup up -d
 #
 #   # Start all services including backup
-#   docker compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml up -d backup
+#   docker-compose -f docker-compose.yml -f scripts/backup/docker-compose.backup.yml up -d backup
 #
 #   # View backup logs
 #   docker logs -f rhosyngsd_backup

@@ -1,0 +1,128 @@
+version: '3.9'
+
+services:
+  # PostgreSQL - Target database for migration
+  # Uses the SAME volume as production (rhosyngsd_postgres_data) so migrated data
+  # is immediately available when docker-compose.yml starts the application
+  postgres:
+    image: postgres:16-alpine
+    container_name: rhosyngsd_migration_postgres
+    restart: unless-stopped
+    env_file: .env.migration
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rhosyngsd}
+      POSTGRES_USER: ${POSTGRES_USER:-rhosyn}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
+    volumes:
+      # Data volume - shared with production docker-compose.yml
+      - postgres_data:/var/lib/postgresql/data
+      # Schema auto-initialization on first start (when volume is empty)
+      - ./reference/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rhosyn} -d ${POSTGRES_DB:-rhosyngsd}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - migration_network
+
+  # MariaDB - Source database with legacy data
+  # Auto-imports rhosyngs_dogsdb.sql on first initialization (when volume is empty)
+  # Volume is migration-specific and disposable after successful production cutover
+  mariadb:
+    image: mariadb:11-jammy
+    container_name: rhosyngsd_migration_mariadb
+    restart: unless-stopped
+    env_file: .env.migration
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-rhosyngs_dogdb}
+      MARIADB_USER: ${MARIADB_USER:-rhosyn}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      # Performance optimizations for import
+      MARIADB_INNODB_BUFFER_POOL_SIZE: 512M
+      MARIADB_INNODB_LOG_FILE_SIZE: 256M
+    volumes:
+      # Data volume - migration-specific, disposable after cutover
+      - mariadb_data:/var/lib/mysql
+      # Auto-import SQL dump on first initialization
+      # Standard Docker behavior: only runs when data directory is empty
+      - ./mariadb_backup:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u${MARIADB_USER:-rhosyn}", "-p${MARIADB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    networks:
+      - migration_network
+
+  # Migration Runner - Executes TypeScript migration scripts
+  # Waits for both databases to be healthy before allowing exec commands
+  # Use: docker-compose -f docker-compose.migration.yml exec migration-runner pnpm migrate --all
+  migration-runner:
+    image: node:20-alpine
+    container_name: rhosyngsd_migration_runner
+    restart: "no"
+    env_file: .env.migration
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mariadb:
+        condition: service_healthy
+    environment:
+      # PostgreSQL (Target) connection
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-rhosyngsd}
+      POSTGRES_USER: ${POSTGRES_USER:-rhosyn}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # MariaDB (Source) connection
+      MARIADB_HOST: mariadb
+      MARIADB_PORT: 3306
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-rhosyngs_dogdb}
+      MARIADB_USER: ${MARIADB_USER:-rhosyn}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+      # PayloadCMS configuration
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
+      PAYLOAD_ADMIN_EMAIL: ${PAYLOAD_ADMIN_EMAIL:-admin@rhosyngsd.com}
+      PAYLOAD_ADMIN_PASSWORD: ${PAYLOAD_ADMIN_PASSWORD}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rhosyn}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-rhosyngsd}
+      # Migration options
+      MIGRATION_BATCH_SIZE: ${MIGRATION_BATCH_SIZE:-500}
+      MIGRATION_CONTINUE_ON_ERROR: ${MIGRATION_CONTINUE_ON_ERROR:-false}
+      NODE_ENV: development
+    volumes:
+      # Mount project directory for migration scripts access
+      - .:/app:rw
+      # Checkpoint file persistence for resumable migrations
+      - migration_checkpoints:/app/scripts/migration/checkpoints
+    working_dir: /app
+    # Keep container running for exec commands
+    # Run migrations with: docker-compose -f docker-compose.migration.yml exec migration-runner pnpm migrate --all
+    command: sleep infinity
+    networks:
+      - migration_network
+
+volumes:
+  # PostgreSQL data - EXTERNAL volume shared with production
+  # This ensures migrated data is immediately available when running docker-compose.yml
+  postgres_data:
+    name: rhosyngsd_postgres_data
+    external: true
+
+  # MariaDB data - migration-specific, disposable after cutover
+  mariadb_data:
+    name: rhosyngsd_mariadb_data
+
+  # Migration checkpoint storage for resumable migrations
+  migration_checkpoints:
+    name: rhosyngsd_migration_checkpoints
+
+networks:
+  # Isolated network for migration services
+  migration_network:
+    name: rhosyngsd_migration_network
+    driver: bridge

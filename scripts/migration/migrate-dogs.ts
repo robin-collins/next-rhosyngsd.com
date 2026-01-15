@@ -21,6 +21,13 @@ import {
   formatNumber,
   chunk,
 } from './utils';
+import {
+  saveCheckpoint,
+  loadCheckpoint,
+  clearCheckpoint,
+  formatCheckpointInfo,
+  type CheckpointData,
+} from './checkpoint';
 
 interface LegacyDog {
   dogID: number;
@@ -105,8 +112,29 @@ export async function migrateDogs(
   config: MigrationConfig
 ): Promise<MigrationStats> {
   const stats = createStats();
+  const MIGRATION_NAME = 'dogs';
 
   console.log('\n📦 Starting Dogs Migration...\n');
+
+  // Load checkpoint if exists and resumption is enabled
+  let checkpoint: CheckpointData | null = null;
+  let startBatchIndex = 0;
+
+  if (config.options.resumeFromCheckpoint) {
+    checkpoint = await loadCheckpoint(MIGRATION_NAME, {
+      checkpointPath: config.options.checkpointPath,
+    });
+
+    if (checkpoint) {
+      console.log('📍 Found existing checkpoint:');
+      console.log(formatCheckpointInfo(checkpoint));
+      startBatchIndex = checkpoint.lastBatchIndex + 1;
+      stats.migrated = checkpoint.totalMigrated;
+      stats.skipped = checkpoint.totalSkipped;
+      stats.errors = checkpoint.totalErrors;
+      console.log(`Resuming from batch ${startBatchIndex}...\n`);
+    }
+  }
 
   // Connect to databases
   const sourceConn = await mysql.createConnection({
@@ -197,10 +225,19 @@ export async function migrateDogs(
     let processed = 0;
 
     for (let i = 0; i < batches.length; i++) {
+      // Skip batches already processed (from checkpoint)
+      if (i < startBatchIndex) {
+        processed += batches[i].length;
+        continue;
+      }
+
       const batch = batches[i];
       const targetDogs: TargetDog[] = [];
+      let lastDogId = 0;
 
       for (const dog of batch) {
+        lastDogId = dog.dogID; // Track last processed ID
+
         if (!dog.Name || dog.Name.trim() === '') {
           if (config.options.verbose) {
             console.warn(`⚠ Skipping dog ${dog.dogID}: No name`);
@@ -373,6 +410,28 @@ export async function migrateDogs(
 
       processed += batch.length;
 
+      // Save checkpoint after each batch (unless dry run)
+      if (!config.options.dryRun && config.options.resumeFromCheckpoint) {
+        const checkpointData: CheckpointData = {
+          migration: MIGRATION_NAME,
+          lastBatchIndex: i,
+          lastId: lastDogId,
+          timestamp: new Date().toISOString(),
+          totalProcessed: processed,
+          totalMigrated: stats.migrated,
+          totalSkipped: stats.skipped,
+          totalErrors: stats.errors,
+        };
+
+        await saveCheckpoint(checkpointData, {
+          checkpointPath: config.options.checkpointPath,
+        });
+
+        if (config.options.verbose && i % 10 === 0) {
+          console.log(`\n💾 Checkpoint saved at batch ${i}`);
+        }
+      }
+
       // Progress update
       if (i % 10 === 0 || i === batches.length - 1) {
         const progress = progressBar(processed, stats.total);
@@ -381,6 +440,14 @@ export async function migrateDogs(
     }
 
     console.log('\n');
+
+    // Clear checkpoint on successful completion
+    if (!config.options.dryRun && config.options.resumeFromCheckpoint) {
+      await clearCheckpoint({
+        checkpointPath: config.options.checkpointPath,
+      });
+      console.log('✓ Migration complete - checkpoint cleared\n');
+    }
   } finally {
     await sourceConn.end();
     await targetPool.end();

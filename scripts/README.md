@@ -48,6 +48,7 @@ chmod +x scripts/init-db.sh
 ## What Gets Created
 
 ### Tables
+
 - `dogs` - Main dog records (~53,000 entries)
 - `dog_photos` - Photos linked to dogs
 - `newsletter_subscribers` - Newsletter subscription management
@@ -56,16 +57,19 @@ chmod +x scripts/init-db.sh
 - `slideshow_photos` - Photos in slideshows
 
 ### Views
+
 - `active_dogs` - Only activated dogs
 - `excellent_dogs` - Rhosyn dogs with 'Ex' grade
 - `stud_dogs` - Featured stud dogs
 - `breeding_females` - Featured breeding females
 
 ### Functions
+
 - `normalize_dog_name(text)` - Normalizes German name variants
 - `update_updated_at_column()` - Trigger function for timestamps
 
 ### Extensions
+
 - `pg_trgm` - Trigram search for fuzzy name matching
 
 ## Database Schema
@@ -73,6 +77,7 @@ chmod +x scripts/init-db.sh
 The complete schema is defined in `/home/tech/projects/rhosyngsd.com/reference/schema.sql`.
 
 Key design decisions:
+
 - Name-based parent linkage (sire/dam as VARCHAR, not FK) matching legacy system
 - Boolean flags for featured listings (is_stud_dog, is_female, is_upcoming)
 - Soft deletion with `activated` boolean
@@ -81,11 +86,13 @@ Key design decisions:
 ## Development Workflow
 
 1. Start PostgreSQL:
+
    ```bash
-   docker compose up -d postgres
+   docker-compose up -d postgres
    ```
 
 2. Initialize database:
+
    ```bash
    pnpm db:init
    ```
@@ -108,11 +115,13 @@ The `db-seed.ts` script currently contains placeholder test data. During the mig
 ## Troubleshooting
 
 ### Connection Refused
-- Ensure PostgreSQL is running: `docker compose ps`
+
+- Ensure PostgreSQL is running: `docker-compose ps`
 - Check environment variables are set correctly
 - Verify network connectivity to database host
 
 ### Schema Conflicts
+
 - If schema already exists, drop the database first:
   ```bash
   psql -U postgres -c "DROP DATABASE rhosyngsd;"
@@ -120,12 +129,14 @@ The `db-seed.ts` script currently contains placeholder test data. During the mig
   ```
 
 ### Permission Denied
+
 - Ensure database user has sufficient privileges
 - For local development, use superuser or ensure proper grants
 
 ## Scripts Architecture
 
 ### db-init.ts
+
 - Waits for PostgreSQL to be ready (max 30 attempts)
 - Creates database if it doesn't exist
 - Executes schema.sql from reference directory
@@ -133,6 +144,7 @@ The `db-seed.ts` script currently contains placeholder test data. During the mig
 - Handles errors gracefully with detailed error messages
 
 ### db-seed.ts
+
 - Connects to existing database
 - Seeds sample dog records for testing
 - Creates slideshow configurations

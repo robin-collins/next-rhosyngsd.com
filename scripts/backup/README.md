@@ -5,6 +5,7 @@ Automated PostgreSQL backup solution for rhosyngsd.com with retention management
 ## Overview
 
 This backup system provides:
+
 - Automated PostgreSQL database dumps (compressed with gzip)
 - Configurable retention policy (default: keep last 4 backups)
 - Email notifications on backup completion
@@ -49,19 +50,23 @@ See [Automated Backups](#automated-backups) section below.
 The scripts use the following environment variables:
 
 **Required:**
+
 - `POSTGRES_PASSWORD` - Database password
 
 **Database Connection (with defaults):**
+
 - `POSTGRES_DB` - Database name (default: `rhosyngsd`)
 - `POSTGRES_USER` - Database user (default: `rhosyn`)
 - `POSTGRES_HOST` - Database host (default: `localhost`)
 - `POSTGRES_PORT` - Database port (default: `5432`)
 
 **Backup Configuration:**
+
 - `BACKUP_DIR` - Directory for backups (default: `/backups`)
 - `KEEP_BACKUPS` - Number of backups to retain (default: `4`)
 
 **Email Notifications (optional):**
+
 - `SMTP_HOST` - SMTP server hostname
 - `SMTP_PORT` - SMTP port (default: `587`)
 - `SMTP_USER` - SMTP username
@@ -78,6 +83,7 @@ The scripts use the following environment variables:
 ```
 
 **Options:**
+
 - `--email` - Send email notification after backup
 - `--keep N` - Keep last N backups (default: 4)
 - `--backup-dir DIR` - Specify backup directory
@@ -106,6 +112,7 @@ The scripts use the following environment variables:
 ```
 
 **Options:**
+
 - `--force` - Skip confirmation prompt
 - `--drop-db` - Drop and recreate database (destructive!)
 - `--help` - Show help message
@@ -172,7 +179,7 @@ Then run with:
 
 ```bash
 # Start backup service
-docker compose --profile backup up -d
+docker-compose --profile backup up -d
 
 # View backup logs
 docker logs -f rhosyngsd_backup
@@ -186,17 +193,20 @@ docker exec rhosyngsd_backup /scripts/backup-database.sh --email
 For non-Docker deployments or local development:
 
 1. Edit crontab:
+
 ```bash
 crontab -e
 ```
 
 2. Add weekly backup (Sundays at 2 AM):
+
 ```cron
 # Weekly database backup for rhosyngsd.com
 0 2 * * 0 POSTGRES_PASSWORD="your_password" /path/to/scripts/backup/backup-database.sh --email >> /var/log/rhosyngsd-backup.log 2>&1
 ```
 
 3. Verify cron entry:
+
 ```bash
 crontab -l
 ```
@@ -204,21 +214,25 @@ crontab -l
 ### Scheduling Options
 
 **Weekly (Recommended):**
+
 ```cron
 0 2 * * 0   # Every Sunday at 2:00 AM
 ```
 
 **Daily:**
+
 ```cron
 0 2 * * *   # Every day at 2:00 AM
 ```
 
 **Twice Weekly:**
+
 ```cron
 0 2 * * 0,3 # Every Sunday and Wednesday at 2:00 AM
 ```
 
 **Monthly:**
+
 ```cron
 0 2 1 * *   # First day of every month at 2:00 AM
 ```
@@ -226,11 +240,13 @@ crontab -l
 ## Backup File Naming
 
 Backups are named with timestamps:
+
 ```
 rhosyngsd_YYYY-MM-DD_HHMMSS.sql.gz
 ```
 
 Examples:
+
 - `rhosyngsd_2024-01-15_020000.sql.gz` (Sunday, Jan 15, 2024 at 2:00 AM)
 - `rhosyngsd_2024-01-22_020000.sql.gz` (Sunday, Jan 22, 2024 at 2:00 AM)
 
@@ -239,6 +255,7 @@ Examples:
 By default, the system keeps the **last 4 backups** and automatically deletes older ones.
 
 For weekly backups, this provides:
+
 - 4 weeks of backup history
 - Automatic cleanup (no manual intervention)
 
@@ -270,12 +287,13 @@ services:
   postgres:
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./backups:/backups  # Access backups on host
+      - ./backups:/backups # Access backups on host
 ```
 
 ## Email Notifications
 
 When email is enabled (`--email` flag), notifications include:
+
 - Backup completion status
 - Database name and host
 - Backup file name and size
@@ -285,6 +303,7 @@ When email is enabled (`--email` flag), notifications include:
 ### Requirements
 
 The script supports multiple email clients:
+
 1. **swaks** (recommended) - Install with: `apk add swaks` (Alpine) or `apt install swaks` (Debian)
 2. **mail** - Standard Unix mail command
 3. Falls back gracefully if no email client is available
@@ -309,12 +328,14 @@ For additional redundancy, backups can be automatically copied to an offsite SFT
 ### Setup SFTP Backups
 
 1. Install SFTP client:
+
 ```bash
 apk add openssh-client  # Alpine
 apt install openssh-client  # Debian
 ```
 
 2. Configure SSH key authentication:
+
 ```bash
 # Generate SSH key (if needed)
 ssh-keygen -t ed25519 -f ~/.ssh/backup_key -C "rhosyngsd-backup"
@@ -345,6 +366,7 @@ echo "Backup uploaded to ${SFTP_HOST}:${SFTP_PATH}"
 ```
 
 4. Modify backup script to call SFTP upload:
+
 ```bash
 ./scripts/backup/backup-database.sh --email
 ./scripts/backup/sftp-upload.sh /backups/rhosyngsd_*.sql.gz
@@ -422,6 +444,7 @@ docker exec rhosyngsd_postgres mkdir -p /backups
 ### Connection Refused
 
 Check database connection:
+
 ```bash
 docker exec rhosyngsd_postgres pg_isready -U rhosyn -d rhosyngsd
 ```
@@ -429,6 +452,7 @@ docker exec rhosyngsd_postgres pg_isready -U rhosyn -d rhosyngsd
 ### Out of Disk Space
 
 Monitor disk usage:
+
 ```bash
 # Check available space
 df -h /backups
@@ -440,6 +464,7 @@ KEEP_BACKUPS=2 ./scripts/backup/backup-database.sh
 ### Email Not Sending
 
 Test SMTP configuration:
+
 ```bash
 # Install swaks
 apk add swaks
@@ -462,6 +487,7 @@ swaks --to admin@example.com \
    - Use `.env` files (add to `.gitignore`)
 
 2. **Restrict backup file permissions**
+
    ```bash
    chmod 600 /backups/*.sql.gz
    ```
@@ -469,6 +495,7 @@ swaks --to admin@example.com \
 3. **Use SSH keys for SFTP** (not passwords)
 
 4. **Encrypt backups for offsite storage**
+
    ```bash
    # Encrypt before upload
    gpg --symmetric --cipher-algo AES256 backup.sql.gz
@@ -527,6 +554,7 @@ Before going to production, verify:
 ## Support
 
 For issues or questions:
+
 - Check logs: `docker logs rhosyngsd_backup`
 - Review troubleshooting section above
 - Contact: tech@rhosyngsd.com

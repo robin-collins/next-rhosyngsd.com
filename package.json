@@ -23,6 +23,7 @@
     "migrate:content": "tsx scripts/migration/index.ts --content",
     "migrate:validate": "tsx scripts/migration/index.ts --validate",
     "payload": "payload",
+    "payload:init": "tsx scripts/payload-init.ts",
     "generate:types": "payload generate:types",
     "clean:tests": "pnpm dlx rimraf ./coverage ./test-results",
     "clean:next": "pnpm dlx rimraf .next",
