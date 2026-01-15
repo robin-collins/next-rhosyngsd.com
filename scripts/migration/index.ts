@@ -290,7 +290,10 @@ async function main(): Promise<void> {
     if (!options.validate && !options.dryRun) {
       console.log('\n💡 Next Steps:');
       console.log('  1. Run validation: pnpm tsx scripts/migration/index.ts --validate');
-      console.log('  2. Upload photos to PayloadCMS using the photo-file-mapping.json');
+      console.log('  2. Verify photos in PayloadCMS admin: http://localhost:3000/admin/collections/dog-photos');
+      if (!process.env.LEGACY_PHOTOS_DIR) {
+        console.log('     (Upload photo files manually if not done during migration)');
+      }
       console.log('  3. Import content JSON files into PayloadCMS');
       console.log('  4. Test the application thoroughly');
       console.log('  5. Update DNS to point to new server\n');

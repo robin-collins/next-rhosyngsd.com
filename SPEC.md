@@ -110,6 +110,82 @@ A professional German Shepherd breeding kennel website showcasing Rhosyn Kennels
 
 ---
 
+## Dog Management
+
+### Architecture (Hybrid Approach)
+
+The dog management system uses a hybrid architecture that splits responsibilities:
+
+- **Dog Records**: PostgreSQL `dogs` table (~53,000 records)
+  - All dog data (name, pedigree, health, titles, dates)
+  - Parent relationships stored as name strings (sire/dam)
+  - Boolean flags for featured status (stud, female, upcoming)
+  - Direct PostgreSQL queries for performance at scale
+
+- **Dog Photos**: PayloadCMS `dog-photos` collection
+  - Photo uploads managed through PayloadCMS interface
+  - Links to dogs via name string (not foreign key)
+  - Display order and activation flags
+  - Leverages PayloadCMS media handling and watermarking
+
+- **Decision Rationale**: See `DOGS_PAYLOAD_INTEGRATION.md` for full analysis
+  - Dogs stay in PostgreSQL for performance (53k records, complex pedigree queries)
+  - Photos moved to PayloadCMS for admin UX and media management
+  - Custom admin views bridge the two systems
+
+### API Endpoints
+
+- **`GET /api/dogs/search?q=<query>`** — Typeahead search with pg_trgm fuzzy matching
+  - Returns: `{ dogs: [{ id, name, sex, date_of_birth, registration_number }] }`
+  - Used by: DogTypeaheadField component in PayloadCMS photo uploads
+
+- **`GET /api/dogs/[id]`** — Get individual dog details
+  - Returns: Full dog record with computed fields
+  - Used by: Dog profile pages, admin edit forms
+
+- **`PUT /api/dogs/[id]`** — Update dog record
+  - Accepts: Partial dog data for updates
+  - Used by: Admin edit forms at `/admin/dogs/[id]`
+
+- **`GET /api/dogs/[id]/photos`** — Get photos for a dog
+  - Returns: Array of PayloadCMS media references with display order
+  - Used by: Dog profile photo carousels
+
+### Admin Interface
+
+- **`/admin/dogs`** — Custom dog list view (integrated with PayloadCMS layout)
+  - Search bar with instant typeahead
+  - Pagination controls (50 per page)
+  - Quick access to edit forms
+  - Displays name, sex, DOB, registration number
+
+- **`/admin/dogs/[id]`** — Dog edit form
+  - All dog fields editable
+  - Featured status toggles (stud, female, upcoming)
+  - Link to photo management
+  - Saves to PostgreSQL via API
+
+- **`/admin/collections/dog-photos`** — PayloadCMS photo upload interface
+  - DogTypeaheadField for selecting dog by name
+  - Standard PayloadCMS media upload with preview
+  - Display order and activation controls
+  - Batch upload support for multiple photos per dog
+
+### Integration Points
+
+- **DogTypeaheadField Component**: Custom PayloadCMS field component
+  - Provides search-as-you-type for dog names
+  - Displays name, sex, DOB for disambiguation
+  - Used in `dog-photos` collection schema
+  - Queries `/api/dogs/search` endpoint
+
+- **Photo Display**: Dog profile pages query both systems
+  - Fetch dog data from PostgreSQL
+  - Fetch photos from `dog-photos` collection via PayloadCMS API
+  - Display in auto-carousel (single photo = static, 2+ = carousel)
+
+---
+
 ## Tech Stack
 
 - **Framework**: Next.js v16

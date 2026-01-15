@@ -7,8 +7,10 @@ Comprehensive migration tooling for migrating Rhosyn GSD website from legacy Mar
 This migration handles:
 - **53,000+ dog records** from `dogsInfo` + `dogsAddInfo` tables
 - **Featured flags** from junction tables (`dogsStudDogs`, `dogsFemales`, `dogsupncoming`)
-- **Photo records** with placeholder media IDs
+- **Photo records** via PayloadCMS upload collection
 - **Content** (articles, news, FAQ, encyclopedia) exported as JSON for PayloadCMS import
+
+> **Photo Migration Update (2026-01-15)**: Photos now migrate directly to PayloadCMS `dog-photos` collection. See [PHOTO_MIGRATION.md](./PHOTO_MIGRATION.md) for details.
 
 ## Prerequisites
 
@@ -78,19 +80,23 @@ This will:
 
 ### Step 3: Migrate Photos
 
-Creates photo records with placeholder media IDs:
+Migrates photos directly to PayloadCMS dog-photos collection:
 
 ```bash
 pnpm tsx scripts/migration/index.ts --photos
 ```
 
 This will:
-- Create `dog_photos` records
-- Use negative PhotoID as placeholder for `payload_media_id`
-- Generate `photo-file-mapping.json` for upload process
-- Preserve display order and descriptions
+- Create records in PayloadCMS `dog-photos` upload collection
+- Upload image files if `LEGACY_PHOTOS_DIR` environment variable is set
+- Preserve display order, captions, and dog associations
+- Generate thumbnails and optimized images automatically
 
-**Important:** Photo files must be uploaded to PayloadCMS separately (see Photo Upload Process below).
+**Two Migration Modes:**
+1. **Metadata Only**: Migrate without files, upload manually later via admin panel
+2. **Full Migration**: Set `LEGACY_PHOTOS_DIR` to upload files during migration
+
+For detailed instructions, see **[PHOTO_MIGRATION.md](./PHOTO_MIGRATION.md)**.
 
 ### Step 4: Migrate Content
 
@@ -126,23 +132,24 @@ Validates:
 
 ## Photo Upload Process
 
-After photo migration:
+The photo migration has been redesigned to use PayloadCMS directly.
 
-1. **Review the mapping file:**
-   ```bash
-   cat migration-output/photo-file-mapping.json
-   ```
+**Quick Start:**
+```bash
+# Metadata only (upload files later via admin)
+pnpm tsx scripts/migration/index.ts --photos
 
-2. **Upload images to PayloadCMS:**
-   - Bulk upload through PayloadCMS admin
-   - Or use PayloadCMS API
-   - Keep track of the mapping: old PhotoID → new PayloadCMS media ID
+# OR: Full migration with files
+export LEGACY_PHOTOS_DIR=/path/to/legacy/photos
+pnpm tsx scripts/migration/index.ts --photos
+```
 
-3. **Update media IDs:**
-   ```bash
-   pnpm tsx scripts/migration/update-photo-media-ids.ts
-   ```
-   (See update script for details)
+**Manual Upload (if metadata-only):**
+1. Open PayloadCMS admin: `http://localhost:3000/admin/collections/dog-photos`
+2. Edit each record and upload corresponding image file
+3. PayloadCMS generates thumbnails automatically
+
+**See [PHOTO_MIGRATION.md](./PHOTO_MIGRATION.md) for complete guide.**
 
 ## Command Line Options
 
@@ -268,11 +275,12 @@ scripts/migration/
 ├── config.ts                   # Configuration and utilities
 ├── utils.ts                    # Helper functions
 ├── migrate-dogs.ts             # Dogs migration
-├── migrate-photos.ts           # Photos migration
+├── migrate-photos.ts           # Photos migration (PayloadCMS)
 ├── migrate-content.ts          # Content export
 ├── validate.ts                 # Validation checks
-├── update-photo-media-ids.ts   # Photo ID updater (post-upload)
-└── README.md                   # This file
+├── update-photo-media-ids.ts   # DEPRECATED (no longer needed)
+├── README.md                   # This file
+└── PHOTO_MIGRATION.md          # Photo migration guide
 ```
 
 ## Safety Features
@@ -287,14 +295,14 @@ scripts/migration/
 ## Post-Migration Checklist
 
 - [ ] Run validation checks
-- [ ] Upload photos to PayloadCMS
-- [ ] Update photo media IDs
+- [ ] Verify photo migration (check PayloadCMS admin)
+- [ ] Upload remaining photos if metadata-only migration
 - [ ] Import content JSON files
 - [ ] Test dog profile pages
 - [ ] Test pedigree queries
 - [ ] Test search functionality
 - [ ] Verify featured listings
-- [ ] Check photo galleries
+- [ ] Check photo galleries and carousels
 - [ ] Test admin functions
 - [ ] Backup target database
 

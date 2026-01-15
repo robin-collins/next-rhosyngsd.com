@@ -10,6 +10,7 @@ export { DogCard } from './DogCard';
 export { DogCardSkeleton } from './DogCardSkeleton';
 export { DogCardGrid } from './DogCardGrid';
 export { DogPhoto } from './DogPhoto';
+export { DogPhotoCarousel } from './DogPhotoCarousel';
 export { FeaturedBadge } from './FeaturedBadge';
 export { ProgenyList } from './ProgenyList';
 export { SiblingsList } from './SiblingsList';

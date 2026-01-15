@@ -220,10 +220,14 @@ ORDER BY score DESC;
 --
 
 -- ============================================================================
--- DOG PHOTOS TABLE
--- Photos linked to dogs by name (PayloadCMS stores the actual files)
+-- DOG PHOTOS TABLE (DEPRECATED - 2026-01-15)
+-- Photos are now stored in PayloadCMS dog-photos collection
+-- See DOGS_PAYLOAD_INTEGRATION.md and DOG_PHOTOS_INTEGRATION.md for details
+-- Keeping schema commented for historical reference
+-- Migration: migrations/002_deprecate_dog_photos_table.sql
 -- ============================================================================
 
+/*
 CREATE TABLE dog_photos (
     id SERIAL PRIMARY KEY,
 
@@ -240,6 +244,7 @@ CREATE TABLE dog_photos (
 
 CREATE INDEX idx_dog_photos_name ON dog_photos(dog_name);
 CREATE INDEX idx_dog_photos_active ON dog_photos(dog_name, activated) WHERE activated = TRUE;
+*/
 
 -- ============================================================================
 -- NEWSLETTER SUBSCRIBERS
@@ -363,6 +368,7 @@ FROM dogs
 WHERE activated = TRUE;
 
 -- Stud dogs listing - Featured stud dogs with display details
+-- NOTE: Photo data is now fetched from PayloadCMS dog-photos collection at runtime
 CREATE VIEW stud_dogs AS
 SELECT
     id AS dog_id,
@@ -386,16 +392,14 @@ SELECT
     breeder,
     breeding_advice,
     show_results,
-    display_order,
-    -- Photo reference info
-    (SELECT COUNT(*) FROM dog_photos dp WHERE dp.dog_name = dogs.name AND dp.activated = TRUE) AS photo_count,
-    (SELECT payload_media_id FROM dog_photos dp WHERE dp.dog_name = dogs.name AND dp.activated = TRUE ORDER BY dp.display_order LIMIT 1) AS primary_photo_id
+    display_order
 FROM dogs
 WHERE activated = TRUE
   AND is_stud_dog = TRUE
 ORDER BY display_order, name;
 
 -- Breeding females listing - Featured breeding females with display details
+-- NOTE: Photo data is now fetched from PayloadCMS dog-photos collection at runtime
 CREATE VIEW breeding_females AS
 SELECT
     id AS dog_id,
@@ -419,16 +423,14 @@ SELECT
     breeder,
     breeding_advice,
     show_results,
-    display_order,
-    -- Photo reference info
-    (SELECT COUNT(*) FROM dog_photos dp WHERE dp.dog_name = dogs.name AND dp.activated = TRUE) AS photo_count,
-    (SELECT payload_media_id FROM dog_photos dp WHERE dp.dog_name = dogs.name AND dp.activated = TRUE ORDER BY dp.display_order LIMIT 1) AS primary_photo_id
+    display_order
 FROM dogs
 WHERE activated = TRUE
   AND is_female = TRUE
 ORDER BY display_order, name;
 
 -- Excellent graded Rhosyn dogs - Dogs with excellent grade from Rhosyn kennel
+-- NOTE: Photo data is now fetched from PayloadCMS dog-photos collection at runtime
 CREATE VIEW excellent_dogs AS
 SELECT
     id AS dog_id,
@@ -451,10 +453,7 @@ SELECT
     show_results,
     survey_critique,
     surveyor,
-    display_order,
-    -- Photo reference info
-    (SELECT COUNT(*) FROM dog_photos dp WHERE dp.dog_name = dogs.name AND dp.activated = TRUE) AS photo_count,
-    (SELECT payload_media_id FROM dog_photos dp WHERE dp.dog_name = dogs.name AND dp.activated = TRUE ORDER BY dp.display_order LIMIT 1) AS primary_photo_id
+    display_order
 FROM dogs
 WHERE activated = TRUE
   AND grade = 'Ex'
@@ -462,6 +461,7 @@ WHERE activated = TRUE
 ORDER BY name;
 
 -- Upcoming dogs listing - Upcoming litters and featured dogs
+-- NOTE: Photo data is now fetched from PayloadCMS dog-photos collection at runtime
 CREATE VIEW upcoming_dogs AS
 SELECT
     id AS dog_id,
@@ -477,10 +477,7 @@ SELECT
     owner,
     breeder,
     breeding_advice,
-    display_order,
-    -- Photo reference info
-    (SELECT COUNT(*) FROM dog_photos dp WHERE dp.dog_name = dogs.name AND dp.activated = TRUE) AS photo_count,
-    (SELECT payload_media_id FROM dog_photos dp WHERE dp.dog_name = dogs.name AND dp.activated = TRUE ORDER BY dp.display_order LIMIT 1) AS primary_photo_id
+    display_order
 FROM dogs
 WHERE activated = TRUE
   AND is_upcoming = TRUE
@@ -590,10 +587,13 @@ CREATE TRIGGER update_dogs_updated_at
     FOR EACH ROW
     EXECUTE FUNCTION update_updated_at_column();
 
+-- DEPRECATED (2026-01-15): dog_photos table removed
+/*
 CREATE TRIGGER update_dog_photos_updated_at
     BEFORE UPDATE ON dog_photos
     FOR EACH ROW
     EXECUTE FUNCTION update_updated_at_column();
+*/
 
 CREATE TRIGGER update_slideshows_updated_at
     BEFORE UPDATE ON slideshows

@@ -20,20 +20,17 @@
 import React from "react";
 import Link from "next/link";
 import { type Dog } from "@/lib/schemas/dog";
-import { DogPhoto } from "./DogPhoto";
+import { DogPhotoCarousel } from "./DogPhotoCarousel";
 import { HealthScores } from "./HealthScores";
 import { ShowResults } from "./ShowResults";
 import { RelatedDogs } from "./RelatedDogs";
 import PedigreeViewerDynamic from "@/components/pedigree/PedigreeViewerDynamic";
 import LinebreedingReportDynamic from "@/components/linebreeding/LinebreedingReportDynamic";
+import type { DogPhotoData } from "@/lib/dog-photos";
 
 interface DogProfileProps {
   dog: Dog;
-  photos: Array<{
-    id: number;
-    payload_media_id: number;
-    description: string | null;
-  }>;
+  photos: DogPhotoData[];
   sireLink: string | null;
   damLink: string | null;
   slug: string;
@@ -150,31 +147,19 @@ export const DogProfile: React.FC<DogProfileProps> = ({
   // Construct full name with titles
   const fullName = dog.titles ? `${dog.titles} ${dog.name}` : dog.name;
 
-  // Get primary photo for display
-  const primaryPhoto = photos.length > 0 ? photos[0] : null;
-  const photoUrl = primaryPhoto
-    ? `/api/media/${primaryPhoto.payload_media_id}`
-    : null;
-
   return (
     <div className="min-h-screen bg-warm-white">
       {/* Hero Section */}
       <div className="bg-gradient-to-b from-soft-gray to-warm-white border-b border-soft-gray">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            {/* Photo */}
+            {/* Photo Carousel */}
             <div className="w-full">
-              <DogPhoto
-                src={photoUrl}
-                alt={`Photo of ${dog.name}`}
-                className="rounded-lg shadow-lg"
-                priority
+              <DogPhotoCarousel
+                photos={photos}
+                dogName={dog.name}
+                className="w-full"
               />
-              {photos.length > 1 && (
-                <p className="text-sm text-text-muted text-center mt-2">
-                  {photos.length} photos available
-                </p>
-              )}
             </div>
 
             {/* Basic Info */}

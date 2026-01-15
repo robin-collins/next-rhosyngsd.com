@@ -16,21 +16,12 @@ import { notFound } from "next/navigation";
 import { query } from "@/lib/db";
 import { DogSchema, type Dog } from "@/lib/schemas/dog";
 import { DogProfile } from "@/components/dogs/DogProfile";
+import { getDogPhotos } from "@/lib/dog-photos";
 
 interface DogProfilePageProps {
   params: Promise<{
     slug: string;
   }>;
-}
-
-interface DogPhoto {
-  id: number;
-  dog_name: string;
-  payload_media_id: number;
-  description: string | null;
-  photo_class: "Content" | "Dogs";
-  display_order: number;
-  activated: boolean;
 }
 
 /**
@@ -215,23 +206,8 @@ export default async function DogProfilePage({ params }: DogProfilePageProps) {
 
     const dog = DogSchema.parse(dogRows[0]);
 
-    // Query photos
-    const photosQuery = `
-      SELECT
-        id,
-        dog_name,
-        payload_media_id,
-        description,
-        photo_class,
-        display_order,
-        activated
-      FROM dog_photos
-      WHERE normalize_dog_name(dog_name) = normalize_dog_name($1)
-        AND activated = TRUE
-      ORDER BY display_order, id
-    `;
-
-    const photosRows = await query<DogPhoto>(photosQuery, [dog.name]);
+    // Fetch photos from PayloadCMS
+    const photos = await getDogPhotos(dog.name);
 
     // Generate slugs for sire and dam links
     const slugify = (name: string | null | undefined): string | null => {
@@ -252,7 +228,7 @@ export default async function DogProfilePage({ params }: DogProfilePageProps) {
     return (
       <DogProfile
         dog={dog}
-        photos={photosRows}
+        photos={photos}
         sireLink={sireLink}
         damLink={damLink}
         slug={slug}

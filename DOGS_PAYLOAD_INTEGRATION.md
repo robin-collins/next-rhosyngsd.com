@@ -1,5 +1,7 @@
 # Dogs PayloadCMS Integration
 
+> **Decision (2026-01-15)**: Option B selected - Dog photos managed via PayloadCMS `dog-photos` collection for unified admin experience.
+
 This document details options for integrating dog record management into PayloadCMS to provide a unified administration backend.
 
 ## Current State
@@ -27,7 +29,7 @@ is_stud_dog, is_female, is_upcoming, featured_order
 
 ## Integration Options
 
-### Option A: Full Migration to PayloadCMS Collection
+### Option A: Full Migration to PayloadCMS Collection ❌ NOT SELECTED
 
 **Description**: Create a PayloadCMS `Dogs` collection mirroring the PostgreSQL schema.
 
@@ -47,7 +49,7 @@ is_stud_dog, is_female, is_upcoming, featured_order
 
 ---
 
-### Option B: Hybrid - PayloadCMS Admin UI with PostgreSQL Backend
+### Option B: Hybrid - PayloadCMS Admin UI with PostgreSQL Backend ✅ SELECTED
 
 **Description**: Create custom PayloadCMS admin views that query the existing PostgreSQL `dogs` table directly.
 
@@ -62,11 +64,11 @@ is_stud_dog, is_female, is_upcoming, featured_order
 - More development effort
 - PayloadCMS hooks/plugins don't apply to custom tables
 
-**Recommendation**: **RECOMMENDED** - Best balance of functionality and performance.
+**Recommendation**: **SELECTED** - Best balance of functionality and performance.
 
 ---
 
-### Option C: Standalone Dog Admin
+### Option C: Standalone Dog Admin ❌ NOT SELECTED
 
 **Description**: Build separate Next.js admin pages for dog management outside PayloadCMS.
 
@@ -132,9 +134,9 @@ export async function GET(request: Request) {
 
 ### Phase 2: Photo-to-Dog Linking
 
-#### Option 2A: Extend PayloadCMS Media Collection
+#### Option 2A: Extend PayloadCMS Media Collection ❌ NOT SELECTED
 
-Add a `linkedDog` field to existing Media collection:
+~~Add a `linkedDog` field to existing Media collection:~~
 
 ```typescript
 // collections/Media.ts
@@ -154,7 +156,7 @@ Add a `linkedDog` field to existing Media collection:
 }
 ```
 
-#### Option 2B: Dedicated DogPhotos Collection (Recommended)
+#### Option 2B: Dedicated DogPhotos Collection ✅ SELECTED
 
 Create separate collection for dog-specific photos:
 
@@ -372,6 +374,61 @@ export async function getDogWithPhotos(dogId: number) {
 
 ---
 
+## Migration Impact (Option B)
+
+Selecting Option B requires these additional changes:
+
+### Database Schema Changes
+- **Remove**: `dog_photos` table from PostgreSQL schema
+- **Update**: SQL views to remove `photo_count` and `primary_photo_id` columns
+- **Runtime Fetching**: Photo counts and primary photos will be fetched from PayloadCMS at runtime
+
+### Migration Script Changes
+- **File**: `scripts/migration/migrate-photos.ts`
+- **Rewrite**: Use PayloadCMS API instead of direct PostgreSQL inserts
+- **Target**: PayloadCMS `dog-photos` collection instead of `dog_photos` table
+
+### Example Migration Script (Updated for Option B)
+
+```typescript
+// scripts/migration/migrate-photos.ts
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { readdir } from 'fs/promises'
+import { join } from 'path'
+
+async function migratePhotos() {
+  const payload = await getPayload({ config })
+  const photosDir = './legacy-photos'
+
+  const files = await readdir(photosDir)
+
+  for (const file of files) {
+    // Extract dog name from filename
+    const dogName = extractDogName(file)
+
+    // Upload to PayloadCMS
+    await payload.create({
+      collection: 'dog-photos',
+      data: {
+        dogName,
+        displayOrder: 0,
+      },
+      filePath: join(photosDir, file),
+    })
+
+    console.log(`Migrated: ${file} -> ${dogName}`)
+  }
+}
+```
+
+### Query Changes
+- **Before**: SQL views included `photo_count` and `primary_photo_id`
+- **After**: Fetch photos separately via PayloadCMS API
+- **Performance**: Consider caching photo metadata in ValKey/Redis
+
+---
+
 ## Migration Considerations
 
 ### Existing dog_photos Table
@@ -415,11 +472,38 @@ WHERE d.id IS NULL;
 
 ## Summary
 
-**Recommended Approach**: Option B (Hybrid) with:
+**Selected Approach**: Option B (Hybrid) - CONFIRMED 2026-01-15
 
-1. **DogPhotos Collection** in PayloadCMS for photo management
-2. **Typeahead Component** using `/api/dogs/search` with pg_trgm
+### Implementation Details
+
+1. **DogPhotos Collection** in PayloadCMS for photo management ✅
+   - Dedicated `dog-photos` collection (not extending Media)
+   - Typeahead field for dog name selection
+   - Automatic `dogId` lookup via beforeChange hook
+
+2. **Typeahead Component** using `/api/dogs/search` with pg_trgm ✅
+   - Fuzzy name matching
+   - Real-time search suggestions
+   - Auto-populates dog ID on selection
+
 3. **Custom Admin Views** for dog CRUD (optional, Phase 4)
-4. **Keep PostgreSQL** `dogs` table for complex pedigree queries
+   - Custom admin panels within PayloadCMS
+   - Direct PostgreSQL queries for dog data
 
-This provides a unified admin experience while preserving the performance benefits of the existing PostgreSQL schema.
+4. **Keep PostgreSQL** `dogs` table for complex pedigree queries ✅
+   - Preserves recursive CTE performance
+   - Maintains existing indexes and optimizations
+
+### Key Benefits
+
+- Unified admin experience through PayloadCMS
+- Optimized PostgreSQL queries for large dataset (53k records)
+- Flexible photo management with dedicated collection
+- No data migration required for dog records
+
+### Migration Requirements
+
+- Remove `dog_photos` table from PostgreSQL schema
+- Rewrite photo migration script to use PayloadCMS API
+- Update SQL views to remove photo-related columns
+- Fetch photo data at runtime from PayloadCMS

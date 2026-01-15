@@ -13,6 +13,7 @@ import { FAQEntries } from './collections/FAQEntries'
 import { Encyclopedia } from './collections/Encyclopedia'
 import { ForSale } from './collections/ForSale'
 import { LegalPages } from './collections/LegalPages'
+import { DogPhotos } from './collections/DogPhotos'
 
 export default buildConfig({
   // Admin panel configuration
@@ -37,6 +38,7 @@ export default buildConfig({
     Encyclopedia,
     ForSale,
     LegalPages,
+    DogPhotos,
   ],
 
   // Editor configuration

@@ -103,10 +103,12 @@ The `mariadb_backup/rhosyngs_dogsdb.sql` file contains:
 
 - **53,000+ dog records** across `dogsInfo` and `dogsAddInfo` tables
 - **Featured flags** in junction tables (`dogsStudDogs`, `dogsFemales`, `dogsupncoming`)
-- **Photo records** with file path references
+- **Photo records** with file path references (DEPRECATED - now in PayloadCMS)
 - **Content** (articles, news, FAQ, encyclopedia)
 
 **PII Status:** Data is sanitized and safe for development use.
+
+**Note (2026-01-15):** The `dog_photos` PostgreSQL table has been deprecated. Photos are now managed through PayloadCMS `dog-photos` collection. See `DOGS_PAYLOAD_INTEGRATION.md` for details.
 
 ### Schema Design Decision
 
