@@ -1,20 +1,20 @@
-import { Metadata } from 'next';
-import { query } from '@/lib/db';
-import { DogSchema } from '@/lib/schemas/dog';
-import type { Dog } from '@/lib/schemas/dog';
-import { DogCard } from '@/components/dogs/DogCard';
-import { DogCardGrid } from '@/components/dogs/DogCardGrid';
-import { ExcellenceBadge } from '@/components/dogs/ExcellenceBadge';
-import Link from 'next/link';
+import { Metadata } from "next";
+import { query } from "@/lib/db";
+import { DogSchema } from "@/lib/schemas/dog";
+import type { Dog } from "@/lib/schemas/dog";
+import { DogCard } from "@/components/dogs/DogCard";
+import { DogCardGrid } from "@/components/dogs/DogCardGrid";
+import { ExcellenceBadge } from "@/components/dogs/ExcellenceBadge";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Excellent Graded German Shepherds - Rhosyn',
+  title: "Excellent Graded German Shepherds - Rhosyn",
   description:
-    'Rhosyn German Shepherds with Excellent (Ex) breed survey grades. Champion bloodlines representing the finest in breed quality and conformation.',
+    "Rhosyn German Shepherds with Excellent (Ex) breed survey grades. Champion bloodlines representing the finest in breed quality and conformation.",
   openGraph: {
-    title: 'Excellent Graded German Shepherds | Rhosyn',
+    title: "Excellent Graded German Shepherds | Rhosyn",
     description:
-      'Rhosyn German Shepherds with Excellent breed survey grades. Champion bloodlines and superior conformation.',
+      "Rhosyn German Shepherds with Excellent breed survey grades. Champion bloodlines and superior conformation.",
   },
 };
 
@@ -70,7 +70,10 @@ async function getExcellentDogs(): Promise<Dog[]> {
     const dogs = await query<Dog>(sql);
     return dogs.map((dog) => DogSchema.parse(dog));
   } catch (error) {
-    console.error('[Excellent Dogs Page] Error fetching excellent dogs:', error);
+    console.error(
+      "[Excellent Dogs Page] Error fetching excellent dogs:",
+      error,
+    );
     return [];
   }
 }
@@ -85,14 +88,18 @@ export default async function ExcellentDogsPage() {
   const excellentDogs = await getExcellentDogs();
 
   return (
-    <div className="min-h-screen bg-warm-white">
+    <div className="bg-warm-white min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-gold-dark via-gold to-gold-light text-gsd-black">
+      <section className="from-gold-dark via-gold to-gold-light text-gsd-black bg-gradient-to-br">
         <div className="max-w-container mx-auto px-6 py-16 md:py-24">
           <div className="max-w-3xl">
             {/* Excellence Badge */}
             <div className="mb-6">
-              <ExcellenceBadge grade="Ex" variant="inline" className="text-sm" />
+              <ExcellenceBadge
+                grade="Ex"
+                variant="inline"
+                className="text-sm"
+              />
             </div>
 
             <h1 className="font-display text-h1 mb-6">
@@ -101,14 +108,14 @@ export default async function ExcellentDogsPage() {
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl text-gsd-charcoal leading-relaxed mb-8">
+            <p className="text-gsd-charcoal mb-8 text-lg leading-relaxed md:text-xl">
               The Excellent (Ex) grade represents the pinnacle of breed quality
               in German Shepherd conformation. These Rhosyn dogs have achieved
-              the highest possible rating in official breed surveys, demonstrating
-              exceptional structure, temperament, and type.
+              the highest possible rating in official breed surveys,
+              demonstrating exceptional structure, temperament, and type.
             </p>
 
-            <p className="text-base md:text-lg text-gsd-charcoal/90">
+            <p className="text-gsd-charcoal/90 text-base md:text-lg">
               Breed surveys are comprehensive evaluations conducted by qualified
               judges, assessing conformation to breed standards, movement,
               temperament, and overall quality. An Excellent grade signifies a
@@ -119,43 +126,44 @@ export default async function ExcellentDogsPage() {
       </section>
 
       {/* Understanding Grades Section */}
-      <section className="bg-soft-gray border-y border-text-light/20">
+      <section className="bg-soft-gray border-text-light/20 border-y">
         <div className="max-w-container mx-auto px-6 py-12 md:py-16">
           <div className="max-w-3xl">
-            <h2 className="font-display text-h3 mb-6 text-text-primary">
+            <h2 className="font-display text-h3 text-text-primary mb-6">
               Understanding Breed Survey Grades
             </h2>
 
-            <div className="space-y-4 text-text-secondary">
-              <div className="bg-warm-white p-5 rounded-lg border border-gold/30 shadow-sm">
-                <div className="flex items-center gap-3 mb-2">
+            <div className="text-text-secondary space-y-4">
+              <div className="bg-warm-white border-gold/30 rounded-lg border p-5 shadow-sm">
+                <div className="mb-2 flex items-center gap-3">
                   <ExcellenceBadge grade="Ex" variant="inline" />
-                  <h3 className="font-semibold text-text-primary">
+                  <h3 className="text-text-primary font-semibold">
                     Excellent (Vorzüglich)
                   </h3>
                 </div>
                 <p className="text-sm">
-                  The highest grade awarded to dogs that best represent the breed
-                  standard with minimal faults. Reserved for exceptional specimens
-                  demonstrating superior type, structure, and movement.
+                  The highest grade awarded to dogs that best represent the
+                  breed standard with minimal faults. Reserved for exceptional
+                  specimens demonstrating superior type, structure, and
+                  movement.
                 </p>
               </div>
 
-              <div className="bg-warm-white p-5 rounded-lg border border-text-light/20 shadow-sm">
-                <div className="flex items-center gap-3 mb-2">
+              <div className="bg-warm-white border-text-light/20 rounded-lg border p-5 shadow-sm">
+                <div className="mb-2 flex items-center gap-3">
                   <ExcellenceBadge grade="VG" variant="inline" />
-                  <h3 className="font-semibold text-text-primary">
+                  <h3 className="text-text-primary font-semibold">
                     Very Good (Sehr Gut)
                   </h3>
                 </div>
                 <p className="text-sm">
-                  Awarded to dogs of high quality with correct type and very few faults.
-                  Represents excellent examples of the breed.
+                  Awarded to dogs of high quality with correct type and very few
+                  faults. Represents excellent examples of the breed.
                 </p>
               </div>
 
-              <div className="bg-warm-white p-5 rounded-lg border border-text-light/20 shadow-sm">
-                <h3 className="font-semibold text-text-primary mb-2">
+              <div className="bg-warm-white border-text-light/20 rounded-lg border p-5 shadow-sm">
+                <h3 className="text-text-primary mb-2 font-semibold">
                   Good (Gut) & Satisfactory (Genügend)
                 </h3>
                 <p className="text-sm">
@@ -171,11 +179,15 @@ export default async function ExcellentDogsPage() {
       {/* Excellent Dogs Grid */}
       <section className="max-w-container mx-auto px-6 py-12 md:py-16">
         {excellentDogs.length === 0 ? (
-          <div className="text-center py-16">
+          <div className="py-16 text-center">
             <div className="mb-4">
-              <ExcellenceBadge grade="Ex" variant="inline" className="text-base" />
+              <ExcellenceBadge
+                grade="Ex"
+                variant="inline"
+                className="text-base"
+              />
             </div>
-            <p className="text-xl text-text-secondary mb-4">
+            <p className="text-text-secondary mb-4 text-xl">
               No excellent graded dogs currently listed.
             </p>
             <p className="text-text-muted">
@@ -185,12 +197,13 @@ export default async function ExcellentDogsPage() {
         ) : (
           <>
             <div className="mb-8">
-              <h2 className="font-display text-h3 mb-4 text-text-primary">
+              <h2 className="font-display text-h3 text-text-primary mb-4">
                 Rhosyn Excellent Dogs
               </h2>
               <p className="text-text-secondary">
-                Showing {excellentDogs.length} excellent graded{' '}
-                {excellentDogs.length === 1 ? 'dog' : 'dogs'} from Rhosyn kennels
+                Showing {excellentDogs.length} excellent graded{" "}
+                {excellentDogs.length === 1 ? "dog" : "dogs"} from Rhosyn
+                kennels
               </p>
             </div>
 
@@ -204,58 +217,44 @@ export default async function ExcellentDogsPage() {
       </section>
 
       {/* Quality Commitment Section */}
-      <section className="bg-gradient-to-br from-gsd-black via-gsd-charcoal to-gsd-black text-warm-white">
+      <section className="from-gsd-black via-gsd-charcoal to-gsd-black text-warm-white bg-gradient-to-br">
         <div className="max-w-container mx-auto px-6 py-16 md:py-20">
-          <div className="max-w-2xl mx-auto text-center">
+          <div className="mx-auto max-w-2xl text-center">
             <div className="mb-6 flex justify-center">
-              <ExcellenceBadge grade="Ex" variant="inline" className="text-base" />
+              <ExcellenceBadge
+                grade="Ex"
+                variant="inline"
+                className="text-base"
+              />
             </div>
 
             <h2 className="font-display text-h3 mb-6">
               Our Commitment to Excellence
             </h2>
 
-            <p className="text-lg text-text-on-dark mb-8 leading-relaxed">
+            <p className="text-text-on-dark mb-8 text-lg leading-relaxed">
               At Rhosyn, we are dedicated to breeding German Shepherds that
               exemplify the highest standards of the breed. Each Excellent grade
               represents years of careful breeding decisions, health testing,
               and commitment to breed improvement.
             </p>
 
-            <p className="text-base text-text-light mb-10">
-              These achievements reflect our passion for preserving and advancing
-              the German Shepherd breed while maintaining sound temperament,
-              working ability, and structural excellence.
+            <p className="text-text-light mb-10 text-base">
+              These achievements reflect our passion for preserving and
+              advancing the German Shepherd breed while maintaining sound
+              temperament, working ability, and structural excellence.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 href="/stud-dogs"
-                className="
-                  inline-flex items-center justify-center
-                  px-8 py-4
-                  bg-gradient-to-r from-gold to-gold-light
-                  text-gsd-black
-                  font-semibold rounded-lg
-                  hover:from-gold-light hover:to-gold
-                  transition-all duration-300
-                  shadow-md hover:shadow-gold
-                "
+                className="from-gold to-gold-light text-gsd-black hover:from-gold-light hover:to-gold hover:shadow-gold inline-flex items-center justify-center rounded-lg bg-gradient-to-r px-8 py-4 font-semibold shadow-md transition-all duration-300"
               >
                 View Stud Dogs
               </Link>
               <Link
                 href="/search"
-                className="
-                  inline-flex items-center justify-center
-                  px-8 py-4
-                  bg-warm-white text-text-primary
-                  font-semibold rounded-lg
-                  border-2 border-warm-white
-                  hover:bg-transparent hover:text-warm-white
-                  transition-all duration-300
-                  shadow-sm hover:shadow-md
-                "
+                className="bg-warm-white text-text-primary border-warm-white hover:text-warm-white inline-flex items-center justify-center rounded-lg border-2 px-8 py-4 font-semibold shadow-sm transition-all duration-300 hover:bg-transparent hover:shadow-md"
               >
                 Search Database
               </Link>

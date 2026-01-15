@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { Menu, X, Phone } from 'lucide-react';
-import MobileNav from './MobileNav';
-import { SearchBar, SearchResults } from '@/components/search';
-import { CONTACT_INFO } from '@/lib/contact';
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { Menu, X, Phone } from "lucide-react";
+import MobileNav from "./MobileNav";
+import { SearchBar, SearchResults } from "@/components/search";
+import { CONTACT_INFO } from "@/lib/contact";
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/dogs', label: 'Our Dogs' },
-  { href: '/pedigree', label: 'Pedigree' },
-  { href: '/encyclopedia', label: 'Encyclopedia' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: "/", label: "Home" },
+  { href: "/dogs", label: "Our Dogs" },
+  { href: "/pedigree", label: "Pedigree" },
+  { href: "/encyclopedia", label: "Encyclopedia" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -26,53 +26,50 @@ export default function Header() {
       setIsScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, [isMobileMenuOpen]);
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white shadow-sm'
-            : 'bg-white/95 backdrop-blur-sm'
+        className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
+          isScrolled ? "bg-white shadow-sm" : "bg-white/95 backdrop-blur-sm"
         }`}
       >
-        <div className="container mx-auto px-lg">
-          <div className="flex items-center justify-between h-20 lg:h-24">
+        <div className="px-lg container mx-auto">
+          <div className="flex h-20 items-center justify-between lg:h-24">
             {/* Logo */}
-            <Link
-              href="/"
-              className="flex items-center gap-3 group"
-            >
-              <div className="w-12 h-12 lg:w-14 lg:h-14 bg-rhosyn-red rounded-sm flex items-center justify-center transition-transform group-hover:scale-105">
-                <span className="text-white font-display font-bold text-2xl lg:text-3xl">R</span>
+            <Link href="/" className="group flex items-center gap-3">
+              <div className="bg-rhosyn-red flex h-12 w-12 items-center justify-center rounded-sm transition-transform group-hover:scale-105 lg:h-14 lg:w-14">
+                <span className="font-display text-2xl font-bold text-white lg:text-3xl">
+                  R
+                </span>
               </div>
               <div className="flex flex-col">
-                <span className="font-display text-xl lg:text-2xl font-semibold text-text-primary leading-tight">
+                <span className="font-display text-text-primary text-xl leading-tight font-semibold lg:text-2xl">
                   Rhosyn
                 </span>
-                <span className="font-body text-xs lg:text-sm text-text-muted uppercase tracking-wider">
+                <span className="font-body text-text-muted text-xs tracking-wider uppercase lg:text-sm">
                   German Shepherds
                 </span>
               </div>
             </Link>
 
             {/* Search Bar - Desktop */}
-            <div className="hidden lg:block flex-1 max-w-md mx-8 relative">
+            <div className="relative mx-8 hidden max-w-md flex-1 lg:block">
               <SearchBar
                 onResultsOpen={() => setShowSearchResults(true)}
                 onResultsClose={() => setShowSearchResults(false)}
@@ -84,12 +81,12 @@ export default function Header() {
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-8">
+            <nav className="hidden items-center gap-8 lg:flex">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="font-body text-sm font-medium text-text-secondary hover:text-rhosyn-red transition-colors duration-200 uppercase tracking-wide"
+                  className="font-body text-text-secondary hover:text-rhosyn-red text-sm font-medium tracking-wide uppercase transition-colors duration-200"
                 >
                   {link.label}
                 </Link>
@@ -99,22 +96,22 @@ export default function Header() {
             {/* Phone Number - Desktop Only */}
             <a
               href={CONTACT_INFO.phone.href}
-              className="hidden lg:flex items-center gap-2 px-4 py-2 bg-rhosyn-red text-white rounded-sm hover:bg-rhosyn-red-dark transition-all duration-200 font-body text-sm font-medium group ml-6"
+              className="bg-rhosyn-red hover:bg-rhosyn-red-dark font-body group ml-6 hidden items-center gap-2 rounded-sm px-4 py-2 text-sm font-medium text-white transition-all duration-200 lg:flex"
             >
-              <Phone className="w-4 h-4 group-hover:animate-pulse" />
+              <Phone className="h-4 w-4 group-hover:animate-pulse" />
               <span>{CONTACT_INFO.phone.display}</span>
             </a>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-text-primary hover:text-rhosyn-red transition-colors"
+              className="text-text-primary hover:text-rhosyn-red p-2 transition-colors lg:hidden"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-6 h-6" />
+                <X className="h-6 w-6" />
               ) : (
-                <Menu className="w-6 h-6" />
+                <Menu className="h-6 w-6" />
               )}
             </button>
           </div>

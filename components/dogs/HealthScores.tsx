@@ -69,21 +69,22 @@ export const HealthScores: React.FC<HealthScoresProps> = ({
   }
 
   return (
-    <div className={`bg-warm-white border border-soft-gray rounded-lg p-6 ${className}`}>
-      <h2 className="font-display text-2xl font-bold text-text-primary mb-4">
+    <div
+      className={`bg-warm-white border-soft-gray rounded-lg border p-6 ${className}`}
+    >
+      <h2 className="font-display text-text-primary mb-4 text-2xl font-bold">
         Health Scores
       </h2>
 
       <div className="space-y-3">
         {/* Hip Score */}
         {hipScore && (
-          <div className="flex items-center justify-between py-2 border-b border-soft-gray last:border-b-0">
-            <span className="font-semibold text-text-secondary">Hip Score:</span>
+          <div className="border-soft-gray flex items-center justify-between border-b py-2 last:border-b-0">
+            <span className="text-text-secondary font-semibold">
+              Hip Score:
+            </span>
             <span
-              className={`
-                font-bold text-lg
-                ${isGoodScore(hipScore) ? "text-green-700" : "text-text-primary"}
-              `}
+              className={`text-lg font-bold ${isGoodScore(hipScore) ? "text-green-700" : "text-text-primary"} `}
             >
               {formattedHip}
             </span>
@@ -92,13 +93,12 @@ export const HealthScores: React.FC<HealthScoresProps> = ({
 
         {/* Elbow Score */}
         {elbowScore && (
-          <div className="flex items-center justify-between py-2 border-b border-soft-gray last:border-b-0">
-            <span className="font-semibold text-text-secondary">Elbow Score:</span>
+          <div className="border-soft-gray flex items-center justify-between border-b py-2 last:border-b-0">
+            <span className="text-text-secondary font-semibold">
+              Elbow Score:
+            </span>
             <span
-              className={`
-                font-bold text-lg
-                ${isGoodScore(elbowScore) ? "text-green-700" : "text-text-primary"}
-              `}
+              className={`text-lg font-bold ${isGoodScore(elbowScore) ? "text-green-700" : "text-text-primary"} `}
             >
               {formattedElbow}
             </span>
@@ -107,15 +107,17 @@ export const HealthScores: React.FC<HealthScoresProps> = ({
 
         {/* Haemophilia Status */}
         {hneg && (
-          <div className="flex items-center justify-between py-2 border-b border-soft-gray last:border-b-0">
-            <span className="font-semibold text-text-secondary">Haemophilia:</span>
+          <div className="border-soft-gray flex items-center justify-between border-b py-2 last:border-b-0">
+            <span className="text-text-secondary font-semibold">
+              Haemophilia:
+            </span>
             <span
-              className={`
-                font-bold text-lg
-                ${formattedHneg.toLowerCase().includes("neg") || formattedHneg.toLowerCase().includes("clear")
+              className={`text-lg font-bold ${
+                formattedHneg.toLowerCase().includes("neg") ||
+                formattedHneg.toLowerCase().includes("clear")
                   ? "text-green-700"
-                  : "text-text-primary"}
-              `}
+                  : "text-text-primary"
+              } `}
             >
               {formattedHneg}
             </span>
@@ -124,9 +126,10 @@ export const HealthScores: React.FC<HealthScoresProps> = ({
       </div>
 
       {/* Info note */}
-      <div className="mt-4 pt-4 border-t border-soft-gray">
-        <p className="text-xs text-text-muted">
-          Health scores are based on official veterinary assessments and breed-specific evaluations.
+      <div className="border-soft-gray mt-4 border-t pt-4">
+        <p className="text-text-muted text-xs">
+          Health scores are based on official veterinary assessments and
+          breed-specific evaluations.
         </p>
       </div>
     </div>

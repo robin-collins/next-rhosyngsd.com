@@ -33,7 +33,7 @@ export async function exampleContactFormHandler(request: NextRequest) {
   if (!result.allowed) {
     return createRateLimitResponse(
       result,
-      "Too many contact form submissions. Please try again later."
+      "Too many contact form submissions. Please try again later.",
     );
   }
 
@@ -57,11 +57,11 @@ export async function exampleNewsletterHandler(request: NextRequest) {
 
   if (!result.allowed) {
     const minutesUntilReset = Math.ceil(
-      (result.resetTime - Date.now()) / 60000
+      (result.resetTime - Date.now()) / 60000,
     );
     return createRateLimitResponse(
       result,
-      `Too many newsletter signup attempts. Please try again in ${minutesUntilReset} minutes.`
+      `Too many newsletter signup attempts. Please try again in ${minutesUntilReset} minutes.`,
     );
   }
 
@@ -87,7 +87,7 @@ export async function exampleVerificationHandler(request: NextRequest) {
   if (!result.allowed) {
     return createRateLimitResponse(
       result,
-      "Too many verification attempts. Please wait before requesting a new code."
+      "Too many verification attempts. Please wait before requesting a new code.",
     );
   }
 
@@ -152,7 +152,7 @@ export async function exampleCustomLimitHandler(request: NextRequest) {
   if (!result.allowed) {
     return createRateLimitResponse(
       result,
-      "API rate limit exceeded. Slow down!"
+      "API rate limit exceeded. Slow down!",
     );
   }
 
@@ -176,7 +176,7 @@ export async function examplePreCheckHandler(request: NextRequest) {
         remaining: 0,
         resetTime: Date.now() + 900000,
         limit: 5,
-      }
+      },
     );
   }
 
@@ -264,7 +264,7 @@ export async function exampleSharedKeyHandler(request: NextRequest) {
   if (!result.allowed) {
     return createRateLimitResponse(
       result,
-      "API rate limit exceeded. Please try again later."
+      "API rate limit exceeded. Please try again later.",
     );
   }
 
@@ -279,10 +279,7 @@ export async function exampleProgressiveHandler(request: NextRequest) {
   const key = getRateLimitKey(request, "contactForm");
 
   // First check: Strict limit
-  const strictResult = await getRateLimitStatus(
-    key,
-    RATE_LIMITS.contactForm
-  );
+  const strictResult = await getRateLimitStatus(key, RATE_LIMITS.contactForm);
 
   if (strictResult && !strictResult.allowed) {
     // Apply progressive penalty
@@ -297,7 +294,7 @@ export async function exampleProgressiveHandler(request: NextRequest) {
     if (!hourlyResult.allowed) {
       return createRateLimitResponse(
         hourlyResult,
-        "Rate limit exceeded multiple times. Extended cooldown applied."
+        "Rate limit exceeded multiple times. Extended cooldown applied.",
       );
     }
   }

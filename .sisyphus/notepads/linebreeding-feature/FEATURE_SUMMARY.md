@@ -1,6 +1,7 @@
 # Linebreeding Analysis Feature - Summary
 
 ## Overview
+
 Complete linebreeding analysis system for German Shepherd pedigrees, calculating the Coefficient of Inbreeding (COI) and providing detailed visual analysis of common ancestors.
 
 ## File Structure
@@ -51,6 +52,7 @@ Complete linebreeding analysis system for German Shepherd pedigrees, calculating
 ## Visual Components
 
 ### 1. COI Gauge
+
 ```
 ┌─────────────────────┐
 │   ╭───────╮         │
@@ -70,6 +72,7 @@ Complete linebreeding analysis system for German Shepherd pedigrees, calculating
 ```
 
 ### 2. Common Ancestor Card
+
 ```
 ┌────────────────────────────────────────┐
 │  [1]  Dog Name                    [3x] │
@@ -86,6 +89,7 @@ Complete linebreeding analysis system for German Shepherd pedigrees, calculating
 ```
 
 ### 3. Full Report Layout
+
 ```
 ┌──────────────────────────────────────────────┐
 │         LINEBREEDING ANALYSIS                │
@@ -119,20 +123,23 @@ Complete linebreeding analysis system for German Shepherd pedigrees, calculating
 ## Key Features
 
 ### COI Calculation
+
 - **Formula:** Σ (1/2)^(generation + 1)
 - **Generations:** 5 (up to great-great-great-grandparents)
 - **Performance:** <50ms query time, 24-hour cache
 
 ### Risk Levels
-| COI Range | Level | Color | Badge |
-|-----------|-------|-------|-------|
-| 0% | None | N/A | - |
-| <6.25% | Low | 🟢 Green | Low Risk |
-| 6.25-12.5% | Moderate | 🟡 Gold | Moderate |
-| 12.5-25% | High | 🟠 Orange | High Risk |
-| >25% | Very High | 🔴 Red | Very High |
+
+| COI Range  | Level     | Color     | Badge     |
+| ---------- | --------- | --------- | --------- |
+| 0%         | None      | N/A       | -         |
+| <6.25%     | Low       | 🟢 Green  | Low Risk  |
+| 6.25-12.5% | Moderate  | 🟡 Gold   | Moderate  |
+| 12.5-25%   | High      | 🟠 Orange | High Risk |
+| >25%       | Very High | 🔴 Red    | Very High |
 
 ### Path Notation (S/D System)
+
 - **S** = Sire (father)
 - **D** = Dam (mother)
 - **SS** = Sire's Sire (paternal grandfather)
@@ -140,12 +147,13 @@ Complete linebreeding analysis system for German Shepherd pedigrees, calculating
 - **SSSD** = Sire's Sire's Sire's Dam
 
 ### Intent Analysis
-| Pattern | Description | Indicator |
-|---------|-------------|-----------|
-| None | No common ancestors | ✓ Good diversity |
+
+| Pattern     | Description          | Indicator           |
+| ----------- | -------------------- | ------------------- |
+| None        | No common ancestors  | ✓ Good diversity    |
 | Intentional | Gen 3-5 linebreeding | 🟢 Planned breeding |
-| Close | Gen 1-2 inbreeding | ⚠️ High risk |
-| Mixed | Both patterns | ⚠️ Review needed |
+| Close       | Gen 1-2 inbreeding   | ⚠️ High risk        |
+| Mixed       | Both patterns        | ⚠️ Review needed    |
 
 ## API Response Example
 
@@ -171,18 +179,21 @@ Complete linebreeding analysis system for German Shepherd pedigrees, calculating
 ## Integration Points
 
 ### Pedigree Page
+
 - URL: `/pedigree/[dog-slug]`
 - Location: Below pedigree chart
 - Separator: Red border divider
 - Responsive: Mobile/tablet/desktop
 
 ### API Endpoint
+
 - URL: `/api/linebreeding/[dog-slug]`
 - Method: GET
 - Cache: 24 hours
 - Headers: Cache-Control, X-Cache
 
 ### Database
+
 - Table: `dogs` (existing)
 - Function: `normalize_dog_name()` (existing)
 - Query: Recursive CTE (existing)
@@ -191,18 +202,21 @@ Complete linebreeding analysis system for German Shepherd pedigrees, calculating
 ## Technology Stack
 
 ### Backend
+
 - **Database:** PostgreSQL with recursive CTEs
 - **Cache:** ValKey/Redis (24-hour TTL)
 - **API:** Next.js 16 App Router
 - **Validation:** Zod schemas
 
 ### Frontend
+
 - **Framework:** React 19
 - **Styling:** Tailwind CSS v4
 - **State:** React hooks
 - **Typography:** Cormorant + Montserrat
 
 ### Types
+
 - **Language:** TypeScript (strict mode)
 - **Schemas:** Zod for runtime validation
 - **Exports:** Full type inference
@@ -225,6 +239,7 @@ export default function PedigreePage({ params }) {
 ## Testing
 
 ### Manual
+
 ```bash
 # Start dev server
 pnpm dev
@@ -240,6 +255,7 @@ http://localhost:3000/pedigree/[dog-slug]
 ```
 
 ### API
+
 ```bash
 # Test endpoint
 curl http://localhost:3000/api/linebreeding/rhosyn-dopey-hopey
@@ -250,6 +266,7 @@ curl -I http://localhost:3000/api/linebreeding/rhosyn-dopey-hopey
 ```
 
 ### Build
+
 ```bash
 pnpm type-check  # TypeScript validation
 pnpm lint        # ESLint checks
@@ -258,13 +275,13 @@ pnpm build       # Production build
 
 ## Performance Metrics
 
-| Metric | Target | Actual |
-|--------|--------|--------|
-| Database Query | <100ms | <50ms |
-| API Response (cached) | <10ms | ~5ms |
-| Component Render | <100ms | ~50ms |
-| Cache Hit Rate | >90% | TBD |
-| Page Load Impact | <500ms | TBD |
+| Metric                | Target | Actual |
+| --------------------- | ------ | ------ |
+| Database Query        | <100ms | <50ms  |
+| API Response (cached) | <10ms  | ~5ms   |
+| Component Render      | <100ms | ~50ms  |
+| Cache Hit Rate        | >90%   | TBD    |
+| Page Load Impact      | <500ms | TBD    |
 
 ## Accessibility
 
@@ -284,12 +301,12 @@ pnpm build       # Production build
 
 ## Documentation
 
-| File | Lines | Purpose |
-|------|-------|---------|
-| README.md | 340 | Usage guide |
-| IMPLEMENTATION.md | 430 | Technical details |
-| completion-summary.md | 260 | Project summary |
-| FEATURE_SUMMARY.md | This file | Visual overview |
+| File                  | Lines     | Purpose           |
+| --------------------- | --------- | ----------------- |
+| README.md             | 340       | Usage guide       |
+| IMPLEMENTATION.md     | 430       | Technical details |
+| completion-summary.md | 260       | Project summary   |
+| FEATURE_SUMMARY.md    | This file | Visual overview   |
 
 ## Total Implementation
 

@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState, useCallback } from 'react';
-import { X, Search, Clock, Filter } from 'lucide-react';
-import { useSearchStore } from '@/lib/stores/search';
-import { useRouter } from 'next/navigation';
-import type { Dog } from '@/lib/schemas/dog';
+import { useEffect, useState, useCallback } from "react";
+import { X, Search, Clock, Filter } from "lucide-react";
+import { useSearchStore } from "@/lib/stores/search";
+import { useRouter } from "next/navigation";
+import type { Dog } from "@/lib/schemas/dog";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -22,26 +22,27 @@ interface SearchModalProps {
  */
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const router = useRouter();
-  const [localQuery, setLocalQuery] = useState('');
+  const [localQuery, setLocalQuery] = useState("");
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
   const [filters, setFilters] = useState({
-    sex: '' as '' | 'M' | 'F',
+    sex: "" as "" | "M" | "F",
     isStudDog: false,
     isFemale: false,
   });
 
-  const { searchResults, setQuery, setLoading, clearSearch, isLoading } = useSearchStore();
+  const { searchResults, setQuery, setLoading, clearSearch, isLoading } =
+    useSearchStore();
 
   // Load recent searches from localStorage
   useEffect(() => {
     if (isOpen) {
-      const stored = localStorage.getItem('rhosyn-recent-searches');
+      const stored = localStorage.getItem("rhosyn-recent-searches");
       if (stored) {
         try {
           setRecentSearches(JSON.parse(stored).slice(0, 5));
         } catch (e) {
-          console.error('Failed to parse recent searches:', e);
+          console.error("Failed to parse recent searches:", e);
         }
       }
     }
@@ -52,58 +53,61 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     const trimmed = query.trim();
     if (!trimmed) return;
 
-    const stored = localStorage.getItem('rhosyn-recent-searches');
+    const stored = localStorage.getItem("rhosyn-recent-searches");
     let recent: string[] = [];
 
     if (stored) {
       try {
         recent = JSON.parse(stored);
       } catch (e) {
-        console.error('Failed to parse recent searches:', e);
+        console.error("Failed to parse recent searches:", e);
       }
     }
 
     // Remove if already exists, then add to front
     recent = [trimmed, ...recent.filter((q) => q !== trimmed)].slice(0, 10);
 
-    localStorage.setItem('rhosyn-recent-searches', JSON.stringify(recent));
+    localStorage.setItem("rhosyn-recent-searches", JSON.stringify(recent));
     setRecentSearches(recent.slice(0, 5));
   }, []);
 
   // Handle search
-  const handleSearch = useCallback(async (query: string) => {
-    setLocalQuery(query);
-    setQuery(query);
+  const handleSearch = useCallback(
+    async (query: string) => {
+      setLocalQuery(query);
+      setQuery(query);
 
-    if (!query.trim()) {
-      clearSearch();
-      return;
-    }
-
-    setLoading(true);
-    saveToRecentSearches(query);
-
-    try {
-      const params = new URLSearchParams({ q: query });
-      if (filters.sex) params.append('sex', filters.sex);
-      if (filters.isStudDog) params.append('is_stud_dog', 'true');
-      if (filters.isFemale) params.append('is_female', 'true');
-
-      const response = await fetch(`/api/search?${params.toString()}`);
-
-      if (!response.ok) {
-        throw new Error('Search request failed');
+      if (!query.trim()) {
+        clearSearch();
+        return;
       }
 
-      const data = await response.json();
-      useSearchStore.getState().setResults(data.results || []);
-    } catch (error) {
-      console.error('Search error:', error);
-      useSearchStore.getState().setResults([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [filters, setQuery, setLoading, clearSearch, saveToRecentSearches]);
+      setLoading(true);
+      saveToRecentSearches(query);
+
+      try {
+        const params = new URLSearchParams({ q: query });
+        if (filters.sex) params.append("sex", filters.sex);
+        if (filters.isStudDog) params.append("is_stud_dog", "true");
+        if (filters.isFemale) params.append("is_female", "true");
+
+        const response = await fetch(`/api/search?${params.toString()}`);
+
+        if (!response.ok) {
+          throw new Error("Search request failed");
+        }
+
+        const data = await response.json();
+        useSearchStore.getState().setResults(data.results || []);
+      } catch (error) {
+        console.error("Search error:", error);
+        useSearchStore.getState().setResults([]);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [filters, setQuery, setLoading, clearSearch, saveToRecentSearches],
+  );
 
   // Handle recent search click
   const handleRecentSearchClick = (query: string) => {
@@ -112,26 +116,26 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   // Handle result click
   const handleResultClick = (dogName: string) => {
-    const slug = dogName.toLowerCase().replace(/\s+/g, '-');
+    const slug = dogName.toLowerCase().replace(/\s+/g, "-");
     router.push(`/dogs/${slug}`);
     onClose();
   };
 
   // Clear recent searches
   const handleClearRecent = () => {
-    localStorage.removeItem('rhosyn-recent-searches');
+    localStorage.removeItem("rhosyn-recent-searches");
     setRecentSearches([]);
   };
 
   // Lock body scroll when modal is open
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     }
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
@@ -140,75 +144,73 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm">
       <div className="absolute inset-0 overflow-y-auto">
-        <div className="min-h-full bg-white lg:my-8 lg:mx-auto lg:max-w-3xl lg:rounded-lg lg:shadow-xl">
+        <div className="min-h-full bg-white lg:mx-auto lg:my-8 lg:max-w-3xl lg:rounded-lg lg:shadow-xl">
           {/* Header */}
-          <div className="sticky top-0 z-10 bg-white border-b border-gray-200 p-4">
+          <div className="sticky top-0 z-10 border-b border-gray-200 bg-white p-4">
             <div className="flex items-center gap-3">
-              <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" />
+              <div className="relative flex-1">
+                <Search className="text-text-muted absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2" />
                 <input
                   type="text"
                   value={localQuery}
                   onChange={(e) => handleSearch(e.target.value)}
                   placeholder="Search for a dog..."
                   autoFocus
-                  className="w-full pl-10 pr-4 py-3 text-base border border-gray-300 rounded-md
-                             focus:outline-none focus:ring-2 focus:ring-rhosyn-red focus:border-transparent"
+                  className="focus:ring-rhosyn-red w-full rounded-md border border-gray-300 py-3 pr-4 pl-10 text-base focus:border-transparent focus:ring-2 focus:outline-none"
                 />
               </div>
               <button
                 onClick={onClose}
-                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                className="rounded-full p-2 transition-colors hover:bg-gray-100"
                 aria-label="Close search"
               >
-                <X className="w-6 h-6" />
+                <X className="h-6 w-6" />
               </button>
             </div>
 
             {/* Filters Toggle */}
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="mt-3 flex items-center gap-2 text-sm text-text-secondary hover:text-rhosyn-red
-                         transition-colors"
+              className="text-text-secondary hover:text-rhosyn-red mt-3 flex items-center gap-2 text-sm transition-colors"
             >
-              <Filter className="w-4 h-4" />
-              <span>{showFilters ? 'Hide' : 'Show'} filters</span>
+              <Filter className="h-4 w-4" />
+              <span>{showFilters ? "Hide" : "Show"} filters</span>
             </button>
 
             {/* Advanced Filters */}
             {showFilters && (
-              <div className="mt-4 p-4 bg-gray-50 rounded-md space-y-3">
+              <div className="mt-4 space-y-3 rounded-md bg-gray-50 p-4">
                 <div>
-                  <label className="block text-sm font-medium text-text-primary mb-2">
+                  <label className="text-text-primary mb-2 block text-sm font-medium">
                     Sex
                   </label>
                   <div className="flex gap-2">
                     <button
-                      onClick={() => setFilters({ ...filters, sex: '' })}
-                      className={`px-3 py-1.5 text-sm rounded ${
-                        filters.sex === ''
-                          ? 'bg-rhosyn-red text-white'
-                          : 'bg-white border border-gray-300 text-text-secondary'
+                      onClick={() => setFilters({ ...filters, sex: "" })}
+                      className={`rounded px-3 py-1.5 text-sm ${
+                        filters.sex === ""
+                          ? "bg-rhosyn-red text-white"
+                          : "text-text-secondary border border-gray-300 bg-white"
                       }`}
                     >
                       All
                     </button>
                     <button
-                      onClick={() => setFilters({ ...filters, sex: 'M' })}
-                      className={`px-3 py-1.5 text-sm rounded ${
-                        filters.sex === 'M'
-                          ? 'bg-rhosyn-red text-white'
-                          : 'bg-white border border-gray-300 text-text-secondary'
+                      onClick={() => setFilters({ ...filters, sex: "M" })}
+                      className={`rounded px-3 py-1.5 text-sm ${
+                        filters.sex === "M"
+                          ? "bg-rhosyn-red text-white"
+                          : "text-text-secondary border border-gray-300 bg-white"
                       }`}
                     >
                       Male
                     </button>
                     <button
-                      onClick={() => setFilters({ ...filters, sex: 'F' })}
-                      className={`px-3 py-1.5 text-sm rounded ${
-                        filters.sex === 'F'
-                          ? 'bg-rhosyn-red text-white'
-                          : 'bg-white border border-gray-300 text-text-secondary'
+                      onClick={() => setFilters({ ...filters, sex: "F" })}
+                      className={`rounded px-3 py-1.5 text-sm ${
+                        filters.sex === "F"
+                          ? "bg-rhosyn-red text-white"
+                          : "text-text-secondary border border-gray-300 bg-white"
                       }`}
                     >
                       Female
@@ -217,27 +219,31 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="flex items-center gap-2 cursor-pointer">
+                  <label className="flex cursor-pointer items-center gap-2">
                     <input
                       type="checkbox"
                       checked={filters.isStudDog}
                       onChange={(e) =>
                         setFilters({ ...filters, isStudDog: e.target.checked })
                       }
-                      className="w-4 h-4 text-rhosyn-red rounded border-gray-300 focus:ring-rhosyn-red"
+                      className="text-rhosyn-red focus:ring-rhosyn-red h-4 w-4 rounded border-gray-300"
                     />
-                    <span className="text-sm text-text-secondary">Stud dogs only</span>
+                    <span className="text-text-secondary text-sm">
+                      Stud dogs only
+                    </span>
                   </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
+                  <label className="flex cursor-pointer items-center gap-2">
                     <input
                       type="checkbox"
                       checked={filters.isFemale}
                       onChange={(e) =>
                         setFilters({ ...filters, isFemale: e.target.checked })
                       }
-                      className="w-4 h-4 text-rhosyn-red rounded border-gray-300 focus:ring-rhosyn-red"
+                      className="text-rhosyn-red focus:ring-rhosyn-red h-4 w-4 rounded border-gray-300"
                     />
-                    <span className="text-sm text-text-secondary">Breeding females only</span>
+                    <span className="text-text-secondary text-sm">
+                      Breeding females only
+                    </span>
                   </label>
                 </div>
               </div>
@@ -249,14 +255,14 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             {/* Recent Searches */}
             {!localQuery && recentSearches.length > 0 && (
               <div className="mb-6">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-sm font-medium text-text-primary flex items-center gap-2">
-                    <Clock className="w-4 h-4" />
+                <div className="mb-3 flex items-center justify-between">
+                  <h3 className="text-text-primary flex items-center gap-2 text-sm font-medium">
+                    <Clock className="h-4 w-4" />
                     Recent searches
                   </h3>
                   <button
                     onClick={handleClearRecent}
-                    className="text-xs text-text-muted hover:text-rhosyn-red transition-colors"
+                    className="text-text-muted hover:text-rhosyn-red text-xs transition-colors"
                   >
                     Clear
                   </button>
@@ -266,8 +272,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     <button
                       key={index}
                       onClick={() => handleRecentSearchClick(query)}
-                      className="w-full text-left px-3 py-2 text-sm text-text-secondary
-                                 hover:bg-rose-tint rounded transition-colors"
+                      className="text-text-secondary hover:bg-rose-tint w-full rounded px-3 py-2 text-left text-sm transition-colors"
                     >
                       {query}
                     </button>
@@ -280,16 +285,18 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             {localQuery && (
               <div>
                 {isLoading ? (
-                  <div className="text-center py-8 text-text-muted">
+                  <div className="text-text-muted py-8 text-center">
                     <div className="flex items-center justify-center gap-2">
-                      <div className="w-5 h-5 border-2 border-rhosyn-red border-t-transparent rounded-full animate-spin" />
+                      <div className="border-rhosyn-red h-5 w-5 animate-spin rounded-full border-2 border-t-transparent" />
                       <span>Searching...</span>
                     </div>
                   </div>
                 ) : searchResults.length === 0 ? (
-                  <div className="text-center py-8 text-text-muted">
+                  <div className="text-text-muted py-8 text-center">
                     <p>No dogs found matching &quot;{localQuery}&quot;</p>
-                    <p className="text-sm mt-1">Try a different name or spelling</p>
+                    <p className="mt-1 text-sm">
+                      Try a different name or spelling
+                    </p>
                   </div>
                 ) : (
                   <div className="space-y-2">
@@ -297,36 +304,34 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       <button
                         key={dog.id}
                         onClick={() => handleResultClick(dog.name)}
-                        className="w-full px-4 py-3 text-left bg-white border border-gray-200
-                                   hover:border-rhosyn-red hover:bg-rose-tint rounded-md
-                                   transition-all duration-150"
+                        className="hover:border-rhosyn-red hover:bg-rose-tint w-full rounded-md border border-gray-200 bg-white px-4 py-3 text-left transition-all duration-150"
                       >
                         <div className="flex items-center justify-between gap-3">
-                          <div className="flex-1 min-w-0">
+                          <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <span className="font-medium text-text-primary">
+                              <span className="text-text-primary font-medium">
                                 {dog.name}
                               </span>
                               {dog.sex && (
                                 <span
-                                  className={`text-xs px-1.5 py-0.5 rounded ${
-                                    dog.sex === 'M'
-                                      ? 'bg-blue-100 text-blue-700'
-                                      : 'bg-pink-100 text-pink-700'
+                                  className={`rounded px-1.5 py-0.5 text-xs ${
+                                    dog.sex === "M"
+                                      ? "bg-blue-100 text-blue-700"
+                                      : "bg-pink-100 text-pink-700"
                                   }`}
                                 >
-                                  {dog.sex === 'M' ? 'Male' : 'Female'}
+                                  {dog.sex === "M" ? "Male" : "Female"}
                                 </span>
                               )}
                             </div>
                             {dog.registration_number && (
-                              <p className="text-xs text-text-muted mt-0.5">
+                              <p className="text-text-muted mt-0.5 text-xs">
                                 {dog.registration_number}
                               </p>
                             )}
                           </div>
                           <svg
-                            className="w-5 h-5 text-text-light flex-shrink-0"
+                            className="text-text-light h-5 w-5 flex-shrink-0"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"

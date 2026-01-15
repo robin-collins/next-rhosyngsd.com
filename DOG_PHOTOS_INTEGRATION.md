@@ -17,6 +17,7 @@ Created utility functions to fetch dog photos from PayloadCMS:
 - `getDogPhotosByDogId(dogId: number)` - Fetch photos by dog ID
 
 Both functions return `DogPhotoData[]` with the following structure:
+
 ```typescript
 {
   id: string | number
@@ -40,6 +41,7 @@ Created a responsive photo carousel component with three display modes:
 - **Multiple photos**: Full carousel with navigation
 
 **Features**:
+
 - Touch/swipe support for mobile
 - Keyboard navigation (arrow keys)
 - Navigation arrows
@@ -52,12 +54,14 @@ Created a responsive photo carousel component with three display modes:
 ### 3. Updated Dog Profile Page (`app/dogs/[slug]/page.tsx`)
 
 **Before**: Queried PostgreSQL `dog_photos` table
+
 ```typescript
 const photosQuery = `SELECT ... FROM dog_photos WHERE ...`;
 const photosRows = await query<DogPhoto>(photosQuery, [dog.name]);
 ```
 
 **After**: Fetches from PayloadCMS
+
 ```typescript
 const photos = await getDogPhotos(dog.name);
 ```
@@ -65,6 +69,7 @@ const photos = await getDogPhotos(dog.name);
 ### 4. Updated DogProfile Component (`components/dogs/DogProfile.tsx`)
 
 **Before**: Used `DogPhoto` component with single photo
+
 ```typescript
 <DogPhoto
   src={photoUrl}
@@ -75,6 +80,7 @@ const photos = await getDogPhotos(dog.name);
 ```
 
 **After**: Uses `DogPhotoCarousel` component
+
 ```typescript
 <DogPhotoCarousel
   photos={photos}
@@ -132,13 +138,13 @@ else if photos.length > 1:
 
 ## File Changes
 
-| File | Change Type | Description |
-|------|-------------|-------------|
-| `lib/dog-photos.ts` | **Created** | Helper functions for fetching photos |
-| `components/dogs/DogPhotoCarousel.tsx` | **Created** | Carousel component for dog photos |
-| `app/dogs/[slug]/page.tsx` | **Modified** | Use PayloadCMS instead of PostgreSQL |
-| `components/dogs/DogProfile.tsx` | **Modified** | Use carousel instead of single photo |
-| `components/dogs/index.ts` | **Modified** | Added carousel to exports |
+| File                                   | Change Type  | Description                          |
+| -------------------------------------- | ------------ | ------------------------------------ |
+| `lib/dog-photos.ts`                    | **Created**  | Helper functions for fetching photos |
+| `components/dogs/DogPhotoCarousel.tsx` | **Created**  | Carousel component for dog photos    |
+| `app/dogs/[slug]/page.tsx`             | **Modified** | Use PayloadCMS instead of PostgreSQL |
+| `components/dogs/DogProfile.tsx`       | **Modified** | Use carousel instead of single photo |
+| `components/dogs/index.ts`             | **Modified** | Added carousel to exports            |
 
 ## Testing Checklist
 
@@ -159,6 +165,7 @@ else if photos.length > 1:
 **IMPORTANT**: The PostgreSQL `dog_photos` table is now deprecated.
 
 To fully complete the migration:
+
 1. Upload existing photos to PayloadCMS using admin UI
 2. Or create a migration script to bulk import photos
 3. Once verified, drop the `dog_photos` table from PostgreSQL

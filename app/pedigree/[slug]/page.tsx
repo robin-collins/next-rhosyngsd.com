@@ -76,7 +76,7 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-cream-light px-4 py-12 md:px-8 md:py-16">
+    <div className="bg-cream-light min-h-screen px-4 py-12 md:px-8 md:py-16">
       {/* JSON-LD Structured Data */}
       <Script
         id="breadcrumb-schema"
@@ -87,17 +87,15 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
       <div className="container mx-auto" style={{ maxWidth: "1600px" }}>
         {/* Page header */}
         <div className="mb-8">
-          <div className="flex items-start justify-between gap-4 mb-4">
-            <div className="section-label">
-              Pedigree Analysis
-            </div>
+          <div className="mb-4 flex items-start justify-between gap-4">
+            <div className="section-label">Pedigree Analysis</div>
             <Link
               href={`/api/pedigree/${slug}/pdf`}
               target="_blank"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-rhosyn-red hover:bg-rhosyn-crimson text-white font-medium rounded-lg transition-colors duration-200"
+              className="bg-rhosyn-red hover:bg-rhosyn-crimson inline-flex items-center gap-2 rounded-lg px-4 py-2 font-medium text-white transition-colors duration-200"
             >
               <svg
-                className="w-5 h-5"
+                className="h-5 w-5"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -116,9 +114,9 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
           <h1 className="font-display text-h2 text-gsd-black mb-3">
             {dogName}
           </h1>
-          <p className="text-text-secondary text-base md:text-lg max-w-3xl">
-            Interactive 5-generation pedigree with linebreeding coefficient analysis.
-            Click on any ancestor to view their detailed profile.
+          <p className="text-text-secondary max-w-3xl text-base md:text-lg">
+            Interactive 5-generation pedigree with linebreeding coefficient
+            analysis. Click on any ancestor to view their detailed profile.
           </p>
         </div>
 
@@ -126,7 +124,7 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
         <PedigreeViewerDynamic slug={slug} />
 
         {/* Linebreeding Analysis Section (dynamically loaded) */}
-        <div className="mt-12 pt-12 border-t-2 border-[var(--rhosyn-red)]">
+        <div className="mt-12 border-t-2 border-[var(--rhosyn-red)] pt-12">
           <LinebreedingReportDynamic dogName={dogName} />
         </div>
 
@@ -142,13 +140,14 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
               with a gold "LB" badge (indicating linebreeding).
             </p>
             <p>
-              <strong>Path notation:</strong> 'S' represents the sire (father) line,
-              'D' represents the dam (mother) line. For example, 'SSD' means
-              "sire's sire's dam" (paternal great-grandmother on the sire's side).
+              <strong>Path notation:</strong> 'S' represents the sire (father)
+              line, 'D' represents the dam (mother) line. For example, 'SSD'
+              means "sire's sire's dam" (paternal great-grandmother on the
+              sire's side).
             </p>
             <p>
-              <strong>Health scores:</strong> HD = Hip Dysplasia, ED = Elbow Dysplasia.
-              Lower scores indicate better joint health.
+              <strong>Health scores:</strong> HD = Hip Dysplasia, ED = Elbow
+              Dysplasia. Lower scores indicate better joint health.
             </p>
           </div>
         </div>

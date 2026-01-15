@@ -223,45 +223,46 @@ The database architecture splits responsibilities between PostgreSQL tables (dog
 
 The main table combining legacy `dogsInfo` and `dogsAddInfo` tables (~53,000 records).
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | SERIAL | Primary key |
-| `name` | VARCHAR(200) | Registered name (used for pedigree joins) |
-| `sex` | CHAR(1) | 'M' or 'F' |
-| `date_of_birth` | DATE | Birth date |
-| `sire` | VARCHAR(200) | Father's name (name-based join) |
-| `dam` | VARCHAR(200) | Mother's name (name-based join) |
-| `registration_number` | VARCHAR(50) | Official registry number |
-| `titles` | VARCHAR(100) | Earned titles (SchH3, VA, etc.) |
-| `obedience` | VARCHAR(50) | Obedience qualifications |
-| `grade` | VARCHAR(50) | Breed grading (Ex, VG, G, etc.) |
-| `hip_score` | VARCHAR(50) | Hip health grade |
-| `elbow_score` | VARCHAR(50) | Elbow health grade |
-| `classification` | VARCHAR(50) | Breed classification |
-| `certifications` | VARCHAR(100) | Additional certifications |
-| `hneg` | VARCHAR(50) | Haemophilia negative status |
-| `colour` | TEXT | Coat colour description |
-| `height` | TEXT | Height measurement |
-| `eye_colour` | TEXT | Eye colour |
-| `owner` | TEXT | Current owner |
-| `breeder` | TEXT | Breeder name |
-| `imported` | TEXT | Import information |
-| `microchip_tattoo` | TEXT | Identification number |
-| `survey_critique` | TEXT | Breed survey critique |
-| `surveyor` | TEXT | Surveyor name |
-| `faults_virtues` | TEXT | Noted faults and virtues |
-| `breeding_advice` | TEXT | Breeding recommendations (public) |
-| `linebreeding` | TEXT | Pre-calculated linebreeding info |
-| `show_results` | TEXT | Free-form show results |
-| `is_stud_dog` | BOOLEAN | Featured as stud dog |
-| `is_female` | BOOLEAN | Featured as breeding female |
-| `is_upcoming` | BOOLEAN | Featured as upcoming dog |
-| `display_order` | INTEGER | Sort order in featured listings |
-| `activated` | BOOLEAN | TRUE = visible, FALSE = soft deleted |
-| `created_at` | TIMESTAMPTZ | Record creation time |
-| `updated_at` | TIMESTAMPTZ | Last modification time |
+| Column                | Type         | Description                               |
+| --------------------- | ------------ | ----------------------------------------- |
+| `id`                  | SERIAL       | Primary key                               |
+| `name`                | VARCHAR(200) | Registered name (used for pedigree joins) |
+| `sex`                 | CHAR(1)      | 'M' or 'F'                                |
+| `date_of_birth`       | DATE         | Birth date                                |
+| `sire`                | VARCHAR(200) | Father's name (name-based join)           |
+| `dam`                 | VARCHAR(200) | Mother's name (name-based join)           |
+| `registration_number` | VARCHAR(50)  | Official registry number                  |
+| `titles`              | VARCHAR(100) | Earned titles (SchH3, VA, etc.)           |
+| `obedience`           | VARCHAR(50)  | Obedience qualifications                  |
+| `grade`               | VARCHAR(50)  | Breed grading (Ex, VG, G, etc.)           |
+| `hip_score`           | VARCHAR(50)  | Hip health grade                          |
+| `elbow_score`         | VARCHAR(50)  | Elbow health grade                        |
+| `classification`      | VARCHAR(50)  | Breed classification                      |
+| `certifications`      | VARCHAR(100) | Additional certifications                 |
+| `hneg`                | VARCHAR(50)  | Haemophilia negative status               |
+| `colour`              | TEXT         | Coat colour description                   |
+| `height`              | TEXT         | Height measurement                        |
+| `eye_colour`          | TEXT         | Eye colour                                |
+| `owner`               | TEXT         | Current owner                             |
+| `breeder`             | TEXT         | Breeder name                              |
+| `imported`            | TEXT         | Import information                        |
+| `microchip_tattoo`    | TEXT         | Identification number                     |
+| `survey_critique`     | TEXT         | Breed survey critique                     |
+| `surveyor`            | TEXT         | Surveyor name                             |
+| `faults_virtues`      | TEXT         | Noted faults and virtues                  |
+| `breeding_advice`     | TEXT         | Breeding recommendations (public)         |
+| `linebreeding`        | TEXT         | Pre-calculated linebreeding info          |
+| `show_results`        | TEXT         | Free-form show results                    |
+| `is_stud_dog`         | BOOLEAN      | Featured as stud dog                      |
+| `is_female`           | BOOLEAN      | Featured as breeding female               |
+| `is_upcoming`         | BOOLEAN      | Featured as upcoming dog                  |
+| `display_order`       | INTEGER      | Sort order in featured listings           |
+| `activated`           | BOOLEAN      | TRUE = visible, FALSE = soft deleted      |
+| `created_at`          | TIMESTAMPTZ  | Record creation time                      |
+| `updated_at`          | TIMESTAMPTZ  | Last modification time                    |
 
 **Key Indexes:**
+
 - `idx_dogs_name` — Primary name lookup
 - `idx_dogs_name_normalized` — Normalized search (von/v/vom variants)
 - `idx_dogs_sire`, `idx_dogs_dam` — Pedigree traversal
@@ -272,45 +273,45 @@ The main table combining legacy `dogsInfo` and `dogsAddInfo` tables (~53,000 rec
 
 Links PayloadCMS media files to dogs by name.
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | SERIAL | Primary key |
-| `dog_name` | VARCHAR(200) | Dog name reference |
-| `payload_media_id` | INTEGER | PayloadCMS media reference |
-| `description` | TEXT | Photo caption |
-| `photo_class` | VARCHAR(20) | 'Dogs' or 'Content' |
-| `display_order` | INTEGER | Sort order in slideshow |
-| `activated` | BOOLEAN | Visibility flag |
+| Column             | Type         | Description                |
+| ------------------ | ------------ | -------------------------- |
+| `id`               | SERIAL       | Primary key                |
+| `dog_name`         | VARCHAR(200) | Dog name reference         |
+| `payload_media_id` | INTEGER      | PayloadCMS media reference |
+| `description`      | TEXT         | Photo caption              |
+| `photo_class`      | VARCHAR(20)  | 'Dogs' or 'Content'        |
+| `display_order`    | INTEGER      | Sort order in slideshow    |
+| `activated`        | BOOLEAN      | Visibility flag            |
 
 #### `newsletter_subscribers` — Newsletter List
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | SERIAL | Primary key |
-| `email` | VARCHAR(255) | Unique email address |
-| `name` | VARCHAR(255) | Subscriber name |
-| `subscribed_at` | TIMESTAMPTZ | Subscription date |
-| `unsubscribed_at` | TIMESTAMPTZ | Unsubscribe date (NULL if active) |
-| `is_active` | BOOLEAN | Active subscription flag |
-| `ip_address` | INET | Signup IP |
-| `user_agent` | TEXT | Browser info |
+| Column            | Type         | Description                       |
+| ----------------- | ------------ | --------------------------------- |
+| `id`              | SERIAL       | Primary key                       |
+| `email`           | VARCHAR(255) | Unique email address              |
+| `name`            | VARCHAR(255) | Subscriber name                   |
+| `subscribed_at`   | TIMESTAMPTZ  | Subscription date                 |
+| `unsubscribed_at` | TIMESTAMPTZ  | Unsubscribe date (NULL if active) |
+| `is_active`       | BOOLEAN      | Active subscription flag          |
+| `ip_address`      | INET         | Signup IP                         |
+| `user_agent`      | TEXT         | Browser info                      |
 
 #### `email_verifications` — Contact Form Verification
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | SERIAL | Primary key |
-| `email` | VARCHAR(255) | Email to verify |
-| `code` | CHAR(6) | 6-digit verification code |
-| `verified` | BOOLEAN | Verification status |
-| `contact_name` | VARCHAR(255) | Sender name |
-| `contact_phone` | VARCHAR(50) | Sender phone |
-| `contact_message` | TEXT | Message content |
-| `ip_address` | INET | Sender IP (rate limiting) |
-| `attempts` | INTEGER | Verification attempts |
-| `created_at` | TIMESTAMPTZ | Code creation time |
-| `expires_at` | TIMESTAMPTZ | Code expiration (15-30 min) |
-| `verified_at` | TIMESTAMPTZ | Verification timestamp |
+| Column            | Type         | Description                 |
+| ----------------- | ------------ | --------------------------- |
+| `id`              | SERIAL       | Primary key                 |
+| `email`           | VARCHAR(255) | Email to verify             |
+| `code`            | CHAR(6)      | 6-digit verification code   |
+| `verified`        | BOOLEAN      | Verification status         |
+| `contact_name`    | VARCHAR(255) | Sender name                 |
+| `contact_phone`   | VARCHAR(50)  | Sender phone                |
+| `contact_message` | TEXT         | Message content             |
+| `ip_address`      | INET         | Sender IP (rate limiting)   |
+| `attempts`        | INTEGER      | Verification attempts       |
+| `created_at`      | TIMESTAMPTZ  | Code creation time          |
+| `expires_at`      | TIMESTAMPTZ  | Code expiration (15-30 min) |
+| `verified_at`     | TIMESTAMPTZ  | Verification timestamp      |
 
 #### `slideshows` / `slideshow_photos` — Front Page Slideshow
 
@@ -320,18 +321,18 @@ Configuration for the front page carousel.
 
 PayloadCMS manages content types with its own tables:
 
-| Collection | Purpose | Legacy Table |
-|------------|---------|--------------|
-| `users` | Admin authentication (2-3 users) | `dogsmanagement` |
-| `media` | Image storage with watermarking | `images`, `dogsPhoto` |
-| `articles` | Breed articles | `dogsBreedArticles` |
-| `about-pages` | About Rhosyn section | `about_rhosyn` |
-| `news` | News & announcements | `rhosyn_news` |
-| `faq-categories` | FAQ category management | — |
-| `faq-entries` | FAQ Q&A entries | `dogsFAQ` |
-| `encyclopedia` | Glossary terms | `dogs_encyclopedia`, `dogs_encyclopedia_text` |
-| `for-sale` | Sale listings | `for_sale` |
-| `legal-pages` | Terms, Privacy, Cookies | `notices` |
+| Collection       | Purpose                          | Legacy Table                                  |
+| ---------------- | -------------------------------- | --------------------------------------------- |
+| `users`          | Admin authentication (2-3 users) | `dogsmanagement`                              |
+| `media`          | Image storage with watermarking  | `images`, `dogsPhoto`                         |
+| `articles`       | Breed articles                   | `dogsBreedArticles`                           |
+| `about-pages`    | About Rhosyn section             | `about_rhosyn`                                |
+| `news`           | News & announcements             | `rhosyn_news`                                 |
+| `faq-categories` | FAQ category management          | —                                             |
+| `faq-entries`    | FAQ Q&A entries                  | `dogsFAQ`                                     |
+| `encyclopedia`   | Glossary terms                   | `dogs_encyclopedia`, `dogs_encyclopedia_text` |
+| `for-sale`       | Sale listings                    | `for_sale`                                    |
+| `legal-pages`    | Terms, Privacy, Cookies          | `notices`                                     |
 
 ### Database Views
 
@@ -490,23 +491,23 @@ CREATE EXTENSION IF NOT EXISTS pg_trgm;  -- Fuzzy name search
 
 Summary of key decisions made during specification refinement:
 
-| Decision | Choice | Rationale |
-|----------|--------|-----------|
-| Photo display mode | Auto-detect by count | 1 photo = single, 2+ = slideshow |
-| Missing pedigree data | "Unknown" placeholders | Maintains visual tree structure |
-| Excellent grade criteria | Rhosyn prefix + "Ex" grade | Based on actual business logic, not numeric scores |
-| Name search matching | Normalized (von/v/vom/vd variants) | Handles common German name variations |
-| Search no-match behavior | Show paginated results list | Better UX than empty state |
-| Featured status storage | Boolean flags on dog record | Simpler than junction table for this use case |
-| Dog lifecycle | Full retention | All dogs visible forever for pedigree integrity |
-| Parent relationships | Name-based strings | Match legacy system, avoid migration complexity |
-| Slideshow technology | Modern CSS carousel | Replace dated JSSOR library |
-| Contact form anti-spam | Rate limiting only | Low volume, email verification adds security |
-| Linebreeding handling | Feature, not bug | Valid breeding practice, calculate and display |
-| CMS scope | Full PayloadCMS | Single admin system, no Prisma needed |
-| Image storage | PayloadCMS media | Leverage built-in handling |
-| Pedigree generations | 5 generations | Extended from original 4-gen spec |
-| PDF pedigree content | Full with photos | Include linebreeding analysis |
-| Cache invalidation | Hybrid approach | Short TTL + immediate for critical updates |
-| Newsletter system | Local SMTP | No third-party dependency |
-| Analytics | Privacy-focused | GDPR-friendly approach |
+| Decision                 | Choice                             | Rationale                                          |
+| ------------------------ | ---------------------------------- | -------------------------------------------------- |
+| Photo display mode       | Auto-detect by count               | 1 photo = single, 2+ = slideshow                   |
+| Missing pedigree data    | "Unknown" placeholders             | Maintains visual tree structure                    |
+| Excellent grade criteria | Rhosyn prefix + "Ex" grade         | Based on actual business logic, not numeric scores |
+| Name search matching     | Normalized (von/v/vom/vd variants) | Handles common German name variations              |
+| Search no-match behavior | Show paginated results list        | Better UX than empty state                         |
+| Featured status storage  | Boolean flags on dog record        | Simpler than junction table for this use case      |
+| Dog lifecycle            | Full retention                     | All dogs visible forever for pedigree integrity    |
+| Parent relationships     | Name-based strings                 | Match legacy system, avoid migration complexity    |
+| Slideshow technology     | Modern CSS carousel                | Replace dated JSSOR library                        |
+| Contact form anti-spam   | Rate limiting only                 | Low volume, email verification adds security       |
+| Linebreeding handling    | Feature, not bug                   | Valid breeding practice, calculate and display     |
+| CMS scope                | Full PayloadCMS                    | Single admin system, no Prisma needed              |
+| Image storage            | PayloadCMS media                   | Leverage built-in handling                         |
+| Pedigree generations     | 5 generations                      | Extended from original 4-gen spec                  |
+| PDF pedigree content     | Full with photos                   | Include linebreeding analysis                      |
+| Cache invalidation       | Hybrid approach                    | Short TTL + immediate for critical updates         |
+| Newsletter system        | Local SMTP                         | No third-party dependency                          |
+| Analytics                | Privacy-focused                    | GDPR-friendly approach                             |

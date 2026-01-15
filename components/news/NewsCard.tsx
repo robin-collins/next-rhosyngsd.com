@@ -10,9 +10,9 @@
  * - Hover effect
  */
 
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 export interface NewsArticle {
   id: string | number;
@@ -32,7 +32,7 @@ export interface NewsArticle {
     description?: string;
   };
   publishedAt: string;
-  status: 'draft' | 'published';
+  status: "draft" | "published";
   createdAt?: string;
   updatedAt?: string;
 }
@@ -46,30 +46,23 @@ interface NewsCardProps {
 export const NewsCard: React.FC<NewsCardProps> = ({
   article,
   priority = false,
-  className = '',
+  className = "",
 }) => {
   const publishDate = new Date(article.publishedAt);
-  const formattedDate = publishDate.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  const formattedDate = publishDate.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 
   return (
     <Link
       href={`/news/${article.slug}`}
-      className={`
-        group block
-        bg-warm-white rounded-lg overflow-hidden
-        border border-soft-gray
-        transition-all duration-300 ease-smooth
-        hover:shadow-lg hover:-translate-y-1
-        ${className}
-      `}
+      className={`group bg-warm-white border-soft-gray ease-smooth block overflow-hidden rounded-lg border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${className} `}
     >
       {/* Featured Image */}
       {article.featuredImage?.url && (
-        <div className="relative w-full h-48 bg-zinc-100">
+        <div className="relative h-48 w-full bg-zinc-100">
           <Image
             src={article.featuredImage.url}
             alt={article.featuredImage.alt || article.title}
@@ -84,11 +77,11 @@ export const NewsCard: React.FC<NewsCardProps> = ({
       {/* Card Content */}
       <div className="p-6">
         {/* Meta Information */}
-        <div className="flex items-center gap-3 mb-3 text-sm text-text-muted">
+        <div className="text-text-muted mb-3 flex items-center gap-3 text-sm">
           {article.author && (
             <span className="flex items-center gap-1">
               <svg
-                className="w-4 h-4"
+                className="h-4 w-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -105,7 +98,7 @@ export const NewsCard: React.FC<NewsCardProps> = ({
           )}
           <span className="flex items-center gap-1">
             <svg
-              className="w-4 h-4"
+              className="h-4 w-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -122,29 +115,20 @@ export const NewsCard: React.FC<NewsCardProps> = ({
         </div>
 
         {/* Title */}
-        <h3
-          className="
-            font-display text-xl font-semibold mb-2
-            text-text-primary
-            transition-colors duration-300
-            group-hover:text-rhosyn-red
-          "
-        >
+        <h3 className="font-display text-text-primary group-hover:text-rhosyn-red mb-2 text-xl font-semibold transition-colors duration-300">
           {article.title}
         </h3>
 
         {/* Excerpt */}
         {article.excerpt && (
-          <p className="text-text-secondary line-clamp-3">
-            {article.excerpt}
-          </p>
+          <p className="text-text-secondary line-clamp-3">{article.excerpt}</p>
         )}
 
         {/* Read More Link */}
-        <div className="mt-4 flex items-center gap-2 text-sm font-medium text-rhosyn-red group-hover:gap-3 transition-all duration-300">
+        <div className="text-rhosyn-red mt-4 flex items-center gap-2 text-sm font-medium transition-all duration-300 group-hover:gap-3">
           <span>Read more</span>
           <svg
-            className="w-4 h-4"
+            className="h-4 w-4"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"

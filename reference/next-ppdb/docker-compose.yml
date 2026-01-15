@@ -1,0 +1,291 @@
+name: ppdb-app
+
+services:
+  traefik-acme-init:
+    image: alpine:3.20
+    container_name: traefik-acme-init
+    command: sh -c "mkdir -p /acme && touch /acme/acme.json && chmod 600 /acme/acme.json"
+    volumes:
+      - traefik_acme:/acme
+    restart: "no"
+    networks:
+      - web
+  traefik:
+    image: traefik:v3.6.2
+    container_name: traefik
+    hostname: traefik
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      #- ./acme.json:/acme.json
+      - traefik_acme:/acme
+    depends_on:
+      traefik-acme-init:
+        condition: service_completed_successfully
+    environment:
+      CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN}
+    command:
+      - "--api.dashboard=true"
+      - "--ping=true"
+      - "--providers.docker=true"
+      - "--providers.docker.network=web"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.myresolver.acme.dnschallenge=true"
+      - "--certificatesresolvers.myresolver.acme.dnschallenge.provider=cloudflare"
+      - "--certificatesresolvers.myresolver.acme.email=${ACME_EMAIL}"
+      - "--certificatesresolvers.myresolver.acme.storage=/acme/acme.json"
+      # Global redirect to HTTPS
+      - "--entrypoints.web.http.redirections.entryPoint.to=websecure"
+      - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"] # Command to run the health check
+      interval: 10s # How often to run the check
+      timeout: 5s # Timeout for each check
+      retries: 15 # Number of retries before marking as unhealthy
+      start_period: 10s
+    labels:
+      - "traefik.enable=true"
+      # Router for the dashboard/API
+      - "traefik.http.routers.traefik.rule=Host(`traefik.${DOMAIN_NAME}`)"
+      - "traefik.http.routers.traefik.entrypoints=websecure"
+      - "traefik.http.routers.traefik.tls.certresolver=myresolver"
+      - "traefik.http.routers.traefik.service=api@internal"
+
+      # IP allowlist for dashboard
+      - "traefik.http.routers.traefik.middlewares=traefik-ipallowlist"
+      - "traefik.http.middlewares.traefik-ipallowlist.ipallowlist.sourceRange=192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,180.150.119.230/32"
+
+    networks:
+      - web
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    hostname: mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - web
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    labels:
+      - "traefik.enable=false"
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    hostname: phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: ${MYSQL_USER}
+      PMA_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.phpmyadmin.rule=Host(`db.${DOMAIN_NAME}`)"
+      - "traefik.http.routers.phpmyadmin.entrypoints=websecure"
+      - "traefik.http.routers.phpmyadmin.tls.certresolver=myresolver"
+      - "traefik.http.services.phpmyadmin.loadbalancer.server.port=80"
+      # IP allowlist for local networks only
+      - "traefik.http.routers.phpmyadmin.middlewares=phpmyadmin-ipallowlist"
+      - "traefik.http.middlewares.phpmyadmin-ipallowlist.ipallowlist.sourceRange=192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,180.150.119.230/32"
+
+  valkey:
+    image: valkey/valkey-bundle:9.0-trixie
+    container_name: valkey
+    hostname: valkey
+    restart: unless-stopped
+    volumes:
+      # Mount a named volume to the container's data directory for persistence
+      - valkey-data:/data
+    # Override the default container command with custom arguments
+    command: valkey-server --save 60 1 --loglevel warning --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep PONG"] # Basic health check
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - web
+    labels:
+      - "traefik.enable=false"
+
+  next-ppdb:
+    # LOCAL DEVELOPMENT: Uncomment build section and use local image
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    # image: next-ppdb:latest
+    #
+    # PRODUCTION: Use GHCR image with version from APP_VERSION env var
+    image: ghcr.io/${GHCR_REPOSITORY:-robin-collins/next-ppdb}:${APP_VERSION:-latest}
+    container_name: next-ppdb
+    hostname: next-ppdb
+    restart: unless-stopped
+    environment:
+      # Construct DATABASE_URL from MySQL variables to avoid duplication
+      DATABASE_URL: mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@${MYSQL_HOST}:${MYSQL_PORT}/${MYSQL_DATABASE}
+      DEBUG: ${DEBUG:-false}
+      HOSTNAME: "0.0.0.0"
+      # Valkey connection for scheduler state
+      VALKEY_HOST: valkey
+      VALKEY_PORT: 6379
+      # App version for update checks
+      NEXT_PUBLIC_APP_VERSION: ${APP_VERSION:-0.0.0}
+      APP_VERSION: ${APP_VERSION:-0.0.0}
+      # Scheduler authentication
+      SCHEDULER_API_KEY: ${SCHEDULER_API_KEY}
+      # Email notifications (SMTP)
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      UPDATE_NOTIFICATION_EMAIL: ${UPDATE_NOTIFICATION_EMAIL:-}
+      BACKUP_NOTIFICATION_EMAIL: ${BACKUP_NOTIFICATION_EMAIL:-}
+      DEVELOPER_NOTIFICATION_EMAIL: ${DEVELOPER_NOTIFICATION_EMAIL:-}
+      # GHCR configuration for version checks
+      GHCR_TOKEN: ${GHCR_TOKEN:-}
+      GHCR_REPOSITORY: ${GHCR_REPOSITORY:-robin-collins/next-ppdb}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes:
+      - ppdb_backups:/app/backups
+    depends_on:
+      mysql:
+        condition: service_healthy
+      traefik:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    healthcheck:
+      # Returns healthy if /api/health responds (any HTTP status)
+      # This allows Traefik to route traffic during setup phase
+      # The endpoint returns 200 (healthy), 503 (needs_setup), or 500 (unhealthy)
+      # Note: -s (silent), -o /dev/null (discard output), NO -f (don't fail on HTTP errors)
+      test:
+        [
+          "CMD",
+          "curl",
+          "-s",
+          "-o",
+          "/dev/null",
+          "http://localhost:3000/api/health",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.nextjs.rule=Host(`next-ppdb.${DOMAIN_NAME}`)"
+      - "traefik.http.routers.nextjs.entrypoints=websecure"
+      - "traefik.http.routers.nextjs.tls.certresolver=myresolver"
+      - "traefik.http.services.nextjs.loadbalancer.server.port=3000"
+      # IP allowlist for local networks only
+      - "traefik.http.routers.nextjs.middlewares=nextjs-ipallowlist"
+      - "traefik.http.middlewares.nextjs-ipallowlist.ipallowlist.sourceRange=192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,180.150.119.230/32"
+
+  # Scheduler sidecar container for automated tasks
+  # Handles: nightly backups, version checks, and update execution
+  scheduler:
+    # LOCAL DEVELOPMENT: Uncomment build section and comment out image line
+    # build:
+    #   context: ./docker/scheduler
+    #   dockerfile: Dockerfile
+    #
+    # PRODUCTION: Use GHCR image with version from APP_VERSION env var
+    image: ghcr.io/${GHCR_REPOSITORY:-robin-collins/next-ppdb}-scheduler:${APP_VERSION:-latest}
+    container_name: ppdb-scheduler
+    hostname: ppdb-scheduler
+    restart: unless-stopped
+    environment:
+      # API connection to main app
+      APP_URL: http://next-ppdb:3000
+      SCHEDULER_API_KEY: ${SCHEDULER_API_KEY}
+      # Container management
+      CONTAINER_NAME: next-ppdb
+      GHCR_REPOSITORY: ${GHCR_REPOSITORY:-robin-collins/next-ppdb}
+      GHCR_TOKEN: ${GHCR_TOKEN:-}
+      GHCR_IMAGE: ghcr.io/${GHCR_REPOSITORY:-robin-collins/next-ppdb}
+      # Timezone for cron scheduling
+      TZ: ${TZ:-Australia/Sydney}
+      # SMTP settings for fallback email notifications
+      # Used when app is unhealthy and can't send emails itself
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      UPDATE_NOTIFICATION_EMAIL: ${UPDATE_NOTIFICATION_EMAIL:-}
+      DEVELOPER_NOTIFICATION_EMAIL: ${DEVELOPER_NOTIFICATION_EMAIL:-}
+    volumes:
+      # Docker socket for container management (pull, restart, rollback)
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Docker compose file for container recreation during updates
+      - ./docker-compose.yml:/docker-compose.yml:ro
+      # Environment file - writable for version updates after successful upgrades
+      - ./.env:/app/.env:rw
+      # Shared backup volume with main app
+      - ppdb_backups:/backups
+      # Scheduler logs
+      - scheduler_logs:/var/log/scheduler
+    depends_on:
+      next-ppdb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/healthcheck.sh"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - web
+    labels:
+      - "traefik.enable=false"
+
+networks:
+  web:
+    external: true
+
+volumes:
+  valkey-data:
+    driver: local
+  db_data:
+  traefik_acme:
+    name: traefik_acme
+  ppdb_backups:
+    driver: local
+  scheduler_logs:
+    driver: local

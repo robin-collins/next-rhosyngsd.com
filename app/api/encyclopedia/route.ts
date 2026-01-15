@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { query } from '@/lib/db';
-import { cache, CACHE_KEYS, CACHE_TTL } from '@/lib/cache';
-import { z } from 'zod';
+import { NextRequest, NextResponse } from "next/server";
+import { query } from "@/lib/db";
+import { cache, CACHE_KEYS, CACHE_TTL } from "@/lib/cache";
+import { z } from "zod";
 
 /**
  * Encyclopedia API Endpoint
@@ -24,7 +24,7 @@ const EncyclopediaTermSchema = z.object({
   id: z.number(),
   term: z.string(),
   definition: z.any(),
-  category: z.enum(['german', 'anatomy', 'breeding', 'show', 'general']),
+  category: z.enum(["german", "anatomy", "breeding", "show", "general"]),
   pronunciation: z.string().nullable().optional(),
   active: z.boolean(),
   createdAt: z.string(),
@@ -38,17 +38,14 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
 
     // Parse query parameters
-    const search = searchParams.get('search') || '';
-    const category = searchParams.get('category') || '';
-    const letter = searchParams.get('letter')?.toUpperCase() || '';
+    const search = searchParams.get("search") || "";
+    const category = searchParams.get("category") || "";
+    const letter = searchParams.get("letter")?.toUpperCase() || "";
     const limit = Math.min(
-      parseInt(searchParams.get('limit') || '100', 10),
-      500
+      parseInt(searchParams.get("limit") || "100", 10),
+      500,
     );
-    const offset = Math.max(
-      parseInt(searchParams.get('offset') || '0', 10),
-      0
-    );
+    const offset = Math.max(parseInt(searchParams.get("offset") || "0", 10), 0);
 
     // Generate cache key
     const cacheKey = `${CACHE_KEYS.CONTENT}encyclopedia:search:${search}:cat:${category}:letter:${letter}:limit:${limit}:offset:${offset}`;
@@ -70,12 +67,12 @@ export async function GET(request: NextRequest) {
           offset,
           cached: true,
         },
-        { status: 200 }
+        { status: 200 },
       );
     }
 
     // Build SQL query
-    let whereClauses: string[] = ['active = TRUE'];
+    const whereClauses: string[] = ["active = TRUE"];
     const params: (string | number)[] = [];
     let paramIndex = 1;
 
@@ -97,7 +94,8 @@ export async function GET(request: NextRequest) {
       paramIndex++;
     }
 
-    const whereClause = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
+    const whereClause =
+      whereClauses.length > 0 ? `WHERE ${whereClauses.join(" AND ")}` : "";
 
     // Query for encyclopedia terms
     const sql = `
@@ -141,15 +139,21 @@ export async function GET(request: NextRequest) {
       query<{ letter: string }>(lettersSql),
     ]);
 
-    const total = parseInt(countResult[0]?.total || '0', 10);
+    const total = parseInt(countResult[0]?.total || "0", 10);
     const availableLetters = lettersResult.map((row) => row.letter);
 
     // Validate results with Zod
     const validatedTerms = terms.map((row) => {
       return EncyclopediaTermSchema.parse({
         ...row,
-        createdAt: row.createdAt instanceof Date ? row.createdAt.toISOString() : row.createdAt,
-        updatedAt: row.updatedAt instanceof Date ? row.updatedAt.toISOString() : row.updatedAt,
+        createdAt:
+          row.createdAt instanceof Date
+            ? row.createdAt.toISOString()
+            : row.createdAt,
+        updatedAt:
+          row.updatedAt instanceof Date
+            ? row.updatedAt.toISOString()
+            : row.updatedAt,
       });
     });
 
@@ -174,21 +178,21 @@ export async function GET(request: NextRequest) {
         offset,
         cached: false,
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
-    console.error('[API] Encyclopedia error:', error);
+    console.error("[API] Encyclopedia error:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid data', details: error.issues },
-        { status: 500 }
+        { error: "Invalid data", details: error.issues },
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
+      { error: "Internal server error" },
+      { status: 500 },
     );
   }
 }

@@ -12,12 +12,12 @@
  * - Hover effect with shadow elevation
  */
 
-import React from 'react';
-import Link from 'next/link';
-import { Dog } from '@/lib/schemas/dog';
-import { DogPhoto } from './DogPhoto';
-import { FeaturedBadge, BadgeVariant } from './FeaturedBadge';
-import { ExcellenceBadge } from './ExcellenceBadge';
+import React from "react";
+import Link from "next/link";
+import { Dog } from "@/lib/schemas/dog";
+import { DogPhoto } from "./DogPhoto";
+import { FeaturedBadge, BadgeVariant } from "./FeaturedBadge";
+import { ExcellenceBadge } from "./ExcellenceBadge";
 
 interface DogCardProps {
   dog: Dog;
@@ -40,9 +40,9 @@ const hasChampionTitle = (name: string): boolean => {
 const generateSlug = (name: string): string => {
   return name
     .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
     .trim();
 };
 
@@ -52,9 +52,9 @@ const generateSlug = (name: string): string => {
 const getFeaturedBadges = (dog: Dog): BadgeVariant[] => {
   const badges: BadgeVariant[] = [];
 
-  if (dog.is_stud_dog) badges.push('stud');
-  if (dog.is_female) badges.push('female');
-  if (dog.is_upcoming) badges.push('upcoming');
+  if (dog.is_stud_dog) badges.push("stud");
+  if (dog.is_female) badges.push("female");
+  if (dog.is_upcoming) badges.push("upcoming");
 
   return badges;
 };
@@ -63,7 +63,7 @@ export const DogCard: React.FC<DogCardProps> = ({
   dog,
   photoUrl,
   priority = false,
-  className = ''
+  className = "",
 }) => {
   const slug = generateSlug(dog.name);
   const isChampion = hasChampionTitle(dog.name);
@@ -72,29 +72,22 @@ export const DogCard: React.FC<DogCardProps> = ({
   return (
     <Link
       href={`/dogs/${slug}`}
-      className={`
-        group block
-        bg-warm-white rounded-lg overflow-hidden
-        border border-soft-gray
-        transition-all duration-300 ease-smooth
-        hover:shadow-lg hover:-translate-y-1
-        ${className}
-      `}
+      className={`group bg-warm-white border-soft-gray ease-smooth block overflow-hidden rounded-lg border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${className} `}
     >
       {/* Photo */}
       <div className="relative">
-        <DogPhoto
-          src={photoUrl}
-          alt={dog.name}
-          priority={priority}
-        />
+        <DogPhoto src={photoUrl} alt={dog.name} priority={priority} />
 
         {/* Featured Badges Overlay */}
         {(featuredBadges.length > 0 || dog.grade) && (
           <div className="absolute top-3 left-3 flex flex-wrap gap-2">
             {/* Excellence Badge */}
             {dog.grade && (
-              <ExcellenceBadge grade={dog.grade} variant="overlay" className="shadow-md" />
+              <ExcellenceBadge
+                grade={dog.grade}
+                variant="overlay"
+                className="shadow-md"
+              />
             )}
             {/* Featured Badges */}
             {featuredBadges.map((variant) => (
@@ -111,16 +104,11 @@ export const DogCard: React.FC<DogCardProps> = ({
         {dog.sex && (
           <div className="absolute top-3 right-3">
             <span
-              className={`
-                inline-flex items-center justify-center
-                w-8 h-8 rounded-full
-                text-xs font-bold
-                border-2 shadow-md
-                ${dog.sex === 'M'
-                  ? 'bg-blue-100 text-blue-700 border-blue-300'
-                  : 'bg-pink-100 text-pink-700 border-pink-300'
-                }
-              `}
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs font-bold shadow-md ${
+                dog.sex === "M"
+                  ? "border-blue-300 bg-blue-100 text-blue-700"
+                  : "border-pink-300 bg-pink-100 text-pink-700"
+              } `}
             >
               {dog.sex}
             </span>
@@ -132,31 +120,28 @@ export const DogCard: React.FC<DogCardProps> = ({
       <div className="p-5">
         {/* Dog Name */}
         <h3
-          className={`
-            font-display text-xl font-semibold mb-2
-            transition-colors duration-300
-            ${isChampion
-              ? 'gold-shimmer'
-              : 'text-text-primary group-hover:text-rhosyn-red'
-            }
-          `}
+          className={`font-display mb-2 text-xl font-semibold transition-colors duration-300 ${
+            isChampion
+              ? "gold-shimmer"
+              : "text-text-primary group-hover:text-rhosyn-red"
+          } `}
         >
           {dog.name}
         </h3>
 
         {/* Registration Number */}
         {dog.registration_number && (
-          <p className="text-sm text-text-muted font-mono">
+          <p className="text-text-muted font-mono text-sm">
             {dog.registration_number}
           </p>
         )}
 
         {/* Additional Info */}
-        <div className="mt-3 flex flex-wrap gap-2 text-xs text-text-secondary">
+        <div className="text-text-secondary mt-3 flex flex-wrap gap-2 text-xs">
           {dog.date_of_birth && (
             <span className="flex items-center gap-1">
               <svg
-                className="w-3.5 h-3.5"
+                className="h-3.5 w-3.5"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -175,14 +160,14 @@ export const DogCard: React.FC<DogCardProps> = ({
           {dog.titles && (
             <span className="flex items-center gap-1">
               <svg
-                className="w-3.5 h-3.5"
+                className="h-3.5 w-3.5"
                 fill="currentColor"
                 viewBox="0 0 24 24"
               >
                 <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
               </svg>
               {dog.titles.substring(0, 20)}
-              {dog.titles.length > 20 && '...'}
+              {dog.titles.length > 20 && "..."}
             </span>
           )}
         </div>

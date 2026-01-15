@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { cache, CACHE_TTL, CACHE_KEYS } from '@/lib/cache';
-import { getPayloadHMR } from '@payloadcms/next/utilities';
-import config from '@payload-config';
+import { NextRequest, NextResponse } from "next/server";
+import { cache, CACHE_TTL, CACHE_KEYS } from "@/lib/cache";
+import { getPayloadHMR } from "@payloadcms/next/utilities";
+import config from "@payload-config";
 
 /**
  * Cache key for latest news
@@ -23,7 +23,8 @@ function formatNewsItem(doc: any) {
     featuredImage: doc.featuredImage
       ? {
           id: doc.featuredImage.id,
-          url: doc.featuredImage.url || `/api/media/${doc.featuredImage.filename}`,
+          url:
+            doc.featuredImage.url || `/api/media/${doc.featuredImage.filename}`,
           alt: doc.featuredImage.alt || doc.title,
           width: doc.featuredImage.width,
           height: doc.featuredImage.height,
@@ -32,7 +33,7 @@ function formatNewsItem(doc: any) {
     author: doc.author
       ? {
           id: doc.author.id,
-          name: doc.author.name || 'Rhosyn Team',
+          name: doc.author.name || "Rhosyn Team",
         }
       : null,
   };
@@ -49,8 +50,8 @@ export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
     const limit = Math.min(
-      Math.max(1, parseInt(searchParams.get('limit') || '3', 10)),
-      10
+      Math.max(1, parseInt(searchParams.get("limit") || "3", 10)),
+      10,
     );
 
     // Try to get from cache first
@@ -69,13 +70,13 @@ export async function GET(request: NextRequest) {
 
     // Fetch latest published news from PayloadCMS
     const { docs, totalDocs } = await payload.find({
-      collection: 'news',
+      collection: "news",
       where: {
         status: {
-          equals: 'published',
+          equals: "published",
         },
       },
-      sort: '-publishedAt',
+      sort: "-publishedAt",
       limit,
       depth: 2, // Include author and featured image relations
     });
@@ -98,22 +99,23 @@ export async function GET(request: NextRequest) {
       cached: false,
     });
   } catch (error) {
-    console.error('[API] Latest news error:', error);
+    console.error("[API] Latest news error:", error);
 
     // Provide helpful error message if PayloadCMS is not configured
-    if (error instanceof Error && error.message.includes('getPayloadHMR')) {
+    if (error instanceof Error && error.message.includes("getPayloadHMR")) {
       return NextResponse.json(
         {
-          error: 'PayloadCMS not configured',
-          message: 'PayloadCMS instance could not be initialized. Please check your configuration.',
+          error: "PayloadCMS not configured",
+          message:
+            "PayloadCMS instance could not be initialized. Please check your configuration.",
         },
-        { status: 503 }
+        { status: 503 },
       );
     }
 
     return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
+      { error: "Internal server error" },
+      { status: 500 },
     );
   }
 }

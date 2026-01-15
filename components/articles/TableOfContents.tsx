@@ -9,9 +9,9 @@
  * - Sticky positioning on desktop
  */
 
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
 export interface TOCItem {
   id: string;
@@ -26,9 +26,9 @@ interface TableOfContentsProps {
 
 export const TableOfContents: React.FC<TableOfContentsProps> = ({
   items,
-  className = '',
+  className = "",
 }) => {
-  const [activeId, setActiveId] = useState<string>('');
+  const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
     // Track active section based on scroll position
@@ -41,8 +41,8 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
         });
       },
       {
-        rootMargin: '-80px 0px -80% 0px',
-      }
+        rootMargin: "-80px 0px -80% 0px",
+      },
     );
 
     // Observe all heading elements
@@ -62,8 +62,9 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
     const element = document.getElementById(id);
     if (element) {
       const yOffset = -80; // Offset for fixed header
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      const y =
+        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
     }
   };
 
@@ -73,16 +74,13 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
 
   return (
     <nav
-      className={`
-        bg-white rounded-lg border border-soft-gray p-6
-        ${className}
-      `}
+      className={`border-soft-gray rounded-lg border bg-white p-6 ${className} `}
       aria-label="Table of contents"
     >
       {/* Header */}
-      <div className="flex items-center gap-2 mb-4">
+      <div className="mb-4 flex items-center gap-2">
         <svg
-          className="w-5 h-5 text-rhosyn-red"
+          className="text-rhosyn-red h-5 w-5"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -94,7 +92,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             d="M4 6h16M4 12h16M4 18h16"
           />
         </svg>
-        <h2 className="font-display text-lg font-semibold text-text-primary">
+        <h2 className="font-display text-text-primary text-lg font-semibold">
           Table of Contents
         </h2>
       </div>
@@ -109,15 +107,11 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             <li key={item.id} style={{ paddingLeft: `${indent}px` }}>
               <button
                 onClick={() => handleClick(item.id)}
-                className={`
-                  text-left text-sm w-full py-1.5 px-2 rounded
-                  transition-all duration-200
-                  ${
-                    isActive
-                      ? 'text-rhosyn-red font-semibold bg-red-50'
-                      : 'text-text-secondary hover:text-text-primary hover:bg-zinc-50'
-                  }
-                `}
+                className={`w-full rounded px-2 py-1.5 text-left text-sm transition-all duration-200 ${
+                  isActive
+                    ? "text-rhosyn-red bg-red-50 font-semibold"
+                    : "text-text-secondary hover:text-text-primary hover:bg-zinc-50"
+                } `}
               >
                 {item.text}
               </button>
@@ -128,18 +122,11 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
 
       {/* Back to top button */}
       <button
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="
-          mt-6 w-full flex items-center justify-center gap-2
-          px-4 py-2 rounded-md
-          text-sm font-medium text-text-secondary
-          border border-soft-gray
-          hover:bg-zinc-50 hover:text-text-primary
-          transition-all duration-200
-        "
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="text-text-secondary border-soft-gray hover:text-text-primary mt-6 flex w-full items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-zinc-50"
       >
         <svg
-          className="w-4 h-4"
+          className="h-4 w-4"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -168,11 +155,11 @@ export function extractTOCFromLexical(content: any): TOCItem[] {
   const items: TOCItem[] = [];
 
   content.root.children.forEach((node: any, index: number) => {
-    if (node.type === 'heading' && node.tag) {
-      const level = parseInt(node.tag.replace('h', ''), 10);
+    if (node.type === "heading" && node.tag) {
+      const level = parseInt(node.tag.replace("h", ""), 10);
       const text = node.children
-        ?.map((child: any) => child.text || '')
-        .join('')
+        ?.map((child: any) => child.text || "")
+        .join("")
         .trim();
 
       if (text && level >= 2 && level <= 4) {

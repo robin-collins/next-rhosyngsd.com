@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
-import { query } from '@/lib/db';
-import crypto from 'crypto';
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { query } from "@/lib/db";
+import crypto from "crypto";
 
 // Email validation schema
 const subscribeSchema = z.object({
-  email: z.string().email('Invalid email address').toLowerCase(),
+  email: z.string().email("Invalid email address").toLowerCase(),
 });
 
 // Rate limiting: Store recent subscription attempts
@@ -22,7 +22,7 @@ function checkRateLimit(ip: string): boolean {
 
   // Clean up old attempts
   const recentAttempts = attempts.filter(
-    (timestamp) => now - timestamp < RATE_LIMIT_WINDOW
+    (timestamp) => now - timestamp < RATE_LIMIT_WINDOW,
   );
 
   if (recentAttempts.length >= MAX_ATTEMPTS) {
@@ -40,7 +40,7 @@ function checkRateLimit(ip: string): boolean {
  * Generate secure confirmation token
  */
 function generateConfirmationToken(): string {
-  return crypto.randomBytes(32).toString('hex');
+  return crypto.randomBytes(32).toString("hex");
 }
 
 /**
@@ -50,15 +50,19 @@ function generateConfirmationToken(): string {
 export async function POST(request: NextRequest) {
   try {
     // Get client IP address for rate limiting
-    const ip = request.headers.get('x-forwarded-for')?.split(',')[0] ||
-               request.headers.get('x-real-ip') ||
-               'unknown';
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0] ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
 
     // Check rate limit
     if (!checkRateLimit(ip)) {
       return NextResponse.json(
-        { error: 'Too many subscription attempts. Please try again in 15 minutes.' },
-        { status: 429 }
+        {
+          error:
+            "Too many subscription attempts. Please try again in 15 minutes.",
+        },
+        { status: 429 },
       );
     }
 
@@ -69,16 +73,19 @@ export async function POST(request: NextRequest) {
     if (!validation.success) {
       return NextResponse.json(
         { error: validation.error.errors[0].message },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const { email } = validation.data;
 
     // Check if email already exists
-    const existingSubscribers = await query<{ email: string; is_active: boolean }>(
-      'SELECT email, is_active FROM newsletter_subscribers WHERE LOWER(email) = $1',
-      [email]
+    const existingSubscribers = await query<{
+      email: string;
+      is_active: boolean;
+    }>(
+      "SELECT email, is_active FROM newsletter_subscribers WHERE LOWER(email) = $1",
+      [email],
     );
 
     if (existingSubscribers.length > 0) {
@@ -86,8 +93,8 @@ export async function POST(request: NextRequest) {
 
       if (subscriber.is_active) {
         return NextResponse.json(
-          { error: 'This email is already subscribed to our newsletter.' },
-          { status: 400 }
+          { error: "This email is already subscribed to our newsletter." },
+          { status: 400 },
         );
       } else {
         // Previously unsubscribed - allow resubscription
@@ -105,15 +112,15 @@ export async function POST(request: NextRequest) {
                user_agent = $4,
                subscribed_at = NOW()
            WHERE LOWER(email) = $5`,
-          [token, expiresAt, ip, request.headers.get('user-agent'), email]
+          [token, expiresAt, ip, request.headers.get("user-agent"), email],
         );
 
         // Send confirmation email
         await sendConfirmationEmail(email, token);
 
         return NextResponse.json({
-          message: 'Please check your email to confirm your subscription.',
-          requiresConfirmation: true
+          message: "Please check your email to confirm your subscription.",
+          requiresConfirmation: true,
         });
       }
     }
@@ -127,22 +134,24 @@ export async function POST(request: NextRequest) {
       `INSERT INTO newsletter_subscribers
        (email, confirmation_token, confirmation_expires, is_active, subscribed_at, ip_address, user_agent)
        VALUES ($1, $2, $3, false, NOW(), $4, $5)`,
-      [email, token, expiresAt, ip, request.headers.get('user-agent')]
+      [email, token, expiresAt, ip, request.headers.get("user-agent")],
     );
 
     // Send confirmation email
     await sendConfirmationEmail(email, token);
 
     return NextResponse.json({
-      message: 'Please check your email to confirm your subscription.',
-      requiresConfirmation: true
+      message: "Please check your email to confirm your subscription.",
+      requiresConfirmation: true,
     });
-
   } catch (error) {
-    console.error('Newsletter subscription error:', error);
+    console.error("Newsletter subscription error:", error);
     return NextResponse.json(
-      { error: 'An error occurred while processing your subscription. Please try again.' },
-      { status: 500 }
+      {
+        error:
+          "An error occurred while processing your subscription. Please try again.",
+      },
+      { status: 500 },
     );
   }
 }
@@ -150,17 +159,20 @@ export async function POST(request: NextRequest) {
 /**
  * Send confirmation email to subscriber
  */
-async function sendConfirmationEmail(email: string, token: string): Promise<void> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://rhosyngsd.com';
+async function sendConfirmationEmail(
+  email: string,
+  token: string,
+): Promise<void> {
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://rhosyngsd.com";
   const confirmationUrl = `${baseUrl}/api/newsletter/confirm?token=${token}`;
 
   // Import email functions dynamically to avoid issues with edge runtime
-  const { sendEmail } = await import('@/lib/email/client');
+  const { sendEmail } = await import("@/lib/email/client");
   const {
     generateNewsletterConfirmationText,
     generateNewsletterConfirmationHtml,
     getNewsletterConfirmationSubject,
-  } = await import('@/lib/email/templates/newsletter-confirmation');
+  } = await import("@/lib/email/templates/newsletter-confirmation");
 
   const data = { confirmationUrl };
 

@@ -130,7 +130,7 @@ export default async function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-warm-white">
+    <div className="bg-warm-white min-h-screen">
       {/* JSON-LD Structured Data */}
       <Script
         id="organization-schema"
@@ -151,12 +151,12 @@ export default async function Home() {
       {/* Featured Stud Dogs Section */}
       {studDogs.length > 0 && (
         <section className="py-2xl bg-warm-white">
-          <div className="container mx-auto px-4 max-w-container">
-            <div className="text-center mb-xl">
+          <div className="max-w-container container mx-auto px-4">
+            <div className="mb-xl text-center">
               <h2 className="font-display text-h2 text-text-primary mb-md">
                 Featured Stud Dogs
               </h2>
-              <p className="text-lg text-text-secondary max-w-narrow mx-auto">
+              <p className="text-text-secondary max-w-narrow mx-auto text-lg">
                 Outstanding males available for stud service, selected for their
                 exceptional conformation, temperament, and champion bloodlines.
               </p>
@@ -168,10 +168,10 @@ export default async function Home() {
               ))}
             </DogCardGrid>
 
-            <div className="text-center mt-xl">
+            <div className="mt-xl text-center">
               <Link
                 href="/stud-dogs"
-                className="inline-block px-8 py-4 bg-rhosyn-red text-white font-semibold rounded-lg hover:bg-rhosyn-crimson transition-all duration-300 hover:shadow-lg"
+                className="bg-rhosyn-red hover:bg-rhosyn-crimson inline-block rounded-lg px-8 py-4 font-semibold text-white transition-all duration-300 hover:shadow-lg"
               >
                 View All Stud Dogs
               </Link>
@@ -181,16 +181,16 @@ export default async function Home() {
       )}
 
       {/* About Rhosyn Section */}
-      <section className="py-2xl bg-gradient-to-b from-soft-gray to-warm-white">
-        <div className="container mx-auto px-4 max-w-container">
-          <div className="grid md:grid-cols-2 gap-xl items-center">
+      <section className="py-2xl from-soft-gray to-warm-white bg-gradient-to-b">
+        <div className="max-w-container container mx-auto px-4">
+          <div className="gap-xl grid items-center md:grid-cols-2">
             <div>
               <h2 className="font-display text-h2 text-text-primary mb-lg">
                 About Rhosyn German Shepherds
               </h2>
 
               <div className="space-y-md">
-                <div className="border-l-4 border-gold pl-6">
+                <div className="border-gold border-l-4 pl-6">
                   <h3 className="font-display text-h4 text-text-primary mb-sm">
                     1973
                   </h3>
@@ -200,7 +200,7 @@ export default async function Home() {
                   </p>
                 </div>
 
-                <div className="border-l-4 border-gold pl-6">
+                <div className="border-gold border-l-4 pl-6">
                   <h3 className="font-display text-h4 text-text-primary mb-sm">
                     50+ Years
                   </h3>
@@ -210,7 +210,7 @@ export default async function Home() {
                   </p>
                 </div>
 
-                <div className="border-l-4 border-gold pl-6">
+                <div className="border-gold border-l-4 pl-6">
                   <h3 className="font-display text-h4 text-text-primary mb-sm">
                     53,000+ Records
                   </h3>
@@ -224,18 +224,18 @@ export default async function Home() {
               <div className="mt-lg">
                 <Link
                   href="/about"
-                  className="inline-block px-8 py-4 border-2 border-rhosyn-red text-rhosyn-red font-semibold rounded-lg hover:bg-rhosyn-red hover:text-white transition-all duration-300"
+                  className="border-rhosyn-red text-rhosyn-red hover:bg-rhosyn-red inline-block rounded-lg border-2 px-8 py-4 font-semibold transition-all duration-300 hover:text-white"
                 >
                   Learn More About Us
                 </Link>
               </div>
             </div>
 
-            <div className="relative h-96 md:h-full min-h-96 rounded-xl overflow-hidden shadow-lg">
+            <div className="relative h-96 min-h-96 overflow-hidden rounded-xl shadow-lg md:h-full">
               <img
                 src="https://images.unsplash.com/photo-1568393691622-c7ba131d63b4?w=800&q=80"
                 alt="Rhosyn German Shepherds heritage"
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
           </div>
@@ -245,14 +245,14 @@ export default async function Home() {
       {/* Featured Breeding Females Section */}
       {females.length > 0 && (
         <section className="py-2xl bg-warm-white">
-          <div className="container mx-auto px-4 max-w-container">
-            <div className="text-center mb-xl">
+          <div className="max-w-container container mx-auto px-4">
+            <div className="mb-xl text-center">
               <h2 className="font-display text-h2 text-text-primary mb-md">
                 Featured Breeding Females
               </h2>
-              <p className="text-lg text-text-secondary max-w-narrow mx-auto">
-                Exceptional females from our breeding program, carefully selected
-                for their outstanding qualities and pedigrees.
+              <p className="text-text-secondary max-w-narrow mx-auto text-lg">
+                Exceptional females from our breeding program, carefully
+                selected for their outstanding qualities and pedigrees.
               </p>
             </div>
 
@@ -262,10 +262,10 @@ export default async function Home() {
               ))}
             </DogCardGrid>
 
-            <div className="text-center mt-xl">
+            <div className="mt-xl text-center">
               <Link
                 href="/females"
-                className="inline-block px-8 py-4 bg-rhosyn-red text-white font-semibold rounded-lg hover:bg-rhosyn-crimson transition-all duration-300 hover:shadow-lg"
+                className="bg-rhosyn-red hover:bg-rhosyn-crimson inline-block rounded-lg px-8 py-4 font-semibold text-white transition-all duration-300 hover:shadow-lg"
               >
                 View All Breeding Females
               </Link>
@@ -276,48 +276,48 @@ export default async function Home() {
 
       {/* Latest News Section */}
       {latestNews.length > 0 && (
-        <section className="py-2xl bg-gradient-to-b from-soft-gray to-warm-white">
-          <div className="container mx-auto px-4 max-w-container">
-            <div className="text-center mb-xl">
+        <section className="py-2xl from-soft-gray to-warm-white bg-gradient-to-b">
+          <div className="max-w-container container mx-auto px-4">
+            <div className="mb-xl text-center">
               <h2 className="font-display text-h2 text-text-primary mb-md">
                 Latest News
               </h2>
-              <p className="text-lg text-text-secondary max-w-narrow mx-auto">
+              <p className="text-text-secondary max-w-narrow mx-auto text-lg">
                 Stay up to date with the latest announcements from Rhosyn German
                 Shepherds.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid gap-8 md:grid-cols-3">
               {latestNews.map((newsItem: any) => (
                 <Link
                   key={newsItem.id}
                   href={`/news/${newsItem.slug}`}
-                  className="group bg-warm-white rounded-lg overflow-hidden border border-soft-gray hover:shadow-lg transition-all duration-300"
+                  className="group bg-warm-white border-soft-gray overflow-hidden rounded-lg border transition-all duration-300 hover:shadow-lg"
                 >
                   {newsItem.featuredImage && (
                     <div className="relative h-48 overflow-hidden">
                       <img
                         src={newsItem.featuredImage.url}
                         alt={newsItem.featuredImage.alt}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                   )}
 
                   <div className="p-6">
-                    <div className="text-sm text-text-muted mb-2">
+                    <div className="text-text-muted mb-2 text-sm">
                       {new Date(newsItem.publishedAt).toLocaleDateString(
                         "en-US",
                         {
                           year: "numeric",
                           month: "long",
                           day: "numeric",
-                        }
+                        },
                       )}
                     </div>
 
-                    <h3 className="font-display text-xl font-semibold text-text-primary mb-3 group-hover:text-rhosyn-red transition-colors">
+                    <h3 className="font-display text-text-primary group-hover:text-rhosyn-red mb-3 text-xl font-semibold transition-colors">
                       {newsItem.title}
                     </h3>
 
@@ -327,7 +327,7 @@ export default async function Home() {
                       </p>
                     )}
 
-                    <div className="mt-4 text-rhosyn-red font-medium group-hover:underline">
+                    <div className="text-rhosyn-red mt-4 font-medium group-hover:underline">
                       Read More →
                     </div>
                   </div>
@@ -335,10 +335,10 @@ export default async function Home() {
               ))}
             </div>
 
-            <div className="text-center mt-xl">
+            <div className="mt-xl text-center">
               <Link
                 href="/news"
-                className="inline-block px-8 py-4 border-2 border-rhosyn-red text-rhosyn-red font-semibold rounded-lg hover:bg-rhosyn-red hover:text-white transition-all duration-300"
+                className="border-rhosyn-red text-rhosyn-red hover:bg-rhosyn-red inline-block rounded-lg border-2 px-8 py-4 font-semibold transition-all duration-300 hover:text-white"
               >
                 View All News
               </Link>
@@ -349,24 +349,24 @@ export default async function Home() {
 
       {/* CTA Section */}
       <section className="py-2xl bg-gsd-charcoal text-white">
-        <div className="container mx-auto px-4 max-w-narrow text-center">
+        <div className="max-w-narrow container mx-auto px-4 text-center">
           <h2 className="font-display text-h2 mb-md">Ready to Learn More?</h2>
-          <p className="text-lg text-text-on-dark mb-xl">
+          <p className="text-text-on-dark mb-xl text-lg">
             Whether you're looking for a family companion, show prospect, or
             breeding partner, we'd love to hear from you.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-block px-8 py-4 bg-rhosyn-red text-white font-semibold rounded-lg hover:bg-rhosyn-crimson transition-all duration-300 hover:shadow-lg"
+              className="bg-rhosyn-red hover:bg-rhosyn-crimson inline-block rounded-lg px-8 py-4 font-semibold text-white transition-all duration-300 hover:shadow-lg"
             >
               Contact Us
             </Link>
 
             <Link
               href="/dogs"
-              className="inline-block px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-gsd-charcoal transition-all duration-300"
+              className="hover:text-gsd-charcoal inline-block rounded-lg border-2 border-white px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-white"
             >
               Browse Pedigree Database
             </Link>

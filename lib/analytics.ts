@@ -17,7 +17,8 @@ export interface AnalyticsConfig {
  */
 export function getAnalyticsConfig(): AnalyticsConfig {
   const enabled = process.env.NEXT_PUBLIC_UMAMI_ENABLED === "true";
-  const scriptUrl = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || "/analytics/script.js";
+  const scriptUrl =
+    process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || "/analytics/script.js";
   const websiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || "";
   const domains = process.env.NEXT_PUBLIC_UMAMI_DOMAINS || "rhosyngsd.com";
 
@@ -36,7 +37,10 @@ export function getAnalyticsConfig(): AnalyticsConfig {
  * trackEvent('dog-view', { name: 'Rhosyn Champion' });
  * trackEvent('search', { query: 'german shepherd' });
  */
-export function trackEvent(eventName: string, eventData?: Record<string, unknown>) {
+export function trackEvent(
+  eventName: string,
+  eventData?: Record<string, unknown>,
+) {
   if (typeof window === "undefined") return;
 
   // Check if Umami is loaded

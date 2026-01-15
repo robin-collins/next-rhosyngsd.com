@@ -49,6 +49,7 @@ docker-compose restart web
 ## Done!
 
 Analytics is now tracking:
+
 - Page views (automatic)
 - Custom events (when you add them)
 - Performance metrics (Web Vitals)
@@ -56,10 +57,10 @@ Analytics is now tracking:
 ## Add Custom Tracking
 
 ```typescript
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent } from "@/lib/analytics";
 
 // In your component
-trackEvent('button-click', { button: 'signup' });
+trackEvent("button-click", { button: "signup" });
 ```
 
 ## Need Help?
@@ -88,6 +89,7 @@ docker exec -it rhosyngsd_umami sh
 ## Troubleshooting
 
 ### Script not loading?
+
 ```bash
 # Check container
 docker-compose ps umami
@@ -100,6 +102,7 @@ echo $NEXT_PUBLIC_UMAMI_WEBSITE_ID
 ```
 
 ### No events showing?
+
 1. Wait 30 seconds for processing
 2. Check Website ID matches
 3. Verify `NEXT_PUBLIC_UMAMI_ENABLED=true`

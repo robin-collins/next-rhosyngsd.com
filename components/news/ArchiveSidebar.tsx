@@ -9,11 +9,11 @@
  * - Responsive design
  */
 
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 
 export interface ArchiveMonth {
   year: number;
@@ -27,28 +27,28 @@ interface ArchiveSidebarProps {
 }
 
 const MONTH_NAMES = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
   archives,
-  className = '',
+  className = "",
 }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const currentYear = searchParams.get('year');
-  const currentMonth = searchParams.get('month');
+  const currentYear = searchParams.get("year");
+  const currentMonth = searchParams.get("month");
 
   // Group archives by year
   const archivesByYear = archives.reduce(
@@ -59,7 +59,7 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
       acc[archive.year].push(archive);
       return acc;
     },
-    {} as Record<number, ArchiveMonth[]>
+    {} as Record<number, ArchiveMonth[]>,
   );
 
   // Sort years in descending order
@@ -72,7 +72,7 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
     ? parseInt(currentYear)
     : years[0] || new Date().getFullYear();
   const [expandedYears, setExpandedYears] = useState<Set<number>>(
-    new Set([defaultExpandedYear])
+    new Set([defaultExpandedYear]),
   );
 
   const toggleYear = (year: number) => {
@@ -91,34 +91,25 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
     if (month === undefined) {
       return currentYear === year.toString() && !currentMonth;
     }
-    return (
-      currentYear === year.toString() && currentMonth === month.toString()
-    );
+    return currentYear === year.toString() && currentMonth === month.toString();
   };
 
   return (
     <div
-      className={`
-        bg-warm-white rounded-lg border border-soft-gray p-6
-        ${className}
-      `}
+      className={`bg-warm-white border-soft-gray rounded-lg border p-6 ${className} `}
     >
-      <h2 className="font-display text-2xl font-semibold text-text-primary mb-6">
+      <h2 className="font-display text-text-primary mb-6 text-2xl font-semibold">
         Archives
       </h2>
 
       {/* All Posts Link */}
       <Link
         href="/news"
-        className={`
-          block px-4 py-2 rounded-md mb-4
-          transition-colors duration-200
-          ${
-            !currentYear && !currentMonth
-              ? 'bg-rhosyn-red text-white'
-              : 'text-text-primary hover:bg-zinc-100'
-          }
-        `}
+        className={`mb-4 block rounded-md px-4 py-2 transition-colors duration-200 ${
+          !currentYear && !currentMonth
+            ? "bg-rhosyn-red text-white"
+            : "text-text-primary hover:bg-zinc-100"
+        } `}
       >
         <span className="font-medium">All Posts</span>
       </Link>
@@ -126,11 +117,13 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
       {/* Years List */}
       <div className="space-y-2">
         {years.map((year) => {
-          const yearArchives = archivesByYear[year].sort((a, b) => b.month - a.month);
+          const yearArchives = archivesByYear[year].sort(
+            (a, b) => b.month - a.month,
+          );
           const isExpanded = expandedYears.has(year);
           const totalCount = yearArchives.reduce(
             (sum, archive) => sum + archive.count,
-            0
+            0,
           );
 
           return (
@@ -138,25 +131,17 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
               {/* Year Header */}
               <button
                 onClick={() => toggleYear(year)}
-                className={`
-                  w-full flex items-center justify-between
-                  px-4 py-2 rounded-md
-                  transition-colors duration-200
-                  ${
-                    isActive(year)
-                      ? 'bg-rhosyn-red text-white'
-                      : 'text-text-primary hover:bg-zinc-100'
-                  }
-                `}
+                className={`flex w-full items-center justify-between rounded-md px-4 py-2 transition-colors duration-200 ${
+                  isActive(year)
+                    ? "bg-rhosyn-red text-white"
+                    : "text-text-primary hover:bg-zinc-100"
+                } `}
               >
                 <span className="font-semibold">{year}</span>
                 <div className="flex items-center gap-2">
                   <span className="text-sm opacity-75">({totalCount})</span>
                   <svg
-                    className={`
-                      w-4 h-4 transition-transform duration-200
-                      ${isExpanded ? 'rotate-90' : ''}
-                    `}
+                    className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-90" : ""} `}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -173,20 +158,16 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
 
               {/* Months List */}
               {isExpanded && (
-                <div className="ml-4 mt-2 space-y-1">
+                <div className="mt-2 ml-4 space-y-1">
                   {yearArchives.map((archive) => (
                     <Link
                       key={`${archive.year}-${archive.month}`}
                       href={`/news?year=${archive.year}&month=${archive.month}`}
-                      className={`
-                        block px-4 py-2 rounded-md
-                        transition-colors duration-200
-                        ${
-                          isActive(archive.year, archive.month)
-                            ? 'bg-rhosyn-red/10 text-rhosyn-red border border-rhosyn-red'
-                            : 'text-text-secondary hover:bg-zinc-100'
-                        }
-                      `}
+                      className={`block rounded-md px-4 py-2 transition-colors duration-200 ${
+                        isActive(archive.year, archive.month)
+                          ? "bg-rhosyn-red/10 text-rhosyn-red border-rhosyn-red border"
+                          : "text-text-secondary hover:bg-zinc-100"
+                      } `}
                     >
                       <div className="flex items-center justify-between">
                         <span>{MONTH_NAMES[archive.month - 1]}</span>
@@ -205,7 +186,7 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
 
       {/* Empty State */}
       {years.length === 0 && (
-        <div className="text-center py-8 text-text-muted">
+        <div className="text-text-muted py-8 text-center">
           <p>No archives available</p>
         </div>
       )}

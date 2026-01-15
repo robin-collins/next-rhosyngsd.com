@@ -102,6 +102,7 @@ pnpm dev
 ```
 
 Test these features:
+
 - [ ] Header appears at top and stays fixed while scrolling
 - [ ] Shadow appears on header when scrolling down
 - [ ] Desktop navigation links work (resize to > 1024px)
@@ -119,12 +120,14 @@ Test these features:
 Update `app/layout.tsx` to include Header and Footer:
 
 ```tsx
-import { Header, Footer } from '@/components/layout';
+import { Header, Footer } from "@/components/layout";
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${cormorant.variable} ${montserrat.variable} antialiased`}>
+      <body
+        className={`${cormorant.variable} ${montserrat.variable} antialiased`}
+      >
         <Header />
         {children}
         <Footer />
@@ -139,9 +142,11 @@ export default function RootLayout({ children }) {
 Update these files with real content:
 
 **Header.tsx:**
+
 - Verify navigation links match your route structure
 
 **Footer.tsx:**
+
 - Update social media URLs (lines 15-18)
 - Update contact phone number (line 125)
 - Update contact email (line 131)
@@ -153,8 +158,9 @@ Update these files with real content:
 The newsletter form currently has a mock implementation. To make it functional:
 
 1. Create `app/api/newsletter/route.ts`:
+
 ```tsx
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   const { email } = await request.json();
@@ -171,12 +177,14 @@ export async function POST(request: Request) {
 ### 6. SEO & Accessibility
 
 The components include:
+
 - Semantic HTML (`<header>`, `<footer>`, `<nav>`)
 - ARIA labels for icon-only buttons
 - Keyboard navigation support
 - Proper heading hierarchy
 
 Consider adding:
+
 - Skip to main content link
 - Focus trap in mobile menu
 - Additional ARIA labels as needed
@@ -216,6 +224,7 @@ LAYOUT_COMPONENTS_SUMMARY.md  # This file
 ```
 
 This provides the icon components:
+
 - Menu (hamburger icon)
 - X (close icon)
 - Facebook, Instagram (social icons)
@@ -225,16 +234,19 @@ This provides the icon components:
 ### Responsive Behavior
 
 **Header:**
+
 - Desktop (>= 1024px): Shows full navigation horizontally
 - Mobile (< 1024px): Shows hamburger menu button
 - Scroll state: Adds shadow after 20px scroll
 
 **Footer:**
+
 - Large (>= 1024px): Three columns side-by-side
 - Tablet (768px - 1024px): Two columns
 - Mobile (< 768px): Single column, stacked vertically
 
 **Mobile Menu:**
+
 - Slides from right: `transform: translateX(100%)` → `translateX(0)`
 - Backdrop: `bg-black/50` with blur
 - Max width: 400px (sm)
@@ -253,6 +265,7 @@ This provides the icon components:
 ## Known Issues
 
 None at this time. All components are production-ready pending:
+
 1. Running `pnpm install`
 2. Testing in browser
 3. Updating placeholder content with real data
@@ -263,6 +276,7 @@ None at this time. All components are production-ready pending:
 ## Support
 
 For questions or issues, refer to:
+
 - `components/layout/README.md` - Detailed component documentation
 - `STYLE_GUIDE.md` - Complete design system
 - `SPEC.md` - Project requirements

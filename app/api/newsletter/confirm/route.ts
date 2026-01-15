@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { query } from '@/lib/db';
+import { NextRequest, NextResponse } from "next/server";
+import { query } from "@/lib/db";
 
 /**
  * GET /api/newsletter/confirm?token=xxx
@@ -8,15 +8,17 @@ import { query } from '@/lib/db';
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const token = searchParams.get('token');
+    const token = searchParams.get("token");
 
     if (!token) {
       return new NextResponse(
-        generateErrorPage('Invalid confirmation link. Please check your email for the correct link.'),
+        generateErrorPage(
+          "Invalid confirmation link. Please check your email for the correct link.",
+        ),
         {
           status: 400,
-          headers: { 'Content-Type': 'text/html' },
-        }
+          headers: { "Content-Type": "text/html" },
+        },
       );
     }
 
@@ -30,16 +32,16 @@ export async function GET(request: NextRequest) {
       `SELECT email, is_active, confirmation_expires, confirmed_at
        FROM newsletter_subscribers
        WHERE confirmation_token = $1`,
-      [token]
+      [token],
     );
 
     if (subscribers.length === 0) {
       return new NextResponse(
-        generateErrorPage('Invalid or expired confirmation link.'),
+        generateErrorPage("Invalid or expired confirmation link."),
         {
           status: 404,
-          headers: { 'Content-Type': 'text/html' },
-        }
+          headers: { "Content-Type": "text/html" },
+        },
       );
     }
 
@@ -49,13 +51,13 @@ export async function GET(request: NextRequest) {
     if (subscriber.is_active && subscriber.confirmed_at) {
       return new NextResponse(
         generateSuccessPage(
-          'Already Confirmed',
-          'Your email address has already been confirmed. You are subscribed to the Rhosyn German Shepherds newsletter.'
+          "Already Confirmed",
+          "Your email address has already been confirmed. You are subscribed to the Rhosyn German Shepherds newsletter.",
         ),
         {
           status: 200,
-          headers: { 'Content-Type': 'text/html' },
-        }
+          headers: { "Content-Type": "text/html" },
+        },
       );
     }
 
@@ -64,12 +66,12 @@ export async function GET(request: NextRequest) {
     if (new Date(subscriber.confirmation_expires) < now) {
       return new NextResponse(
         generateErrorPage(
-          'This confirmation link has expired. Please subscribe again to receive a new confirmation email.'
+          "This confirmation link has expired. Please subscribe again to receive a new confirmation email.",
         ),
         {
           status: 410,
-          headers: { 'Content-Type': 'text/html' },
-        }
+          headers: { "Content-Type": "text/html" },
+        },
       );
     }
 
@@ -81,29 +83,30 @@ export async function GET(request: NextRequest) {
            confirmation_token = NULL,
            confirmation_expires = NULL
        WHERE confirmation_token = $1`,
-      [token]
+      [token],
     );
 
     // Return success page
     return new NextResponse(
       generateSuccessPage(
-        'Subscription Confirmed!',
-        `Thank you for confirming your subscription. You'll now receive updates from Rhosyn German Shepherds at ${subscriber.email}.`
+        "Subscription Confirmed!",
+        `Thank you for confirming your subscription. You'll now receive updates from Rhosyn German Shepherds at ${subscriber.email}.`,
       ),
       {
         status: 200,
-        headers: { 'Content-Type': 'text/html' },
-      }
+        headers: { "Content-Type": "text/html" },
+      },
     );
-
   } catch (error) {
-    console.error('Newsletter confirmation error:', error);
+    console.error("Newsletter confirmation error:", error);
     return new NextResponse(
-      generateErrorPage('An error occurred while confirming your subscription. Please try again or contact us for help.'),
+      generateErrorPage(
+        "An error occurred while confirming your subscription. Please try again or contact us for help.",
+      ),
       {
         status: 500,
-        headers: { 'Content-Type': 'text/html' },
-      }
+        headers: { "Content-Type": "text/html" },
+      },
     );
   }
 }

@@ -15,7 +15,7 @@
 #   # Manual backup
 #   docker exec rhosyngsd_backup /scripts/backup-database.sh --email
 
-version: '3.9'
+version: "3.9"
 
 services:
   backup:

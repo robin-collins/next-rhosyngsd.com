@@ -15,10 +15,11 @@ Main component that displays the complete linebreeding analysis.
 ```tsx
 import { LinebreedingReport } from "@/components/linebreeding";
 
-<LinebreedingReport dogName="Rhosyn Dopey Hopey" />
+<LinebreedingReport dogName="Rhosyn Dopey Hopey" />;
 ```
 
 **Features:**
+
 - COI gauge with risk level
 - Common ancestors list
 - Generation path analysis
@@ -36,10 +37,11 @@ import { COIGauge } from "@/components/linebreeding";
   coiPercentage={8.5}
   classification="Moderate inbreeding (6.25-12.5%)"
   size="large"
-/>
+/>;
 ```
 
 **Risk Levels:**
+
 - Green (<6.25%): Low risk
 - Gold (6.25-12.5%): Moderate
 - Orange (12.5-25%): High risk
@@ -63,10 +65,11 @@ import { CommonAncestorCard } from "@/components/linebreeding";
     coi_contribution: 0.0234,
   }}
   rank={1}
-/>
+/>;
 ```
 
 **Displays:**
+
 - Dog name with link to profile
 - Occurrence count badge
 - Generation appearances
@@ -80,7 +83,7 @@ Helper component explaining the S/D path notation.
 ```tsx
 import { PathLegend } from "@/components/linebreeding";
 
-<PathLegend />
+<PathLegend />;
 ```
 
 ## Utility Functions
@@ -136,11 +139,13 @@ const intent = analyzeLinebreedingIntent(analysis);
 Returns linebreeding analysis for a dog.
 
 **Request:**
+
 ```bash
 GET /api/linebreeding/rhosyn-dopey-hopey
 ```
 
 **Response:**
+
 ```json
 {
   "coi_percentage": 8.52,
@@ -161,6 +166,7 @@ GET /api/linebreeding/rhosyn-dopey-hopey
 ```
 
 **Caching:**
+
 - Cache duration: 24 hours
 - Cache key: `dog:pedigree:linebreeding:{slug}`
 - Rationale: Linebreeding calculation is computationally expensive
@@ -218,6 +224,7 @@ The component includes educational sections explaining:
 ## Path Notation
 
 Pedigree paths use S/D notation:
+
 - **S** = Sire (father)
 - **D** = Dam (mother)
 - **SS** = Sire's Sire (paternal grandfather)
@@ -225,6 +232,7 @@ Pedigree paths use S/D notation:
 - etc.
 
 Generation structure:
+
 - Gen 0: Target dog
 - Gen 1: Parents (S, D)
 - Gen 2: Grandparents (SS, SD, DS, DD)
@@ -236,11 +244,13 @@ Generation structure:
 To test the components locally:
 
 1. Start the development server:
+
    ```bash
    pnpm dev
    ```
 
 2. Navigate to a pedigree page:
+
    ```
    http://localhost:3000/pedigree/rhosyn-dopey-hopey
    ```

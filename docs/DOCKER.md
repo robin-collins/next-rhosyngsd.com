@@ -14,6 +14,7 @@ This document explains how to run the rhosyngsd.com application using Docker Com
 ### Development Mode
 
 1. **Copy environment template**
+
    ```bash
    cp .env.example .env
    ```
@@ -24,6 +25,7 @@ This document explains how to run the rhosyngsd.com application using Docker Com
    - Configure SMTP settings for email functionality
 
 3. **Start all services**
+
    ```bash
    docker-compose up
    ```
@@ -42,12 +44,14 @@ This document explains how to run the rhosyngsd.com application using Docker Com
 ### Production Mode
 
 1. **Prepare environment**
+
    ```bash
    cp .env.example .env
    # Edit .env with production values
    ```
 
 2. **Start services (without overrides)**
+
    ```bash
    docker-compose -f docker-compose.yml up -d
    ```
@@ -60,6 +64,7 @@ This document explains how to run the rhosyngsd.com application using Docker Com
 ## Services
 
 ### Web Application (Next.js 16)
+
 - **Container**: `rhosyngsd_web`
 - **Image**: Built from local Dockerfile
 - **Port**: 3000 (development only)
@@ -67,6 +72,7 @@ This document explains how to run the rhosyngsd.com application using Docker Com
 - **Health check**: HTTP GET to `/api/health`
 
 ### PostgreSQL 16
+
 - **Container**: `rhosyngsd_postgres`
 - **Image**: `postgres:16-alpine`
 - **Port**: 5432 (development only)
@@ -75,6 +81,7 @@ This document explains how to run the rhosyngsd.com application using Docker Com
 - **Init script**: Automatically runs `reference/schema.sql` on first start
 
 ### ValKey (Redis OSS fork)
+
 - **Container**: `rhosyngsd_valkey`
 - **Image**: `valkey/valkey:8-alpine`
 - **Port**: 6379 (development only)
@@ -86,6 +93,7 @@ This document explains how to run the rhosyngsd.com application using Docker Com
 ## Docker Commands
 
 ### Build and Start
+
 ```bash
 # Development (with hot reload)
 docker-compose up --build
@@ -98,6 +106,7 @@ docker-compose build web
 ```
 
 ### Stop and Remove
+
 ```bash
 # Stop all services
 docker-compose down
@@ -107,6 +116,7 @@ docker-compose down -v
 ```
 
 ### View Logs
+
 ```bash
 # All services
 docker-compose logs -f
@@ -118,6 +128,7 @@ docker-compose logs -f valkey
 ```
 
 ### Execute Commands in Containers
+
 ```bash
 # Access web container shell
 docker-compose exec web sh
@@ -130,6 +141,7 @@ docker-compose exec valkey valkey-cli
 ```
 
 ### Database Operations
+
 ```bash
 # Run SQL file
 docker-compose exec -T postgres psql -U rhosyn -d rhosyngsd < backup.sql
@@ -144,10 +156,12 @@ docker-compose exec -T postgres psql -U rhosyn -d rhosyngsd < backup.sql
 ## Volumes
 
 ### Named Volumes
+
 - `rhosyngsd_postgres_data` - PostgreSQL database files
 - `rhosyngsd_valkey_data` - ValKey persistence files
 
 ### Volume Management
+
 ```bash
 # List volumes
 docker volume ls | grep rhosyngsd
@@ -164,12 +178,14 @@ docker volume rm rhosyngsd_postgres_data rhosyngsd_valkey_data
 See `.env.example` for all available variables. Key variables:
 
 ### Required
+
 - `POSTGRES_PASSWORD` - Database password (secure!)
 - `PAYLOAD_SECRET` - PayloadCMS secret key (32+ chars)
 - `DATABASE_URL` - PostgreSQL connection string
 - `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` - Email configuration
 
 ### Optional
+
 - `WEB_PORT` - Development web server port (default: 3000)
 - `POSTGRES_PORT` - Development database port (default: 5432)
 - `VALKEY_PORT` - Development cache port (default: 6379)
@@ -182,6 +198,7 @@ See `.env.example` for all available variables. Key variables:
 All services include health checks:
 
 ### Check Service Health
+
 ```bash
 # All services
 docker-compose ps
@@ -191,6 +208,7 @@ docker inspect rhosyngsd_web --format='{{.State.Health.Status}}'
 ```
 
 ### Health Check Endpoints
+
 - **Web**: `curl http://localhost:3000/api/health`
 - **Postgres**: `docker-compose exec postgres pg_isready`
 - **ValKey**: `docker-compose exec valkey valkey-cli ping`
@@ -198,6 +216,7 @@ docker inspect rhosyngsd_web --format='{{.State.Health.Status}}'
 ## Troubleshooting
 
 ### Container won't start
+
 ```bash
 # Check logs
 docker-compose logs web
@@ -211,6 +230,7 @@ docker-compose up --force-recreate
 ```
 
 ### Database connection errors
+
 ```bash
 # Verify postgres is healthy
 docker-compose ps postgres
@@ -223,6 +243,7 @@ docker-compose exec postgres psql -U rhosyn -d rhosyngsd -c "SELECT version();"
 ```
 
 ### Hot reload not working (development)
+
 ```bash
 # Ensure override file is being used
 docker-compose config
@@ -236,6 +257,7 @@ docker-compose up --build
 ```
 
 ### Out of disk space
+
 ```bash
 # Remove unused images
 docker image prune -a
@@ -250,6 +272,7 @@ docker system df
 ## Production Deployment
 
 ### Security Checklist
+
 - [ ] Strong `POSTGRES_PASSWORD` (20+ characters)
 - [ ] Unique `PAYLOAD_SECRET` (32+ characters)
 - [ ] SMTP credentials secured
@@ -260,6 +283,7 @@ docker system df
 - [ ] Container resource limits set
 
 ### Reverse Proxy Setup (nginx example)
+
 ```nginx
 upstream rhosyngsd_web {
     server localhost:3000;
@@ -287,6 +311,7 @@ server {
 ```
 
 ### Backup Strategy
+
 ```bash
 # Daily backup script
 #!/bin/bash
@@ -308,6 +333,7 @@ find "$BACKUP_DIR" -name "*.sql.gz" -mtime +30 -delete
 The application includes a branded static maintenance page that can be served by nginx when the application container is down or during scheduled maintenance.
 
 ### Maintenance Page Location
+
 - **File**: `public/maintenance.html`
 - **Nginx path**: `/usr/share/nginx/html/maintenance.html`
 
@@ -318,6 +344,7 @@ There are two methods to enable maintenance mode:
 #### Method 1: Using the Complete Config (Recommended)
 
 1. Copy the maintenance page to nginx html directory:
+
    ```bash
    # Copy maintenance page to nginx container or server
    docker cp public/maintenance.html nginx:/usr/share/nginx/html/
@@ -326,6 +353,7 @@ There are two methods to enable maintenance mode:
    ```
 
 2. Edit your nginx configuration (`nginx/rhosyngsd.conf`):
+
    ```nginx
    # Find this line and uncomment it:
    set $maintenance_mode 1;
@@ -356,6 +384,7 @@ server {
 ### Disabling Maintenance Mode
 
 1. Edit nginx configuration and comment out:
+
    ```nginx
    # set $maintenance_mode 1;
    ```
@@ -391,6 +420,7 @@ curl https://rhosyngsd.com
 ### Customizing Contact Information
 
 Edit `public/maintenance.html` to update:
+
 - Email address (replace `info@rhosyngsd.com`)
 - Phone number (replace `+61 XXX XXX XXX`)
 
@@ -434,11 +464,13 @@ Edit `public/maintenance.html` to update:
 ## Development Tips
 
 ### Watch logs for all services
+
 ```bash
 docker-compose logs -f
 ```
 
 ### Install new npm packages
+
 ```bash
 # Add dependency
 docker-compose exec web pnpm add <package>
@@ -449,12 +481,14 @@ docker-compose up -d web
 ```
 
 ### Run database migrations
+
 ```bash
 # Execute SQL file
 docker-compose exec -T postgres psql -U rhosyn -d rhosyngsd < migration.sql
 ```
 
 ### Clear Next.js cache
+
 ```bash
 docker-compose exec web rm -rf .next
 docker-compose restart web

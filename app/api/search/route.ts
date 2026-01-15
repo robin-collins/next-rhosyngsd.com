@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { query } from '@/lib/db';
-import { cache, searchKey, CACHE_TTL } from '@/lib/cache';
-import { DogSchema } from '@/lib/schemas/dog';
-import type { Dog } from '@/lib/schemas/dog';
-import { z } from 'zod';
+import { NextRequest, NextResponse } from "next/server";
+import { query } from "@/lib/db";
+import { cache, searchKey, CACHE_TTL } from "@/lib/cache";
+import { DogSchema } from "@/lib/schemas/dog";
+import type { Dog } from "@/lib/schemas/dog";
+import { z } from "zod";
 
 /**
  * Dog Search API Endpoint
@@ -30,53 +30,53 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
 
     // Get search query
-    const q = searchParams.get('q');
+    const q = searchParams.get("q");
 
     if (!q || q.trim().length === 0) {
       return NextResponse.json(
-        { error: 'Search query is required' },
-        { status: 400 }
+        { error: "Search query is required" },
+        { status: 400 },
       );
     }
 
     // Validate and parse query parameters
-    const sex = searchParams.get('sex');
-    const isStudDog = searchParams.get('is_stud_dog') === 'true';
-    const isFemale = searchParams.get('is_female') === 'true';
-    const isUpcoming = searchParams.get('is_upcoming') === 'true';
-    const threshold = parseFloat(searchParams.get('threshold') || '0.3');
+    const sex = searchParams.get("sex");
+    const isStudDog = searchParams.get("is_stud_dog") === "true";
+    const isFemale = searchParams.get("is_female") === "true";
+    const isUpcoming = searchParams.get("is_upcoming") === "true";
+    const threshold = parseFloat(searchParams.get("threshold") || "0.3");
     const limit = Math.min(
-      parseInt(searchParams.get('limit') || '20', 10),
-      100
+      parseInt(searchParams.get("limit") || "20", 10),
+      100,
     );
 
     // Validate search query length
     if (q.trim().length > 200) {
       return NextResponse.json(
-        { error: 'Search query too long (max 200 characters)' },
-        { status: 400 }
+        { error: "Search query too long (max 200 characters)" },
+        { status: 400 },
       );
     }
 
     // Validate sex parameter
-    if (sex && sex !== 'M' && sex !== 'F') {
+    if (sex && sex !== "M" && sex !== "F") {
       return NextResponse.json(
-        { error: 'Invalid sex parameter. Must be M or F' },
-        { status: 400 }
+        { error: "Invalid sex parameter. Must be M or F" },
+        { status: 400 },
       );
     }
 
     // Validate threshold
     if (threshold < 0 || threshold > 1) {
       return NextResponse.json(
-        { error: 'Threshold must be between 0 and 1' },
-        { status: 400 }
+        { error: "Threshold must be between 0 and 1" },
+        { status: 400 },
       );
     }
 
     // Generate cache key
     const cacheKey = searchKey(
-      `${q}:${sex || 'all'}:${isStudDog}:${isFemale}:${isUpcoming}:${threshold}:${limit}`
+      `${q}:${sex || "all"}:${isStudDog}:${isFemale}:${isUpcoming}:${threshold}:${limit}`,
     );
 
     // Check cache first
@@ -88,7 +88,7 @@ export async function GET(request: NextRequest) {
           count: cached.length,
           cached: true,
         },
-        { status: 200 }
+        { status: 200 },
       );
     }
 
@@ -97,11 +97,11 @@ export async function GET(request: NextRequest) {
     let paramIndex = 2;
 
     // Build WHERE conditions
-    const conditions = ['activated = TRUE'];
+    const conditions = ["activated = TRUE"];
 
     // Add fuzzy match condition
     conditions.push(
-      `(name % $1 OR normalize_dog_name(name) % normalize_dog_name($1))`
+      `(name % $1 OR normalize_dog_name(name) % normalize_dog_name($1))`,
     );
 
     // Add filters
@@ -112,15 +112,15 @@ export async function GET(request: NextRequest) {
     }
 
     if (isStudDog) {
-      conditions.push('is_stud_dog = TRUE');
+      conditions.push("is_stud_dog = TRUE");
     }
 
     if (isFemale) {
-      conditions.push('is_female = TRUE');
+      conditions.push("is_female = TRUE");
     }
 
     if (isUpcoming) {
-      conditions.push('is_upcoming = TRUE');
+      conditions.push("is_upcoming = TRUE");
     }
 
     // Build final query with pg_trgm similarity search
@@ -153,7 +153,7 @@ export async function GET(request: NextRequest) {
           similarity(normalize_dog_name(name), normalize_dog_name($1))
         ) AS similarity_score
       FROM dogs
-      WHERE ${conditions.join(' AND ')}
+      WHERE ${conditions.join(" AND ")}
         AND GREATEST(
           similarity(name, $1),
           similarity(normalize_dog_name(name), normalize_dog_name($1))
@@ -165,7 +165,10 @@ export async function GET(request: NextRequest) {
     params.push(threshold, limit);
 
     // Execute query
-    const results = await query<Dog & { similarity_score: number }>(sql, params);
+    const results = await query<Dog & { similarity_score: number }>(
+      sql,
+      params,
+    );
 
     // Validate results with Zod
     const validatedResults = results.map((row) => {
@@ -182,21 +185,21 @@ export async function GET(request: NextRequest) {
         count: validatedResults.length,
         cached: false,
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
-    console.error('[API] Search error:', error);
+    console.error("[API] Search error:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid search parameters', details: error.issues },
-        { status: 400 }
+        { error: "Invalid search parameters", details: error.issues },
+        { status: 400 },
       );
     }
 
     return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
+      { error: "Internal server error" },
+      { status: 500 },
     );
   }
 }

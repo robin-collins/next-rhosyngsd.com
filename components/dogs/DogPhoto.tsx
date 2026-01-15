@@ -10,8 +10,8 @@
  * - Optional watermarking (enabled by default)
  */
 
-import React from 'react';
-import { WatermarkedDogPhoto } from '@/components/ui/WatermarkedImage';
+import React from "react";
+import { WatermarkedDogPhoto } from "@/components/ui/WatermarkedImage";
 
 interface DogPhotoProps {
   src?: string | null;
@@ -24,7 +24,7 @@ interface DogPhotoProps {
 export const DogPhoto: React.FC<DogPhotoProps> = ({
   src,
   alt,
-  className = '',
+  className = "",
   priority = false,
   watermarked = true,
 }) => {

@@ -8,6 +8,6 @@
  * - Honeypot field for bot detection
  */
 
-export { default as ContactForm } from './ContactForm';
-export { default as VerificationModal } from './VerificationModal';
-export type { ContactFormData } from './ContactForm';
+export { default as ContactForm } from "./ContactForm";
+export { default as VerificationModal } from "./VerificationModal";
+export type { ContactFormData } from "./ContactForm";

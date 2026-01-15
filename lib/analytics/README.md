@@ -84,19 +84,24 @@ Page views are tracked automatically. No code required.
 Use the helper functions to track custom events:
 
 ```typescript
-import { trackEvent, trackDogProfile, trackSearch, trackContactForm } from '@/lib/analytics';
+import {
+  trackEvent,
+  trackDogProfile,
+  trackSearch,
+  trackContactForm,
+} from "@/lib/analytics";
 
 // Track dog profile view
-trackDogProfile('12345', 'Rex vom Haus Example');
+trackDogProfile("12345", "Rex vom Haus Example");
 
 // Track search
-trackSearch('german shepherd', { filter: 'stud-dogs' }, 42);
+trackSearch("german shepherd", { filter: "stud-dogs" }, 42);
 
 // Track contact form
-trackContactForm('submit', { reason: 'puppy-inquiry' });
+trackContactForm("submit", { reason: "puppy-inquiry" });
 
 // Track custom event
-trackEvent('newsletter-subscribe', { source: 'footer' });
+trackEvent("newsletter-subscribe", { source: "footer" });
 ```
 
 ### Available Event Helpers
@@ -104,72 +109,72 @@ trackEvent('newsletter-subscribe', { source: 'footer' });
 #### Dog Profile Events
 
 ```typescript
-import { trackDogProfile, trackEvent, AnalyticsEvents } from '@/lib/analytics';
+import { trackDogProfile, trackEvent, AnalyticsEvents } from "@/lib/analytics";
 
 // Track profile view
-trackDogProfile('123', 'Rex vom Haus');
+trackDogProfile("123", "Rex vom Haus");
 
 // Track pedigree expansion
 trackEvent(AnalyticsEvents.DOG_PEDIGREE_EXPAND, {
-  dogId: '123',
-  generation: 3
+  dogId: "123",
+  generation: 3,
 });
 
 // Track linebreeding calculation
 trackEvent(AnalyticsEvents.DOG_LINEBREEDING_VIEW, {
-  dogId: '123',
-  coefficient: 12.5
+  dogId: "123",
+  coefficient: 12.5,
 });
 ```
 
 #### Search Events
 
 ```typescript
-import { trackSearch, trackEvent, AnalyticsEvents } from '@/lib/analytics';
+import { trackSearch, trackEvent, AnalyticsEvents } from "@/lib/analytics";
 
 // Track search query
-trackSearch('german shepherd', { type: 'stud-dogs', country: 'DE' }, 42);
+trackSearch("german shepherd", { type: "stud-dogs", country: "DE" }, 42);
 
 // Track filter application
 trackEvent(AnalyticsEvents.SEARCH_FILTER_APPLY, {
-  filter: 'country',
-  value: 'DE',
+  filter: "country",
+  value: "DE",
 });
 
 // Track result click
 trackEvent(AnalyticsEvents.SEARCH_RESULT_CLICK, {
   position: 3,
-  dogId: '123',
+  dogId: "123",
 });
 ```
 
 #### Contact Form Events
 
 ```typescript
-import { trackContactForm } from '@/lib/analytics';
+import { trackContactForm } from "@/lib/analytics";
 
 // Track form view
-trackContactForm('view');
+trackContactForm("view");
 
 // Track form submission
-trackContactForm('submit', { inquiryType: 'puppy' });
+trackContactForm("submit", { inquiryType: "puppy" });
 
 // Track successful submission
-trackContactForm('success', { inquiryType: 'puppy' });
+trackContactForm("success", { inquiryType: "puppy" });
 ```
 
 ## Configuration Options
 
 ### Environment Variables
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `NEXT_PUBLIC_UMAMI_ENABLED` | No | `true` | Enable/disable analytics |
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Yes | - | Website ID from Umami dashboard |
-| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | No | `/analytics/script.js` | URL to tracking script |
-| `NEXT_PUBLIC_UMAMI_DOMAINS` | No | `rhosyngsd.com` | Domains to track |
-| `UMAMI_DB` | No | `umami` | Umami database name |
-| `UMAMI_APP_SECRET` | Yes | - | Secret for Umami app |
+| Variable                       | Required | Default                | Description                     |
+| ------------------------------ | -------- | ---------------------- | ------------------------------- |
+| `NEXT_PUBLIC_UMAMI_ENABLED`    | No       | `true`                 | Enable/disable analytics        |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Yes      | -                      | Website ID from Umami dashboard |
+| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | No       | `/analytics/script.js` | URL to tracking script          |
+| `NEXT_PUBLIC_UMAMI_DOMAINS`    | No       | `rhosyngsd.com`        | Domains to track                |
+| `UMAMI_DB`                     | No       | `umami`                | Umami database name             |
+| `UMAMI_APP_SECRET`             | Yes      | -                      | Secret for Umami app            |
 
 ### Disabling Analytics
 
@@ -269,15 +274,17 @@ Umami is designed to be privacy-focused and GDPR compliant:
 ### Analytics not working
 
 1. **Check if analytics is enabled:**
+
    ```typescript
-   import { isAnalyticsEnabled } from '@/lib/analytics';
-   console.log('Analytics enabled:', isAnalyticsEnabled());
+   import { isAnalyticsEnabled } from "@/lib/analytics";
+   console.log("Analytics enabled:", isAnalyticsEnabled());
    ```
 
 2. **Check browser console for errors:**
    Open DevTools and look for analytics-related warnings
 
 3. **Verify Umami is running:**
+
    ```bash
    docker-compose ps umami
    ```

@@ -19,14 +19,14 @@ The checkpoint feature allows migrations to be safely interrupted and resumed fr
 
 ```typescript
 interface CheckpointData {
-  migration: string;           // Migration name (e.g., "dogs")
-  lastBatchIndex: number;       // Last successfully processed batch
-  lastId: number;               // Last processed record ID
-  timestamp: string;            // ISO timestamp of checkpoint
-  totalProcessed: number;       // Total records processed so far
-  totalMigrated: number;        // Total successfully migrated
-  totalSkipped: number;         // Total skipped records
-  totalErrors: number;          // Total errors encountered
+  migration: string; // Migration name (e.g., "dogs")
+  lastBatchIndex: number; // Last successfully processed batch
+  lastId: number; // Last processed record ID
+  timestamp: string; // ISO timestamp of checkpoint
+  totalProcessed: number; // Total records processed so far
+  totalMigrated: number; // Total successfully migrated
+  totalSkipped: number; // Total skipped records
+  totalErrors: number; // Total errors encountered
 }
 ```
 
@@ -90,11 +90,11 @@ pnpm tsx scripts/migration/index.ts --dogs --verbose
 
 ## CLI Flags
 
-| Flag | Description | Behavior |
-|------|-------------|----------|
-| `--resume` | Force resume from checkpoint | Errors if no checkpoint exists |
-| `--fresh` | Force fresh start | Clears checkpoint, starts from beginning |
-| (none) | Default behavior | Resumes if checkpoint exists, otherwise starts fresh |
+| Flag       | Description                  | Behavior                                             |
+| ---------- | ---------------------------- | ---------------------------------------------------- |
+| `--resume` | Force resume from checkpoint | Errors if no checkpoint exists                       |
+| `--fresh`  | Force fresh start            | Clears checkpoint, starts from beginning             |
+| (none)     | Default behavior             | Resumes if checkpoint exists, otherwise starts fresh |
 
 **Note**: `--resume` and `--fresh` are mutually exclusive.
 
@@ -199,7 +199,7 @@ for (let i = 0; i < batches.length; i++) {
 
   // Save checkpoint
   await saveCheckpoint({
-    migration: 'dogs',
+    migration: "dogs",
     lastBatchIndex: i,
     lastId: lastDogId,
     // ...
@@ -245,6 +245,7 @@ Potential improvements for the checkpoint system:
 **Issue**: Invalid JSON in checkpoint file
 
 **Solution**: Delete checkpoint file and start fresh:
+
 ```bash
 rm scripts/migration/checkpoint.json
 pnpm tsx scripts/migration/index.ts --fresh

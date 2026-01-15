@@ -64,7 +64,7 @@ function reportMetric(metric: Metric, config: WebVitalsConfig) {
       `%c${metric.name}%c ${formatValue(metric)} %c${metric.rating}`,
       "font-weight: bold; font-size: 12px;",
       "font-size: 12px;",
-      `font-size: 12px; color: ${getRatingColor(metric.rating)};`
+      `font-size: 12px; color: ${getRatingColor(metric.rating)};`,
     );
   }
 
@@ -94,7 +94,11 @@ function reportMetric(metric: Metric, config: WebVitalsConfig) {
  *
  * Add this component to your app layout to automatically track performance metrics.
  */
-export function WebVitals({ enabled = true, debug = false, onMetric }: WebVitalsConfig = {}) {
+export function WebVitals({
+  enabled = true,
+  debug = false,
+  onMetric,
+}: WebVitalsConfig = {}) {
   useEffect(() => {
     if (!enabled) return;
 
@@ -113,7 +117,7 @@ export function WebVitals({ enabled = true, debug = false, onMetric }: WebVitals
       console.log(
         "%c⚡ Web Vitals",
         "font-weight: bold; font-size: 14px; color: #0070f3;",
-        "Performance monitoring enabled"
+        "Performance monitoring enabled",
       );
     }
   }, [enabled, debug, onMetric]);

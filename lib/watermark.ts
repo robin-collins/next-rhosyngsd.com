@@ -8,7 +8,7 @@
 export interface WatermarkConfig {
   enabled: boolean;
   opacity: number;
-  position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+  position: "top-left" | "top-right" | "bottom-left" | "bottom-right";
   padding: number;
   imagePath: string;
 }
@@ -19,10 +19,10 @@ export interface WatermarkConfig {
  */
 export const DEFAULT_WATERMARK_CONFIG: WatermarkConfig = {
   enabled: true,
-  opacity: parseFloat(process.env.NEXT_PUBLIC_WATERMARK_OPACITY || '0.3'),
-  position: 'bottom-right',
+  opacity: parseFloat(process.env.NEXT_PUBLIC_WATERMARK_OPACITY || "0.3"),
+  position: "bottom-right",
   padding: 16,
-  imagePath: '/images/watermark.svg',
+  imagePath: "/images/watermark.svg",
 };
 
 /**
@@ -30,7 +30,7 @@ export const DEFAULT_WATERMARK_CONFIG: WatermarkConfig = {
  * Merges environment variables with defaults
  */
 export function getWatermarkConfig(
-  overrides?: Partial<WatermarkConfig>
+  overrides?: Partial<WatermarkConfig>,
 ): WatermarkConfig {
   return {
     ...DEFAULT_WATERMARK_CONFIG,
@@ -42,13 +42,13 @@ export function getWatermarkConfig(
  * Generate CSS classes for watermark positioning
  */
 export function getWatermarkPositionClasses(
-  position: WatermarkConfig['position']
+  position: WatermarkConfig["position"],
 ): string {
   const positions = {
-    'top-left': 'top-4 left-4',
-    'top-right': 'top-4 right-4',
-    'bottom-left': 'bottom-4 left-4',
-    'bottom-right': 'bottom-4 right-4',
+    "top-left": "top-4 left-4",
+    "top-right": "top-4 right-4",
+    "bottom-left": "bottom-4 left-4",
+    "bottom-right": "bottom-4 right-4",
   };
   return positions[position];
 }
@@ -59,7 +59,7 @@ export function getWatermarkPositionClasses(
  */
 export function shouldWatermark(
   watermarked?: boolean,
-  forceWatermark?: boolean
+  forceWatermark?: boolean,
 ): boolean {
   if (forceWatermark !== undefined) {
     return forceWatermark;

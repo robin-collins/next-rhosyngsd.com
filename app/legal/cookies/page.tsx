@@ -1,11 +1,11 @@
-import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { getPayloadHMR } from '@payloadcms/next/utilities';
-import config from '@payload-config';
-import LegalPageLayout from '@/components/legal/LegalPageLayout';
-import RichTextContent from '@/components/legal/RichTextContent';
-import { extractTableOfContents } from '@/lib/utils/richtext';
-import type { LexicalContent } from '@/lib/utils/richtext';
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getPayloadHMR } from "@payloadcms/next/utilities";
+import config from "@payload-config";
+import LegalPageLayout from "@/components/legal/LegalPageLayout";
+import RichTextContent from "@/components/legal/RichTextContent";
+import { extractTableOfContents } from "@/lib/utils/richtext";
+import type { LexicalContent } from "@/lib/utils/richtext";
 
 /**
  * Fetch Cookie Policy page from PayloadCMS
@@ -15,9 +15,9 @@ async function getCookiesPage() {
     const payload = await getPayloadHMR({ config });
 
     const { docs } = await payload.find({
-      collection: 'legal-pages',
+      collection: "legal-pages",
       where: {
-        type: { equals: 'cookies' },
+        type: { equals: "cookies" },
       },
       limit: 1,
     });
@@ -43,7 +43,7 @@ async function getCookiesPage() {
       },
     };
   } catch (error) {
-    console.error('[Cookies Page] Error fetching cookies page:', error);
+    console.error("[Cookies Page] Error fetching cookies page:", error);
     return null;
   }
 }
@@ -56,8 +56,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   if (!page) {
     return {
-      title: 'Cookie Policy',
-      description: 'Cookie Policy - Rhosyn German Shepherds',
+      title: "Cookie Policy",
+      description: "Cookie Policy - Rhosyn German Shepherds",
     };
   }
 
@@ -65,13 +65,13 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page.seo.title || page.title,
     description:
       page.seo.description ||
-      'Cookie Policy for Rhosyn German Shepherds website.',
+      "Cookie Policy for Rhosyn German Shepherds website.",
     openGraph: {
       title: page.seo.title || page.title,
       description:
         page.seo.description ||
-        'Cookie Policy for Rhosyn German Shepherds website.',
-      type: 'website',
+        "Cookie Policy for Rhosyn German Shepherds website.",
+      type: "website",
     },
   };
 }

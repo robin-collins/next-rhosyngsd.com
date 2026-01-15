@@ -5,10 +5,11 @@ IP-based rate limiting for anti-spam protection without CAPTCHA.
 ## Overview
 
 This rate limiting system provides:
+
 - **IP-based tracking** - Identifies users by IP address
 - **Flexible configuration** - Different limits for different endpoints
 - **Dual storage** - In-memory for development, Redis/ValKey for production
-- **Standard headers** - X-RateLimit-* headers for client information
+- **Standard headers** - X-RateLimit-\* headers for client information
 - **Type-safe** - Full TypeScript support
 
 ## Quick Start
@@ -36,7 +37,7 @@ export async function POST(request: NextRequest) {
   if (!result.allowed) {
     return createRateLimitResponse(
       result,
-      "Too many contact form submissions. Please try again later."
+      "Too many contact form submissions. Please try again later.",
     );
   }
 
@@ -56,9 +57,9 @@ Rate limits are defined in `config.ts`:
 ```typescript
 export const RATE_LIMITS = {
   contactForm: { windowMs: 15 * 60 * 1000, max: 5 }, // 5 per 15 min
-  newsletter: { windowMs: 60 * 60 * 1000, max: 3 },   // 3 per hour
+  newsletter: { windowMs: 60 * 60 * 1000, max: 3 }, // 3 per hour
   verification: { windowMs: 5 * 60 * 1000, max: 10 }, // 10 per 5 min
-}
+};
 ```
 
 ### Custom Configuration
@@ -91,11 +92,13 @@ import { checkRateLimit } from "@/lib/rate-limit";
 For production, use Redis or ValKey:
 
 1. Install Redis client:
+
 ```bash
 pnpm add ioredis
 ```
 
 2. Configure Redis store:
+
 ```typescript
 // lib/redis.ts
 import Redis from "ioredis";
@@ -110,6 +113,7 @@ export { redis };
 ```
 
 3. Import in your app initialization:
+
 ```typescript
 // app/layout.tsx or middleware.ts
 import "@/lib/redis"; // Initialize Redis store
@@ -125,22 +129,24 @@ Check if a request should be rate limited.
 function checkRateLimit(
   key: string,
   limit: RateLimitConfig,
-  store?: RateLimitStore
-): Promise<RateLimitResult>
+  store?: RateLimitStore,
+): Promise<RateLimitResult>;
 ```
 
 **Parameters:**
+
 - `key` - Unique identifier (e.g., "contactForm:192.168.1.1")
 - `limit` - Rate limit configuration
 - `store` - Optional custom store
 
 **Returns:**
+
 ```typescript
 {
-  allowed: boolean;      // Whether request is allowed
-  remaining: number;     // Requests remaining in window
-  resetTime: number;     // Timestamp when limit resets (ms)
-  limit: number;         // Total limit for this window
+  allowed: boolean; // Whether request is allowed
+  remaining: number; // Requests remaining in window
+  resetTime: number; // Timestamp when limit resets (ms)
+  limit: number; // Total limit for this window
 }
 ```
 
@@ -149,10 +155,11 @@ function checkRateLimit(
 Extract client IP from Next.js request.
 
 ```typescript
-function getClientIp(request: NextRequest): string
+function getClientIp(request: NextRequest): string;
 ```
 
 Checks headers in priority order:
+
 1. `X-Forwarded-For` (proxy/load balancer)
 2. `X-Real-IP` (nginx)
 3. `CF-Connecting-IP` (Cloudflare)
@@ -163,10 +170,11 @@ Checks headers in priority order:
 Create a rate limit key from request and prefix.
 
 ```typescript
-function getRateLimitKey(request: NextRequest, prefix: string): string
+function getRateLimitKey(request: NextRequest, prefix: string): string;
 ```
 
 **Example:**
+
 ```typescript
 const key = getRateLimitKey(request, "contactForm");
 // Returns: "contactForm:192.168.1.1"
@@ -179,11 +187,12 @@ Create a 429 error response with rate limit headers.
 ```typescript
 function createRateLimitResponse(
   result: RateLimitResult,
-  message?: string
-): NextResponse
+  message?: string,
+): NextResponse;
 ```
 
 **Response includes:**
+
 - `X-RateLimit-Limit` - Maximum requests allowed
 - `X-RateLimit-Remaining` - Requests remaining
 - `X-RateLimit-Reset` - Unix timestamp when limit resets
@@ -196,8 +205,8 @@ Add rate limit headers to successful response.
 ```typescript
 function addRateLimitHeaders(
   response: NextResponse,
-  result: RateLimitResult
-): NextResponse
+  result: RateLimitResult,
+): NextResponse;
 ```
 
 ### resetRateLimit
@@ -205,10 +214,7 @@ function addRateLimitHeaders(
 Manually reset rate limit for a key.
 
 ```typescript
-function resetRateLimit(
-  key: string,
-  store?: RateLimitStore
-): Promise<void>
+function resetRateLimit(key: string, store?: RateLimitStore): Promise<void>;
 ```
 
 **Use case:** Admin overrides or testing
@@ -221,13 +227,14 @@ Check rate limit status without incrementing.
 function getRateLimitStatus(
   key: string,
   limit: RateLimitConfig,
-  store?: RateLimitStore
-): Promise<RateLimitResult | null>
+  store?: RateLimitStore,
+): Promise<RateLimitResult | null>;
 ```
 
 ## Response Headers
 
 ### Success (200)
+
 ```
 X-RateLimit-Limit: 5
 X-RateLimit-Remaining: 3
@@ -235,6 +242,7 @@ X-RateLimit-Reset: 1704067200
 ```
 
 ### Rate Limited (429)
+
 ```
 X-RateLimit-Limit: 5
 X-RateLimit-Remaining: 0
@@ -265,7 +273,7 @@ export async function POST(request: NextRequest) {
   if (!result.allowed) {
     return createRateLimitResponse(
       result,
-      "Too many submissions. Please try again later."
+      "Too many submissions. Please try again later.",
     );
   }
 
@@ -301,7 +309,7 @@ export async function POST(request: NextRequest) {
   if (!result.allowed) {
     return createRateLimitResponse(
       result,
-      "Too many newsletter signup attempts."
+      "Too many newsletter signup attempts.",
     );
   }
 
@@ -333,10 +341,7 @@ export async function POST(request: NextRequest) {
   const result = await checkRateLimit(key, RATE_LIMITS.verification);
 
   if (!result.allowed) {
-    return createRateLimitResponse(
-      result,
-      "Too many verification attempts."
-    );
+    return createRateLimitResponse(result, "Too many verification attempts.");
   }
 
   const { email } = await request.json();
@@ -368,7 +373,7 @@ import { getRateLimitStatus, RATE_LIMITS } from "@/lib/rate-limit";
 
 const status = await getRateLimitStatus(
   "contactForm:192.168.1.1",
-  RATE_LIMITS.contactForm
+  RATE_LIMITS.contactForm,
 );
 
 console.log(`${status.remaining} requests remaining`);

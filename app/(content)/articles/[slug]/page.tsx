@@ -11,16 +11,19 @@
  * - SEO metadata
  */
 
-import React from 'react';
-import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
-import Script from 'next/script';
-import { getPayloadHMR } from '@payloadcms/next/utilities';
-import config from '@payload-config';
-import { TableOfContents, extractTOCFromLexical } from '@/components/articles/TableOfContents';
-import { ArticleCard } from '@/components/articles/ArticleCard';
+import React from "react";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import Script from "next/script";
+import { getPayloadHMR } from "@payloadcms/next/utilities";
+import config from "@payload-config";
+import {
+  TableOfContents,
+  extractTOCFromLexical,
+} from "@/components/articles/TableOfContents";
+import { ArticleCard } from "@/components/articles/ArticleCard";
 
 interface ArticlePageProps {
   params: {
@@ -33,10 +36,10 @@ interface ArticlePageProps {
  */
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 }
 
@@ -44,55 +47,99 @@ function formatDate(dateString: string): string {
  * Get category display info
  */
 function getCategoryInfo(category: string): { label: string; color: string } {
-  const categoryMap: Record<string, { label: string; color: string }> = {
-    health: { label: 'Health Conditions', color: 'bg-blue-100 text-blue-700 border-blue-300' },
-    standards: { label: 'Breed Standards', color: 'bg-green-100 text-green-700 border-green-300' },
-    dentition: { label: 'Dentition', color: 'bg-purple-100 text-purple-700 border-purple-300' },
-    general: { label: 'General Information', color: 'bg-zinc-100 text-zinc-700 border-zinc-300' },
+  const defaultCategory = {
+    label: "General Information",
+    color: "bg-zinc-100 text-zinc-700 border-zinc-300",
   };
 
-  return categoryMap[category] || categoryMap.general;
+  const categoryMap: Record<string, { label: string; color: string }> = {
+    health: {
+      label: "Health Conditions",
+      color: "bg-blue-100 text-blue-700 border-blue-300",
+    },
+    standards: {
+      label: "Breed Standards",
+      color: "bg-green-100 text-green-700 border-green-300",
+    },
+    dentition: {
+      label: "Dentition",
+      color: "bg-purple-100 text-purple-700 border-purple-300",
+    },
+    general: defaultCategory,
+  };
+
+  return categoryMap[category] ?? defaultCategory;
+}
+
+interface LexicalNode {
+  type: string;
+  tag?: string;
+  listType?: string;
+  text?: string;
+  format?: number;
+  children?: LexicalNode[];
+}
+
+interface LexicalContent {
+  root?: {
+    children?: LexicalNode[];
+  };
 }
 
 /**
  * Render Lexical rich text content as HTML
  */
-function renderLexicalContent(content: any): React.ReactNode {
+function renderLexicalContent(content: LexicalContent): React.ReactNode {
   if (!content?.root?.children) {
     return null;
   }
 
-  return content.root.children.map((node: any, index: number) => {
+  return content.root.children.map((node: LexicalNode, index: number) => {
     // Heading nodes
-    if (node.type === 'heading' && node.tag) {
-      const HeadingTag = node.tag as keyof JSX.IntrinsicElements;
-      const text = node.children?.map((child: any) => child.text || '').join('') || '';
+    if (node.type === "heading" && node.tag) {
+      const text =
+        node.children?.map((child: LexicalNode) => child.text || "").join("") || "";
 
-      return (
-        <HeadingTag
-          key={index}
-          id={`heading-${index}`}
-          className="font-display font-bold text-text-primary mb-4 mt-8 first:mt-0"
-        >
-          {text}
-        </HeadingTag>
-      );
+      const headingProps = {
+        key: index,
+        id: `heading-${index}`,
+        className: "font-display text-text-primary mt-8 mb-4 font-bold first:mt-0",
+      };
+
+      switch (node.tag) {
+        case "h1":
+          return <h1 {...headingProps}>{text}</h1>;
+        case "h2":
+          return <h2 {...headingProps}>{text}</h2>;
+        case "h3":
+          return <h3 {...headingProps}>{text}</h3>;
+        case "h4":
+          return <h4 {...headingProps}>{text}</h4>;
+        case "h5":
+          return <h5 {...headingProps}>{text}</h5>;
+        case "h6":
+          return <h6 {...headingProps}>{text}</h6>;
+        default:
+          return <h2 {...headingProps}>{text}</h2>;
+      }
     }
 
     // Paragraph nodes
-    if (node.type === 'paragraph') {
-      const content = node.children?.map((child: any, childIndex: number) => {
+    if (node.type === "paragraph") {
+      const content = node.children?.map((child: LexicalNode, childIndex: number) => {
         if (!child.text) return null;
 
-        let element = child.text;
+        let element: React.ReactNode = child.text;
 
         // Apply formatting
         if (child.format) {
-          if (child.format & 1) { // Bold
-            element = <strong key={childIndex}>{element}</strong>;
+          if (child.format & 1) {
+            // Bold
+            element = <strong key={`bold-${childIndex}`}>{element}</strong>;
           }
-          if (child.format & 2) { // Italic
-            element = <em key={childIndex}>{element}</em>;
+          if (child.format & 2) {
+            // Italic
+            element = <em key={`italic-${childIndex}`}>{element}</em>;
           }
         }
 
@@ -100,17 +147,18 @@ function renderLexicalContent(content: any): React.ReactNode {
       });
 
       return (
-        <p key={index} className="text-text-secondary leading-relaxed mb-4">
+        <p key={index} className="text-text-secondary mb-4 leading-relaxed">
           {content}
         </p>
       );
     }
 
     // List nodes
-    if (node.type === 'list') {
-      const ListTag = node.listType === 'number' ? 'ol' : 'ul';
-      const items = node.children?.map((item: any, itemIndex: number) => {
-        const text = item.children?.map((child: any) => child.text || '').join('') || '';
+    if (node.type === "list") {
+      const ListTag = node.listType === "number" ? "ol" : "ul";
+      const items = node.children?.map((item: LexicalNode, itemIndex: number) => {
+        const text =
+          item.children?.map((child: LexicalNode) => child.text || "").join("") || "";
         return (
           <li key={itemIndex} className="mb-2">
             {text}
@@ -119,7 +167,10 @@ function renderLexicalContent(content: any): React.ReactNode {
       });
 
       return (
-        <ListTag key={index} className="list-disc list-inside text-text-secondary mb-4 space-y-2">
+        <ListTag
+          key={index}
+          className="text-text-secondary mb-4 list-inside list-disc space-y-2"
+        >
           {items}
         </ListTag>
       );
@@ -129,96 +180,117 @@ function renderLexicalContent(content: any): React.ReactNode {
   });
 }
 
+async function getArticleData(slug: string) {
+  const payload = await getPayloadHMR({ config });
+
+  const { docs } = await payload.find({
+    collection: "articles",
+    where: {
+      slug: { equals: slug },
+      status: { equals: "published" },
+    },
+    limit: 1,
+  });
+
+  if (!docs || docs.length === 0) {
+    return null;
+  }
+
+  const article = docs[0];
+
+  // Get related articles (same category)
+  const { docs: relatedDocs } = await payload.find({
+    collection: "articles",
+    where: {
+      category: { equals: article.category },
+      slug: { not_equals: slug },
+      status: { equals: "published" },
+    },
+    limit: 3,
+    sort: "-publishedAt",
+  });
+
+  return { article, relatedDocs };
+}
+
 export default async function ArticlePage({ params }: ArticlePageProps) {
-  try {
-    // Get PayloadCMS instance
-    const payload = await getPayloadHMR({ config });
+  const data = await getArticleData(params.slug).catch((error) => {
+    console.error("Error loading article:", error);
+    return null;
+  });
 
-    // Fetch article by slug
-    const { docs } = await payload.find({
-      collection: 'articles',
-      where: {
-        slug: { equals: params.slug },
-        status: { equals: 'published' },
+  if (!data || !data.article) {
+    notFound();
+  }
+
+  const article = data.article;
+  const relatedDocs = data.relatedDocs;
+
+  // Extract featured image
+  let featuredImageUrl = null;
+  if (article.featuredImage && typeof article.featuredImage === "object") {
+    featuredImageUrl =
+      article.featuredImage.url ||
+      `/api/media/${article.featuredImage.filename}`;
+  }
+
+  // Extract author name
+  let authorName = "Unknown";
+  if (article.author && typeof article.author === "object") {
+    authorName = article.author.name || article.author.email || "Unknown";
+  }
+
+  // Extract TOC from content
+  const tocItems = extractTOCFromLexical(article.content);
+
+  const relatedArticles = relatedDocs.map((doc) => ({
+    id: doc.id,
+    slug: doc.slug,
+    title: doc.title,
+    excerpt: doc.excerpt || "",
+    category: doc.category,
+    featuredImage: doc.featuredImage
+      ? {
+          url:
+            doc.featuredImage.url ||
+            `/api/media/${doc.featuredImage.filename}`,
+          alt: doc.title,
+        }
+      : null,
+    author:
+      typeof doc.author === "object"
+        ? doc.author.name || "Unknown"
+        : "Unknown",
+    publishedAt: doc.publishedAt || doc.createdAt,
+  }));
+
+  const categoryInfo = getCategoryInfo(article.category);
+
+  // Article structured data
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt || "",
+    image: featuredImageUrl || undefined,
+    author: {
+      "@type": "Person",
+      name: authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Rhosyn German Shepherds",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://rhosyngsd.com/logo.png",
       },
-      limit: 1,
-    });
+    },
+    datePublished: article.publishedAt || article.createdAt,
+    dateModified:
+      article.updatedAt || article.publishedAt || article.createdAt,
+  };
 
-    if (!docs || docs.length === 0) {
-      notFound();
-    }
-
-    const article = docs[0];
-
-    // Extract featured image
-    let featuredImageUrl = null;
-    if (article.featuredImage && typeof article.featuredImage === 'object') {
-      featuredImageUrl = article.featuredImage.url || `/api/media/${article.featuredImage.filename}`;
-    }
-
-    // Extract author name
-    let authorName = 'Unknown';
-    if (article.author && typeof article.author === 'object') {
-      authorName = article.author.name || article.author.email || 'Unknown';
-    }
-
-    // Extract TOC from content
-    const tocItems = extractTOCFromLexical(article.content);
-
-    // Get related articles (same category)
-    const { docs: relatedDocs } = await payload.find({
-      collection: 'articles',
-      where: {
-        category: { equals: article.category },
-        slug: { not_equals: params.slug },
-        status: { equals: 'published' },
-      },
-      limit: 3,
-      sort: '-publishedAt',
-    });
-
-    const relatedArticles = relatedDocs.map((doc: any) => ({
-      id: doc.id,
-      slug: doc.slug,
-      title: doc.title,
-      excerpt: doc.excerpt || '',
-      category: doc.category,
-      featuredImage: doc.featuredImage
-        ? {
-            url: doc.featuredImage.url || `/api/media/${doc.featuredImage.filename}`,
-            alt: doc.title,
-          }
-        : null,
-      author: typeof doc.author === 'object' ? doc.author.name || 'Unknown' : 'Unknown',
-      publishedAt: doc.publishedAt || doc.createdAt,
-    }));
-
-    const categoryInfo = getCategoryInfo(article.category);
-
-    // Article structured data
-    const articleSchema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: article.title,
-      description: article.excerpt || '',
-      image: featuredImageUrl || undefined,
-      author: {
-        "@type": "Person",
-        name: authorName,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "Rhosyn German Shepherds",
-        logo: {
-          "@type": "ImageObject",
-          url: "https://rhosyngsd.com/logo.png",
-        },
-      },
-      datePublished: article.publishedAt || article.createdAt,
-      dateModified: article.updatedAt || article.publishedAt || article.createdAt,
-    };
-
-    return (
+  return (
       <div className="min-h-screen bg-zinc-50 py-12">
         {/* JSON-LD Structured Data */}
         <Script
@@ -229,55 +301,56 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <nav className="mb-8 flex items-center gap-2 text-sm text-text-muted">
-            <Link href="/" className="hover:text-text-primary transition-colors">
+          <nav className="text-text-muted mb-8 flex items-center gap-2 text-sm">
+            <Link
+              href="/"
+              className="hover:text-text-primary transition-colors"
+            >
               Home
             </Link>
             <span>/</span>
-            <Link href="/articles" className="hover:text-text-primary transition-colors">
+            <Link
+              href="/articles"
+              className="hover:text-text-primary transition-colors"
+            >
               Articles
             </Link>
             <span>/</span>
             <span className="text-text-secondary">{article.title}</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Main Content */}
             <article className="lg:col-span-8">
               {/* Article Header */}
-              <header className="bg-white rounded-lg border border-soft-gray p-8 mb-6">
+              <header className="border-soft-gray mb-6 rounded-lg border bg-white p-8">
                 {/* Category Badge */}
                 <div className="mb-4">
                   <span
-                    className={`
-                      inline-flex items-center px-3 py-1
-                      text-sm font-semibold
-                      border rounded-full
-                      ${categoryInfo.color}
-                    `}
+                    className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${categoryInfo.color} `}
                   >
                     {categoryInfo.label}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h1 className="text-4xl font-bold text-text-primary font-display mb-4">
+                <h1 className="text-text-primary font-display mb-4 text-4xl font-bold">
                   {article.title}
                 </h1>
 
                 {/* Excerpt */}
                 {article.excerpt && (
-                  <p className="text-lg text-text-secondary mb-6 leading-relaxed">
+                  <p className="text-text-secondary mb-6 text-lg leading-relaxed">
                     {article.excerpt}
                   </p>
                 )}
 
                 {/* Meta Info */}
-                <div className="flex items-center gap-6 text-sm text-text-muted border-t border-soft-gray pt-4">
+                <div className="text-text-muted border-soft-gray flex items-center gap-6 border-t pt-4 text-sm">
                   {/* Author */}
                   <div className="flex items-center gap-2">
                     <svg
-                      className="w-4 h-4"
+                      className="h-4 w-4"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -295,7 +368,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   {/* Publish Date */}
                   <div className="flex items-center gap-2">
                     <svg
-                      className="w-4 h-4"
+                      className="h-4 w-4"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -307,14 +380,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                         d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                       />
                     </svg>
-                    <span>{formatDate(article.publishedAt || article.createdAt)}</span>
+                    <span>
+                      {formatDate(article.publishedAt || article.createdAt)}
+                    </span>
                   </div>
                 </div>
               </header>
 
               {/* Featured Image */}
               {featuredImageUrl && (
-                <div className="relative w-full h-96 rounded-lg overflow-hidden mb-6 border border-soft-gray">
+                <div className="border-soft-gray relative mb-6 h-96 w-full overflow-hidden rounded-lg border">
                   <Image
                     src={featuredImageUrl}
                     alt={article.title}
@@ -327,7 +402,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               )}
 
               {/* Article Content */}
-              <div className="bg-white rounded-lg border border-soft-gray p-8 prose prose-zinc max-w-none">
+              <div className="border-soft-gray prose prose-zinc max-w-none rounded-lg border bg-white p-8">
                 <div className="article-content">
                   {renderLexicalContent(article.content)}
                 </div>
@@ -348,61 +423,61 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           {/* Related Articles */}
           {relatedArticles.length > 0 && (
             <section className="mt-12">
-              <h2 className="text-2xl font-bold text-text-primary font-display mb-6">
+              <h2 className="text-text-primary font-display mb-6 text-2xl font-bold">
                 Related Articles
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {relatedArticles.map((related) => (
                   <ArticleCard key={related.id} article={related} />
                 ))}
               </div>
             </section>
           )}
-        </div>
       </div>
-    );
-  } catch (error) {
-    console.error('Error loading article:', error);
-    notFound();
-  }
+    </div>
+  );
 }
 
 /**
  * Generate metadata for SEO
  */
-export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ArticlePageProps): Promise<Metadata> {
   try {
     const payload = await getPayloadHMR({ config });
 
     const { docs } = await payload.find({
-      collection: 'articles',
+      collection: "articles",
       where: {
         slug: { equals: params.slug },
-        status: { equals: 'published' },
+        status: { equals: "published" },
       },
       limit: 1,
     });
 
     if (!docs || docs.length === 0) {
       return {
-        title: 'Article Not Found',
+        title: "Article Not Found",
       };
     }
 
     const article = docs[0];
     const metaTitle = article.seo?.title || article.title;
-    const metaDescription = article.seo?.description || article.excerpt || '';
+    const metaDescription = article.seo?.description || article.excerpt || "";
 
     // Extract author name
-    let authorName = 'Rhosyn German Shepherds';
-    if (article.author && typeof article.author === 'object') {
+    let authorName = "Rhosyn German Shepherds";
+    if (article.author && typeof article.author === "object") {
       authorName = article.author.name || article.author.email || authorName;
     }
 
     // Extract featured image
     let featuredImageUrl = null;
-    if (article.featuredImage && typeof article.featuredImage === 'object') {
-      featuredImageUrl = article.featuredImage.url || `/api/media/${article.featuredImage.filename}`;
+    if (article.featuredImage && typeof article.featuredImage === "object") {
+      featuredImageUrl =
+        article.featuredImage.url ||
+        `/api/media/${article.featuredImage.filename}`;
     }
 
     return {
@@ -412,22 +487,24 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       openGraph: {
         title: metaTitle,
         description: metaDescription,
-        type: 'article',
+        type: "article",
         publishedTime: article.publishedAt,
         authors: [authorName],
-        images: featuredImageUrl ? [{ url: featuredImageUrl, alt: article.title }] : undefined,
+        images: featuredImageUrl
+          ? [{ url: featuredImageUrl, alt: article.title }]
+          : undefined,
         url: `https://rhosyngsd.com/articles/${params.slug}`,
       },
       twitter: {
-        card: 'summary_large_image',
+        card: "summary_large_image",
         title: metaTitle,
         description: metaDescription,
         images: featuredImageUrl ? [featuredImageUrl] : undefined,
       },
     };
-  } catch (error) {
+  } catch {
     return {
-      title: 'Article',
+      title: "Article",
     };
   }
 }

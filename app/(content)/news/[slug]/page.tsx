@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import Image from 'next/image';
-import Link from 'next/link';
-import Script from 'next/script';
-import { NewsCard, type NewsArticle } from '@/components/news/NewsCard';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import Script from "next/script";
+import { NewsCard, type NewsArticle } from "@/components/news/NewsCard";
 
 interface NewsArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -17,13 +17,13 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: 'Article Not Found',
+      title: "Article Not Found",
     };
   }
 
   const metaTitle = article.seo?.title || article.title;
-  const metaDescription = article.seo?.description || article.excerpt || '';
-  const authorName = article.author?.name || 'Rhosyn German Shepherds';
+  const metaDescription = article.seo?.description || article.excerpt || "";
+  const authorName = article.author?.name || "Rhosyn German Shepherds";
   const featuredImageUrl = article.featuredImage?.url;
 
   return {
@@ -33,7 +33,7 @@ export async function generateMetadata({
     openGraph: {
       title: metaTitle,
       description: metaDescription,
-      type: 'article',
+      type: "article",
       publishedTime: article.publishedAt,
       authors: [authorName],
       images: featuredImageUrl
@@ -47,7 +47,7 @@ export async function generateMetadata({
       url: `https://rhosyngsd.com/news/${slug}`,
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: metaTitle,
       description: metaDescription,
       images: featuredImageUrl ? [featuredImageUrl] : undefined,
@@ -68,10 +68,10 @@ export default async function NewsArticlePage({
   const relatedArticles = await fetchRelatedArticles(article.id);
 
   const publishDate = new Date(article.publishedAt);
-  const formattedDate = publishDate.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  const formattedDate = publishDate.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 
   // Article structured data
@@ -79,11 +79,11 @@ export default async function NewsArticlePage({
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: article.title,
-    description: article.excerpt || '',
+    description: article.excerpt || "",
     image: article.featuredImage?.url || undefined,
     author: {
       "@type": "Person",
-      name: article.author?.name || 'Rhosyn German Shepherds',
+      name: article.author?.name || "Rhosyn German Shepherds",
     },
     publisher: {
       "@type": "Organization",
@@ -98,7 +98,7 @@ export default async function NewsArticlePage({
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 px-4 py-16 dark:bg-zinc-900 sm:px-8">
+    <div className="min-h-screen bg-zinc-50 px-4 py-16 sm:px-8 dark:bg-zinc-900">
       {/* JSON-LD Structured Data */}
       <Script
         id="news-article-schema"
@@ -110,7 +110,7 @@ export default async function NewsArticlePage({
         {/* Back Link */}
         <Link
           href="/news"
-          className="mb-8 inline-flex items-center gap-2 text-rhosyn-red hover:underline"
+          className="text-rhosyn-red mb-8 inline-flex items-center gap-2 hover:underline"
         >
           <svg
             className="h-4 w-4"
@@ -129,7 +129,7 @@ export default async function NewsArticlePage({
         </Link>
 
         {/* Article Header */}
-        <article className="rounded-lg border border-soft-gray bg-warm-white overflow-hidden">
+        <article className="border-soft-gray bg-warm-white overflow-hidden rounded-lg border">
           {/* Featured Image */}
           {article.featuredImage?.url && (
             <div className="relative h-96 w-full bg-zinc-100">
@@ -147,7 +147,7 @@ export default async function NewsArticlePage({
           {/* Article Content */}
           <div className="p-8 sm:p-12">
             {/* Meta Information */}
-            <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-text-muted">
+            <div className="text-text-muted mb-6 flex flex-wrap items-center gap-4 text-sm">
               {article.author && (
                 <div className="flex items-center gap-2">
                   <svg
@@ -185,13 +185,13 @@ export default async function NewsArticlePage({
             </div>
 
             {/* Title */}
-            <h1 className="mb-6 font-display text-4xl font-bold text-text-primary sm:text-5xl">
+            <h1 className="font-display text-text-primary mb-6 text-4xl font-bold sm:text-5xl">
               {article.title}
             </h1>
 
             {/* Excerpt */}
             {article.excerpt && (
-              <p className="mb-8 text-xl leading-relaxed text-text-secondary border-l-4 border-rhosyn-red pl-6">
+              <p className="text-text-secondary border-rhosyn-red mb-8 border-l-4 pl-6 text-xl leading-relaxed">
                 {article.excerpt}
               </p>
             )}
@@ -202,8 +202,8 @@ export default async function NewsArticlePage({
             </div>
 
             {/* Share Buttons */}
-            <div className="mt-12 pt-8 border-t border-soft-gray">
-              <h3 className="mb-4 text-sm font-semibold uppercase tracking-wide text-text-muted">
+            <div className="border-soft-gray mt-12 border-t pt-8">
+              <h3 className="text-text-muted mb-4 text-sm font-semibold tracking-wide uppercase">
                 Share this article
               </h3>
               <div className="flex flex-wrap gap-3">
@@ -230,7 +230,7 @@ export default async function NewsArticlePage({
         {/* Related Articles */}
         {relatedArticles.length > 0 && (
           <div className="mt-12">
-            <h2 className="mb-6 font-display text-2xl font-bold text-text-primary">
+            <h2 className="font-display text-text-primary mb-6 text-2xl font-bold">
               Related News
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -251,15 +251,15 @@ export default async function NewsArticlePage({
 async function fetchArticle(slug: string): Promise<NewsArticle | null> {
   try {
     // TODO: Query PayloadCMS when installed
-    const { getPayload } = await import('payload');
-    const config = await import('@/payload.config');
+    const { getPayload } = await import("payload");
+    const config = await import("@/payload.config");
     const payload = await getPayload({ config: config.default });
 
     const result = await payload.find({
-      collection: 'news',
+      collection: "news",
       where: {
         slug: { equals: slug },
-        status: { equals: 'published' },
+        status: { equals: "published" },
       },
       limit: 1,
       depth: 2,
@@ -288,7 +288,7 @@ async function fetchArticle(slug: string): Promise<NewsArticle | null> {
       status: doc.status,
     };
   } catch (error) {
-    console.log('[News] PayloadCMS not available:', error);
+    console.log("[News] PayloadCMS not available:", error);
     return null;
   }
 }
@@ -297,21 +297,21 @@ async function fetchArticle(slug: string): Promise<NewsArticle | null> {
  * Fetch related articles
  */
 async function fetchRelatedArticles(
-  currentId: string | number
+  currentId: string | number,
 ): Promise<NewsArticle[]> {
   try {
-    const { getPayload } = await import('payload');
-    const config = await import('@/payload.config');
+    const { getPayload } = await import("payload");
+    const config = await import("@/payload.config");
     const payload = await getPayload({ config: config.default });
 
     const result = await payload.find({
-      collection: 'news',
+      collection: "news",
       where: {
         id: { not_equals: currentId },
-        status: { equals: 'published' },
+        status: { equals: "published" },
       },
       limit: 3,
-      sort: '-publishedAt',
+      sort: "-publishedAt",
       depth: 1,
     });
 
@@ -322,14 +322,17 @@ async function fetchRelatedArticles(
       excerpt: doc.excerpt || undefined,
       content: doc.content,
       featuredImage: doc.featuredImage?.url
-        ? { url: doc.featuredImage.url, alt: doc.featuredImage.alt || doc.title }
+        ? {
+            url: doc.featuredImage.url,
+            alt: doc.featuredImage.alt || doc.title,
+          }
         : null,
       author: doc.author?.name ? { name: doc.author.name } : undefined,
       publishedAt: doc.publishedAt,
       status: doc.status,
     }));
   } catch (error) {
-    console.log('[News] Related articles not available');
+    console.log("[News] Related articles not available");
     return [];
   }
 }
@@ -347,8 +350,8 @@ function renderRichText(content: any): React.ReactNode {
   return (
     <div className="space-y-4">
       <p className="text-text-secondary">
-        Rich text content rendering will be implemented once PayloadCMS is
-        fully integrated.
+        Rich text content rendering will be implemented once PayloadCMS is fully
+        integrated.
       </p>
     </div>
   );
@@ -362,7 +365,7 @@ function ShareButton({
   url,
   title,
 }: {
-  platform: 'facebook' | 'twitter' | 'email';
+  platform: "facebook" | "twitter" | "email";
   url: string;
   title: string;
 }) {
@@ -401,22 +404,17 @@ function ShareButton({
   };
 
   const labels = {
-    facebook: 'Facebook',
-    twitter: 'Twitter',
-    email: 'Email',
+    facebook: "Facebook",
+    twitter: "Twitter",
+    email: "Email",
   };
 
   return (
     <a
       href={shareUrls[platform]}
-      target={platform !== 'email' ? '_blank' : undefined}
-      rel={platform !== 'email' ? 'noopener noreferrer' : undefined}
-      className="
-        inline-flex items-center gap-2 px-4 py-2
-        rounded-md border border-soft-gray bg-warm-white
-        text-text-primary hover:bg-zinc-100
-        transition-colors duration-200
-      "
+      target={platform !== "email" ? "_blank" : undefined}
+      rel={platform !== "email" ? "noopener noreferrer" : undefined}
+      className="border-soft-gray bg-warm-white text-text-primary inline-flex items-center gap-2 rounded-md border px-4 py-2 transition-colors duration-200 hover:bg-zinc-100"
     >
       {icons[platform]}
       <span className="text-sm font-medium">{labels[platform]}</span>
@@ -428,7 +426,6 @@ function ShareButton({
  * Get full article URL
  */
 function getArticleUrl(slug: string): string {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://rhosyngsd.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rhosyngsd.com";
   return `${baseUrl}/news/${slug}`;
 }

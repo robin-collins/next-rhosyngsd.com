@@ -80,11 +80,9 @@ export function getClientIp(request: NextRequest): string {
  */
 export function createRateLimitResponse(
   result: RateLimitResult,
-  message?: string
+  message?: string,
 ): NextResponse {
-  const retryAfterSeconds = Math.ceil(
-    (result.resetTime - Date.now()) / 1000
-  );
+  const retryAfterSeconds = Math.ceil((result.resetTime - Date.now()) / 1000);
 
   const response = NextResponse.json(
     {
@@ -92,7 +90,7 @@ export function createRateLimitResponse(
       retryAfter: retryAfterSeconds,
       resetTime: result.resetTime,
     },
-    { status: 429 }
+    { status: 429 },
   );
 
   // Add rate limit headers
@@ -100,7 +98,7 @@ export function createRateLimitResponse(
   response.headers.set("X-RateLimit-Remaining", result.remaining.toString());
   response.headers.set(
     "X-RateLimit-Reset",
-    Math.floor(result.resetTime / 1000).toString()
+    Math.floor(result.resetTime / 1000).toString(),
   );
   response.headers.set("Retry-After", retryAfterSeconds.toString());
 
@@ -125,13 +123,13 @@ export function createRateLimitResponse(
  */
 export function addRateLimitHeaders(
   response: NextResponse,
-  result: RateLimitResult
+  result: RateLimitResult,
 ): NextResponse {
   response.headers.set("X-RateLimit-Limit", result.limit.toString());
   response.headers.set("X-RateLimit-Remaining", result.remaining.toString());
   response.headers.set(
     "X-RateLimit-Reset",
-    Math.floor(result.resetTime / 1000).toString()
+    Math.floor(result.resetTime / 1000).toString(),
   );
   return response;
 }

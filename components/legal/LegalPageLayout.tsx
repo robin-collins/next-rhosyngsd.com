@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { ReactNode } from 'react';
-import Link from 'next/link';
-import { FileText, Calendar, Clock } from 'lucide-react';
+import { ReactNode } from "react";
+import Link from "next/link";
+import { FileText, Calendar, Clock } from "lucide-react";
 
 interface TableOfContentsItem {
   id: string;
@@ -23,10 +23,10 @@ interface LegalPageLayoutProps {
  */
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 }
 
@@ -44,13 +44,10 @@ export default function LegalPageLayout({
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900">
       {/* Header */}
-      <div className="bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
-        <div className="container mx-auto px-6 py-8 max-w-4xl">
-          <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 mb-4">
-            <Link
-              href="/"
-              className="hover:text-rhosyn-red transition-colors"
-            >
+      <div className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="container mx-auto max-w-4xl px-6 py-8">
+          <div className="mb-4 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <Link href="/" className="hover:text-rhosyn-red transition-colors">
               Home
             </Link>
             <span>/</span>
@@ -64,7 +61,7 @@ export default function LegalPageLayout({
             <span className="text-zinc-900 dark:text-zinc-100">{title}</span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-zinc-900 dark:text-zinc-50 mb-6">
+          <h1 className="font-display mb-6 text-4xl font-bold text-zinc-900 md:text-5xl dark:text-zinc-50">
             {title}
           </h1>
 
@@ -72,17 +69,21 @@ export default function LegalPageLayout({
           <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-600 dark:text-zinc-400">
             {effectiveDate && (
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" />
+                <Calendar className="h-4 w-4" />
                 <span>
-                  Effective: <time dateTime={effectiveDate}>{formatDate(effectiveDate)}</time>
+                  Effective:{" "}
+                  <time dateTime={effectiveDate}>
+                    {formatDate(effectiveDate)}
+                  </time>
                 </span>
               </div>
             )}
             {lastUpdated && (
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
+                <Clock className="h-4 w-4" />
                 <span>
-                  Last Updated: <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>
+                  Last Updated:{" "}
+                  <time dateTime={lastUpdated}>{formatDate(lastUpdated)}</time>
                 </span>
               </div>
             )}
@@ -91,15 +92,15 @@ export default function LegalPageLayout({
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-6 py-12 max-w-4xl">
-        <div className="flex flex-col lg:flex-row gap-12">
+      <div className="container mx-auto max-w-4xl px-6 py-12">
+        <div className="flex flex-col gap-12 lg:flex-row">
           {/* Table of Contents (if provided) */}
           {tableOfContents && tableOfContents.length > 0 && (
-            <aside className="lg:w-64 flex-shrink-0">
+            <aside className="flex-shrink-0 lg:w-64">
               <div className="sticky top-8">
-                <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <FileText className="w-5 h-5 text-rhosyn-red" />
+                <div className="rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950">
+                  <div className="mb-4 flex items-center gap-2">
+                    <FileText className="text-rhosyn-red h-5 w-5" />
                     <h2 className="font-display font-semibold text-zinc-900 dark:text-zinc-50">
                       Table of Contents
                     </h2>
@@ -109,11 +110,13 @@ export default function LegalPageLayout({
                       {tableOfContents.map((item) => (
                         <li
                           key={item.id}
-                          style={{ paddingLeft: `${(item.level - 1) * 0.75}rem` }}
+                          style={{
+                            paddingLeft: `${(item.level - 1) * 0.75}rem`,
+                          }}
                         >
                           <a
                             href={`#${item.id}`}
-                            className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-rhosyn-red dark:hover:text-rhosyn-red transition-colors block py-1"
+                            className="hover:text-rhosyn-red dark:hover:text-rhosyn-red block py-1 text-sm text-zinc-600 transition-colors dark:text-zinc-400"
                           >
                             {item.text}
                           </a>
@@ -127,7 +130,7 @@ export default function LegalPageLayout({
           )}
 
           {/* Main Content */}
-          <article className="flex-1 min-w-0">
+          <article className="min-w-0 flex-1">
             <div className="prose prose-zinc dark:prose-invert max-w-none">
               {children}
             </div>
@@ -136,14 +139,11 @@ export default function LegalPageLayout({
       </div>
 
       {/* Footer Notice */}
-      <div className="bg-zinc-100 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800">
-        <div className="container mx-auto px-6 py-8 max-w-4xl">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 text-center">
-            If you have any questions about this policy, please{' '}
-            <Link
-              href="/contact"
-              className="text-rhosyn-red hover:underline"
-            >
+      <div className="border-t border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="container mx-auto max-w-4xl px-6 py-8">
+          <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
+            If you have any questions about this policy, please{" "}
+            <Link href="/contact" className="text-rhosyn-red hover:underline">
               contact us
             </Link>
             .

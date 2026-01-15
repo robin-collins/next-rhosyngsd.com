@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { query } from '@/lib/db';
-import { cache, featuredDogsKey, CACHE_TTL } from '@/lib/cache';
-import { DogSchema } from '@/lib/schemas/dog';
-import type { Dog } from '@/lib/schemas/dog';
-import { z } from 'zod';
+import { NextRequest, NextResponse } from "next/server";
+import { query } from "@/lib/db";
+import { cache, featuredDogsKey, CACHE_TTL } from "@/lib/cache";
+import { DogSchema } from "@/lib/schemas/dog";
+import type { Dog } from "@/lib/schemas/dog";
+import { z } from "zod";
 
 /**
  * Featured Dogs API Endpoint
@@ -25,16 +25,15 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
 
     // Parse limit parameter
-    const limit = Math.min(
-      parseInt(searchParams.get('limit') || '3', 10),
-      10
-    );
+    const limit = Math.min(parseInt(searchParams.get("limit") || "3", 10), 10);
 
     // Generate cache key
-    const cacheKey = `${featuredDogsKey('landing')}:limit:${limit}`;
+    const cacheKey = `${featuredDogsKey("landing")}:limit:${limit}`;
 
     // Check cache first
-    const cached = await cache.get<{ studDogs: Dog[]; females: Dog[] }>(cacheKey);
+    const cached = await cache.get<{ studDogs: Dog[]; females: Dog[] }>(
+      cacheKey,
+    );
     if (cached) {
       return NextResponse.json(
         {
@@ -43,7 +42,7 @@ export async function GET(request: NextRequest) {
           limit,
           cached: true,
         },
-        { status: 200 }
+        { status: 200 },
       );
     }
 
@@ -99,7 +98,10 @@ export async function GET(request: NextRequest) {
     `;
 
     // Execute query
-    const dogs = await query<Dog & { primary_photo_id: number | null }>(dogSql, [limit * 2]);
+    const dogs = await query<Dog & { primary_photo_id: number | null }>(
+      dogSql,
+      [limit * 2],
+    );
 
     // Split into stud dogs and females
     const studDogs: Dog[] = [];
@@ -133,21 +135,21 @@ export async function GET(request: NextRequest) {
         limit,
         cached: false,
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
-    console.error('[API] Featured dogs error:', error);
+    console.error("[API] Featured dogs error:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid data', details: error.issues },
-        { status: 500 }
+        { error: "Invalid data", details: error.issues },
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
+      { error: "Internal server error" },
+      { status: 500 },
     );
   }
 }

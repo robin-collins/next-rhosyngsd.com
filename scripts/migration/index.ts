@@ -21,17 +21,17 @@
  *   --fresh                Force fresh start, ignore checkpoint
  *
  * Environment Variables:
- *   SOURCE_DB_HOST         Source MariaDB host (default: localhost)
- *   SOURCE_DB_PORT         Source MariaDB port (default: 3306)
- *   SOURCE_DB_USER         Source MariaDB user (default: root)
- *   SOURCE_DB_PASSWORD     Source MariaDB password
- *   SOURCE_DB_NAME         Source MariaDB database (default: rhosyngs_dogdb)
+ *   MARIADB_HOST           Source MariaDB host (default: localhost)
+ *   MARIADB_PORT           Source MariaDB port (default: 3306)
+ *   MARIADB_USER           Source MariaDB user (default: root)
+ *   MARIADB_PASSWORD       Source MariaDB password
+ *   MARIADB_DATABASE       Source MariaDB database (default: rhosyngs_dogdb)
  *
- *   TARGET_DB_HOST         Target PostgreSQL host (default: localhost)
- *   TARGET_DB_PORT         Target PostgreSQL port (default: 5432)
- *   TARGET_DB_USER         Target PostgreSQL user (default: postgres)
- *   TARGET_DB_PASSWORD     Target PostgreSQL password
- *   TARGET_DB_NAME         Target PostgreSQL database (default: rhosyngsd)
+ *   POSTGRES_HOST          Target PostgreSQL host (default: localhost)
+ *   POSTGRES_PORT          Target PostgreSQL port (default: 5432)
+ *   POSTGRES_USER          Target PostgreSQL user (default: postgres)
+ *   POSTGRES_PASSWORD      Target PostgreSQL password
+ *   POSTGRES_DB            Target PostgreSQL database (default: rhosyngsd)
  *
  * Examples:
  *   # Dry run to test configuration
@@ -53,12 +53,16 @@
  *   pnpm tsx scripts/migration/index.ts --validate
  */
 
-import { getConfig } from './config';
-import { migrateDogs } from './migrate-dogs';
-import { migratePhotos, exportPhotoFileMapping } from './migrate-photos';
-import { migrateContent } from './migrate-content';
-import { validateMigration } from './validate';
-import { loadCheckpoint, clearCheckpoint, formatCheckpointInfo } from './checkpoint';
+import { getConfig } from "./config";
+import { migrateDogs } from "./migrate-dogs";
+import { migratePhotos, exportPhotoFileMapping } from "./migrate-photos";
+import { migrateContent } from "./migrate-content";
+import { validateMigration } from "./validate";
+import {
+  loadCheckpoint,
+  clearCheckpoint,
+  formatCheckpointInfo,
+} from "./checkpoint";
 
 interface CliOptions {
   dryRun: boolean;
@@ -95,36 +99,41 @@ function parseArgs(): CliOptions {
   };
 
   for (const arg of args) {
-    if (arg === '--dry-run') options.dryRun = true;
-    else if (arg === '--verbose') options.verbose = true;
-    else if (arg === '--dogs') options.dogs = true;
-    else if (arg === '--photos') options.photos = true;
-    else if (arg === '--content') options.content = true;
-    else if (arg === '--validate') options.validate = true;
-    else if (arg === '--all') options.all = true;
-    else if (arg === '--continue-on-error') options.continueOnError = true;
-    else if (arg === '--resume') options.resume = true;
-    else if (arg === '--fresh') options.fresh = true;
-    else if (arg.startsWith('--batch-size=')) {
-      options.batchSize = parseInt(arg.split('=')[1]);
-    } else if (arg === '--help' || arg === '-h') {
+    if (arg === "--dry-run") options.dryRun = true;
+    else if (arg === "--verbose") options.verbose = true;
+    else if (arg === "--dogs") options.dogs = true;
+    else if (arg === "--photos") options.photos = true;
+    else if (arg === "--content") options.content = true;
+    else if (arg === "--validate") options.validate = true;
+    else if (arg === "--all") options.all = true;
+    else if (arg === "--continue-on-error") options.continueOnError = true;
+    else if (arg === "--resume") options.resume = true;
+    else if (arg === "--fresh") options.fresh = true;
+    else if (arg.startsWith("--batch-size=")) {
+      options.batchSize = parseInt(arg.split("=")[1]);
+    } else if (arg === "--help" || arg === "-h") {
       printHelp();
       process.exit(0);
     } else {
       console.error(`Unknown option: ${arg}`);
-      console.error('Use --help for usage information');
+      console.error("Use --help for usage information");
       process.exit(1);
     }
   }
 
   // Validate resume and fresh are mutually exclusive
   if (options.resume && options.fresh) {
-    console.error('Error: --resume and --fresh are mutually exclusive');
+    console.error("Error: --resume and --fresh are mutually exclusive");
     process.exit(1);
   }
 
   // Default to --all if no specific migration specified
-  if (!options.dogs && !options.photos && !options.content && !options.validate) {
+  if (
+    !options.dogs &&
+    !options.photos &&
+    !options.content &&
+    !options.validate
+  ) {
     options.all = true;
   }
 
@@ -156,17 +165,17 @@ Options:
   --help, -h             Show this help message
 
 Environment Variables:
-  SOURCE_DB_HOST         Source MariaDB host (default: localhost)
-  SOURCE_DB_PORT         Source MariaDB port (default: 3306)
-  SOURCE_DB_USER         Source MariaDB user (default: root)
-  SOURCE_DB_PASSWORD     Source MariaDB password
-  SOURCE_DB_NAME         Source MariaDB database (default: rhosyngs_dogdb)
+  MARIADB_HOST           Source MariaDB host (default: localhost)
+  MARIADB_PORT           Source MariaDB port (default: 3306)
+  MARIADB_USER           Source MariaDB user (default: root)
+  MARIADB_PASSWORD       Source MariaDB password
+  MARIADB_DATABASE       Source MariaDB database (default: rhosyngs_dogdb)
 
-  TARGET_DB_HOST         Target PostgreSQL host (default: localhost)
-  TARGET_DB_PORT         Target PostgreSQL port (default: 5432)
-  TARGET_DB_USER         Target PostgreSQL user (default: postgres)
-  TARGET_DB_PASSWORD     Target PostgreSQL password
-  TARGET_DB_NAME         Target PostgreSQL database (default: rhosyngsd)
+  POSTGRES_HOST          Target PostgreSQL host (default: localhost)
+  POSTGRES_PORT          Target PostgreSQL port (default: 5432)
+  POSTGRES_USER          Target PostgreSQL user (default: postgres)
+  POSTGRES_PASSWORD      Target PostgreSQL password
+  POSTGRES_DB            Target PostgreSQL database (default: rhosyngsd)
 
 Examples:
   # Dry run to test configuration
@@ -192,19 +201,28 @@ Examples:
 /**
  * Print configuration summary
  */
-function printConfig(config: ReturnType<typeof getConfig>, options: CliOptions): void {
-  console.log('='.repeat(60));
-  console.log('Migration Configuration');
-  console.log('='.repeat(60));
-  console.log(`Source DB:    ${config.source.user}@${config.source.host}:${config.source.port}/${config.source.database}`);
-  console.log(`Target DB:    ${config.target.user}@${config.target.host}:${config.target.port}/${config.target.database}`);
-  console.log(`Dry Run:      ${options.dryRun ? 'YES' : 'NO'}`);
-  console.log(`Verbose:      ${options.verbose ? 'YES' : 'NO'}`);
+function printConfig(
+  config: ReturnType<typeof getConfig>,
+  options: CliOptions,
+): void {
+  console.log("=".repeat(60));
+  console.log("Migration Configuration");
+  console.log("=".repeat(60));
+  console.log(
+    `Source DB:    ${config.source.user}@${config.source.host}:${config.source.port}/${config.source.database}`,
+  );
+  console.log(
+    `Target DB:    ${config.target.user}@${config.target.host}:${config.target.port}/${config.target.database}`,
+  );
+  console.log(`Dry Run:      ${options.dryRun ? "YES" : "NO"}`);
+  console.log(`Verbose:      ${options.verbose ? "YES" : "NO"}`);
   console.log(`Batch Size:   ${options.batchSize}`);
-  console.log(`Continue on Error: ${options.continueOnError ? 'YES' : 'NO'}`);
-  console.log(`Resume Mode:  ${config.options.resumeFromCheckpoint ? 'ENABLED' : 'DISABLED'}`);
+  console.log(`Continue on Error: ${options.continueOnError ? "YES" : "NO"}`);
+  console.log(
+    `Resume Mode:  ${config.options.resumeFromCheckpoint ? "ENABLED" : "DISABLED"}`,
+  );
   console.log(`Checkpoint:   ${config.options.checkpointPath}`);
-  console.log('='.repeat(60));
+  console.log("=".repeat(60));
   console.log();
 }
 
@@ -226,25 +244,25 @@ async function main(): Promise<void> {
     config.options.resumeFromCheckpoint = false;
     // Clear existing checkpoint
     await clearCheckpoint({ checkpointPath: config.options.checkpointPath });
-    console.log('🗑️  Cleared existing checkpoint - starting fresh\n');
+    console.log("🗑️  Cleared existing checkpoint - starting fresh\n");
   } else if (options.resume) {
     config.options.resumeFromCheckpoint = true;
   }
   // Otherwise, use default (resume if checkpoint exists)
 
   // Set environment variables for child processes
-  if (options.dryRun) process.env.DRY_RUN = 'true';
-  if (options.verbose) process.env.VERBOSE = 'true';
+  if (options.dryRun) process.env.DRY_RUN = "true";
+  if (options.verbose) process.env.VERBOSE = "true";
 
-  console.log('\n🚀 Rhosyn GSD Data Migration Tool\n');
+  console.log("\n🚀 Rhosyn GSD Data Migration Tool\n");
 
   // Show checkpoint status if resumption is enabled
   if (config.options.resumeFromCheckpoint && !options.validate) {
-    const checkpoint = await loadCheckpoint('dogs', {
+    const checkpoint = await loadCheckpoint("dogs", {
       checkpointPath: config.options.checkpointPath,
     });
     if (checkpoint) {
-      console.log('📍 Checkpoint Status:');
+      console.log("📍 Checkpoint Status:");
       console.log(formatCheckpointInfo(checkpoint));
     }
   }
@@ -269,43 +287,49 @@ async function main(): Promise<void> {
       await migratePhotos(config);
 
       // Export photo file mapping for upload process
-      const mappingPath = './migration-output/photo-file-mapping.json';
+      const mappingPath = "./migration-output/photo-file-mapping.json";
       await exportPhotoFileMapping(config, mappingPath);
     }
 
     if (options.all || options.content) {
-      await migrateContent(config, './migration-output');
+      await migrateContent(config, "./migration-output");
     }
 
     const duration = Date.now() - startTime;
     const minutes = Math.floor(duration / 60000);
     const seconds = Math.floor((duration % 60000) / 1000);
 
-    console.log('\n' + '='.repeat(60));
-    console.log('✅ Migration Complete!');
-    console.log('='.repeat(60));
+    console.log("\n" + "=".repeat(60));
+    console.log("✅ Migration Complete!");
+    console.log("=".repeat(60));
     console.log(`Total time: ${minutes}m ${seconds}s`);
-    console.log('='.repeat(60));
+    console.log("=".repeat(60));
 
     if (!options.validate && !options.dryRun) {
-      console.log('\n💡 Next Steps:');
-      console.log('  1. Run validation: pnpm tsx scripts/migration/index.ts --validate');
-      console.log('  2. Verify photos in PayloadCMS admin: http://localhost:3000/admin/collections/dog-photos');
+      console.log("\n💡 Next Steps:");
+      console.log(
+        "  1. Run validation: pnpm tsx scripts/migration/index.ts --validate",
+      );
+      console.log(
+        "  2. Verify photos in PayloadCMS admin: http://localhost:3000/admin/collections/dog-photos",
+      );
       if (!process.env.LEGACY_PHOTOS_DIR) {
-        console.log('     (Upload photo files manually if not done during migration)');
+        console.log(
+          "     (Upload photo files manually if not done during migration)",
+        );
       }
-      console.log('  3. Import content JSON files into PayloadCMS');
-      console.log('  4. Test the application thoroughly');
-      console.log('  5. Update DNS to point to new server\n');
+      console.log("  3. Import content JSON files into PayloadCMS");
+      console.log("  4. Test the application thoroughly");
+      console.log("  5. Update DNS to point to new server\n");
     }
   } catch (error) {
-    console.error('\n❌ Migration failed:', error);
+    console.error("\n❌ Migration failed:", error);
     process.exit(1);
   }
 }
 
 // Run the migration
 main().catch((error) => {
-  console.error('Fatal error:', error);
+  console.error("Fatal error:", error);
   process.exit(1);
 });

@@ -68,7 +68,7 @@ export function classifyCOI(coiPercentage: number): string {
  * @returns 'low' | 'moderate' | 'high' | 'very-high'
  */
 export function getCOIRiskLevel(
-  coiPercentage: number
+  coiPercentage: number,
 ): "low" | "moderate" | "high" | "very-high" {
   if (coiPercentage < COI_THRESHOLDS.LOW) {
     return "low";
@@ -146,7 +146,7 @@ export function calculateCOIContribution(generation: number): number {
 export function calculateCOI(ancestors: CommonAncestor[]): number {
   const totalContribution = ancestors.reduce(
     (sum, ancestor) => sum + ancestor.coi_contribution,
-    0
+    0,
   );
   return Math.round(totalContribution * 100 * 100) / 100; // Round to 2 decimal places
 }
@@ -156,7 +156,7 @@ export function calculateCOI(ancestors: CommonAncestor[]): number {
  * Priority: First generation appearance, then occurrence count
  */
 export function sortCommonAncestors(
-  ancestors: CommonAncestor[]
+  ancestors: CommonAncestor[],
 ): CommonAncestor[] {
   return [...ancestors].sort((a, b) => {
     // First, sort by first generation (closer = more important)
@@ -172,7 +172,7 @@ export function sortCommonAncestors(
  * Generate human-readable summary of linebreeding
  */
 export function generateLinebreedingSummary(
-  analysis: LinebreedingAnalysis
+  analysis: LinebreedingAnalysis,
 ): string {
   if (analysis.common_ancestors.length === 0) {
     return "No common ancestors detected - this dog has no linebreeding in the 5-generation pedigree.";
@@ -186,7 +186,9 @@ export function generateLinebreedingSummary(
     .join(", ");
 
   return `COI: ${coi_percentage.toFixed(2)}%. Common ancestors: ${ancestorList}${
-    common_ancestors.length > 3 ? `, and ${common_ancestors.length - 3} more` : ""
+    common_ancestors.length > 3
+      ? `, and ${common_ancestors.length - 3} more`
+      : ""
   }.`;
 }
 
@@ -242,7 +244,7 @@ export function parseGenerations(generations: string): number[] {
  * Close inbreeding appears in generations 1-2
  */
 export function analyzeLinebreedingIntent(
-  analysis: LinebreedingAnalysis
+  analysis: LinebreedingAnalysis,
 ): "none" | "intentional" | "close" | "mixed" {
   if (analysis.common_ancestors.length === 0) {
     return "none";
@@ -277,7 +279,7 @@ export function analyzeLinebreedingIntent(
  * Get description of linebreeding intent
  */
 export function getLinebreedingIntentDescription(
-  intent: "none" | "intentional" | "close" | "mixed"
+  intent: "none" | "intentional" | "close" | "mixed",
 ): string {
   switch (intent) {
     case "none":

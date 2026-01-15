@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
-import { NewsCard, type NewsArticle } from '@/components/news/NewsCard';
-import { ArchiveSidebar } from '@/components/news/ArchiveSidebar';
+import type { Metadata } from "next";
+import { NewsCard, type NewsArticle } from "@/components/news/NewsCard";
+import { ArchiveSidebar } from "@/components/news/ArchiveSidebar";
 
 export const metadata: Metadata = {
-  title: 'News & Announcements - Rhosyn German Shepherds',
+  title: "News & Announcements - Rhosyn German Shepherds",
   description:
-    'Latest news, announcements, and updates from Rhosyn German Shepherds. Full historical archive since 2002.',
+    "Latest news, announcements, and updates from Rhosyn German Shepherds. Full historical archive since 2002.",
 };
 
 interface NewsPageProps {
@@ -14,7 +14,7 @@ interface NewsPageProps {
 
 export default async function NewsPage({ searchParams }: NewsPageProps) {
   const params = await searchParams;
-  const page = parseInt((params.page as string) || '1', 10);
+  const page = parseInt((params.page as string) || "1", 10);
   const year = params.year as string | undefined;
   const month = params.month as string | undefined;
 
@@ -31,11 +31,11 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
   const hasMore = page < totalPages;
 
   return (
-    <div className="min-h-screen bg-zinc-50 px-4 py-16 dark:bg-zinc-900 sm:px-8">
+    <div className="min-h-screen bg-zinc-50 px-4 py-16 sm:px-8 dark:bg-zinc-900">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-12">
-          <h1 className="mb-4 font-display text-4xl font-bold text-zinc-900 dark:text-zinc-50 sm:text-5xl">
+          <h1 className="font-display mb-4 text-4xl font-bold text-zinc-900 sm:text-5xl dark:text-zinc-50">
             News & Announcements
           </h1>
           <p className="text-lg text-zinc-600 dark:text-zinc-400">
@@ -43,7 +43,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
               ? `Archives for ${getMonthName(parseInt(month))} ${year}`
               : year
                 ? `Archives for ${year}`
-                : 'Latest updates and news from our kennel'}
+                : "Latest updates and news from our kennel"}
           </p>
         </div>
 
@@ -54,13 +54,15 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
             {newsData.articles.length > 0 ? (
               <>
                 <div className="space-y-8">
-                  {newsData.articles.map((article: NewsArticle, index: number) => (
-                    <NewsCard
-                      key={article.id}
-                      article={article}
-                      priority={index < 2}
-                    />
-                  ))}
+                  {newsData.articles.map(
+                    (article: NewsArticle, index: number) => (
+                      <NewsCard
+                        key={article.id}
+                        article={article}
+                        priority={index < 2}
+                      />
+                    ),
+                  )}
                 </div>
 
                 {/* Pagination */}
@@ -70,11 +72,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                     {page > 1 && (
                       <a
                         href={buildPageUrl(page - 1, year, month)}
-                        className="
-                          px-4 py-2 rounded-md border border-soft-gray
-                          bg-warm-white text-text-primary
-                          hover:bg-zinc-100 transition-colors duration-200
-                        "
+                        className="border-soft-gray bg-warm-white text-text-primary rounded-md border px-4 py-2 transition-colors duration-200 hover:bg-zinc-100"
                       >
                         Previous
                       </a>
@@ -85,9 +83,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                       .filter((p) => {
                         // Show first, last, current, and adjacent pages
                         return (
-                          p === 1 ||
-                          p === totalPages ||
-                          Math.abs(p - page) <= 1
+                          p === 1 || p === totalPages || Math.abs(p - page) <= 1
                         );
                       })
                       .map((p, index, array) => {
@@ -98,18 +94,15 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                         return (
                           <div key={p} className="flex items-center gap-2">
                             {showEllipsis && (
-                              <span className="px-2 text-text-muted">...</span>
+                              <span className="text-text-muted px-2">...</span>
                             )}
                             <a
                               href={buildPageUrl(p, year, month)}
-                              className={`
-                                px-4 py-2 rounded-md border transition-colors duration-200
-                                ${
-                                  p === page
-                                    ? 'border-rhosyn-red bg-rhosyn-red text-white'
-                                    : 'border-soft-gray bg-warm-white text-text-primary hover:bg-zinc-100'
-                                }
-                              `}
+                              className={`rounded-md border px-4 py-2 transition-colors duration-200 ${
+                                p === page
+                                  ? "border-rhosyn-red bg-rhosyn-red text-white"
+                                  : "border-soft-gray bg-warm-white text-text-primary hover:bg-zinc-100"
+                              } `}
                             >
                               {p}
                             </a>
@@ -121,11 +114,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                     {hasMore && (
                       <a
                         href={buildPageUrl(page + 1, year, month)}
-                        className="
-                          px-4 py-2 rounded-md border border-soft-gray
-                          bg-warm-white text-text-primary
-                          hover:bg-zinc-100 transition-colors duration-200
-                        "
+                        className="border-soft-gray bg-warm-white text-text-primary rounded-md border px-4 py-2 transition-colors duration-200 hover:bg-zinc-100"
                       >
                         Next
                       </a>
@@ -150,12 +139,12 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                 </svg>
                 <p className="text-zinc-600 dark:text-zinc-400">
                   No news articles found
-                  {year || month ? ' for this period' : ''}.
+                  {year || month ? " for this period" : ""}.
                 </p>
                 {(year || month) && (
                   <a
                     href="/news"
-                    className="mt-4 inline-block text-rhosyn-red hover:underline"
+                    className="text-rhosyn-red mt-4 inline-block hover:underline"
                   >
                     View all news
                   </a>
@@ -189,27 +178,26 @@ async function fetchNews({
   month?: string;
 }) {
   try {
-    const baseUrl =
-      process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
     const params = new URLSearchParams({
       limit: limit.toString(),
       offset: offset.toString(),
     });
 
-    if (year) params.append('year', year);
-    if (month) params.append('month', month);
+    if (year) params.append("year", year);
+    if (month) params.append("month", month);
 
     const response = await fetch(`${baseUrl}/api/news?${params.toString()}`, {
-      cache: 'no-store', // Always fetch fresh data for now
+      cache: "no-store", // Always fetch fresh data for now
     });
 
     if (!response.ok) {
-      throw new Error('Failed to fetch news');
+      throw new Error("Failed to fetch news");
     }
 
     return await response.json();
   } catch (error) {
-    console.error('Error fetching news:', error);
+    console.error("Error fetching news:", error);
     return {
       articles: [],
       total: 0,
@@ -226,21 +214,20 @@ async function fetchNews({
  */
 async function fetchArchives() {
   try {
-    const baseUrl =
-      process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
     const response = await fetch(`${baseUrl}/api/news`, {
-      method: 'POST',
-      cache: 'no-store',
+      method: "POST",
+      cache: "no-store",
     });
 
     if (!response.ok) {
-      throw new Error('Failed to fetch archives');
+      throw new Error("Failed to fetch archives");
     }
 
     const data = await response.json();
     return data.archives || [];
   } catch (error) {
-    console.error('Error fetching archives:', error);
+    console.error("Error fetching archives:", error);
     return [];
   }
 }
@@ -248,19 +235,15 @@ async function fetchArchives() {
 /**
  * Build page URL with filters
  */
-function buildPageUrl(
-  page: number,
-  year?: string,
-  month?: string
-): string {
+function buildPageUrl(page: number, year?: string, month?: string): string {
   const params = new URLSearchParams();
 
-  if (page > 1) params.append('page', page.toString());
-  if (year) params.append('year', year);
-  if (month) params.append('month', month);
+  if (page > 1) params.append("page", page.toString());
+  if (year) params.append("year", year);
+  if (month) params.append("month", month);
 
   const queryString = params.toString();
-  return `/news${queryString ? `?${queryString}` : ''}`;
+  return `/news${queryString ? `?${queryString}` : ""}`;
 }
 
 /**
@@ -268,18 +251,18 @@ function buildPageUrl(
  */
 function getMonthName(month: number): string {
   const months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
-  return months[month - 1] || '';
+  return months[month - 1] || "";
 }

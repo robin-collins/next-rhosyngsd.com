@@ -5,8 +5,8 @@
  * These examples can be copied into your components.
  */
 
-import WatermarkedImage, { WatermarkedDogPhoto } from './WatermarkedImage';
-import { DogPhoto } from '../dogs/DogPhoto';
+import WatermarkedImage, { WatermarkedDogPhoto } from "./WatermarkedImage";
+import { DogPhoto } from "../dogs/DogPhoto";
 
 /**
  * Example 1: Basic watermarked image
@@ -48,7 +48,7 @@ export function CustomPositionImage() {
       alt="German Shepherd portrait"
       fill
       watermarkConfig={{
-        position: 'bottom-left',
+        position: "bottom-left",
       }}
     />
   );
@@ -73,8 +73,8 @@ export function NoWatermarkImage() {
  */
 export function DogPhotoExample() {
   const dog = {
-    name: 'Rhosyn von Example',
-    photo_url: '/uploads/dog-photo.jpg',
+    name: "Rhosyn von Example",
+    photo_url: "/uploads/dog-photo.jpg",
   };
 
   return (
@@ -105,8 +105,8 @@ export function DogPhotoNoWatermark() {
 export function PayloadCMSMediaExample() {
   // Simulated media object from PayloadCMS
   const media = {
-    url: '/uploads/featured-dog.jpg',
-    alt: 'Featured German Shepherd',
+    url: "/uploads/featured-dog.jpg",
+    alt: "Featured German Shepherd",
     watermarked: true, // From PayloadCMS checkbox field
   };
 
@@ -126,20 +126,16 @@ export function PayloadCMSMediaExample() {
  */
 export function DogPhotoGrid() {
   const dogs = [
-    { id: 1, name: 'Max', photo: '/uploads/max.jpg' },
-    { id: 2, name: 'Luna', photo: '/uploads/luna.jpg' },
-    { id: 3, name: 'Rex', photo: '/uploads/rex.jpg' },
+    { id: 1, name: "Max", photo: "/uploads/max.jpg" },
+    { id: 2, name: "Luna", photo: "/uploads/luna.jpg" },
+    { id: 3, name: "Rex", photo: "/uploads/rex.jpg" },
   ];
 
   return (
     <div className="grid grid-cols-3 gap-4">
       {dogs.map((dog) => (
         <div key={dog.id} className="aspect-[4/3]">
-          <DogPhoto
-            src={dog.photo}
-            alt={dog.name}
-            className="rounded-lg"
-          />
+          <DogPhoto src={dog.photo} alt={dog.name} className="rounded-lg" />
         </div>
       ))}
     </div>

@@ -18,7 +18,7 @@ const LinebreedingReport = dynamic(() => import("./LinebreedingReport"), {
   loading: () => (
     <div className="w-full py-12">
       <div className="flex flex-col items-center justify-center gap-4">
-        <div className="w-16 h-16 border-4 border-[var(--rhosyn-red)] border-t-transparent rounded-full animate-spin" />
+        <div className="h-16 w-16 animate-spin rounded-full border-4 border-[var(--rhosyn-red)] border-t-transparent" />
         <p className="text-muted">Loading linebreeding analysis...</p>
       </div>
     </div>

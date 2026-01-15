@@ -1,28 +1,33 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { cache, CACHE_TTL, CACHE_KEYS } from '@/lib/cache';
-import { getPayloadHMR } from '@payloadcms/next/utilities';
-import config from '@payload-config';
+import { NextRequest, NextResponse } from "next/server";
+import { cache, CACHE_TTL, CACHE_KEYS } from "@/lib/cache";
+import { getPayloadHMR } from "@payloadcms/next/utilities";
+import config from "@payload-config";
 
 /**
  * Cache key for for-sale listings
  */
 function forSaleKey(category?: string): string {
-  return `${CACHE_KEYS.CONTENT}for-sale:${category || 'all'}`;
+  return `${CACHE_KEYS.CONTENT}for-sale:${category || "all"}`;
 }
 
 /**
  * Calculate age category from date of birth
  */
-function getAgeCategory(dateOfBirth: string | null): 'puppy' | 'young' | 'adult' | 'unknown' {
-  if (!dateOfBirth) return 'unknown';
+function getAgeCategory(
+  dateOfBirth: string | null,
+): "puppy" | "young" | "adult" | "unknown" {
+  if (!dateOfBirth) return "unknown";
 
   const dob = new Date(dateOfBirth);
   const now = new Date();
-  const months = (now.getFullYear() - dob.getFullYear()) * 12 + now.getMonth() - dob.getMonth();
+  const months =
+    (now.getFullYear() - dob.getFullYear()) * 12 +
+    now.getMonth() -
+    dob.getMonth();
 
-  if (months <= 6) return 'puppy';
-  if (months <= 24) return 'young'; // Up to 2 years
-  return 'adult';
+  if (months <= 6) return "puppy";
+  if (months <= 24) return "young"; // Up to 2 years
+  return "adult";
 }
 
 /**
@@ -36,8 +41,8 @@ function getAgeCategory(dateOfBirth: string | null): 'puppy' | 'young' | 'adult'
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
-    const category = searchParams.get('category') || 'all';
-    const status = searchParams.get('status') || 'available';
+    const category = searchParams.get("category") || "all";
+    const status = searchParams.get("status") || "available";
 
     // Try to get from cache first
     const cacheKey = forSaleKey(`${category}-${status}`);
@@ -54,17 +59,17 @@ export async function GET(request: NextRequest) {
     const where: any = {};
 
     // Filter by status (only show available to public by default)
-    if (status === 'available') {
-      where.status = { equals: 'available' };
-    } else if (status === 'reserved' || status === 'sold') {
+    if (status === "available") {
+      where.status = { equals: "available" };
+    } else if (status === "reserved" || status === "sold") {
       where.status = { equals: status };
     }
 
     // Fetch all matching listings from PayloadCMS
     const { docs } = await payload.find({
-      collection: 'for-sale',
+      collection: "for-sale",
       where,
-      sort: '-publishedAt',
+      sort: "-publishedAt",
       limit: 100,
     });
 
@@ -72,33 +77,37 @@ export async function GET(request: NextRequest) {
     const listings = docs.map((doc: any) => {
       // Extract image URLs from media relations
       const images = Array.isArray(doc.images)
-        ? doc.images.map((img: any) => {
-            if (typeof img === 'object' && img !== null) {
-              return {
-                id: img.id,
-                url: img.url || `/api/media/${img.filename}`,
-                alt: img.alt || doc.title,
-              };
-            }
-            return null;
-          }).filter(Boolean)
+        ? doc.images
+            .map((img: any) => {
+              if (typeof img === "object" && img !== null) {
+                return {
+                  id: img.id,
+                  url: img.url || `/api/media/${img.filename}`,
+                  alt: img.alt || doc.title,
+                };
+              }
+              return null;
+            })
+            .filter(Boolean)
         : [];
 
       // Extract plain text from rich text description
-      let descriptionText = '';
+      let descriptionText = "";
       if (doc.description) {
-        if (typeof doc.description === 'string') {
+        if (typeof doc.description === "string") {
           descriptionText = doc.description;
         } else if (doc.description.root?.children) {
           // Lexical editor format - extract text from nodes
           descriptionText = doc.description.root.children
             .map((node: any) => {
-              if (node.type === 'paragraph' && node.children) {
-                return node.children.map((child: any) => child.text || '').join('');
+              if (node.type === "paragraph" && node.children) {
+                return node.children
+                  .map((child: any) => child.text || "")
+                  .join("");
               }
-              return '';
+              return "";
             })
-            .join(' ');
+            .join(" ");
         }
       }
 
@@ -121,28 +130,28 @@ export async function GET(request: NextRequest) {
 
     // Filter by age category if specified
     let filteredListings = listings;
-    if (category !== 'all') {
+    if (category !== "all") {
       filteredListings = listings.filter(
-        (listing: any) => listing.ageCategory === category
+        (listing: any) => listing.ageCategory === category,
       );
     }
 
     // Categorize listings by age
     const categorized = {
       all: filteredListings,
-      puppies: listings.filter((l: any) => l.ageCategory === 'puppy'),
-      young: listings.filter((l: any) => l.ageCategory === 'young'),
-      adults: listings.filter((l: any) => l.ageCategory === 'adult'),
+      puppies: listings.filter((l: any) => l.ageCategory === "puppy"),
+      young: listings.filter((l: any) => l.ageCategory === "young"),
+      adults: listings.filter((l: any) => l.ageCategory === "adult"),
       counts: {
         all: filteredListings.length,
-        puppies: listings.filter((l: any) => l.ageCategory === 'puppy').length,
-        young: listings.filter((l: any) => l.ageCategory === 'young').length,
-        adults: listings.filter((l: any) => l.ageCategory === 'adult').length,
+        puppies: listings.filter((l: any) => l.ageCategory === "puppy").length,
+        young: listings.filter((l: any) => l.ageCategory === "young").length,
+        adults: listings.filter((l: any) => l.ageCategory === "adult").length,
       },
     };
 
     const response = {
-      listings: category === 'all' ? filteredListings : filteredListings,
+      listings: category === "all" ? filteredListings : filteredListings,
       categorized,
       category,
       status,
@@ -153,14 +162,15 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(response);
   } catch (error) {
-    console.error('[API] Error fetching for-sale listings:', error);
+    console.error("[API] Error fetching for-sale listings:", error);
 
     // If PayloadCMS isn't set up yet, return a helpful error
-    if (error instanceof Error && error.message.includes('getPayloadHMR')) {
+    if (error instanceof Error && error.message.includes("getPayloadHMR")) {
       return NextResponse.json(
         {
-          error: 'PayloadCMS not configured',
-          message: 'PayloadCMS packages need to be installed. Run: pnpm add payload @payloadcms/next @payloadcms/richtext-lexical @payloadcms/db-postgres',
+          error: "PayloadCMS not configured",
+          message:
+            "PayloadCMS packages need to be installed. Run: pnpm add payload @payloadcms/next @payloadcms/richtext-lexical @payloadcms/db-postgres",
           listings: [],
           categorized: {
             all: [],
@@ -170,14 +180,14 @@ export async function GET(request: NextRequest) {
             counts: { all: 0, puppies: 0, young: 0, adults: 0 },
           },
         },
-        { status: 503 }
+        { status: 503 },
       );
     }
 
     return NextResponse.json(
       {
-        error: 'Failed to fetch for-sale listings',
-        message: error instanceof Error ? error.message : 'Unknown error',
+        error: "Failed to fetch for-sale listings",
+        message: error instanceof Error ? error.message : "Unknown error",
         listings: [],
         categorized: {
           all: [],
@@ -187,7 +197,7 @@ export async function GET(request: NextRequest) {
           counts: { all: 0, puppies: 0, young: 0, adults: 0 },
         },
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useMemo } from 'react';
-import { lexicalToHtml } from '@/lib/utils/richtext';
-import type { LexicalContent } from '@/lib/utils/richtext';
+import { useMemo } from "react";
+import { lexicalToHtml } from "@/lib/utils/richtext";
+import type { LexicalContent } from "@/lib/utils/richtext";
 
 interface RichTextContentProps {
   content: LexicalContent | string;
@@ -16,15 +16,12 @@ interface RichTextContentProps {
  */
 export default function RichTextContent({
   content,
-  className = '',
+  className = "",
 }: RichTextContentProps) {
   // Convert Lexical content to HTML
   const html = useMemo(() => lexicalToHtml(content), [content]);
 
   return (
-    <div
-      className={className}
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
   );
 }

@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { query } from '@/lib/db';
-import { cache, featuredDogsKey, CACHE_TTL } from '@/lib/cache';
-import { DogSchema } from '@/lib/schemas/dog';
-import type { Dog } from '@/lib/schemas/dog';
-import { z } from 'zod';
+import { NextRequest, NextResponse } from "next/server";
+import { query } from "@/lib/db";
+import { cache, featuredDogsKey, CACHE_TTL } from "@/lib/cache";
+import { DogSchema } from "@/lib/schemas/dog";
+import type { Dog } from "@/lib/schemas/dog";
+import { z } from "zod";
 
 /**
  * Stud Dogs API Endpoint
@@ -25,16 +25,13 @@ export async function GET(request: NextRequest) {
 
     // Parse pagination parameters
     const limit = Math.min(
-      parseInt(searchParams.get('limit') || '20', 10),
-      100
+      parseInt(searchParams.get("limit") || "20", 10),
+      100,
     );
-    const offset = Math.max(
-      parseInt(searchParams.get('offset') || '0', 10),
-      0
-    );
+    const offset = Math.max(parseInt(searchParams.get("offset") || "0", 10), 0);
 
     // Generate cache key
-    const cacheKey = `${featuredDogsKey('stud')}:limit:${limit}:offset:${offset}`;
+    const cacheKey = `${featuredDogsKey("stud")}:limit:${limit}:offset:${offset}`;
 
     // Check cache first
     const cached = await cache.get<{ dogs: Dog[]; total: number }>(cacheKey);
@@ -47,7 +44,7 @@ export async function GET(request: NextRequest) {
           offset,
           cached: true,
         },
-        { status: 200 }
+        { status: 200 },
       );
     }
 
@@ -117,7 +114,7 @@ export async function GET(request: NextRequest) {
       query<{ total: string }>(countSql),
     ]);
 
-    const total = parseInt(countResult[0]?.total || '0', 10);
+    const total = parseInt(countResult[0]?.total || "0", 10);
 
     // Validate results with Zod
     const validatedDogs = dogs.map((row) => {
@@ -137,21 +134,21 @@ export async function GET(request: NextRequest) {
         offset,
         cached: false,
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
-    console.error('[API] Stud dogs error:', error);
+    console.error("[API] Stud dogs error:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid data', details: error.issues },
-        { status: 500 }
+        { error: "Invalid data", details: error.issues },
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
+      { error: "Internal server error" },
+      { status: 500 },
     );
   }
 }

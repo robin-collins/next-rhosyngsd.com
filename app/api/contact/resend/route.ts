@@ -1,18 +1,18 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
-import { query } from '@/lib/db';
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { query } from "@/lib/db";
 import {
   sendVerificationEmail,
   generateVerificationCode,
   getVerificationExpiry,
-} from '@/lib/email';
+} from "@/lib/email";
 import {
   checkRateLimit,
   RATE_LIMITS,
   getRateLimitKey,
   createRateLimitResponse,
   addRateLimitHeaders,
-} from '@/lib/rate-limit';
+} from "@/lib/rate-limit";
 
 // Resend request schema
 const resendRequestSchema = z.object({
@@ -26,13 +26,16 @@ const resendRequestSchema = z.object({
 export async function POST(request: NextRequest) {
   try {
     // Rate limiting check (use verification rate limit)
-    const rateLimitKey = getRateLimitKey(request, 'verification');
-    const rateLimitResult = await checkRateLimit(rateLimitKey, RATE_LIMITS.verification);
+    const rateLimitKey = getRateLimitKey(request, "verification");
+    const rateLimitResult = await checkRateLimit(
+      rateLimitKey,
+      RATE_LIMITS.verification,
+    );
 
     if (!rateLimitResult.allowed) {
       return createRateLimitResponse(
         rateLimitResult,
-        'Too many resend requests. Please try again later.'
+        "Too many resend requests. Please try again later.",
       );
     }
 
@@ -57,15 +60,16 @@ export async function POST(request: NextRequest) {
        AND expires_at > NOW()
        ORDER BY created_at DESC
        LIMIT 1`,
-      [email]
+      [email],
     );
 
     if (records.length === 0) {
       return NextResponse.json(
         {
-          error: 'No pending verification found for this email. Please submit the form again.',
+          error:
+            "No pending verification found for this email. Please submit the form again.",
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -82,34 +86,34 @@ export async function POST(request: NextRequest) {
            expires_at = $2,
            attempts = 0
        WHERE id = $3`,
-      [newCode, newExpiresAt, verification.id]
+      [newCode, newExpiresAt, verification.id],
     );
 
     // Send new verification email
     try {
       await sendVerificationEmail(email, newCode);
     } catch (emailError) {
-      console.error('Failed to send verification email:', emailError);
-      throw new Error('Failed to send verification email. Please try again.');
+      console.error("Failed to send verification email:", emailError);
+      throw new Error("Failed to send verification email. Please try again.");
     }
 
     // Return success response with rate limit headers
     const response = NextResponse.json({
       success: true,
-      message: 'Verification code resent. Please check your inbox.',
+      message: "Verification code resent. Please check your inbox.",
     });
 
     return addRateLimitHeaders(response, rateLimitResult);
   } catch (error) {
-    console.error('Resend verification error:', error);
+    console.error("Resend verification error:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         {
-          error: 'Invalid email address',
+          error: "Invalid email address",
           details: error.errors,
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -118,15 +122,15 @@ export async function POST(request: NextRequest) {
         {
           error: error.message,
         },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
       {
-        error: 'An unexpected error occurred. Please try again.',
+        error: "An unexpected error occurred. Please try again.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

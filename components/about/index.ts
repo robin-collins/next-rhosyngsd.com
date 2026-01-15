@@ -4,7 +4,7 @@
  * Components for the About Rhosyn section
  */
 
-export { Timeline } from './Timeline';
-export type { TimelineEvent } from './Timeline';
+export { Timeline } from "./Timeline";
+export type { TimelineEvent } from "./Timeline";
 
-export { AboutSection } from './AboutSection';
+export { AboutSection } from "./AboutSection";

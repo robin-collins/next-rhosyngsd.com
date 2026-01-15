@@ -1,42 +1,42 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig } from "payload";
 
 export const DogPhotos: CollectionConfig = {
-  slug: 'dog-photos',
+  slug: "dog-photos",
   admin: {
-    useAsTitle: 'dogName',
-    description: 'Photo gallery for individual dogs',
-    defaultColumns: ['dogName', 'dogId', 'displayOrder', 'caption'],
-    group: 'Dogs',
+    useAsTitle: "dogName",
+    description: "Photo gallery for individual dogs",
+    defaultColumns: ["dogName", "dogId", "displayOrder", "caption"],
+    group: "Dogs",
   },
   access: {
     read: () => true, // Public read access for dog photos
     create: ({ req: { user } }) => !!user,
     update: ({ req: { user } }) => !!user,
-    delete: ({ req: { user } }) => user?.role === 'admin',
+    delete: ({ req: { user } }) => user?.role === "admin",
   },
   upload: {
-    staticDir: '../uploads/dogs',
+    staticDir: "../uploads/dogs",
     imageSizes: [
       {
-        name: 'thumbnail',
+        name: "thumbnail",
         width: 400,
         height: 400,
-        position: 'centre',
+        position: "centre",
       },
       {
-        name: 'carousel',
+        name: "carousel",
         width: 1200,
         height: 800,
-        position: 'centre',
+        position: "centre",
       },
       {
-        name: 'fullsize',
+        name: "fullsize",
         width: 2400,
         height: 1600,
-        position: 'centre',
+        position: "centre",
       },
     ],
-    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
+    mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
   },
   hooks: {
     beforeChange: [
@@ -45,50 +45,50 @@ export const DogPhotos: CollectionConfig = {
           // Query PostgreSQL to get dog ID from name
           const result = await req.payload.db.drizzle.execute(
             `SELECT id FROM dogs WHERE name = $1 AND activated = TRUE LIMIT 1`,
-            [data.dogName]
-          )
+            [data.dogName],
+          );
           if (result.rows?.[0]) {
-            data.dogId = result.rows[0].id
+            data.dogId = result.rows[0].id;
           }
         }
-        return data
+        return data;
       },
     ],
   },
   fields: [
     {
-      name: 'dogName',
-      type: 'text',
+      name: "dogName",
+      type: "text",
       required: true,
       admin: {
-        description: 'Enter the dog name exactly as it appears in the database',
+        description: "Enter the dog name exactly as it appears in the database",
         components: {
-          Field: '@/components/admin/DogTypeaheadField',
+          Field: "@/components/admin/DogTypeaheadField",
         },
       },
     },
     {
-      name: 'dogId',
-      type: 'number',
+      name: "dogId",
+      type: "number",
       admin: {
         readOnly: true,
-        description: 'Auto-populated from dog name lookup',
+        description: "Auto-populated from dog name lookup",
       },
     },
     {
-      name: 'displayOrder',
-      type: 'number',
+      name: "displayOrder",
+      type: "number",
       defaultValue: 0,
       admin: {
-        description: 'Order in photo carousel (lower numbers appear first)',
+        description: "Order in photo carousel (lower numbers appear first)",
       },
     },
     {
-      name: 'caption',
-      type: 'text',
+      name: "caption",
+      type: "text",
       admin: {
-        description: 'Optional caption for the photo',
+        description: "Optional caption for the photo",
       },
     },
   ],
-}
+};

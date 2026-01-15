@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { cache, progenyKey, CACHE_TTL } from "@/lib/cache";
-import { DogSchema, ProgenyResponseSchema, type Dog, type ProgenyResponse } from "@/lib/schemas/dog";
+import {
+  DogSchema,
+  ProgenyResponseSchema,
+  type Dog,
+  type ProgenyResponse,
+} from "@/lib/schemas/dog";
 import { z } from "zod";
 
 /**
@@ -33,7 +38,7 @@ type ProgenyQuery = z.infer<typeof ProgenyQuerySchema>;
  */
 export async function GET(
   request: NextRequest,
-  context: { params: Promise<{ slug: string }> }
+  context: { params: Promise<{ slug: string }> },
 ) {
   try {
     const { slug } = await context.params;
@@ -167,13 +172,13 @@ export async function GET(
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: "Invalid query parameters", details: error.issues },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     return NextResponse.json(
       { error: "Failed to fetch progeny data" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

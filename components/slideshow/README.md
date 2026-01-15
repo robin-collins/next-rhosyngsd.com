@@ -21,29 +21,29 @@ Full-width hero slideshow component for the Rhosyn German Shepherds website.
 ## Usage
 
 ```tsx
-import { Slideshow } from '@/components/slideshow';
+import { Slideshow } from "@/components/slideshow";
 
 const slides = [
   {
-    id: '1',
-    imageUrl: '/images/hero-1.jpg',
-    alt: 'Majestic German Shepherd in show stance',
-    title: 'Breeding Excellence',
-    subtitle: 'For Over 50 Years',
+    id: "1",
+    imageUrl: "/images/hero-1.jpg",
+    alt: "Majestic German Shepherd in show stance",
+    title: "Breeding Excellence",
+    subtitle: "For Over 50 Years",
     cta: {
-      label: 'Inquire About Puppies',
-      href: '/contact',
+      label: "Inquire About Puppies",
+      href: "/contact",
     },
   },
   {
-    id: '2',
-    imageUrl: '/images/hero-2.jpg',
-    alt: 'Champion German Shepherd with handler',
-    title: 'Championship Bloodlines',
-    subtitle: 'Exceptional Quality & Soundness',
+    id: "2",
+    imageUrl: "/images/hero-2.jpg",
+    alt: "Champion German Shepherd with handler",
+    title: "Championship Bloodlines",
+    subtitle: "Exceptional Quality & Soundness",
     cta: {
-      label: 'View Our Dogs',
-      href: '/dogs',
+      label: "View Our Dogs",
+      href: "/dogs",
     },
   },
 ];
@@ -68,14 +68,15 @@ export default function HomePage() {
 
 ```typescript
 interface Slide {
-  id: string;              // Unique identifier for the slide
-  imageUrl: string;        // URL or path to the image
-  alt: string;             // Alt text for accessibility
-  title?: string;          // Main headline (optional)
-  subtitle?: string;       // Subheading (optional)
-  cta?: {                  // Call-to-action button (optional)
-    label: string;         // Button text
-    href: string;          // Button link
+  id: string; // Unique identifier for the slide
+  imageUrl: string; // URL or path to the image
+  alt: string; // Alt text for accessibility
+  title?: string; // Main headline (optional)
+  subtitle?: string; // Subheading (optional)
+  cta?: {
+    // Call-to-action button (optional)
+    label: string; // Button text
+    href: string; // Button link
   };
 }
 ```
@@ -84,11 +85,11 @@ interface Slide {
 
 ```typescript
 interface SlideshowProps {
-  slides: Slide[];              // Array of slides to display
-  autoAdvance?: boolean;        // Enable auto-advancement (default: true)
-  interval?: number;            // Time between slides in ms (default: 5000)
-  showIndicators?: boolean;     // Show dot indicators (default: true)
-  showArrows?: boolean;         // Show prev/next arrows (default: true)
+  slides: Slide[]; // Array of slides to display
+  autoAdvance?: boolean; // Enable auto-advancement (default: true)
+  interval?: number; // Time between slides in ms (default: 5000)
+  showIndicators?: boolean; // Show dot indicators (default: true)
+  showArrows?: boolean; // Show prev/next arrows (default: true)
   showScrollIndicator?: boolean; // Show scroll indicator (default: true)
 }
 ```
@@ -98,6 +99,7 @@ interface SlideshowProps {
 ### Slideshow.tsx
 
 Main slideshow container that handles:
+
 - Slide state management
 - Auto-advancement timer
 - Touch/swipe gestures
@@ -107,6 +109,7 @@ Main slideshow container that handles:
 ### SlideImage.tsx
 
 Image component that provides:
+
 - Next.js Image optimization
 - Loading state with placeholder
 - Ken Burns effect animation
@@ -116,6 +119,7 @@ Image component that provides:
 ### SlideContent.tsx
 
 Content overlay component that displays:
+
 - Animated title with gold shimmer effect
 - Subtitle in display font
 - CTA button with hover effects

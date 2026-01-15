@@ -27,11 +27,11 @@ Add this to your application initialization (e.g., in a startup script or middle
 
 ```typescript
 // app/api/health/route.ts or similar
-import { verifyEmailConnection } from '@/lib/email';
+import { verifyEmailConnection } from "@/lib/email";
 
 export async function GET() {
   const emailOk = await verifyEmailConnection();
-  return Response.json({ email: emailOk ? 'ok' : 'failed' });
+  return Response.json({ email: emailOk ? "ok" : "failed" });
 }
 ```
 
@@ -41,9 +41,13 @@ Create an API route for the contact form with email verification:
 
 ```typescript
 // app/api/contact/verify/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { sendVerificationEmail, generateVerificationCode, getVerificationExpiry } from '@/lib/email';
-import { db } from '@/lib/db'; // Your database client
+import { NextRequest, NextResponse } from "next/server";
+import {
+  sendVerificationEmail,
+  generateVerificationCode,
+  getVerificationExpiry,
+} from "@/lib/email";
+import { db } from "@/lib/db"; // Your database client
 
 export async function POST(req: NextRequest) {
   try {
@@ -57,25 +61,31 @@ export async function POST(req: NextRequest) {
     await db.query(
       `INSERT INTO email_verifications (email, code, contact_name, contact_phone, contact_message, expires_at, ip_address)
        VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-      [email, code, name, phone, message, expiresAt, req.ip]
+      [email, code, name, phone, message, expiresAt, req.ip],
     );
 
     // Send verification email
     await sendVerificationEmail(email, code);
 
-    return NextResponse.json({ success: true, message: 'Verification code sent' });
+    return NextResponse.json({
+      success: true,
+      message: "Verification code sent",
+    });
   } catch (error) {
-    console.error('Verification error:', error);
-    return NextResponse.json({ error: 'Failed to send verification code' }, { status: 500 });
+    console.error("Verification error:", error);
+    return NextResponse.json(
+      { error: "Failed to send verification code" },
+      { status: 500 },
+    );
   }
 }
 ```
 
 ```typescript
 // app/api/contact/submit/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { sendContactNotification } from '@/lib/email';
-import { db } from '@/lib/db';
+import { NextRequest, NextResponse } from "next/server";
+import { sendContactNotification } from "@/lib/email";
+import { db } from "@/lib/db";
 
 export async function POST(req: NextRequest) {
   try {
@@ -85,11 +95,14 @@ export async function POST(req: NextRequest) {
     const result = await db.query(
       `SELECT * FROM email_verifications
        WHERE email = $1 AND code = $2 AND verified = FALSE AND expires_at > NOW()`,
-      [email, code]
+      [email, code],
     );
 
     if (result.rows.length === 0) {
-      return NextResponse.json({ error: 'Invalid or expired code' }, { status: 400 });
+      return NextResponse.json(
+        { error: "Invalid or expired code" },
+        { status: 400 },
+      );
     }
 
     const verification = result.rows[0];
@@ -97,7 +110,7 @@ export async function POST(req: NextRequest) {
     // Mark as verified
     await db.query(
       `UPDATE email_verifications SET verified = TRUE, verified_at = NOW() WHERE id = $1`,
-      [verification.id]
+      [verification.id],
     );
 
     // Send contact notification to admin
@@ -110,13 +123,19 @@ export async function POST(req: NextRequest) {
         submittedAt: new Date(),
         ipAddress: verification.ip_address,
       },
-      process.env.ADMIN_EMAIL || 'admin@rhosyngsd.com'
+      process.env.ADMIN_EMAIL || "admin@rhosyngsd.com",
     );
 
-    return NextResponse.json({ success: true, message: 'Message sent successfully' });
+    return NextResponse.json({
+      success: true,
+      message: "Message sent successfully",
+    });
   } catch (error) {
-    console.error('Contact submission error:', error);
-    return NextResponse.json({ error: 'Failed to send message' }, { status: 500 });
+    console.error("Contact submission error:", error);
+    return NextResponse.json(
+      { error: "Failed to send message" },
+      { status: 500 },
+    );
   }
 }
 ```
@@ -125,9 +144,9 @@ export async function POST(req: NextRequest) {
 
 ```typescript
 // app/api/newsletter/send/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { sendNewsletter } from '@/lib/email';
-import { db } from '@/lib/db';
+import { NextRequest, NextResponse } from "next/server";
+import { sendNewsletter } from "@/lib/email";
+import { db } from "@/lib/db";
 
 export async function POST(req: NextRequest) {
   try {
@@ -138,7 +157,7 @@ export async function POST(req: NextRequest) {
 
     // Get active subscribers
     const result = await db.query(
-      `SELECT email FROM newsletter_subscribers WHERE is_active = TRUE`
+      `SELECT email FROM newsletter_subscribers WHERE is_active = TRUE`,
     );
     const subscribers = result.rows.map((row) => row.email);
 
@@ -158,8 +177,11 @@ export async function POST(req: NextRequest) {
       message: `Newsletter sent to ${subscribers.length} subscribers`,
     });
   } catch (error) {
-    console.error('Newsletter error:', error);
-    return NextResponse.json({ error: 'Failed to send newsletter' }, { status: 500 });
+    console.error("Newsletter error:", error);
+    return NextResponse.json(
+      { error: "Failed to send newsletter" },
+      { status: 500 },
+    );
   }
 }
 ```
@@ -178,12 +200,16 @@ Consider adding rate limiting to prevent abuse:
 
 ```typescript
 // lib/rate-limit.ts
-import { NextRequest } from 'next/server';
+import { NextRequest } from "next/server";
 
 const rateLimits = new Map<string, { count: number; resetAt: number }>();
 
-export function checkRateLimit(req: NextRequest, maxRequests = 3, windowMs = 15 * 60 * 1000) {
-  const ip = req.ip || 'unknown';
+export function checkRateLimit(
+  req: NextRequest,
+  maxRequests = 3,
+  windowMs = 15 * 60 * 1000,
+) {
+  const ip = req.ip || "unknown";
   const now = Date.now();
 
   const limit = rateLimits.get(ip);
@@ -206,7 +232,7 @@ Use in your API routes:
 
 ```typescript
 if (!checkRateLimit(req)) {
-  return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+  return NextResponse.json({ error: "Too many requests" }, { status: 429 });
 }
 ```
 
@@ -216,17 +242,18 @@ Test the email system:
 
 ```typescript
 // scripts/test-email.ts
-import { sendTestEmail } from '@/lib/email';
+import { sendTestEmail } from "@/lib/email";
 
 async function main() {
-  await sendTestEmail('your-email@example.com');
-  console.log('Test email sent!');
+  await sendTestEmail("your-email@example.com");
+  console.log("Test email sent!");
 }
 
 main();
 ```
 
 Run with:
+
 ```bash
 tsx scripts/test-email.ts
 ```

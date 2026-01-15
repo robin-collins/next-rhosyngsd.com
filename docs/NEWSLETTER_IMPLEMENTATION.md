@@ -9,7 +9,9 @@ The newsletter signup feature has been successfully implemented for rhosyngsd.co
 ### 1. Components
 
 #### `/components/newsletter/NewsletterSignup.tsx`
+
 Main newsletter signup component with full functionality:
+
 - Email validation (client-side and server-side)
 - Loading states with visual feedback
 - Success/error messages
@@ -17,7 +19,9 @@ Main newsletter signup component with full functionality:
 - Responsive design
 
 #### `/components/newsletter/NewsletterFooter.tsx`
+
 Compact footer version optimized for footer placement:
+
 - Horizontal layout
 - Minimal design
 - Same functionality as main component
@@ -25,7 +29,9 @@ Compact footer version optimized for footer placement:
 ### 2. API Routes
 
 #### `/app/api/newsletter/subscribe/route.ts`
+
 Handles newsletter subscriptions:
+
 - POST endpoint for new subscriptions
 - Email validation with Zod
 - Duplicate detection
@@ -35,14 +41,18 @@ Handles newsletter subscriptions:
 - Stores subscriber with pending status
 
 #### `/app/api/newsletter/confirm/route.ts`
+
 Handles email confirmation:
+
 - GET endpoint with token parameter
 - Token validation and expiry checking (24 hours)
 - Updates subscriber to active status
 - Returns styled HTML confirmation page
 
 #### `/app/api/newsletter/unsubscribe/route.ts`
+
 Handles unsubscribe requests:
+
 - POST endpoint supporting email or token
 - GET endpoint for generating unsubscribe links
 - Updates subscriber status
@@ -51,7 +61,9 @@ Handles unsubscribe requests:
 ### 3. Pages
 
 #### `/app/newsletter/unsubscribe/page.tsx`
+
 Unsubscribe page with user-friendly interface:
+
 - Form-based unsubscribe by email
 - Token-based unsubscribe from email links
 - Success confirmation
@@ -60,7 +72,9 @@ Unsubscribe page with user-friendly interface:
 ### 4. Email Templates
 
 #### `/lib/email/templates/newsletter-confirmation.ts`
+
 Professional confirmation email template:
+
 - Branded design matching site style
 - Clear call-to-action button
 - Responsive HTML layout
@@ -69,7 +83,9 @@ Professional confirmation email template:
 ### 5. Database Updates
 
 #### Updated Schema (`/reference/schema.sql`)
+
 Enhanced newsletter_subscribers table:
+
 - Added `confirmation_token` field
 - Added `confirmation_expires` field
 - Added `confirmed_at` field
@@ -77,7 +93,9 @@ Enhanced newsletter_subscribers table:
 - Added index for token lookups
 
 #### Migration Script (`/migrations/001_add_newsletter_confirmation.sql`)
+
 SQL migration to update existing database:
+
 ```sql
 ALTER TABLE newsletter_subscribers
 ADD COLUMN IF NOT EXISTS confirmation_token VARCHAR(64),
@@ -88,7 +106,9 @@ ADD COLUMN IF NOT EXISTS confirmed_at TIMESTAMPTZ;
 ### 6. Database Connection
 
 #### Updated `/lib/db.ts`
+
 Implemented actual PostgreSQL connection:
+
 - Uses node-postgres (pg) pool
 - Query and transaction functions
 - Proper error handling
@@ -99,7 +119,7 @@ Implemented actual PostgreSQL connection:
 ### Adding Newsletter Signup to Pages
 
 ```tsx
-import { NewsletterSignup } from '@/components/newsletter';
+import { NewsletterSignup } from "@/components/newsletter";
 
 // In your page component
 export default function MyPage() {
@@ -118,13 +138,13 @@ export default function MyPage() {
 ### Adding to Footer
 
 ```tsx
-import { NewsletterFooter } from '@/components/newsletter';
+import { NewsletterFooter } from "@/components/newsletter";
 
 export default function Footer() {
   return (
     <footer className="bg-gsd-black py-16">
       <div className="container mx-auto px-lg">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {/* Other footer content */}
           <div>
             <NewsletterFooter />
@@ -141,7 +161,7 @@ export default function Footer() {
 ```tsx
 <section className="bg-gsd-charcoal py-20">
   <div className="container mx-auto px-lg text-center">
-    <h2 className="text-white mb-4">Join Our Community</h2>
+    <h2 className="mb-4 text-white">Join Our Community</h2>
     <NewsletterSignup variant="dark" className="mx-auto" />
   </div>
 </section>
@@ -180,11 +200,13 @@ UNSUBSCRIBE_SECRET=your_random_32_character_string
 ### 1. Apply Schema Changes
 
 If creating a new database:
+
 ```bash
 psql -U postgres -d rhosyn_gsd -f reference/schema.sql
 ```
 
 If updating existing database:
+
 ```bash
 psql -U postgres -d rhosyn_gsd -f migrations/001_add_newsletter_confirmation.sql
 ```
@@ -196,6 +218,7 @@ psql -U postgres -d rhosyn_gsd -f migrations/001_add_newsletter_confirmation.sql
 ```
 
 Should show all fields including:
+
 - confirmation_token
 - confirmation_expires
 - confirmed_at
@@ -206,6 +229,7 @@ Should show all fields including:
 ### 1. Test Subscription Flow
 
 1. Start development server:
+
    ```bash
    pnpm dev
    ```
@@ -289,26 +313,23 @@ WHERE is_active = FALSE
 To send newsletters to active subscribers, use the existing `sendNewsletter` function:
 
 ```typescript
-import { sendNewsletter } from '@/lib/email';
-import { query } from '@/lib/db';
+import { sendNewsletter } from "@/lib/email";
+import { query } from "@/lib/db";
 
 // Get active subscribers
 const subscribers = await query<{ email: string }>(
-  'SELECT email FROM newsletter_subscribers WHERE is_active = TRUE'
+  "SELECT email FROM newsletter_subscribers WHERE is_active = TRUE",
 );
 
-const emails = subscribers.map(s => s.email);
+const emails = subscribers.map((s) => s.email);
 
 // Send newsletter
-await sendNewsletter(
-  emails,
-  {
-    subject: 'Monthly Update - January 2026',
-    preheader: 'New litters and show results',
-    content: '<h2>Welcome!</h2><p>This month...</p>',
-    unsubscribeUrl: 'https://rhosyngsd.com/newsletter/unsubscribe?token=xxx'
-  }
-);
+await sendNewsletter(emails, {
+  subject: "Monthly Update - January 2026",
+  preheader: "New litters and show results",
+  content: "<h2>Welcome!</h2><p>This month...</p>",
+  unsubscribeUrl: "https://rhosyngsd.com/newsletter/unsubscribe?token=xxx",
+});
 ```
 
 ## Security Considerations
@@ -336,26 +357,30 @@ await sendNewsletter(
 ### Email Not Sending
 
 **Check:**
+
 1. SMTP configuration in `.env.local`
 2. SMTP credentials are correct
 3. SMTP server allows connections
 4. Check server logs for email errors
 
 **Test SMTP:**
+
 ```typescript
-import { sendTestEmail } from '@/lib/email';
-await sendTestEmail('your@email.com');
+import { sendTestEmail } from "@/lib/email";
+await sendTestEmail("your@email.com");
 ```
 
 ### Confirmation Link Not Working
 
 **Check:**
+
 1. Token is valid (not expired)
 2. Token hasn't been used already
 3. NEXT_PUBLIC_BASE_URL is correct
 4. Database connection is working
 
 **Debug:**
+
 ```sql
 SELECT confirmation_token, confirmation_expires, is_active
 FROM newsletter_subscribers
@@ -365,6 +390,7 @@ WHERE email = 'user@example.com';
 ### Rate Limit Issues
 
 **Solutions:**
+
 1. Wait 15 minutes for limit to reset
 2. Restart server to clear in-memory limits
 3. Implement persistent rate limiting with Redis
@@ -372,6 +398,7 @@ WHERE email = 'user@example.com';
 ### Database Connection Errors
 
 **Check:**
+
 1. PostgreSQL is running
 2. Database credentials are correct
 3. Database exists and schema is applied
@@ -380,6 +407,7 @@ WHERE email = 'user@example.com';
 ## Files Created/Modified
 
 ### Created Files
+
 - `/components/newsletter/NewsletterSignup.tsx`
 - `/components/newsletter/NewsletterFooter.tsx`
 - `/components/newsletter/index.ts`
@@ -393,6 +421,7 @@ WHERE email = 'user@example.com';
 - `/NEWSLETTER_IMPLEMENTATION.md`
 
 ### Modified Files
+
 - `/lib/db.ts` - Implemented PostgreSQL connection
 - `/lib/email/index.ts` - Added newsletter confirmation type export
 - `/reference/schema.sql` - Updated newsletter_subscribers table
@@ -400,6 +429,7 @@ WHERE email = 'user@example.com';
 ## Next Steps
 
 1. **Apply Database Migration**
+
    ```bash
    psql -U postgres -d rhosyn_gsd -f migrations/001_add_newsletter_confirmation.sql
    ```
@@ -431,6 +461,7 @@ WHERE email = 'user@example.com';
 ## Support
 
 For issues or questions:
+
 - Check the troubleshooting section above
 - Review component README: `/components/newsletter/README.md`
 - Check database schema: `/reference/schema.sql`

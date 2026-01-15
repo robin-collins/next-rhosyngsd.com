@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { X, Search, Phone } from 'lucide-react';
-import { SearchModal } from '@/components/search';
-import { CONTACT_INFO } from '@/lib/contact';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { X, Search, Phone } from "lucide-react";
+import { SearchModal } from "@/components/search";
+import { CONTACT_INFO } from "@/lib/contact";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -12,18 +12,22 @@ interface MobileNavProps {
   navLinks: Array<{ href: string; label: string }>;
 }
 
-export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps) {
+export default function MobileNav({
+  isOpen,
+  onClose,
+  navLinks,
+}: MobileNavProps) {
   const [showSearchModal, setShowSearchModal] = useState(false);
 
   // Close on escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === "Escape") onClose();
     };
 
     if (isOpen) {
-      document.addEventListener('keydown', handleEscape);
-      return () => document.removeEventListener('keydown', handleEscape);
+      document.addEventListener("keydown", handleEscape);
+      return () => document.removeEventListener("keydown", handleEscape);
     }
   }, [isOpen, onClose]);
 
@@ -36,8 +40,8 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
     <>
       {/* Overlay */}
       <div
-        className={`fixed inset-0 bg-black/50 z-50 transition-opacity duration-300 lg:hidden ${
-          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-0 z-50 bg-black/50 transition-opacity duration-300 lg:hidden ${
+          isOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={onClose}
         aria-hidden="true"
@@ -45,37 +49,35 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
 
       {/* Slide-in Panel */}
       <div
-        className={`fixed top-0 right-0 bottom-0 w-full max-w-sm bg-gsd-charcoal dark-section z-50 transform transition-transform duration-300 ease-smooth lg:hidden ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`bg-gsd-charcoal dark-section ease-smooth fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm transform transition-transform duration-300 lg:hidden ${
+          isOpen ? "translate-x-0" : "translate-x-full"
         }`}
         style={{
-          boxShadow: 'var(--shadow-xl)',
+          boxShadow: "var(--shadow-xl)",
         }}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-6 right-6 p-2 text-text-on-dark hover:text-gold transition-colors"
+          className="text-text-on-dark hover:text-gold absolute top-6 right-6 p-2 transition-colors"
           aria-label="Close menu"
         >
-          <X className="w-6 h-6" />
+          <X className="h-6 w-6" />
         </button>
 
         {/* Logo */}
-        <div className="px-8 py-8 border-b border-white/10">
-          <Link
-            href="/"
-            className="flex items-center gap-3"
-            onClick={onClose}
-          >
-            <div className="w-12 h-12 bg-rhosyn-red rounded-sm flex items-center justify-center">
-              <span className="text-white font-display font-bold text-2xl">R</span>
+        <div className="border-b border-white/10 px-8 py-8">
+          <Link href="/" className="flex items-center gap-3" onClick={onClose}>
+            <div className="bg-rhosyn-red flex h-12 w-12 items-center justify-center rounded-sm">
+              <span className="font-display text-2xl font-bold text-white">
+                R
+              </span>
             </div>
             <div className="flex flex-col">
-              <span className="font-display text-xl font-semibold text-white leading-tight">
+              <span className="font-display text-xl leading-tight font-semibold text-white">
                 Rhosyn
               </span>
-              <span className="font-body text-xs text-text-on-dark/70 uppercase tracking-wider">
+              <span className="font-body text-text-on-dark/70 text-xs tracking-wider uppercase">
                 German Shepherds
               </span>
             </div>
@@ -83,17 +85,19 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
         </div>
 
         {/* Navigation Links */}
-        <nav className="px-8 py-8 flex flex-col gap-2">
+        <nav className="flex flex-col gap-2 px-8 py-8">
           {/* Search Button */}
           <button
             onClick={handleSearchClick}
-            className="font-display text-2xl font-medium text-white hover:text-gold transition-colors py-3 border-b border-white/5 flex items-center gap-3"
+            className="font-display hover:text-gold flex items-center gap-3 border-b border-white/5 py-3 text-2xl font-medium text-white transition-colors"
             style={{
-              animation: isOpen ? 'fadeInRight 0.3s ease-out 0s forwards' : 'none',
+              animation: isOpen
+                ? "fadeInRight 0.3s ease-out 0s forwards"
+                : "none",
               opacity: isOpen ? 1 : 0,
             }}
           >
-            <Search className="w-6 h-6" />
+            <Search className="h-6 w-6" />
             <span>Search</span>
           </button>
 
@@ -102,11 +106,11 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
               key={link.href}
               href={link.href}
               onClick={onClose}
-              className="font-display text-2xl font-medium text-white hover:text-gold transition-colors py-3 border-b border-white/5"
+              className="font-display hover:text-gold border-b border-white/5 py-3 text-2xl font-medium text-white transition-colors"
               style={{
                 animation: isOpen
                   ? `fadeInRight 0.3s ease-out ${(index + 1) * 0.05}s forwards`
-                  : 'none',
+                  : "none",
                 opacity: isOpen ? 1 : 0,
               }}
             >
@@ -116,17 +120,17 @@ export default function MobileNav({ isOpen, onClose, navLinks }: MobileNavProps)
         </nav>
 
         {/* Prominent Call Button */}
-        <div className="absolute bottom-8 left-8 right-8">
+        <div className="absolute right-8 bottom-8 left-8">
           <a
             href={CONTACT_INFO.phone.href}
-            className="flex items-center justify-center gap-3 w-full py-5 px-6 bg-rhosyn-red text-white rounded-md hover:bg-rhosyn-red-dark transition-all duration-200 shadow-lg hover:shadow-xl group"
+            className="bg-rhosyn-red hover:bg-rhosyn-red-dark group flex w-full items-center justify-center gap-3 rounded-md px-6 py-5 text-white shadow-lg transition-all duration-200 hover:shadow-xl"
             style={{
-              minHeight: '64px', // Large touch target for mobile
+              minHeight: "64px", // Large touch target for mobile
             }}
           >
-            <Phone className="w-6 h-6 group-hover:scale-110 group-hover:animate-pulse transition-transform" />
+            <Phone className="h-6 w-6 transition-transform group-hover:scale-110 group-hover:animate-pulse" />
             <div className="flex flex-col items-start">
-              <span className="font-body text-xs text-white/70 uppercase tracking-wider">
+              <span className="font-body text-xs tracking-wider text-white/70 uppercase">
                 Call Us Now
               </span>
               <span className="font-display text-lg font-semibold">

@@ -5,41 +5,44 @@
  * into a Next.js page component.
  */
 
-import { Slideshow } from '@/components/slideshow';
+import { Slideshow } from "@/components/slideshow";
 
 // Example slide data
 const heroSlides = [
   {
-    id: 'slide-1',
-    imageUrl: 'https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=1920&q=80',
-    alt: 'Majestic German Shepherd in show stance',
-    title: 'Breeding Excellence',
-    subtitle: 'One of Australia\'s most decorated German Shepherd kennels',
+    id: "slide-1",
+    imageUrl:
+      "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=1920&q=80",
+    alt: "Majestic German Shepherd in show stance",
+    title: "Breeding Excellence",
+    subtitle: "One of Australia's most decorated German Shepherd kennels",
     cta: {
-      label: 'Inquire About Puppies',
-      href: '/contact',
+      label: "Inquire About Puppies",
+      href: "/contact",
     },
   },
   {
-    id: 'slide-2',
-    imageUrl: 'https://images.unsplash.com/photo-1568393691622-c7ba131d63b4?w=1920&q=80',
-    alt: 'German Shepherd with championship rosette',
-    title: 'Championship Bloodlines',
-    subtitle: 'Over 50 years of breeding exceptional quality',
+    id: "slide-2",
+    imageUrl:
+      "https://images.unsplash.com/photo-1568393691622-c7ba131d63b4?w=1920&q=80",
+    alt: "German Shepherd with championship rosette",
+    title: "Championship Bloodlines",
+    subtitle: "Over 50 years of breeding exceptional quality",
     cta: {
-      label: 'View Our Champions',
-      href: '/dogs',
+      label: "View Our Champions",
+      href: "/dogs",
     },
   },
   {
-    id: 'slide-3',
-    imageUrl: 'https://images.unsplash.com/photo-1545203986-9e7f76888d6f?w=1920&q=80',
-    alt: 'German Shepherd family with puppies',
-    title: 'Family Companions',
-    subtitle: 'Renowned for soundness of character and temperament',
+    id: "slide-3",
+    imageUrl:
+      "https://images.unsplash.com/photo-1545203986-9e7f76888d6f?w=1920&q=80",
+    alt: "German Shepherd family with puppies",
+    title: "Family Companions",
+    subtitle: "Renowned for soundness of character and temperament",
     cta: {
-      label: 'Learn About Our Heritage',
-      href: '/heritage',
+      label: "Learn About Our Heritage",
+      href: "/heritage",
     },
   },
 ];
@@ -97,14 +100,14 @@ export function HeroSlideshowMinimal() {
 export function StaticHero() {
   const singleSlide = [
     {
-      id: 'hero',
-      imageUrl: '/images/hero-main.jpg',
-      alt: 'Rhosyn German Shepherds kennel',
-      title: 'Welcome to Rhosyn',
-      subtitle: 'Breeding Excellence Since 1973',
+      id: "hero",
+      imageUrl: "/images/hero-main.jpg",
+      alt: "Rhosyn German Shepherds kennel",
+      title: "Welcome to Rhosyn",
+      subtitle: "Breeding Excellence Since 1973",
       cta: {
-        label: 'Get Started',
-        href: '/dogs',
+        label: "Get Started",
+        href: "/dogs",
       },
     },
   ];
@@ -153,10 +156,11 @@ export default function HomePage() {
       />
 
       {/* Rest of page content */}
-      <section className="container mx-auto py-3xl">
+      <section className="py-3xl container mx-auto">
         <h2 className="font-display text-h2 mb-lg">Our Heritage</h2>
-        <p className="text-lg text-text-secondary">
-          Rhosyn German Shepherds has been breeding exceptional dogs since 1973...
+        <p className="text-text-secondary text-lg">
+          Rhosyn German Shepherds has been breeding exceptional dogs since
+          1973...
         </p>
       </section>
     </>

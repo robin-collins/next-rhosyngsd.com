@@ -106,7 +106,8 @@ export async function generateMetadata({
     if (dog.registration_number) {
       description += ` (${dog.registration_number})`;
     }
-    description += " - including pedigree, health scores, photos, and linebreeding analysis.";
+    description +=
+      " - including pedigree, health scores, photos, and linebreeding analysis.";
 
     // Keywords
     const keywords = [

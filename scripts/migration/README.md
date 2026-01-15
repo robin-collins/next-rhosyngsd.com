@@ -5,6 +5,7 @@ Comprehensive migration tooling for migrating Rhosyn GSD website from legacy Mar
 ## Overview
 
 This migration handles:
+
 - **53,000+ dog records** from `dogsInfo` + `dogsAddInfo` tables
 - **Featured flags** from junction tables (`dogsStudDogs`, `dogsFemales`, `dogsupncoming`)
 - **Photo records** via PayloadCMS upload collection
@@ -71,6 +72,7 @@ pnpm tsx scripts/migration/index.ts --dogs
 ```
 
 This will:
+
 - Combine `dogsInfo` + `dogsAddInfo` tables
 - Map column names (e.g., `Gd` → `grade`, `RegNo` → `registration_number`)
 - Extract featured flags from junction tables
@@ -87,12 +89,14 @@ pnpm tsx scripts/migration/index.ts --photos
 ```
 
 This will:
+
 - Create records in PayloadCMS `dog-photos` upload collection
 - Upload image files if `LEGACY_PHOTOS_DIR` environment variable is set
 - Preserve display order, captions, and dog associations
 - Generate thumbnails and optimized images automatically
 
 **Two Migration Modes:**
+
 1. **Metadata Only**: Migrate without files, upload manually later via admin panel
 2. **Full Migration**: Set `LEGACY_PHOTOS_DIR` to upload files during migration
 
@@ -107,6 +111,7 @@ pnpm tsx scripts/migration/index.ts --content
 ```
 
 This creates JSON files in `migration-output/`:
+
 - `articles.json` - Breed articles
 - `about-pages.json` - About Rhosyn pages
 - `news.json` - News and announcements
@@ -124,6 +129,7 @@ pnpm tsx scripts/migration/index.ts --validate
 ```
 
 Validates:
+
 - Record counts match
 - Featured flags are correct
 - Sample data integrity (100 random dogs)
@@ -135,6 +141,7 @@ Validates:
 The photo migration has been redesigned to use PayloadCMS directly.
 
 **Quick Start:**
+
 ```bash
 # Metadata only (upload files later via admin)
 pnpm tsx scripts/migration/index.ts --photos
@@ -145,6 +152,7 @@ pnpm tsx scripts/migration/index.ts --photos
 ```
 
 **Manual Upload (if metadata-only):**
+
 1. Open PayloadCMS admin: `http://localhost:3000/admin/collections/dog-photos`
 2. Edit each record and upload corresponding image file
 3. PayloadCMS generates thumbnails automatically
@@ -186,40 +194,41 @@ pnpm tsx scripts/migration/index.ts --validate
 
 ### Dogs Table Mapping
 
-| Legacy (MariaDB) | Target (PostgreSQL) | Notes |
-|------------------|---------------------|-------|
-| `dogsInfo.dogID` | `dogs.id` | Auto-generated serial |
-| `dogsInfo.Name` | `dogs.name` | Primary identifier |
-| `dogsInfo.Sex` | `dogs.sex` | M/F enum |
-| `dogsInfo.DOB` | `dogs.date_of_birth` | Date conversion |
-| `dogsInfo.Sire` | `dogs.sire` | Name-based reference |
-| `dogsInfo.Dam` | `dogs.dam` | Name-based reference |
-| `dogsInfo.RegNo` | `dogs.registration_number` | |
-| `dogsInfo.Titles` | `dogs.titles` | |
-| `dogsInfo.Obedience` | `dogs.obedience` | |
-| `dogsInfo.Gd` | `dogs.grade` | Ex, VG, G, etc. |
-| `dogsInfo.HipScore` | `dogs.hip_score` | |
-| `dogsInfo.ElbowScore` | `dogs.elbow_score` | |
-| `dogsInfo.Classification` | `dogs.classification` | |
-| `dogsInfo.Certifications` | `dogs.certifications` | |
-| `dogsInfo.HNEG` | `dogs.hneg` | Haemophilia status |
-| `dogsInfo.activated` | `dogs.activated` | Y/N → boolean |
-| `dogsAddInfo.Colour` | `dogs.colour` | |
-| `dogsAddInfo.Owner` | `dogs.owner` | |
-| `dogsAddInfo.Breeder` | `dogs.breeder` | |
-| `dogsAddInfo.Height` | `dogs.height` | |
-| `dogsAddInfo.EyeColour` | `dogs.eye_colour` | |
-| `dogsAddInfo.SurveyCritique` | `dogs.survey_critique` | |
-| `dogsAddInfo.BreedingAdvice` | `dogs.breeding_advice` | Public display |
-| `dogsAddInfo.ShowResults` | `dogs.show_results` | Free-form text |
-| `dogsStudDogs.dogID` | `dogs.is_stud_dog` | Boolean flag |
-| `dogsFemales.dogID` | `dogs.is_female` | Boolean flag |
-| `dogsupncoming.dogID` | `dogs.is_upcoming` | Boolean flag |
-| `ORDER` column | `dogs.display_order` | From junction tables |
+| Legacy (MariaDB)             | Target (PostgreSQL)        | Notes                 |
+| ---------------------------- | -------------------------- | --------------------- |
+| `dogsInfo.dogID`             | `dogs.id`                  | Auto-generated serial |
+| `dogsInfo.Name`              | `dogs.name`                | Primary identifier    |
+| `dogsInfo.Sex`               | `dogs.sex`                 | M/F enum              |
+| `dogsInfo.DOB`               | `dogs.date_of_birth`       | Date conversion       |
+| `dogsInfo.Sire`              | `dogs.sire`                | Name-based reference  |
+| `dogsInfo.Dam`               | `dogs.dam`                 | Name-based reference  |
+| `dogsInfo.RegNo`             | `dogs.registration_number` |                       |
+| `dogsInfo.Titles`            | `dogs.titles`              |                       |
+| `dogsInfo.Obedience`         | `dogs.obedience`           |                       |
+| `dogsInfo.Gd`                | `dogs.grade`               | Ex, VG, G, etc.       |
+| `dogsInfo.HipScore`          | `dogs.hip_score`           |                       |
+| `dogsInfo.ElbowScore`        | `dogs.elbow_score`         |                       |
+| `dogsInfo.Classification`    | `dogs.classification`      |                       |
+| `dogsInfo.Certifications`    | `dogs.certifications`      |                       |
+| `dogsInfo.HNEG`              | `dogs.hneg`                | Haemophilia status    |
+| `dogsInfo.activated`         | `dogs.activated`           | Y/N → boolean         |
+| `dogsAddInfo.Colour`         | `dogs.colour`              |                       |
+| `dogsAddInfo.Owner`          | `dogs.owner`               |                       |
+| `dogsAddInfo.Breeder`        | `dogs.breeder`             |                       |
+| `dogsAddInfo.Height`         | `dogs.height`              |                       |
+| `dogsAddInfo.EyeColour`      | `dogs.eye_colour`          |                       |
+| `dogsAddInfo.SurveyCritique` | `dogs.survey_critique`     |                       |
+| `dogsAddInfo.BreedingAdvice` | `dogs.breeding_advice`     | Public display        |
+| `dogsAddInfo.ShowResults`    | `dogs.show_results`        | Free-form text        |
+| `dogsStudDogs.dogID`         | `dogs.is_stud_dog`         | Boolean flag          |
+| `dogsFemales.dogID`          | `dogs.is_female`           | Boolean flag          |
+| `dogsupncoming.dogID`        | `dogs.is_upcoming`         | Boolean flag          |
+| `ORDER` column               | `dogs.display_order`       | From junction tables  |
 
 ### Name Normalization
 
 German name variants are normalized for consistent matching:
+
 - `von der` → `vd`
 - `v.d.` → `vd`
 - `aus der` → `ad`
@@ -235,6 +244,7 @@ This is handled by the `normalize_dog_name()` PostgreSQL function.
 **Error:** `ECONNREFUSED`
 
 Check:
+
 - Database servers are running
 - Host/port are correct
 - Firewall allows connections
@@ -244,6 +254,7 @@ Check:
 **Error:** `JavaScript heap out of memory`
 
 Solution:
+
 ```bash
 # Reduce batch size
 pnpm tsx scripts/migration/index.ts --batch-size=100
@@ -256,6 +267,7 @@ Legacy MariaDB may have `0000-00-00` dates. These are converted to `NULL` automa
 ### Character Encoding
 
 If you see garbled characters:
+
 1. Check source database encoding
 2. Ensure UTF-8 encoding on both sides
 3. May need to add `charset: 'utf8mb4'` to MySQL connection config
@@ -263,6 +275,7 @@ If you see garbled characters:
 ### Performance
 
 For large datasets:
+
 - Increase `--batch-size` (try 1000 or 2000)
 - Run migrations during low-traffic periods
 - Consider running migrations on database server for network speed
@@ -309,6 +322,7 @@ scripts/migration/
 ## Support
 
 For issues or questions:
+
 1. Check this README
 2. Review error messages carefully
 3. Check database logs

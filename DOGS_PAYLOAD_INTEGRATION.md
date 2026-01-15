@@ -7,12 +7,14 @@ This document details options for integrating dog record management into Payload
 ## Current State
 
 ### Existing Architecture
+
 - **Dogs Table**: PostgreSQL table with ~53,000 records and 30+ fields
 - **Dog Photos**: Separate `dog_photos` table linking photos to dogs via `dog_name` VARCHAR
 - **PayloadCMS**: Manages articles, news, FAQ, encyclopedia, for-sale listings, legal pages
 - **Dog Data**: Currently NOT managed through PayloadCMS
 
 ### Key Dog Fields
+
 ```
 name, sex, dob, color, sire, dam, breeder, owner,
 hd_score, ed_score, dm_result, haemophilia_status,
@@ -21,6 +23,7 @@ is_stud_dog, is_female, is_upcoming, featured_order
 ```
 
 ### Photo Requirements (from SPEC.md)
+
 - Single photo: Display as single image
 - Multiple photos: Display as carousel
 - Photos linked by dog name (requires exact match)
@@ -34,12 +37,14 @@ is_stud_dog, is_female, is_upcoming, featured_order
 **Description**: Create a PayloadCMS `Dogs` collection mirroring the PostgreSQL schema.
 
 **Pros**:
+
 - Single unified admin interface
 - PayloadCMS handles CRUD, validation, hooks
 - Automatic API generation
 - Built-in revision history
 
 **Cons**:
+
 - 53,000 records is large for PayloadCMS
 - Performance concerns with relationship queries
 - Complex pedigree queries (5-gen recursive CTE) harder in PayloadCMS
@@ -54,12 +59,14 @@ is_stud_dog, is_female, is_upcoming, featured_order
 **Description**: Create custom PayloadCMS admin views that query the existing PostgreSQL `dogs` table directly.
 
 **Pros**:
+
 - Keeps optimized PostgreSQL schema and indexes
 - Preserves complex pedigree queries (recursive CTEs)
 - Single admin UI for all content
 - No data migration needed
 
 **Cons**:
+
 - Requires custom admin components
 - More development effort
 - PayloadCMS hooks/plugins don't apply to custom tables
@@ -73,11 +80,13 @@ is_stud_dog, is_female, is_upcoming, featured_order
 **Description**: Build separate Next.js admin pages for dog management outside PayloadCMS.
 
 **Pros**:
+
 - Full control over UI/UX
 - Direct PostgreSQL access
 - No PayloadCMS limitations
 
 **Cons**:
+
 - Two separate admin interfaces
 - Duplicate authentication/authorization logic
 - Inconsistent admin experience
@@ -108,27 +117,30 @@ Create API endpoint for typeahead dog name search:
 
 ```typescript
 // app/api/dogs/search/route.ts
-import { db } from '@/lib/db'
+import { db } from "@/lib/db";
 
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url)
-  const query = searchParams.get('q') || ''
+  const { searchParams } = new URL(request.url);
+  const query = searchParams.get("q") || "";
 
   if (query.length < 2) {
-    return Response.json({ dogs: [] })
+    return Response.json({ dogs: [] });
   }
 
   // Uses pg_trgm for fuzzy matching
-  const dogs = await db.query(`
+  const dogs = await db.query(
+    `
     SELECT id, name, sex, dob
     FROM dogs
     WHERE name ILIKE $1
        OR name % $2
     ORDER BY similarity(name, $2) DESC
     LIMIT 20
-  `, [`%${query}%`, query])
+  `,
+    [`%${query}%`, query],
+  );
 
-  return Response.json({ dogs: dogs.rows })
+  return Response.json({ dogs: dogs.rows });
 }
 ```
 
@@ -162,32 +174,32 @@ Create separate collection for dog-specific photos:
 
 ```typescript
 // collections/DogPhotos.ts
-import { CollectionConfig } from 'payload'
+import { CollectionConfig } from "payload";
 
 export const DogPhotos: CollectionConfig = {
-  slug: 'dog-photos',
+  slug: "dog-photos",
   admin: {
-    useAsTitle: 'filename',
-    group: 'Dogs',
+    useAsTitle: "filename",
+    group: "Dogs",
   },
   upload: {
-    staticDir: '../uploads/dogs',
-    mimeTypes: ['image/*'],
+    staticDir: "../uploads/dogs",
+    mimeTypes: ["image/*"],
   },
   fields: [
     {
-      name: 'dogName',
-      type: 'text',
+      name: "dogName",
+      type: "text",
       required: true,
       admin: {
         components: {
-          Field: '@/components/admin/DogTypeaheadField',
+          Field: "@/components/admin/DogTypeaheadField",
         },
       },
     },
     {
-      name: 'dogId',
-      type: 'number',
+      name: "dogId",
+      type: "number",
       admin: { readOnly: true },
       hooks: {
         beforeChange: [
@@ -195,30 +207,30 @@ export const DogPhotos: CollectionConfig = {
             // Lookup dog ID from name
             if (data?.dogName) {
               const result = await req.payload.db.query(
-                'SELECT id FROM dogs WHERE name = $1',
-                [data.dogName]
-              )
-              return result.rows[0]?.id || null
+                "SELECT id FROM dogs WHERE name = $1",
+                [data.dogName],
+              );
+              return result.rows[0]?.id || null;
             }
-            return value
+            return value;
           },
         ],
       },
     },
     {
-      name: 'displayOrder',
-      type: 'number',
+      name: "displayOrder",
+      type: "number",
       defaultValue: 0,
       admin: {
-        description: 'Order in carousel (lower = first)',
+        description: "Order in carousel (lower = first)",
       },
     },
     {
-      name: 'caption',
-      type: 'text',
+      name: "caption",
+      type: "text",
     },
   ],
-}
+};
 ```
 
 ### Phase 3: Typeahead Field Component
@@ -334,25 +346,22 @@ Query dog photos for display on dog detail page:
 ```typescript
 // lib/dogs.ts
 export async function getDogWithPhotos(dogId: number) {
-  const dog = await db.query(
-    'SELECT * FROM dogs WHERE id = $1',
-    [dogId]
-  )
+  const dog = await db.query("SELECT * FROM dogs WHERE id = $1", [dogId]);
 
   // Get photos from PayloadCMS
-  const payload = await getPayload({ config })
+  const payload = await getPayload({ config });
   const photos = await payload.find({
-    collection: 'dog-photos',
+    collection: "dog-photos",
     where: {
       dogId: { equals: dogId },
     },
-    sort: 'displayOrder',
-  })
+    sort: "displayOrder",
+  });
 
   return {
     ...dog.rows[0],
     photos: photos.docs,
-  }
+  };
 }
 ```
 
@@ -360,13 +369,13 @@ export async function getDogWithPhotos(dogId: number) {
 
 ## Implementation Phases
 
-| Phase | Description | Effort |
-|-------|-------------|--------|
-| 1 | Dog search API with pg_trgm | Small |
-| 2 | DogPhotos collection with typeahead | Medium |
-| 3 | Typeahead field component | Medium |
-| 4 | Custom dog list/edit admin views | Large |
-| 5 | Photo carousel integration | Small |
+| Phase | Description                         | Effort |
+| ----- | ----------------------------------- | ------ |
+| 1     | Dog search API with pg_trgm         | Small  |
+| 2     | DogPhotos collection with typeahead | Medium |
+| 3     | Typeahead field component           | Medium |
+| 4     | Custom dog list/edit admin views    | Large  |
+| 5     | Photo carousel integration          | Small  |
 
 **Recommended MVP**: Phases 1-3 (photo linking with typeahead)
 
@@ -379,11 +388,13 @@ export async function getDogWithPhotos(dogId: number) {
 Selecting Option B requires these additional changes:
 
 ### Database Schema Changes
+
 - **Remove**: `dog_photos` table from PostgreSQL schema
 - **Update**: SQL views to remove `photo_count` and `primary_photo_id` columns
 - **Runtime Fetching**: Photo counts and primary photos will be fetched from PayloadCMS at runtime
 
 ### Migration Script Changes
+
 - **File**: `scripts/migration/migrate-photos.ts`
 - **Rewrite**: Use PayloadCMS API instead of direct PostgreSQL inserts
 - **Target**: PayloadCMS `dog-photos` collection instead of `dog_photos` table
@@ -392,37 +403,38 @@ Selecting Option B requires these additional changes:
 
 ```typescript
 // scripts/migration/migrate-photos.ts
-import { getPayload } from 'payload'
-import config from '@payload-config'
-import { readdir } from 'fs/promises'
-import { join } from 'path'
+import { getPayload } from "payload";
+import config from "@payload-config";
+import { readdir } from "fs/promises";
+import { join } from "path";
 
 async function migratePhotos() {
-  const payload = await getPayload({ config })
-  const photosDir = './legacy-photos'
+  const payload = await getPayload({ config });
+  const photosDir = "./legacy-photos";
 
-  const files = await readdir(photosDir)
+  const files = await readdir(photosDir);
 
   for (const file of files) {
     // Extract dog name from filename
-    const dogName = extractDogName(file)
+    const dogName = extractDogName(file);
 
     // Upload to PayloadCMS
     await payload.create({
-      collection: 'dog-photos',
+      collection: "dog-photos",
       data: {
         dogName,
         displayOrder: 0,
       },
       filePath: join(photosDir, file),
-    })
+    });
 
-    console.log(`Migrated: ${file} -> ${dogName}`)
+    console.log(`Migrated: ${file} -> ${dogName}`);
   }
 }
 ```
 
 ### Query Changes
+
 - **Before**: SQL views included `photo_count` and `primary_photo_id`
 - **After**: Fetch photos separately via PayloadCMS API
 - **Performance**: Consider caching photo metadata in ValKey/Redis

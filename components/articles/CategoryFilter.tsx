@@ -9,11 +9,16 @@
  * - Responsive layout
  */
 
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
-export type ArticleCategory = 'all' | 'health' | 'standards' | 'dentition' | 'general';
+export type ArticleCategory =
+  | "all"
+  | "health"
+  | "standards"
+  | "dentition"
+  | "general";
 
 interface CategoryFilterProps {
   activeCategory: ArticleCategory;
@@ -34,10 +39,15 @@ const categories: Array<{
   icon: React.ReactNode;
 }> = [
   {
-    id: 'all',
-    label: 'All Articles',
+    id: "all",
+    label: "All Articles",
     icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -48,10 +58,15 @@ const categories: Array<{
     ),
   },
   {
-    id: 'health',
-    label: 'Health Conditions',
+    id: "health",
+    label: "Health Conditions",
     icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -62,10 +77,15 @@ const categories: Array<{
     ),
   },
   {
-    id: 'standards',
-    label: 'Breed Standards',
+    id: "standards",
+    label: "Breed Standards",
     icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -76,10 +96,15 @@ const categories: Array<{
     ),
   },
   {
-    id: 'dentition',
-    label: 'Dentition',
+    id: "dentition",
+    label: "Dentition",
     icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -90,10 +115,15 @@ const categories: Array<{
     ),
   },
   {
-    id: 'general',
-    label: 'General Information',
+    id: "general",
+    label: "General Information",
     icon: (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -109,12 +139,14 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
   activeCategory,
   onCategoryChange,
   counts,
-  className = '',
+  className = "",
 }) => {
   return (
-    <div className={`bg-white rounded-lg border border-soft-gray p-2 ${className}`}>
+    <div
+      className={`border-soft-gray rounded-lg border bg-white p-2 ${className}`}
+    >
       {/* Desktop: Horizontal tabs */}
-      <div className="hidden md:flex gap-2">
+      <div className="hidden gap-2 md:flex">
         {categories.map((category) => {
           const isActive = activeCategory === category.id;
           const count = counts?.[category.id] ?? 0;
@@ -123,29 +155,21 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
             <button
               key={category.id}
               onClick={() => onCategoryChange(category.id)}
-              className={`
-                flex items-center gap-2 px-4 py-2.5 rounded-md
-                text-sm font-medium
-                transition-all duration-200
-                ${
-                  isActive
-                    ? 'bg-rhosyn-red text-white shadow-md'
-                    : 'text-text-secondary hover:bg-zinc-100 hover:text-text-primary'
-                }
-              `}
+              className={`flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-all duration-200 ${
+                isActive
+                  ? "bg-rhosyn-red text-white shadow-md"
+                  : "text-text-secondary hover:text-text-primary hover:bg-zinc-100"
+              } `}
             >
               {category.icon}
               <span>{category.label}</span>
               {count > 0 && (
                 <span
-                  className={`
-                    ml-1 px-2 py-0.5 rounded-full text-xs
-                    ${
-                      isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-zinc-200 text-zinc-700'
-                    }
-                  `}
+                  className={`ml-1 rounded-full px-2 py-0.5 text-xs ${
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "bg-zinc-200 text-zinc-700"
+                  } `}
                 >
                   {count}
                 </span>
@@ -156,7 +180,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
       </div>
 
       {/* Mobile: Vertical list */}
-      <div className="flex md:hidden flex-col gap-1">
+      <div className="flex flex-col gap-1 md:hidden">
         {categories.map((category) => {
           const isActive = activeCategory === category.id;
           const count = counts?.[category.id] ?? 0;
@@ -165,16 +189,11 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
             <button
               key={category.id}
               onClick={() => onCategoryChange(category.id)}
-              className={`
-                flex items-center justify-between px-4 py-3 rounded-md
-                text-sm font-medium
-                transition-all duration-200
-                ${
-                  isActive
-                    ? 'bg-rhosyn-red text-white shadow-md'
-                    : 'text-text-secondary hover:bg-zinc-100 hover:text-text-primary'
-                }
-              `}
+              className={`flex items-center justify-between rounded-md px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                isActive
+                  ? "bg-rhosyn-red text-white shadow-md"
+                  : "text-text-secondary hover:text-text-primary hover:bg-zinc-100"
+              } `}
             >
               <div className="flex items-center gap-2">
                 {category.icon}
@@ -182,14 +201,11 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
               </div>
               {count > 0 && (
                 <span
-                  className={`
-                    px-2 py-0.5 rounded-full text-xs
-                    ${
-                      isActive
-                        ? 'bg-white/20 text-white'
-                        : 'bg-zinc-200 text-zinc-700'
-                    }
-                  `}
+                  className={`rounded-full px-2 py-0.5 text-xs ${
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "bg-zinc-200 text-zinc-700"
+                  } `}
                 >
                   {count}
                 </span>

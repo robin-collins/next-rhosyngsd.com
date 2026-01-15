@@ -63,6 +63,7 @@ Implemented IP-based rate limiting system for anti-spam protection without CAPTC
 ## Features
 
 ### Core Functionality
+
 - IP-based rate limiting (no user accounts needed)
 - Configurable time windows and request limits
 - Automatic expiration and cleanup
@@ -70,18 +71,21 @@ Implemented IP-based rate limiting system for anti-spam protection without CAPTC
 - TypeScript strict mode compatible
 
 ### Development Experience
+
 - In-memory store (no dependencies)
 - Hot reload support
 - Clear error messages
 - Comprehensive examples
 
 ### Production Ready
+
 - Redis/ValKey support for distributed systems
 - Atomic operations (no race conditions)
 - Fail-open error handling
 - Standard rate limit headers
 
 ### Response Headers
+
 ```
 X-RateLimit-Limit: 5
 X-RateLimit-Remaining: 3
@@ -92,18 +96,21 @@ Retry-After: 120 (on 429 only)
 ## Integration Points
 
 ### Contact Form
+
 ```typescript
 const key = getRateLimitKey(request, "contactForm");
 const result = await checkRateLimit(key, RATE_LIMITS.contactForm);
 ```
 
 ### Newsletter Signup
+
 ```typescript
 const key = getRateLimitKey(request, "newsletter");
 const result = await checkRateLimit(key, RATE_LIMITS.newsletter);
 ```
 
 ### Verification Codes
+
 ```typescript
 const key = getRateLimitKey(request, "verification");
 const result = await checkRateLimit(key, RATE_LIMITS.verification);
@@ -112,6 +119,7 @@ const result = await checkRateLimit(key, RATE_LIMITS.verification);
 ## Production Setup
 
 ### Environment Variables
+
 ```env
 VALKEY_URL=redis://valkey:6379
 # or
@@ -119,6 +127,7 @@ REDIS_URL=redis://redis:6379
 ```
 
 ### Redis Initialization
+
 ```typescript
 import Redis from "ioredis";
 import { createRateLimitStore, setDefaultStore } from "@/lib/rate-limit";
@@ -131,6 +140,7 @@ setDefaultStore(store);
 ## Type Safety
 
 All functions fully typed with:
+
 - `RateLimitConfig` - Configuration interface
 - `RateLimitResult` - Check result interface
 - `RateLimitStore` - Storage interface
@@ -139,21 +149,22 @@ All functions fully typed with:
 ## Testing Approach
 
 Manual testing supported via:
+
 - `getRateLimitStatus()` - Check without incrementing
 - `resetRateLimit()` - Reset specific keys
 - In-memory store for fast local testing
 
 ## Alignment with SPEC.md
 
-| Requirement | Implementation |
-|-------------|----------------|
-| IP-based rate limiting | ✓ `getClientIp()` extracts from headers |
-| No CAPTCHA | ✓ Pure rate limiting approach |
-| Contact form protection | ✓ 5 per 15 min configured |
-| Newsletter protection | ✓ 3 per hour configured |
-| Low volume expected | ✓ Conservative limits set |
-| Verification flow | ✓ 10 per 5 min configured |
-| ValKey/Redis support | ✓ Production store implemented |
+| Requirement             | Implementation                          |
+| ----------------------- | --------------------------------------- |
+| IP-based rate limiting  | ✓ `getClientIp()` extracts from headers |
+| No CAPTCHA              | ✓ Pure rate limiting approach           |
+| Contact form protection | ✓ 5 per 15 min configured               |
+| Newsletter protection   | ✓ 3 per hour configured                 |
+| Low volume expected     | ✓ Conservative limits set               |
+| Verification flow       | ✓ 10 per 5 min configured               |
+| ValKey/Redis support    | ✓ Production store implemented          |
 
 ## Next Steps
 
@@ -169,20 +180,24 @@ Manual testing supported via:
 ## Dependencies
 
 **Development:**
+
 - None (in-memory store)
 
 **Production (optional):**
+
 - `ioredis` - Redis/ValKey client
 
 ## Performance Characteristics
 
 ### In-Memory Store
+
 - O(1) read/write operations
 - Automatic cleanup on each increment
 - Memory efficient (expired entries removed)
 - Single-instance only
 
 ### Redis Store
+
 - O(1) atomic operations
 - Distributed rate limiting
 - TTL-based expiration
@@ -228,6 +243,7 @@ lib/rate-limit/
 ## Maintenance
 
 No ongoing maintenance required. System is:
+
 - Self-contained
 - No database migrations
 - No background jobs
@@ -236,6 +252,7 @@ No ongoing maintenance required. System is:
 ## Support
 
 See README.md for:
+
 - API reference
 - Usage examples
 - Troubleshooting

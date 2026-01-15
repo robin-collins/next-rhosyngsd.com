@@ -1,13 +1,13 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { cache, CACHE_TTL, CACHE_KEYS } from '@/lib/cache';
-import { getPayloadHMR } from '@payloadcms/next/utilities';
-import config from '@payload-config';
+import { NextRequest, NextResponse } from "next/server";
+import { cache, CACHE_TTL, CACHE_KEYS } from "@/lib/cache";
+import { getPayloadHMR } from "@payloadcms/next/utilities";
+import config from "@payload-config";
 
 /**
  * Cache key for legal pages
  */
 function legalPageKey(slug?: string): string {
-  return `${CACHE_KEYS.CONTENT}legal:${slug || 'all'}`;
+  return `${CACHE_KEYS.CONTENT}legal:${slug || "all"}`;
 }
 
 /**
@@ -21,11 +21,11 @@ function legalPageKey(slug?: string): string {
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
-    const slug = searchParams.get('slug');
-    const type = searchParams.get('type');
+    const slug = searchParams.get("slug");
+    const type = searchParams.get("type");
 
     // Build cache key
-    const cacheKey = legalPageKey(slug || type || 'all');
+    const cacheKey = legalPageKey(slug || type || "all");
 
     // Try to get from cache first
     const cached = await cache.get<any>(cacheKey);
@@ -48,9 +48,9 @@ export async function GET(request: NextRequest) {
 
     // Fetch legal pages from PayloadCMS
     const { docs } = await payload.find({
-      collection: 'legal-pages',
+      collection: "legal-pages",
       where,
-      sort: '-updatedAt',
+      sort: "-updatedAt",
       limit: slug ? 1 : 100,
     });
 
@@ -58,10 +58,10 @@ export async function GET(request: NextRequest) {
     if (slug && docs.length === 0) {
       return NextResponse.json(
         {
-          error: 'Legal page not found',
+          error: "Legal page not found",
           message: `No legal page found with slug: ${slug}`,
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -90,26 +90,26 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(response);
   } catch (error) {
-    console.error('[API] Error fetching legal pages:', error);
+    console.error("[API] Error fetching legal pages:", error);
 
     // If PayloadCMS isn't set up yet, return a helpful error
-    if (error instanceof Error && error.message.includes('getPayloadHMR')) {
+    if (error instanceof Error && error.message.includes("getPayloadHMR")) {
       return NextResponse.json(
         {
-          error: 'PayloadCMS not configured',
+          error: "PayloadCMS not configured",
           message:
-            'PayloadCMS packages need to be installed. Run: pnpm add payload @payloadcms/next @payloadcms/richtext-lexical @payloadcms/db-postgres',
+            "PayloadCMS packages need to be installed. Run: pnpm add payload @payloadcms/next @payloadcms/richtext-lexical @payloadcms/db-postgres",
         },
-        { status: 503 }
+        { status: 503 },
       );
     }
 
     return NextResponse.json(
       {
-        error: 'Failed to fetch legal pages',
-        message: error instanceof Error ? error.message : 'Unknown error',
+        error: "Failed to fetch legal pages",
+        message: error instanceof Error ? error.message : "Unknown error",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

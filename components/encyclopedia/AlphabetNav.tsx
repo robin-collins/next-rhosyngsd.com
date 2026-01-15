@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 interface AlphabetNavProps {
   availableLetters: string[];
@@ -8,7 +8,7 @@ interface AlphabetNavProps {
   currentLetter?: string | null;
 }
 
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 export function AlphabetNav({
   availableLetters,
@@ -29,7 +29,7 @@ export function AlphabetNav({
         // Scroll to the letter section
         const element = document.getElementById(`letter-${letter}`);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
     }
@@ -52,13 +52,13 @@ export function AlphabetNav({
               disabled={!isActive}
               className={`flex h-8 w-8 items-center justify-center rounded text-sm font-medium transition-all ${
                 isCurrent
-                  ? 'bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900'
+                  ? "bg-zinc-900 text-white dark:bg-zinc-50 dark:text-zinc-900"
                   : isActive
-                    ? 'bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-50 dark:hover:bg-zinc-700'
-                    : 'cursor-not-allowed text-zinc-300 dark:text-zinc-700'
+                    ? "bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-50 dark:hover:bg-zinc-700"
+                    : "cursor-not-allowed text-zinc-300 dark:text-zinc-700"
               }`}
               aria-label={`Jump to letter ${letter}`}
-              aria-current={isCurrent ? 'true' : undefined}
+              aria-current={isCurrent ? "true" : undefined}
             >
               {letter}
             </button>

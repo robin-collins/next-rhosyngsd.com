@@ -82,10 +82,7 @@ export default function WatermarkedImage({
   // Watermark overlay component
   const WatermarkOverlay = showWatermark ? (
     <div
-      className={`
-        absolute z-10 pointer-events-none select-none
-        ${getWatermarkPositionClasses(config.position)}
-      `}
+      className={`pointer-events-none absolute z-10 select-none ${getWatermarkPositionClasses(config.position)} `}
       style={{
         opacity: config.opacity,
         padding: `${config.padding}px`,
@@ -106,7 +103,7 @@ export default function WatermarkedImage({
   // Render with fill or fixed dimensions
   if (fill) {
     return (
-      <div className="relative w-full h-full">
+      <div className="relative h-full w-full">
         <Image {...imageProps} fill sizes={sizes || "100vw"} />
         {WatermarkOverlay}
       </div>
@@ -116,7 +113,7 @@ export default function WatermarkedImage({
   // Fixed dimensions
   if (!width || !height) {
     console.error(
-      "WatermarkedImage: width and height are required when fill is false"
+      "WatermarkedImage: width and height are required when fill is false",
     );
     return null;
   }
@@ -153,11 +150,7 @@ export function WatermarkedDogPhoto({
     // No watermark for placeholder/fallback images
     return (
       <div
-        className={`
-          relative w-full aspect-[4/3] overflow-hidden
-          bg-soft-gray flex items-center justify-center
-          ${className}
-        `}
+        className={`bg-soft-gray relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden ${className} `}
       >
         <div className="text-text-muted opacity-30">
           <svg
@@ -176,11 +169,7 @@ export function WatermarkedDogPhoto({
 
   return (
     <div
-      className={`
-        relative w-full aspect-[4/3] overflow-hidden
-        bg-soft-gray
-        ${className}
-      `}
+      className={`bg-soft-gray relative aspect-[4/3] w-full overflow-hidden ${className} `}
     >
       <WatermarkedImage
         src={imageSrc}

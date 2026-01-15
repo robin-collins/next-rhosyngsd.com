@@ -8,10 +8,10 @@
  * - Handles name normalization
  */
 
-import mysql from 'mysql2/promise';
-import pg from 'pg';
-import type { MigrationConfig, MigrationStats } from './config';
-import { createStats, printStats } from './config';
+import mysql from "mysql2/promise";
+import pg from "pg";
+import type { MigrationConfig, MigrationStats } from "./config";
+import { createStats, printStats } from "./config";
 import {
   yesNoToBoolean,
   sanitizeText,
@@ -20,19 +20,19 @@ import {
   progressBar,
   formatNumber,
   chunk,
-} from './utils';
+} from "./utils";
 import {
   saveCheckpoint,
   loadCheckpoint,
   clearCheckpoint,
   formatCheckpointInfo,
   type CheckpointData,
-} from './checkpoint';
+} from "./checkpoint";
 
 interface LegacyDog {
   dogID: number;
   Name: string | null;
-  Sex: 'M' | 'F' | null;
+  Sex: "M" | "F" | null;
   DOB: Date | string | null;
   Sire: string | null;
   Dam: string | null;
@@ -45,7 +45,7 @@ interface LegacyDog {
   Classification: string | null;
   Certifications: string | null;
   HNEG: string | null;
-  activated: 'Y' | 'N';
+  activated: "Y" | "N";
   // From dogsAddInfo
   Colour: string | null;
   Owner: string | null;
@@ -70,7 +70,7 @@ interface FeaturedDog {
 
 interface TargetDog {
   name: string;
-  sex: 'M' | 'F' | null;
+  sex: "M" | "F" | null;
   date_of_birth: string | null;
   sire: string | null;
   dam: string | null;
@@ -109,12 +109,12 @@ interface TargetDog {
  * Migrate dogs table
  */
 export async function migrateDogs(
-  config: MigrationConfig
+  config: MigrationConfig,
 ): Promise<MigrationStats> {
   const stats = createStats();
-  const MIGRATION_NAME = 'dogs';
+  const MIGRATION_NAME = "dogs";
 
-  console.log('\n📦 Starting Dogs Migration...\n');
+  console.log("\n📦 Starting Dogs Migration...\n");
 
   // Load checkpoint if exists and resumption is enabled
   let checkpoint: CheckpointData | null = null;
@@ -126,7 +126,7 @@ export async function migrateDogs(
     });
 
     if (checkpoint) {
-      console.log('📍 Found existing checkpoint:');
+      console.log("📍 Found existing checkpoint:");
       console.log(formatCheckpointInfo(checkpoint));
       startBatchIndex = checkpoint.lastBatchIndex + 1;
       stats.migrated = checkpoint.totalMigrated;
@@ -155,15 +155,15 @@ export async function migrateDogs(
 
   try {
     // Fetch featured dogs data
-    console.log('Fetching featured dogs...');
+    console.log("Fetching featured dogs...");
     const [studDogs] = await sourceConn.query<FeaturedDog[]>(
-      'SELECT dogID, `ORDER` FROM dogsStudDogs'
+      "SELECT dogID, `ORDER` FROM dogsStudDogs",
     );
     const [females] = await sourceConn.query<FeaturedDog[]>(
-      'SELECT dogID, `ORDER` FROM dogsFemales'
+      "SELECT dogID, `ORDER` FROM dogsFemales",
     );
     const [upcoming] = await sourceConn.query<FeaturedDog[]>(
-      'SELECT dogID, `ORDER` FROM dogsupncoming'
+      "SELECT dogID, `ORDER` FROM dogsupncoming",
     );
 
     const studDogsMap = new Map(studDogs.map((d) => [d.dogID, d.ORDER]));
@@ -175,7 +175,7 @@ export async function migrateDogs(
     console.log(`  - Upcoming: ${upcomingMap.size}`);
 
     // Fetch all dogs with additional info
-    console.log('\nFetching dogs from source database...');
+    console.log("\nFetching dogs from source database...");
     const [dogs] = await sourceConn.query<LegacyDog[]>(`
       SELECT
         di.dogID,
@@ -217,7 +217,7 @@ export async function migrateDogs(
     console.log(`Found ${formatNumber(stats.total)} dogs\n`);
 
     if (config.options.dryRun) {
-      console.log('DRY RUN MODE - No data will be written\n');
+      console.log("DRY RUN MODE - No data will be written\n");
     }
 
     // Transform and insert in batches
@@ -238,7 +238,7 @@ export async function migrateDogs(
       for (const dog of batch) {
         lastDogId = dog.dogID; // Track last processed ID
 
-        if (!dog.Name || dog.Name.trim() === '') {
+        if (!dog.Name || dog.Name.trim() === "") {
           if (config.options.verbose) {
             console.warn(`⚠ Skipping dog ${dog.dogID}: No name`);
           }
@@ -258,7 +258,7 @@ export async function migrateDogs(
         else if (isUpcoming) displayOrder = upcomingMap.get(dog.dogID)!;
 
         const targetDog: TargetDog = {
-          name: sanitizeText(dog.Name) || '',
+          name: sanitizeText(dog.Name) || "",
           sex: dog.Sex || null,
           date_of_birth: convertDate(dog.DOB),
           sire: sanitizeText(dog.Sire),
@@ -290,20 +290,39 @@ export async function migrateDogs(
           is_upcoming: isUpcoming,
           display_order: displayOrder,
           activated: yesNoToBoolean(dog.activated),
-          created_at: convertTimestamp(dog.doginfoTSTAMP) || new Date().toISOString(),
-          updated_at: convertTimestamp(dog.doginfoTSTAMP) || new Date().toISOString(),
+          created_at:
+            convertTimestamp(dog.doginfoTSTAMP) || new Date().toISOString(),
+          updated_at:
+            convertTimestamp(dog.doginfoTSTAMP) || new Date().toISOString(),
         };
 
         targetDogs.push(targetDog);
       }
 
       if (!config.options.dryRun && targetDogs.length > 0) {
+        // Deduplicate by name within the batch (keep last occurrence)
+        // PostgreSQL's ON CONFLICT DO UPDATE cannot affect the same row twice in one statement
+        const uniqueDogs = new Map<string, TargetDog>();
+        for (const dog of targetDogs) {
+          uniqueDogs.set(dog.name.toLowerCase(), dog);
+        }
+        const deduplicatedDogs = Array.from(uniqueDogs.values());
+
+        if (
+          config.options.verbose &&
+          deduplicatedDogs.length < targetDogs.length
+        ) {
+          console.log(
+            `\n⚠ Batch ${i + 1}: Deduplicated ${targetDogs.length} -> ${deduplicatedDogs.length} dogs`,
+          );
+        }
+
         // Build bulk insert query
         const values: any[] = [];
         const placeholders: string[] = [];
         let paramIndex = 1;
 
-        for (const dog of targetDogs) {
+        for (const dog of deduplicatedDogs) {
           const params: any[] = [
             dog.name,
             dog.sex,
@@ -341,7 +360,7 @@ export async function migrateDogs(
             dog.updated_at,
           ];
 
-          const placeholder = `(${params.map(() => `$${paramIndex++}`).join(', ')})`;
+          const placeholder = `(${params.map(() => `$${paramIndex++}`).join(", ")})`;
           placeholders.push(placeholder);
           values.push(...params);
         }
@@ -357,7 +376,7 @@ export async function migrateDogs(
             is_stud_dog, is_female, is_upcoming, display_order,
             activated, created_at, updated_at
           )
-          VALUES ${placeholders.join(', ')}
+          VALUES ${placeholders.join(", ")}
           ON CONFLICT (name) DO UPDATE SET
             sex = EXCLUDED.sex,
             date_of_birth = EXCLUDED.date_of_birth,
@@ -395,10 +414,11 @@ export async function migrateDogs(
 
         try {
           await targetPool.query(insertQuery, values);
-          stats.migrated += targetDogs.length;
+          stats.migrated += deduplicatedDogs.length;
+          stats.skipped += targetDogs.length - deduplicatedDogs.length; // duplicates within batch
         } catch (error) {
           console.error(`\n❌ Error inserting batch ${i + 1}:`, error);
-          stats.errors += targetDogs.length;
+          stats.errors += deduplicatedDogs.length;
 
           if (!config.options.continueOnError) {
             throw error;
@@ -435,24 +455,26 @@ export async function migrateDogs(
       // Progress update
       if (i % 10 === 0 || i === batches.length - 1) {
         const progress = progressBar(processed, stats.total);
-        process.stdout.write(`\r${progress} ${formatNumber(processed)}/${formatNumber(stats.total)} dogs`);
+        process.stdout.write(
+          `\r${progress} ${formatNumber(processed)}/${formatNumber(stats.total)} dogs`,
+        );
       }
     }
 
-    console.log('\n');
+    console.log("\n");
 
     // Clear checkpoint on successful completion
     if (!config.options.dryRun && config.options.resumeFromCheckpoint) {
       await clearCheckpoint({
         checkpointPath: config.options.checkpointPath,
       });
-      console.log('✓ Migration complete - checkpoint cleared\n');
+      console.log("✓ Migration complete - checkpoint cleared\n");
     }
   } finally {
     await sourceConn.end();
     await targetPool.end();
   }
 
-  printStats(stats, 'Dogs Migration');
+  printStats(stats, "Dogs Migration");
   return stats;
 }

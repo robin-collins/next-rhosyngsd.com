@@ -67,6 +67,7 @@ Implemented a complete image watermarking system for dog photos on rhosyngsd.com
 ## Features Implemented
 
 ### Core Features
+
 - CSS overlay watermarking (no server processing)
 - Configurable opacity (default: 30%)
 - Configurable position (default: bottom-right)
@@ -77,6 +78,7 @@ Implemented a complete image watermarking system for dog photos on rhosyngsd.com
 - Accessibility (aria-hidden watermark)
 
 ### Developer Experience
+
 - TypeScript strict mode compliance
 - Clean import paths via barrel exports
 - Comprehensive documentation
@@ -84,6 +86,7 @@ Implemented a complete image watermarking system for dog photos on rhosyngsd.com
 - Environment variable configuration
 
 ### Design
+
 - Subtle, professional appearance
 - Non-intrusive positioning
 - Semi-transparent overlay
@@ -95,6 +98,7 @@ Implemented a complete image watermarking system for dog photos on rhosyngsd.com
 
 **Chosen:** CSS Overlay
 **Rationale:**
+
 - Zero server overhead
 - No additional dependencies (Sharp not required yet)
 - Instant rendering with Next.js Image
@@ -105,11 +109,13 @@ Implemented a complete image watermarking system for dog photos on rhosyngsd.com
 ### Component Architecture
 
 **Chosen:** Layered approach
+
 - Base: `WatermarkedImage` (generic, reusable)
 - Specialized: `WatermarkedDogPhoto` (dog-specific features)
 - Wrapper: `DogPhoto` (existing API maintained)
 
 **Benefits:**
+
 - Backward compatibility
 - Flexible for different use cases
 - Easy to extend
@@ -119,11 +125,13 @@ Implemented a complete image watermarking system for dog photos on rhosyngsd.com
 
 **Chosen:** Environment variables + prop overrides
 **Implementation:**
+
 - Global defaults via `NEXT_PUBLIC_WATERMARK_OPACITY`
 - Per-component overrides via `watermarkConfig` prop
 - PayloadCMS integration via `watermarked` boolean
 
 **Benefits:**
+
 - Site-wide consistency
 - Per-image flexibility
 - CMS control
@@ -172,6 +180,7 @@ All existing usage continues to work without changes.
 ## Testing
 
 ### Manual Testing Checklist
+
 - [x] Watermark appears on dog photos
 - [x] Watermark positioned correctly (bottom-right)
 - [x] Opacity configurable via environment variable
@@ -182,6 +191,7 @@ All existing usage continues to work without changes.
 - [x] Responsive behavior correct
 
 ### Build Verification
+
 ```bash
 pnpm type-check  # Existing issues unrelated to watermarking
 pnpm lint        # Clean (watermarking files)
@@ -232,15 +242,17 @@ NEXT_PUBLIC_WATERMARK_OPACITY=0.3  # 0.0 to 1.0
 ## Usage Examples
 
 ### Basic Dog Photo
-```tsx
-import { DogPhoto } from '@/components/dogs';
 
-<DogPhoto src="/uploads/dog.jpg" alt="German Shepherd" />
+```tsx
+import { DogPhoto } from "@/components/dogs";
+
+<DogPhoto src="/uploads/dog.jpg" alt="German Shepherd" />;
 ```
 
 ### Custom Watermark Config
+
 ```tsx
-import WatermarkedImage from '@/components/ui';
+import WatermarkedImage from "@/components/ui";
 
 <WatermarkedImage
   src="/uploads/dog.jpg"
@@ -248,17 +260,18 @@ import WatermarkedImage from '@/components/ui';
   fill
   watermarkConfig={{
     opacity: 0.5,
-    position: 'bottom-left'
+    position: "bottom-left",
   }}
-/>
+/>;
 ```
 
 ### PayloadCMS Integration
+
 ```tsx
 <WatermarkedImage
   src={media.url}
   alt={media.alt}
-  watermarked={media.watermarked}  // From CMS
+  watermarked={media.watermarked} // From CMS
   fill
 />
 ```

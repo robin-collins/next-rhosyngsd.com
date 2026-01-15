@@ -44,7 +44,7 @@ export interface RateLimitResult {
 export async function checkRateLimit(
   key: string,
   limit: RateLimitConfig,
-  store: RateLimitStore = defaultStore
+  store: RateLimitStore = defaultStore,
 ): Promise<RateLimitResult> {
   // Increment the counter
   const { count, resetTime } = await store.increment(key, limit.windowMs);
@@ -74,7 +74,7 @@ export async function checkRateLimit(
  */
 export async function resetRateLimit(
   key: string,
-  store: RateLimitStore = defaultStore
+  store: RateLimitStore = defaultStore,
 ): Promise<void> {
   await store.reset(key);
 }
@@ -102,7 +102,7 @@ export async function resetRateLimit(
 export async function getRateLimitStatus(
   key: string,
   limit: RateLimitConfig,
-  store: RateLimitStore = defaultStore
+  store: RateLimitStore = defaultStore,
 ): Promise<RateLimitResult | null> {
   const data = await store.get(key);
 
@@ -140,9 +140,6 @@ export async function getRateLimitStatus(
  * // Returns: "contactForm:192.168.1.1"
  * ```
  */
-export function createRateLimitKey(
-  prefix: string,
-  identifier: string
-): string {
+export function createRateLimitKey(prefix: string, identifier: string): string {
   return `${prefix}:${identifier}`;
 }

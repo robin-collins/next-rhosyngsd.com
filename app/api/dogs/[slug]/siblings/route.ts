@@ -21,7 +21,7 @@ import {
  */
 export async function GET(
   _request: NextRequest,
-  context: { params: Promise<{ slug: string }> }
+  context: { params: Promise<{ slug: string }> },
 ) {
   try {
     const { slug } = await context.params;
@@ -58,10 +58,7 @@ export async function GET(
     }>(targetDogQuery, [dogName]);
 
     if (targetDogRows.length === 0) {
-      return NextResponse.json(
-        { error: "Dog not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Dog not found" }, { status: 404 });
     }
 
     const targetDog = targetDogRows[0];
@@ -189,7 +186,10 @@ export async function GET(
         full: fullSiblings.length,
         paternal: paternalHalfSiblings.length,
         maternal: maternalHalfSiblings.length,
-        total: fullSiblings.length + paternalHalfSiblings.length + maternalHalfSiblings.length,
+        total:
+          fullSiblings.length +
+          paternalHalfSiblings.length +
+          maternalHalfSiblings.length,
       },
     };
 
@@ -204,7 +204,7 @@ export async function GET(
     console.error("[API] Error fetching siblings:", error);
     return NextResponse.json(
       { error: "Failed to fetch siblings data" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

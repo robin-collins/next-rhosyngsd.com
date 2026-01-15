@@ -54,7 +54,7 @@ All legal pages are statically generated at build time using PayloadCMS as the d
 export async function generateStaticParams() {
   const payload = await getPayloadHMR({ config });
   const { docs } = await payload.find({
-    collection: 'legal-pages',
+    collection: "legal-pages",
     limit: 100,
   });
   return docs.map((doc) => ({ slug: doc.slug }));
@@ -109,11 +109,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await getLegalPage();
   return {
     title: page.seo.title || page.title,
-    description: page.seo.description || `${page.title} - Rhosyn German Shepherds`,
+    description:
+      page.seo.description || `${page.title} - Rhosyn German Shepherds`,
     openGraph: {
       title: page.seo.title || page.title,
-      description: page.seo.description || `${page.title} - Rhosyn German Shepherds`,
-      type: 'website',
+      description:
+        page.seo.description || `${page.title} - Rhosyn German Shepherds`,
+      type: "website",
     },
   };
 }

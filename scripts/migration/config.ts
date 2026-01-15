@@ -35,26 +35,27 @@ export interface MigrationConfig {
 export function getConfig(): MigrationConfig {
   return {
     source: {
-      host: process.env.SOURCE_DB_HOST || 'localhost',
-      port: parseInt(process.env.SOURCE_DB_PORT || '3306'),
-      user: process.env.SOURCE_DB_USER || 'root',
-      password: process.env.SOURCE_DB_PASSWORD || '',
-      database: process.env.SOURCE_DB_NAME || 'rhosyngs_dogdb',
+      host: process.env.MARIADB_HOST || "localhost",
+      port: parseInt(process.env.MARIADB_PORT || "3306"),
+      user: process.env.MARIADB_USER || "root",
+      password: process.env.MARIADB_PASSWORD || "",
+      database: process.env.MARIADB_DATABASE || "rhosyngs_dogdb",
     },
     target: {
-      host: process.env.TARGET_DB_HOST || 'localhost',
-      port: parseInt(process.env.TARGET_DB_PORT || '5432'),
-      user: process.env.TARGET_DB_USER || 'postgres',
-      password: process.env.TARGET_DB_PASSWORD || '',
-      database: process.env.TARGET_DB_NAME || 'rhosyngsd',
+      host: process.env.POSTGRES_HOST || "localhost",
+      port: parseInt(process.env.POSTGRES_PORT || "5432"),
+      user: process.env.POSTGRES_USER || "postgres",
+      password: process.env.POSTGRES_PASSWORD || "",
+      database: process.env.POSTGRES_DB || "rhosyngsd",
     },
     options: {
-      dryRun: process.env.DRY_RUN === 'true',
-      verbose: process.env.VERBOSE === 'true',
-      batchSize: parseInt(process.env.BATCH_SIZE || '500'),
-      continueOnError: process.env.CONTINUE_ON_ERROR === 'true',
-      checkpointPath: process.env.CHECKPOINT_PATH || './scripts/migration/checkpoint.json',
-      resumeFromCheckpoint: process.env.RESUME_FROM_CHECKPOINT !== 'false', // Default to true
+      dryRun: process.env.DRY_RUN === "true",
+      verbose: process.env.VERBOSE === "true",
+      batchSize: parseInt(process.env.BATCH_SIZE || "500"),
+      continueOnError: process.env.CONTINUE_ON_ERROR === "true",
+      checkpointPath:
+        process.env.CHECKPOINT_PATH || "./scripts/migration/checkpoint.json",
+      resumeFromCheckpoint: process.env.RESUME_FROM_CHECKPOINT !== "false", // Default to true
     },
   };
 }
@@ -108,13 +109,15 @@ export function printStats(stats: MigrationStats, label: string): void {
   stats.endTime = new Date();
   const duration = stats.endTime.getTime() - stats.startTime.getTime();
 
-  console.log(`\n${'='.repeat(60)}`);
+  console.log(`\n${"=".repeat(60)}`);
   console.log(`${label} Summary`);
-  console.log('='.repeat(60));
+  console.log("=".repeat(60));
   console.log(`Total:     ${stats.total}`);
-  console.log(`Migrated:  ${stats.migrated} (${Math.round((stats.migrated / stats.total) * 100)}%)`);
+  console.log(
+    `Migrated:  ${stats.migrated} (${Math.round((stats.migrated / stats.total) * 100)}%)`,
+  );
   console.log(`Skipped:   ${stats.skipped}`);
   console.log(`Errors:    ${stats.errors}`);
   console.log(`Duration:  ${formatDuration(duration)}`);
-  console.log('='.repeat(60));
+  console.log("=".repeat(60));
 }

@@ -56,7 +56,11 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
 
   // Fetch progeny data
-  const fetchProgeny = async (pageNum: number, sex: SexFilter, append = false) => {
+  const fetchProgeny = async (
+    pageNum: number,
+    sex: SexFilter,
+    append = false,
+  ) => {
     try {
       if (append) {
         setLoadingMore(true);
@@ -123,10 +127,10 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
     return (
       <div className={className}>
         <div className="mb-6">
-          <h2 className="font-display text-2xl font-bold text-text-primary mb-2">
+          <h2 className="font-display text-text-primary mb-2 text-2xl font-bold">
             Offspring
           </h2>
-          <div className="h-6 w-24 bg-soft-gray animate-pulse rounded"></div>
+          <div className="bg-soft-gray h-6 w-24 animate-pulse rounded"></div>
         </div>
         <DogCardGrid>
           {Array.from({ length: 6 }).map((_, i) => (
@@ -141,11 +145,11 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
   if (error) {
     return (
       <div className={className}>
-        <div className="p-6 bg-red-50 border border-red-200 rounded-lg">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-6">
           <p className="text-red-700">Error loading offspring: {error}</p>
           <button
             onClick={() => fetchProgeny(1, sexFilter, false)}
-            className="mt-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
+            className="mt-4 rounded bg-red-600 px-4 py-2 text-white transition-colors hover:bg-red-700"
           >
             Try Again
           </button>
@@ -159,13 +163,13 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
     return (
       <div className={className}>
         <div className="mb-6">
-          <h2 className="font-display text-2xl font-bold text-text-primary mb-2">
+          <h2 className="font-display text-text-primary mb-2 text-2xl font-bold">
             Offspring
           </h2>
         </div>
-        <div className="p-8 text-center bg-warm-white border border-soft-gray rounded-lg">
+        <div className="bg-warm-white border-soft-gray rounded-lg border p-8 text-center">
           <svg
-            className="w-16 h-16 mx-auto mb-4 text-text-muted"
+            className="text-text-muted mx-auto mb-4 h-16 w-16"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -189,13 +193,13 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
     <div className={className}>
       {/* Header with count and filters */}
       <div className="mb-6">
-        <div className="flex items-center justify-between flex-wrap gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           {/* Title and count */}
           <div>
-            <h2 className="font-display text-2xl font-bold text-text-primary mb-2">
+            <h2 className="font-display text-text-primary mb-2 text-2xl font-bold">
               Offspring
             </h2>
-            <span className="inline-flex items-center px-3 py-1 bg-rhosyn-red text-white text-sm font-semibold rounded-full">
+            <span className="bg-rhosyn-red inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold text-white">
               {total} {total === 1 ? "dog" : "dogs"}
             </span>
           </div>
@@ -204,43 +208,31 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
           <div className="flex gap-2">
             <button
               onClick={() => handleFilterChange("all")}
-              className={`
-                px-4 py-2 rounded-lg font-medium text-sm
-                transition-all duration-200
-                ${
-                  sexFilter === "all"
-                    ? "bg-rhosyn-red text-white shadow-md"
-                    : "bg-warm-white text-text-secondary border border-soft-gray hover:border-rhosyn-red hover:text-rhosyn-red"
-                }
-              `}
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
+                sexFilter === "all"
+                  ? "bg-rhosyn-red text-white shadow-md"
+                  : "bg-warm-white text-text-secondary border-soft-gray hover:border-rhosyn-red hover:text-rhosyn-red border"
+              } `}
             >
               All
             </button>
             <button
               onClick={() => handleFilterChange("M")}
-              className={`
-                px-4 py-2 rounded-lg font-medium text-sm
-                transition-all duration-200
-                ${
-                  sexFilter === "M"
-                    ? "bg-blue-600 text-white shadow-md"
-                    : "bg-warm-white text-text-secondary border border-soft-gray hover:border-blue-600 hover:text-blue-600"
-                }
-              `}
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
+                sexFilter === "M"
+                  ? "bg-blue-600 text-white shadow-md"
+                  : "bg-warm-white text-text-secondary border-soft-gray border hover:border-blue-600 hover:text-blue-600"
+              } `}
             >
               Males
             </button>
             <button
               onClick={() => handleFilterChange("F")}
-              className={`
-                px-4 py-2 rounded-lg font-medium text-sm
-                transition-all duration-200
-                ${
-                  sexFilter === "F"
-                    ? "bg-pink-600 text-white shadow-md"
-                    : "bg-warm-white text-text-secondary border border-soft-gray hover:border-pink-600 hover:text-pink-600"
-                }
-              `}
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
+                sexFilter === "F"
+                  ? "bg-pink-600 text-white shadow-md"
+                  : "bg-warm-white text-text-secondary border-soft-gray border hover:border-pink-600 hover:text-pink-600"
+              } `}
             >
               Females
             </button>
@@ -265,20 +257,16 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
           <button
             onClick={handleLoadMore}
             disabled={loadingMore}
-            className={`
-              px-6 py-3 rounded-lg font-medium
-              transition-all duration-200
-              ${
-                loadingMore
-                  ? "bg-soft-gray text-text-muted cursor-not-allowed"
-                  : "bg-rhosyn-red text-white hover:bg-rhosyn-dark shadow-md hover:shadow-lg"
-              }
-            `}
+            className={`rounded-lg px-6 py-3 font-medium transition-all duration-200 ${
+              loadingMore
+                ? "bg-soft-gray text-text-muted cursor-not-allowed"
+                : "bg-rhosyn-red hover:bg-rhosyn-dark text-white shadow-md hover:shadow-lg"
+            } `}
           >
             {loadingMore ? (
               <span className="flex items-center gap-2">
                 <svg
-                  className="animate-spin h-5 w-5"
+                  className="h-5 w-5 animate-spin"
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"

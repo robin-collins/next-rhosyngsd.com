@@ -5,8 +5,8 @@
  * to enable resuming migrations after interruption.
  */
 
-import fs from 'fs/promises';
-import path from 'path';
+import fs from "fs/promises";
+import path from "path";
 
 export interface CheckpointData {
   migration: string;
@@ -28,7 +28,7 @@ export interface CheckpointConfig {
  */
 export async function saveCheckpoint(
   data: CheckpointData,
-  config: CheckpointConfig
+  config: CheckpointConfig,
 ): Promise<void> {
   try {
     const dir = path.dirname(config.checkpointPath);
@@ -36,10 +36,10 @@ export async function saveCheckpoint(
     await fs.writeFile(
       config.checkpointPath,
       JSON.stringify(data, null, 2),
-      'utf-8'
+      "utf-8",
     );
   } catch (error) {
-    console.error('Failed to save checkpoint:', error);
+    console.error("Failed to save checkpoint:", error);
     throw error;
   }
 }
@@ -50,27 +50,27 @@ export async function saveCheckpoint(
  */
 export async function loadCheckpoint(
   migrationName: string,
-  config: CheckpointConfig
+  config: CheckpointConfig,
 ): Promise<CheckpointData | null> {
   try {
-    const content = await fs.readFile(config.checkpointPath, 'utf-8');
+    const content = await fs.readFile(config.checkpointPath, "utf-8");
     const data: CheckpointData = JSON.parse(content);
 
     // Validate checkpoint is for the correct migration
     if (data.migration !== migrationName) {
       console.warn(
-        `Checkpoint is for different migration: ${data.migration} (expected ${migrationName})`
+        `Checkpoint is for different migration: ${data.migration} (expected ${migrationName})`,
       );
       return null;
     }
 
     return data;
   } catch (error: any) {
-    if (error.code === 'ENOENT') {
+    if (error.code === "ENOENT") {
       // File doesn't exist - fresh start
       return null;
     }
-    console.error('Failed to load checkpoint:', error);
+    console.error("Failed to load checkpoint:", error);
     return null;
   }
 }
@@ -82,8 +82,8 @@ export async function clearCheckpoint(config: CheckpointConfig): Promise<void> {
   try {
     await fs.unlink(config.checkpointPath);
   } catch (error: any) {
-    if (error.code !== 'ENOENT') {
-      console.error('Failed to clear checkpoint:', error);
+    if (error.code !== "ENOENT") {
+      console.error("Failed to clear checkpoint:", error);
     }
   }
 }
@@ -91,7 +91,9 @@ export async function clearCheckpoint(config: CheckpointConfig): Promise<void> {
 /**
  * Check if checkpoint exists
  */
-export async function checkpointExists(config: CheckpointConfig): Promise<boolean> {
+export async function checkpointExists(
+  config: CheckpointConfig,
+): Promise<boolean> {
   try {
     await fs.access(config.checkpointPath);
     return true;

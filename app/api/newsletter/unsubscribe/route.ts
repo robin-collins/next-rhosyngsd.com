@@ -1,24 +1,24 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
-import { query } from '@/lib/db';
-import crypto from 'crypto';
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { query } from "@/lib/db";
+import crypto from "crypto";
 
 // Validation schemas
 const unsubscribeByEmailSchema = z.object({
-  email: z.string().email('Invalid email address').toLowerCase(),
+  email: z.string().email("Invalid email address").toLowerCase(),
 });
 
 const unsubscribeByTokenSchema = z.object({
-  token: z.string().min(1, 'Token is required'),
+  token: z.string().min(1, "Token is required"),
 });
 
 /**
  * Generate unsubscribe token from email
  */
 function generateUnsubscribeToken(email: string): string {
-  const hash = crypto.createHash('sha256');
-  hash.update(email + (process.env.UNSUBSCRIBE_SECRET || 'default-secret'));
-  return hash.digest('hex');
+  const hash = crypto.createHash("sha256");
+  hash.update(email + (process.env.UNSUBSCRIBE_SECRET || "default-secret"));
+  return hash.digest("hex");
 }
 
 /**
@@ -36,15 +36,18 @@ export async function POST(request: NextRequest) {
       return await handleEmailUnsubscribe(body.email);
     } else {
       return NextResponse.json(
-        { error: 'Email or token is required' },
-        { status: 400 }
+        { error: "Email or token is required" },
+        { status: 400 },
       );
     }
   } catch (error) {
-    console.error('Unsubscribe error:', error);
+    console.error("Unsubscribe error:", error);
     return NextResponse.json(
-      { error: 'An error occurred while processing your request. Please try again.' },
-      { status: 500 }
+      {
+        error:
+          "An error occurred while processing your request. Please try again.",
+      },
+      { status: 500 },
     );
   }
 }
@@ -58,7 +61,7 @@ async function handleEmailUnsubscribe(email: string) {
   if (!validation.success) {
     return NextResponse.json(
       { error: validation.error.errors[0].message },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -66,14 +69,14 @@ async function handleEmailUnsubscribe(email: string) {
 
   // Check if subscriber exists
   const subscribers = await query<{ email: string; is_active: boolean }>(
-    'SELECT email, is_active FROM newsletter_subscribers WHERE LOWER(email) = $1',
-    [validatedEmail]
+    "SELECT email, is_active FROM newsletter_subscribers WHERE LOWER(email) = $1",
+    [validatedEmail],
   );
 
   if (subscribers.length === 0) {
     return NextResponse.json(
-      { error: 'This email address is not subscribed to our newsletter.' },
-      { status: 404 }
+      { error: "This email address is not subscribed to our newsletter." },
+      { status: 404 },
     );
   }
 
@@ -81,8 +84,8 @@ async function handleEmailUnsubscribe(email: string) {
 
   if (!subscriber.is_active) {
     return NextResponse.json(
-      { message: 'This email address is already unsubscribed.' },
-      { status: 200 }
+      { message: "This email address is already unsubscribed." },
+      { status: 200 },
     );
   }
 
@@ -92,11 +95,11 @@ async function handleEmailUnsubscribe(email: string) {
      SET is_active = false,
          unsubscribed_at = NOW()
      WHERE LOWER(email) = $1`,
-    [validatedEmail]
+    [validatedEmail],
   );
 
   return NextResponse.json({
-    message: 'You have been successfully unsubscribed from our newsletter.',
+    message: "You have been successfully unsubscribed from our newsletter.",
   });
 }
 
@@ -109,13 +112,13 @@ async function handleTokenUnsubscribe(token: string) {
   if (!validation.success) {
     return NextResponse.json(
       { error: validation.error.errors[0].message },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
   // Get all active subscribers and check token match
   const subscribers = await query<{ email: string; is_active: boolean }>(
-    'SELECT email, is_active FROM newsletter_subscribers WHERE is_active = true'
+    "SELECT email, is_active FROM newsletter_subscribers WHERE is_active = true",
   );
 
   let matchedEmail: string | null = null;
@@ -130,8 +133,8 @@ async function handleTokenUnsubscribe(token: string) {
 
   if (!matchedEmail) {
     return NextResponse.json(
-      { error: 'Invalid or expired unsubscribe link.' },
-      { status: 404 }
+      { error: "Invalid or expired unsubscribe link." },
+      { status: 404 },
     );
   }
 
@@ -141,11 +144,11 @@ async function handleTokenUnsubscribe(token: string) {
      SET is_active = false,
          unsubscribed_at = NOW()
      WHERE LOWER(email) = $1`,
-    [matchedEmail]
+    [matchedEmail],
   );
 
   return NextResponse.json({
-    message: 'You have been successfully unsubscribed from our newsletter.',
+    message: "You have been successfully unsubscribed from our newsletter.",
   });
 }
 
@@ -156,17 +159,17 @@ async function handleTokenUnsubscribe(token: string) {
  */
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const email = searchParams.get('email');
+  const email = searchParams.get("email");
 
   if (!email) {
     return NextResponse.json(
-      { error: 'Email parameter is required' },
-      { status: 400 }
+      { error: "Email parameter is required" },
+      { status: 400 },
     );
   }
 
   const token = generateUnsubscribeToken(email.toLowerCase());
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://rhosyngsd.com';
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://rhosyngsd.com";
   const unsubscribeUrl = `${baseUrl}/newsletter/unsubscribe?token=${token}`;
 
   return NextResponse.json({

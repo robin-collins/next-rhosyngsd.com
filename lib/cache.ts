@@ -17,7 +17,7 @@ const CACHE_CONFIG = {
   host: process.env.VALKEY_HOST ?? process.env.REDIS_HOST ?? "localhost",
   port: parseInt(
     process.env.VALKEY_PORT ?? process.env.REDIS_PORT ?? "6379",
-    10
+    10,
   ),
   password: process.env.VALKEY_PASSWORD ?? process.env.REDIS_PASSWORD,
   db: parseInt(process.env.VALKEY_DB ?? process.env.REDIS_DB ?? "0", 10),
@@ -170,7 +170,7 @@ export const cache = {
   async set(
     key: string,
     value: unknown,
-    ttl: number = CACHE_TTL.MEDIUM
+    ttl: number = CACHE_TTL.MEDIUM,
   ): Promise<void> {
     try {
       const client = await getRedis();
@@ -194,7 +194,7 @@ export const cache = {
       const client = await getRedis();
       if (!client) {
         console.warn(
-          "[Cache] Redis client not available, skipping cache delete"
+          "[Cache] Redis client not available, skipping cache delete",
         );
         return;
       }
@@ -214,7 +214,7 @@ export const cache = {
       const client = await getRedis();
       if (!client) {
         console.warn(
-          "[Cache] Redis client not available, skipping pattern delete"
+          "[Cache] Redis client not available, skipping pattern delete",
         );
         return;
       }
@@ -229,7 +229,7 @@ export const cache = {
           "MATCH",
           pattern,
           "COUNT",
-          100
+          100,
         );
         cursor = nextCursor;
         keysToDelete.push(...keys);
@@ -241,7 +241,7 @@ export const cache = {
         keysToDelete.forEach((key) => pipeline.del(key));
         await pipeline.exec();
         console.log(
-          `[Cache] Deleted ${keysToDelete.length} keys matching pattern "${pattern}"`
+          `[Cache] Deleted ${keysToDelete.length} keys matching pattern "${pattern}"`,
         );
       }
     } catch (error) {
@@ -273,7 +273,7 @@ export const cache = {
   async getOrSet<T = unknown>(
     key: string,
     factory: () => Promise<T>,
-    ttl: number = CACHE_TTL.MEDIUM
+    ttl: number = CACHE_TTL.MEDIUM,
   ): Promise<T> {
     try {
       // Try to get from cache first
@@ -325,14 +325,21 @@ export function searchKey(query: string): string {
 /**
  * Generate cache key for featured dogs
  */
-export function featuredDogsKey(type?: "stud" | "female" | "upcoming" | "excellent"): string {
+export function featuredDogsKey(
+  type?: "stud" | "female" | "upcoming" | "excellent",
+): string {
   return `${CACHE_KEYS.FEATURED_DOGS}${type ?? "all"}`;
 }
 
 /**
  * Generate cache key for progeny
  */
-export function progenyKey(slug: string, sex: string = "all", page: number = 1, limit: number = 20): string {
+export function progenyKey(
+  slug: string,
+  sex: string = "all",
+  page: number = 1,
+  limit: number = 20,
+): string {
   return `${CACHE_KEYS.DOG_SEARCH}progeny:${slug}:${sex}:${page}:${limit}`;
 }
 

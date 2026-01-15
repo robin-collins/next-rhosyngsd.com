@@ -5,7 +5,7 @@
  * to display offspring (progeny) for a dog.
  */
 
-import { ProgenyList } from './ProgenyList';
+import { ProgenyList } from "./ProgenyList";
 
 /**
  * Example 1: Basic usage in a dog profile page
@@ -20,10 +20,7 @@ export function DogProfileWithProgeny() {
       </div>
 
       {/* Progeny section */}
-      <ProgenyList
-        dogSlug="rhosyn-maximus"
-        dogName="Rhosyn Maximus"
-      />
+      <ProgenyList dogSlug="rhosyn-maximus" dogName="Rhosyn Maximus" />
     </div>
   );
 }
@@ -38,7 +35,7 @@ export function DogProfileWithFilteredProgeny() {
         dogSlug="rhosyn-maximus"
         dogName="Rhosyn Maximus"
         className="mt-8"
-        initialSexFilter="M"  // Show only males by default
+        initialSexFilter="M" // Show only males by default
       />
     </div>
   );
@@ -60,10 +57,7 @@ export function DogProfileWithTabs() {
 
       {/* Tab content */}
       <div className="tab-content mt-6">
-        <ProgenyList
-          dogSlug="rhosyn-maximus"
-          dogName="Rhosyn Maximus"
-        />
+        <ProgenyList dogSlug="rhosyn-maximus" dogName="Rhosyn Maximus" />
       </div>
     </div>
   );

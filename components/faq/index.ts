@@ -1,1 +1,1 @@
-export { FAQAccordion } from './FAQAccordion';
+export { FAQAccordion } from "./FAQAccordion";

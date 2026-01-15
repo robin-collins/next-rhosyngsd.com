@@ -13,7 +13,7 @@
 export function isAnalyticsEnabled(): boolean {
   return !!(
     process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID &&
-    process.env.NEXT_PUBLIC_UMAMI_ENABLED !== 'false'
+    process.env.NEXT_PUBLIC_UMAMI_ENABLED !== "false"
   );
 }
 
@@ -22,9 +22,10 @@ export function isAnalyticsEnabled(): boolean {
  */
 export function getAnalyticsConfig() {
   return {
-    websiteId: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || '',
-    scriptUrl: process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || '/analytics/script.js',
-    domains: process.env.NEXT_PUBLIC_UMAMI_DOMAINS || '',
+    websiteId: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || "",
+    scriptUrl:
+      process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || "/analytics/script.js",
+    domains: process.env.NEXT_PUBLIC_UMAMI_DOMAINS || "",
     enabled: isAnalyticsEnabled(),
   };
 }
@@ -34,34 +35,35 @@ export function getAnalyticsConfig() {
  */
 export const AnalyticsEvents = {
   // Dog profile interactions
-  DOG_PROFILE_VIEW: 'dog-profile-view',
-  DOG_PEDIGREE_EXPAND: 'dog-pedigree-expand',
-  DOG_LINEBREEDING_VIEW: 'dog-linebreeding-view',
+  DOG_PROFILE_VIEW: "dog-profile-view",
+  DOG_PEDIGREE_EXPAND: "dog-pedigree-expand",
+  DOG_LINEBREEDING_VIEW: "dog-linebreeding-view",
 
   // Search interactions
-  SEARCH_QUERY: 'search-query',
-  SEARCH_FILTER_APPLY: 'search-filter-apply',
-  SEARCH_RESULT_CLICK: 'search-result-click',
+  SEARCH_QUERY: "search-query",
+  SEARCH_FILTER_APPLY: "search-filter-apply",
+  SEARCH_RESULT_CLICK: "search-result-click",
 
   // Contact interactions
-  CONTACT_FORM_VIEW: 'contact-form-view',
-  CONTACT_FORM_SUBMIT: 'contact-form-submit',
-  CONTACT_FORM_SUCCESS: 'contact-form-success',
+  CONTACT_FORM_VIEW: "contact-form-view",
+  CONTACT_FORM_SUBMIT: "contact-form-submit",
+  CONTACT_FORM_SUCCESS: "contact-form-success",
 
   // Navigation
-  MENU_OPEN: 'menu-open',
-  EXTERNAL_LINK_CLICK: 'external-link-click',
+  MENU_OPEN: "menu-open",
+  EXTERNAL_LINK_CLICK: "external-link-click",
 
   // Content engagement
-  ARTICLE_VIEW: 'article-view',
-  ARTICLE_SHARE: 'article-share',
-  FAQ_EXPAND: 'faq-expand',
+  ARTICLE_VIEW: "article-view",
+  ARTICLE_SHARE: "article-share",
+  FAQ_EXPAND: "faq-expand",
 
   // Newsletter
-  NEWSLETTER_SUBSCRIBE: 'newsletter-subscribe',
+  NEWSLETTER_SUBSCRIBE: "newsletter-subscribe",
 } as const;
 
-export type AnalyticsEvent = typeof AnalyticsEvents[keyof typeof AnalyticsEvents];
+export type AnalyticsEvent =
+  (typeof AnalyticsEvents)[keyof typeof AnalyticsEvents];
 
 /**
  * Event data structure for custom properties
@@ -82,28 +84,31 @@ export interface EventData {
  * trackEvent('search-query', { query: 'german shepherd', results: 42 });
  * ```
  */
-export function trackEvent(eventName: AnalyticsEvent | string, eventData?: EventData): void {
+export function trackEvent(
+  eventName: AnalyticsEvent | string,
+  eventData?: EventData,
+): void {
   if (!isAnalyticsEnabled()) {
     return;
   }
 
   // Only track on client side
-  if (typeof window === 'undefined') {
+  if (typeof window === "undefined") {
     return;
   }
 
   // Check if Umami is loaded
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const umami = (window as any).umami;
-  if (!umami || typeof umami.track !== 'function') {
-    console.warn('[Analytics] Umami not loaded, skipping event:', eventName);
+  if (!umami || typeof umami.track !== "function") {
+    console.warn("[Analytics] Umami not loaded, skipping event:", eventName);
     return;
   }
 
   try {
     umami.track(eventName, eventData);
   } catch (error) {
-    console.error('[Analytics] Failed to track event:', eventName, error);
+    console.error("[Analytics] Failed to track event:", eventName, error);
   }
 }
 
@@ -118,13 +123,13 @@ export function trackPageView(url?: string, referrer?: string): void {
     return;
   }
 
-  if (typeof window === 'undefined') {
+  if (typeof window === "undefined") {
     return;
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const umami = (window as any).umami;
-  if (!umami || typeof umami.track !== 'function') {
+  if (!umami || typeof umami.track !== "function") {
     return;
   }
 
@@ -135,7 +140,7 @@ export function trackPageView(url?: string, referrer?: string): void {
       referrer: referrer || props.referrer,
     }));
   } catch (error) {
-    console.error('[Analytics] Failed to track page view:', error);
+    console.error("[Analytics] Failed to track page view:", error);
   }
 }
 
@@ -149,7 +154,11 @@ export function trackPageView(url?: string, referrer?: string): void {
  * </a>
  * ```
  */
-export function trackLink(eventName: string, href: string, eventData?: EventData): void {
+export function trackLink(
+  eventName: string,
+  href: string,
+  eventData?: EventData,
+): void {
   trackEvent(eventName, {
     ...eventData,
     href,
@@ -159,7 +168,11 @@ export function trackLink(eventName: string, href: string, eventData?: EventData
 /**
  * Utility to create a tracked search event
  */
-export function trackSearch(query: string, filters?: Record<string, unknown>, resultsCount?: number): void {
+export function trackSearch(
+  query: string,
+  filters?: Record<string, unknown>,
+  resultsCount?: number,
+): void {
   trackEvent(AnalyticsEvents.SEARCH_QUERY, {
     query,
     filters: filters ? JSON.stringify(filters) : undefined,
@@ -170,7 +183,10 @@ export function trackSearch(query: string, filters?: Record<string, unknown>, re
 /**
  * Utility to track contact form events
  */
-export function trackContactForm(action: 'view' | 'submit' | 'success', details?: EventData): void {
+export function trackContactForm(
+  action: "view" | "submit" | "success",
+  details?: EventData,
+): void {
   const eventMap = {
     view: AnalyticsEvents.CONTACT_FORM_VIEW,
     submit: AnalyticsEvents.CONTACT_FORM_SUBMIT,
@@ -183,7 +199,11 @@ export function trackContactForm(action: 'view' | 'submit' | 'success', details?
 /**
  * Utility to track dog profile views
  */
-export function trackDogProfile(dogId: string | number, dogName?: string, additionalData?: EventData): void {
+export function trackDogProfile(
+  dogId: string | number,
+  dogName?: string,
+  additionalData?: EventData,
+): void {
   trackEvent(AnalyticsEvents.DOG_PROFILE_VIEW, {
     dogId: String(dogId),
     dogName,

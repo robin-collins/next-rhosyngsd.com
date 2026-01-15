@@ -9,6 +9,7 @@ Responsive header and footer components for rhosyngsd.com following the STYLE_GU
 Fixed/sticky navigation header with responsive mobile menu.
 
 **Features:**
+
 - Fixed positioning at top of viewport
 - Scroll detection with shadow effect
 - Rhosyn logo with branding
@@ -17,8 +18,9 @@ Fixed/sticky navigation header with responsive mobile menu.
 - Smooth transitions and animations
 
 **Usage:**
+
 ```tsx
-import { Header } from '@/components/layout';
+import { Header } from "@/components/layout";
 
 export default function Layout({ children }) {
   return (
@@ -31,6 +33,7 @@ export default function Layout({ children }) {
 ```
 
 **Breakpoints:**
+
 - Mobile: < 1024px (shows hamburger menu)
 - Desktop: >= 1024px (shows full navigation)
 
@@ -41,6 +44,7 @@ export default function Layout({ children }) {
 Dark-themed footer with multi-column layout.
 
 **Features:**
+
 - Dark background (gsd-charcoal) with radial gradient pattern
 - Three-column layout on desktop, stacked on mobile
 - Column 1: Brand logo, tagline, social media links
@@ -50,8 +54,9 @@ Dark-themed footer with multi-column layout.
 - Newsletter form with validation
 
 **Usage:**
+
 ```tsx
-import { Footer } from '@/components/layout';
+import { Footer } from "@/components/layout";
 
 export default function Layout({ children }) {
   return (
@@ -64,6 +69,7 @@ export default function Layout({ children }) {
 ```
 
 **Breakpoints:**
+
 - Mobile: < 768px (single column)
 - Tablet: 768px - 1024px (two columns)
 - Desktop: >= 1024px (three columns)
@@ -75,6 +81,7 @@ export default function Layout({ children }) {
 Slide-in mobile navigation panel.
 
 **Features:**
+
 - Slides in from right side
 - Full-height overlay with backdrop
 - Display font for navigation links
@@ -87,6 +94,7 @@ Slide-in mobile navigation panel.
 This component is automatically used by Header.tsx and shouldn't be used directly.
 
 **Props:**
+
 ```ts
 interface MobileNavProps {
   isOpen: boolean;
@@ -112,17 +120,20 @@ This will install `lucide-react` which has been added to package.json for icon s
 ## Design Tokens
 
 All components use design tokens from:
+
 - `tailwind.config.ts` - Tailwind theme extensions
 - `app/globals.css` - CSS custom properties
 - `STYLE_GUIDE.md` - Complete design system
 
 **Key Colors:**
+
 - `rhosyn-red` (#B22234) - Primary brand color
 - `gold` (#D4AF37) - Accent color
 - `gsd-charcoal` (#1a1a1a) - Dark backgrounds
 - `text-on-dark` (#F5F0EB) - Text on dark backgrounds
 
 **Fonts:**
+
 - Display: Cormorant Garamond (headings, logo)
 - Body: Montserrat (navigation, body text)
 
@@ -138,6 +149,7 @@ pnpm dev
 ```
 
 The test page includes:
+
 - Header with sticky behavior
 - Scroll test content to verify header shadow
 - Footer at bottom
@@ -153,11 +165,11 @@ Edit the `navLinks` array in `Header.tsx`:
 
 ```tsx
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/dogs', label: 'Our Dogs' },
-  { href: '/pedigree', label: 'Pedigree' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: "/", label: "Home" },
+  { href: "/dogs", label: "Our Dogs" },
+  { href: "/pedigree", label: "Pedigree" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 ```
 
@@ -167,8 +179,8 @@ Edit the `quickLinks` array in `Footer.tsx`:
 
 ```tsx
 const quickLinks = [
-  { href: '/dogs', label: 'Our Dogs' },
-  { href: '/pedigree', label: 'Pedigree Database' },
+  { href: "/dogs", label: "Our Dogs" },
+  { href: "/pedigree", label: "Pedigree Database" },
   // ... more links
 ];
 ```
@@ -179,8 +191,12 @@ Edit the `socialLinks` array in `Footer.tsx`:
 
 ```tsx
 const socialLinks = [
-  { href: 'https://facebook.com/rhosyngsd', icon: Facebook, label: 'Facebook' },
-  { href: 'https://instagram.com/rhosyngsd', icon: Instagram, label: 'Instagram' },
+  { href: "https://facebook.com/rhosyngsd", icon: Facebook, label: "Facebook" },
+  {
+    href: "https://instagram.com/rhosyngsd",
+    icon: Instagram,
+    label: "Instagram",
+  },
 ];
 ```
 
@@ -209,6 +225,7 @@ All components follow accessibility best practices:
 ## Browser Support
 
 These components are compatible with:
+
 - Chrome/Edge (last 2 versions)
 - Firefox (last 2 versions)
 - Safari (last 2 versions)

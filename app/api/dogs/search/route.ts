@@ -43,10 +43,7 @@ export async function GET(request: NextRequest) {
 
     // Return empty array if query is missing or too short
     if (!q || q.trim().length < 2) {
-      return NextResponse.json(
-        { dogs: [] },
-        { status: 200 }
-      );
+      return NextResponse.json({ dogs: [] }, { status: 200 });
     }
 
     const searchQuery = q.trim();
@@ -55,7 +52,7 @@ export async function GET(request: NextRequest) {
     if (searchQuery.length > 200) {
       return NextResponse.json(
         { error: "Search query too long (max 200 characters)" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -82,10 +79,7 @@ export async function GET(request: NextRequest) {
       searchQuery,
     ]);
 
-    return NextResponse.json(
-      { dogs: results },
-      { status: 200 }
-    );
+    return NextResponse.json({ dogs: results }, { status: 200 });
   } catch (error) {
     console.error("[API] Dog typeahead search error:", error);
 
@@ -93,14 +87,14 @@ export async function GET(request: NextRequest) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: "Invalid search parameters", details: error.issues },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     // Generic error response
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

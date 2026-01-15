@@ -5,6 +5,7 @@
 ### 1. Configuration Files Created
 
 #### Main Configuration (`/home/tech/projects/rhosyngsd.com/payload.config.ts`)
+
 - PostgreSQL database adapter configured
 - Lexical rich text editor integrated
 - JWT authentication with environment secret
@@ -12,10 +13,12 @@
 - All 10 collections imported and registered
 
 #### Next.js Integration (`/home/tech/projects/rhosyngsd.com/next.config.ts`)
+
 - Wrapped with `withPayload()` HOC
 - Maintains existing configuration (image optimization, caching, etc.)
 
 #### TypeScript Configuration (`/home/tech/projects/rhosyngsd.com/tsconfig.json`)
+
 - Added `@payload-config` path alias pointing to `payload.config.ts`
 
 ### 2. Collection Definitions Created
@@ -102,12 +105,16 @@ All collections in `/home/tech/projects/rhosyngsd.com/collections/`:
 ### 4. Package Configuration Updated
 
 #### package.json (`/home/tech/projects/rhosyngsd.com/package.json`)
+
 Added scripts:
+
 - `payload` - Run PayloadCMS CLI commands
 - `generate:types` - Generate TypeScript types from collections
 
 #### .gitignore (`/home/tech/projects/rhosyngsd.com/.gitignore`)
+
 Added:
+
 - `/uploads/` - Media storage directory
 - `payload-types.ts` - Auto-generated TypeScript types
 
@@ -184,6 +191,7 @@ PayloadCMS collections are separate from dog database tables. Integration points
 ### Access Patterns
 
 #### Public API Endpoints
+
 - `GET /api/articles` - Published articles
 - `GET /api/news` - Published news
 - `GET /api/faq-categories` - FAQ categories
@@ -194,6 +202,7 @@ PayloadCMS collections are separate from dog database tables. Integration points
 - `GET /api/media` - All media files
 
 #### Admin-Only Endpoints
+
 - `POST /api/users` - Create users (admin only)
 - `DELETE /api/*` - Delete operations (mostly admin only)
 
@@ -228,27 +237,32 @@ PayloadCMS collections are separate from dog database tables. Integration points
 ## Testing the Integration
 
 ### 1. Verify Installation
+
 ```bash
 pnpm list payload @payloadcms/next @payloadcms/richtext-lexical @payloadcms/db-postgres
 ```
 
 ### 2. Type Check
+
 ```bash
 pnpm type-check
 ```
 
 ### 3. Build Test
+
 ```bash
 pnpm build
 ```
 
 ### 4. Access Admin Panel
+
 - Start dev server: `pnpm dev`
 - Navigate to: `http://localhost:3000/admin`
 - Create first admin user
 - Verify all collections appear in sidebar
 
 ### 5. Test API Endpoints
+
 ```bash
 # Test collection endpoint (should require auth before first user created)
 curl http://localhost:3000/api/articles
@@ -259,28 +273,30 @@ curl -H "Authorization: Bearer YOUR_JWT_TOKEN" http://localhost:3000/api/article
 
 ## Collection Features Summary
 
-| Collection | Access Control | Rich Text | Relationships | Versioning |
-|------------|---------------|-----------|---------------|------------|
-| Users | Admin only | No | No | No |
-| Media | Public read | No | No | No |
-| Articles | Public published | Yes | Featured image | Yes |
-| About Pages | Public published | Yes | No | No |
-| News | Public published | Yes | Featured image | Yes |
-| FAQ Categories | Public | No | No | No |
-| FAQ Entries | Public | Yes | Category | No |
-| Encyclopedia | Public | Yes | Self-referential | No |
-| For Sale | Public available | Yes | Multiple images | No |
-| Legal Pages | Public | Yes | No | Yes (50 max) |
+| Collection     | Access Control   | Rich Text | Relationships    | Versioning   |
+| -------------- | ---------------- | --------- | ---------------- | ------------ |
+| Users          | Admin only       | No        | No               | No           |
+| Media          | Public read      | No        | No               | No           |
+| Articles       | Public published | Yes       | Featured image   | Yes          |
+| About Pages    | Public published | Yes       | No               | No           |
+| News           | Public published | Yes       | Featured image   | Yes          |
+| FAQ Categories | Public           | No        | No               | No           |
+| FAQ Entries    | Public           | Yes       | Category         | No           |
+| Encyclopedia   | Public           | Yes       | Self-referential | No           |
+| For Sale       | Public available | Yes       | Multiple images  | No           |
+| Legal Pages    | Public           | Yes       | No               | Yes (50 max) |
 
 ## Common Operations
 
 ### Create Content
+
 1. Log into admin panel at `/admin`
 2. Select collection from sidebar
 3. Click "Create New"
 4. Fill fields and save
 
 ### Upload Images
+
 1. Navigate to Media collection
 2. Click "Upload"
 3. Select image(s)
@@ -288,13 +304,16 @@ curl -H "Authorization: Bearer YOUR_JWT_TOKEN" http://localhost:3000/api/article
 5. Enable watermark flag if needed
 
 ### Publish Content
+
 1. Edit existing draft
 2. Change status to "published"
 3. Set publication date
 4. Save
 
 ### Link Media to Dogs
+
 After uploading to PayloadCMS:
+
 1. Note the media ID from PayloadCMS
 2. Create/update record in `dog_photos` table:
    ```sql
@@ -305,19 +324,23 @@ After uploading to PayloadCMS:
 ## Troubleshooting
 
 ### "Cannot find module '@payload-config'"
+
 - Run `pnpm generate:types`
 - Restart TypeScript server in IDE
 
 ### "Database connection failed"
+
 - Check `DATABASE_URL` in `.env`
 - Ensure PostgreSQL is running
 - Verify credentials
 
 ### "Secret not provided"
+
 - Set `PAYLOAD_SECRET` in `.env`
 - Must be at least 32 characters
 
 ### "Permission denied: uploads/"
+
 - Create directory: `mkdir uploads`
 - Set permissions: `chmod 755 uploads`
 

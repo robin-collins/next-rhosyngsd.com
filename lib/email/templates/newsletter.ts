@@ -39,7 +39,7 @@ export function generateNewsletterHtml(data: NewsletterData): string {
       ${escapeHtml(data.preheader)}
     </div>
   `
-    : '';
+    : "";
 
   return `
 <!DOCTYPE html>
@@ -209,11 +209,11 @@ export function generateNewsletterHtml(data: NewsletterData): string {
  */
 function escapeHtml(text: string): string {
   const map: Record<string, string> = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;',
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;",
   };
   return text.replace(/[&<>"']/g, (char) => map[char] || char);
 }

@@ -7,7 +7,9 @@ Complete implementation of linebreeding analysis feature for rhosyngsd.com. This
 ## Files Created
 
 ### 1. Utility Library
+
 **File:** `/lib/linebreeding.ts`
+
 - Zod schemas for type safety
 - COI calculation and classification functions
 - Path formatting utilities (S/D notation)
@@ -16,7 +18,9 @@ Complete implementation of linebreeding analysis feature for rhosyngsd.com. This
 - Common ancestor sorting
 
 ### 2. API Endpoint
+
 **File:** `/app/api/linebreeding/[slug]/route.ts`
+
 - RESTful API endpoint for linebreeding data
 - PostgreSQL recursive CTE query
 - 24-hour caching via ValKey/Redis
@@ -26,6 +30,7 @@ Complete implementation of linebreeding analysis feature for rhosyngsd.com. This
 ### 3. React Components
 
 **File:** `/components/linebreeding/COIGauge.tsx`
+
 - Circular gauge visualization
 - Color-coded risk levels (green/gold/orange/red)
 - Configurable sizes (small/medium/large)
@@ -33,6 +38,7 @@ Complete implementation of linebreeding analysis feature for rhosyngsd.com. This
 - SVG-based animation
 
 **File:** `/components/linebreeding/CommonAncestorCard.tsx`
+
 - Ancestor information display
 - Occurrence count badge
 - Generation and path details
@@ -41,6 +47,7 @@ Complete implementation of linebreeding analysis feature for rhosyngsd.com. This
 - Ranking system
 
 **File:** `/components/linebreeding/LinebreedingReport.tsx`
+
 - Main analysis component
 - COI gauge integration
 - Common ancestor list
@@ -50,17 +57,22 @@ Complete implementation of linebreeding analysis feature for rhosyngsd.com. This
 - Responsive design
 
 **File:** `/components/linebreeding/index.ts`
+
 - Component exports
 
 ### 4. Documentation
+
 **File:** `/components/linebreeding/README.md`
+
 - Complete component documentation
 - Usage examples
 - API documentation
 - Design token reference
 
 ### 5. Integration
+
 **Modified:** `/app/pedigree/[slug]/page.tsx`
+
 - Added LinebreedingReport component
 - Visual separator between pedigree chart and analysis
 - Maintains existing pedigree viewer functionality
@@ -104,6 +116,7 @@ COI = Σ (1/2)^(generation + 1)
 ```
 
 For each occurrence of a common ancestor:
+
 - Generation 1: contributes 0.25 (25%)
 - Generation 2: contributes 0.125 (12.5%)
 - Generation 3: contributes 0.0625 (6.25%)
@@ -112,13 +125,13 @@ For each occurrence of a common ancestor:
 
 ## Risk Classification
 
-| COI Range | Classification | Color | Interpretation |
-|-----------|---------------|-------|----------------|
-| 0% | No inbreeding | N/A | No common ancestors detected |
-| <6.25% | Low | Green | Good genetic diversity |
-| 6.25-12.5% | Moderate | Gold | Acceptable linebreeding |
-| 12.5-25% | High | Orange | Significant inbreeding |
-| >25% | Very High | Red | Close inbreeding |
+| COI Range  | Classification | Color  | Interpretation               |
+| ---------- | -------------- | ------ | ---------------------------- |
+| 0%         | No inbreeding  | N/A    | No common ancestors detected |
+| <6.25%     | Low            | Green  | Good genetic diversity       |
+| 6.25-12.5% | Moderate       | Gold   | Acceptable linebreeding      |
+| 12.5-25%   | High           | Orange | Significant inbreeding       |
+| >25%       | Very High      | Red    | Close inbreeding             |
 
 ## Linebreeding Intent Analysis
 
@@ -132,6 +145,7 @@ The system analyzes the pattern of common ancestors to determine breeding intent
 ## Visual Design
 
 ### Color Palette
+
 - Primary: `--rhosyn-red` (#B22234)
 - Success/Low Risk: `--green-health` (#228B22)
 - Warning/Moderate: `--gold` (#D4AF37)
@@ -139,11 +153,13 @@ The system analyzes the pattern of common ancestors to determine breeding intent
 - Critical/Very High: `--rhosyn-red` (#B22234)
 
 ### Typography
+
 - Headings: Cormorant (serif)
 - Body: Montserrat (sans-serif)
 - Code/Paths: Monospace
 
 ### Spacing
+
 - Component gaps: 2rem (var(--space-lg))
 - Section padding: 1.5rem
 - Card padding: 1rem
@@ -227,6 +243,7 @@ SELECT normalize_dog_name('Rhosyn vom Haus Test');
 ## Browser Compatibility
 
 Tested on:
+
 - Chrome 120+
 - Firefox 120+
 - Safari 17+
@@ -235,6 +252,7 @@ Tested on:
 ## Dependencies
 
 Required packages (all already installed):
+
 - `react` ^19.2.3
 - `react-dom` ^19.2.3
 - `next` ^16.1.1
@@ -245,6 +263,7 @@ Required packages (all already installed):
 ## Environment Variables
 
 No additional environment variables required. Uses existing database and cache configuration:
+
 - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
 - `VALKEY_HOST`, `VALKEY_PORT` (optional, for caching)
 
@@ -292,6 +311,7 @@ No database migrations required. The feature uses existing tables and the `norma
 ## Support
 
 For questions or issues:
+
 - Check `/components/linebreeding/README.md` for usage documentation
 - Review `/reference/pedigree-with-lb.sql` for database query details
 - Check API response at `/api/linebreeding/[slug]` for debugging

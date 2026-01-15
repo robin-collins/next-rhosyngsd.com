@@ -5,6 +5,7 @@
 ### 1. Analytics Solution: Umami
 
 Selected **Umami** for privacy-focused analytics:
+
 - GDPR compliant by design
 - Cookie-free tracking (no consent banners needed)
 - Self-hosted with Docker Compose
@@ -39,6 +40,7 @@ Selected **Umami** for privacy-focused analytics:
 ### 3. Docker Compose Configuration
 
 Added Umami service to `docker-compose.yml`:
+
 - Image: `ghcr.io/umami-software/umami:postgresql-latest`
 - PostgreSQL backend (separate database: `umami`)
 - Health checks for reliability
@@ -48,6 +50,7 @@ Added Umami service to `docker-compose.yml`:
 ### 4. Environment Configuration
 
 Updated `.env.example` with analytics variables:
+
 ```bash
 # Enable/disable analytics
 NEXT_PUBLIC_UMAMI_ENABLED=true
@@ -96,31 +99,37 @@ Created comprehensive documentation:
 Predefined events for key user interactions:
 
 #### Dog Profile Events
+
 - `dog-profile-view` - User views a dog profile
 - `dog-pedigree-expand` - User expands pedigree tree
 - `dog-linebreeding-view` - User views linebreeding analysis
 
 #### Search Events
+
 - `search-query` - User performs search
 - `search-filter-apply` - User applies filters
 - `search-result-click` - User clicks search result
 
 #### Contact Form Events
+
 - `contact-form-view` - User views contact form
 - `contact-form-submit` - User submits form
 - `contact-form-success` - Form submitted successfully
 
 #### Content Engagement
+
 - `article-view` - User reads article
 - `article-share` - User shares article
 - `faq-expand` - User expands FAQ item
 - `newsletter-subscribe` - User subscribes to newsletter
 
 #### Navigation
+
 - `menu-open` - User opens navigation menu
 - `external-link-click` - User clicks external link
 
 #### Performance
+
 - `web-vital` - Core Web Vitals metrics
 - `page-timing` - Page load timing metrics
 
@@ -129,19 +138,19 @@ Predefined events for key user interactions:
 ### Basic Event Tracking
 
 ```typescript
-import { trackEvent, trackDogProfile } from '@/lib/analytics';
+import { trackEvent, trackDogProfile } from "@/lib/analytics";
 
 // Track dog profile view
-trackDogProfile('12345', 'Rex vom Haus Example', {
+trackDogProfile("12345", "Rex vom Haus Example", {
   isStudDog: true,
   birthYear: 2020,
 });
 
 // Track search
-trackSearch('german shepherd', { filter: 'stud-dogs' }, 42);
+trackSearch("german shepherd", { filter: "stud-dogs" }, 42);
 
 // Track custom event
-trackEvent('custom-event', { key: 'value' });
+trackEvent("custom-event", { key: "value" });
 ```
 
 ### React Component Integration
@@ -189,6 +198,7 @@ docker-compose --profile analytics up -d
 Add to your reverse proxy (nginx/Caddy) to proxy `/analytics` to Umami:
 
 **Nginx:**
+
 ```nginx
 location /analytics/ {
     proxy_pass http://umami:3000/;
@@ -197,6 +207,7 @@ location /analytics/ {
 ```
 
 **Caddy:**
+
 ```caddy
 handle /analytics/* {
     reverse_proxy umami:3000
@@ -206,6 +217,7 @@ handle /analytics/* {
 ## Features
 
 ### Privacy-Focused
+
 - No cookies required
 - No personal data collected
 - IP addresses anonymized
@@ -213,17 +225,20 @@ handle /analytics/* {
 - No consent banners needed
 
 ### Performance
+
 - Lightweight script (<2KB gzipped)
 - Async loading with `afterInteractive` strategy
 - No impact on Core Web Vitals
 - Client-side tracking only
 
 ### Optional
+
 - Can be completely disabled via `NEXT_PUBLIC_UMAMI_ENABLED=false`
 - Gracefully degrades if script fails to load
 - Console logging in development mode
 
 ### Self-Hosted
+
 - Full control over analytics data
 - No third-party data sharing
 - Runs in Docker container
@@ -236,33 +251,38 @@ handle /analytics/* {
 The following pages/components should integrate analytics:
 
 1. **Dog Profile Pages** (`app/dogs/[slug]/page.tsx`)
+
    ```typescript
    trackDogProfile(dog.id, dog.name, { isStudDog: dog.is_stud_dog });
    ```
 
 2. **Search Pages** (`app/search/page.tsx`)
+
    ```typescript
    trackSearch(query, filters, results.length);
    ```
 
 3. **Contact Form** (`components/ContactForm.tsx`)
+
    ```typescript
-   trackContactForm('submit', { inquiryType });
+   trackContactForm("submit", { inquiryType });
    ```
 
 4. **Article Pages** (`app/articles/[slug]/page.tsx`)
+
    ```typescript
-   trackEvent('article-view', { articleId, category });
+   trackEvent("article-view", { articleId, category });
    ```
 
 5. **Newsletter Form** (`components/NewsletterForm.tsx`)
    ```typescript
-   trackEvent('newsletter-subscribe', { location: 'footer' });
+   trackEvent("newsletter-subscribe", { location: "footer" });
    ```
 
 ### Monitoring
 
 After deployment, monitor:
+
 - Umami dashboard for insights
 - Container health: `docker-compose ps umami`
 - Logs: `docker-compose logs -f umami`
@@ -271,6 +291,7 @@ After deployment, monitor:
 ### Optimization
 
 Future improvements:
+
 - Custom dashboard for dog-specific metrics
 - Funnel analysis for contact forms
 - A/B testing support
@@ -298,14 +319,14 @@ docker-compose.yml    # Umami service definition
 
 ## Environment Variables
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `NEXT_PUBLIC_UMAMI_ENABLED` | No | `true` | Enable/disable analytics |
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Yes | - | Website ID from dashboard |
-| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | No | `/analytics/script.js` | Script URL |
-| `NEXT_PUBLIC_UMAMI_DOMAINS` | No | `rhosyngsd.com` | Domains to track |
-| `UMAMI_DB` | No | `umami` | Database name |
-| `UMAMI_APP_SECRET` | Yes | - | App secret (32+ chars) |
+| Variable                       | Required | Default                | Description               |
+| ------------------------------ | -------- | ---------------------- | ------------------------- |
+| `NEXT_PUBLIC_UMAMI_ENABLED`    | No       | `true`                 | Enable/disable analytics  |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Yes      | -                      | Website ID from dashboard |
+| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | No       | `/analytics/script.js` | Script URL                |
+| `NEXT_PUBLIC_UMAMI_DOMAINS`    | No       | `rhosyngsd.com`        | Domains to track          |
+| `UMAMI_DB`                     | No       | `umami`                | Database name             |
+| `UMAMI_APP_SECRET`             | Yes      | -                      | App secret (32+ chars)    |
 
 ## Testing
 
@@ -331,17 +352,20 @@ NEXT_PUBLIC_UMAMI_ENABLED=true pnpm dev
 ## Troubleshooting
 
 ### Script Not Loading
+
 - Check `NEXT_PUBLIC_UMAMI_SCRIPT_URL` is correct
 - Verify reverse proxy configuration
 - Check Umami container is running: `docker-compose ps umami`
 
 ### Events Not Tracking
+
 - Verify `NEXT_PUBLIC_UMAMI_WEBSITE_ID` matches dashboard
 - Check browser console for errors
 - Ensure `NEXT_PUBLIC_UMAMI_ENABLED=true`
 - Check Umami logs: `docker-compose logs umami`
 
 ### Performance Issues
+
 - Monitor Umami container resources
 - Check PostgreSQL connection pool
 - Review database query performance
@@ -350,6 +374,7 @@ NEXT_PUBLIC_UMAMI_ENABLED=true pnpm dev
 ## Compliance
 
 ### GDPR
+
 - No personal data collected
 - No cookies used
 - IP addresses anonymized
@@ -357,7 +382,9 @@ NEXT_PUBLIC_UMAMI_ENABLED=true pnpm dev
 - Data hosted in controlled environment
 
 ### No Consent Required
+
 Umami's cookie-free tracking means:
+
 - No consent banners needed
 - No cookie policy required (for analytics)
 - Compliant with ePrivacy Directive
@@ -373,6 +400,7 @@ Umami's cookie-free tracking means:
 ## Issue Tracking
 
 This implementation completes issue **3gn** (rhosyngsd.com-3gn):
+
 - Setup GDPR-friendly analytics without cookies
 - Created integration with Umami
 - Added environment variable configuration
@@ -384,6 +412,7 @@ This implementation completes issue **3gn** (rhosyngsd.com-3gn):
 ## Verification Checklist
 
 Before closing the issue:
+
 - [x] Analytics solution chosen (Umami)
 - [x] Integration created (`lib/analytics/`)
 - [x] Script added to app/layout.tsx

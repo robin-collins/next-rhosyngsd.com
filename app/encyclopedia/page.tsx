@@ -1,19 +1,22 @@
-import type { Metadata } from 'next';
-import { AlphabetNav } from '@/components/encyclopedia/AlphabetNav';
-import { TermCard, type EncyclopediaTerm } from '@/components/encyclopedia/TermCard';
-import { Search } from 'lucide-react';
+import type { Metadata } from "next";
+import { AlphabetNav } from "@/components/encyclopedia/AlphabetNav";
+import {
+  TermCard,
+  type EncyclopediaTerm,
+} from "@/components/encyclopedia/TermCard";
+import { Search } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: 'Encyclopedia - German Shepherd Terminology',
+  title: "Encyclopedia - German Shepherd Terminology",
   description:
-    'Comprehensive glossary of German terminology, canine anatomy, breeding terms, and show titles for German Shepherd enthusiasts.',
+    "Comprehensive glossary of German terminology, canine anatomy, breeding terms, and show titles for German Shepherd enthusiasts.",
   keywords: [
-    'German Shepherd terminology',
-    'canine anatomy',
-    'dog breeding terms',
-    'show titles',
-    'German dog terms',
-    'GSD glossary',
+    "German Shepherd terminology",
+    "canine anatomy",
+    "dog breeding terms",
+    "show titles",
+    "German dog terms",
+    "GSD glossary",
   ],
 };
 
@@ -23,13 +26,13 @@ async function getEncyclopediaTerms(): Promise<{
   availableLetters: string[];
 }> {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
     const response = await fetch(`${baseUrl}/api/encyclopedia?limit=500`, {
       next: { revalidate: 86400 }, // Revalidate every 24 hours
     });
 
     if (!response.ok) {
-      console.error('Failed to fetch encyclopedia terms:', response.statusText);
+      console.error("Failed to fetch encyclopedia terms:", response.statusText);
       return { terms: [], availableLetters: [] };
     }
 
@@ -39,17 +42,19 @@ async function getEncyclopediaTerms(): Promise<{
       availableLetters: data.availableLetters || [],
     };
   } catch (error) {
-    console.error('Error fetching encyclopedia terms:', error);
+    console.error("Error fetching encyclopedia terms:", error);
     return { terms: [], availableLetters: [] };
   }
 }
 
 // Group terms by first letter
-function groupTermsByLetter(terms: EncyclopediaTerm[]): Map<string, EncyclopediaTerm[]> {
+function groupTermsByLetter(
+  terms: EncyclopediaTerm[],
+): Map<string, EncyclopediaTerm[]> {
   const grouped = new Map<string, EncyclopediaTerm[]>();
 
   terms.forEach((term) => {
-    const letter = term.term[0]?.toUpperCase() || 'Z';
+    const letter = term.term[0]?.toUpperCase() || "Z";
     if (!grouped.has(letter)) {
       grouped.set(letter, []);
     }
@@ -83,17 +88,17 @@ export default async function EncyclopediaPage() {
             Encyclopedia
           </h1>
           <p className="mb-6 text-lg text-zinc-600 dark:text-zinc-400">
-            Comprehensive glossary of German terminology, canine anatomy, breeding terms, and show
-            titles.
+            Comprehensive glossary of German terminology, canine anatomy,
+            breeding terms, and show titles.
           </p>
 
           {/* Search Bar */}
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
+            <Search className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-zinc-400" />
             <input
               type="search"
               placeholder="Search terms..."
-              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-3 pl-12 pr-4 text-zinc-900 placeholder:text-zinc-500 focus:border-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-200 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-600 dark:focus:border-zinc-700 dark:focus:ring-zinc-800"
+              className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-3 pr-4 pl-12 text-zinc-900 placeholder:text-zinc-500 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-200 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-600 dark:focus:border-zinc-700 dark:focus:ring-zinc-800"
               aria-label="Search encyclopedia terms"
             />
           </div>
@@ -122,14 +127,14 @@ export default async function EncyclopediaPage() {
             <span>
               <strong className="font-semibold text-zinc-900 dark:text-zinc-50">
                 {terms.length}
-              </strong>{' '}
+              </strong>{" "}
               terms
             </span>
             <span>•</span>
             <span>
               <strong className="font-semibold text-zinc-900 dark:text-zinc-50">
                 {availableLetters.length}
-              </strong>{' '}
+              </strong>{" "}
               letters
             </span>
           </div>
@@ -144,8 +149,8 @@ export default async function EncyclopediaPage() {
         {sortedLetters.length === 0 ? (
           <div className="rounded-lg border border-zinc-200 bg-white p-12 text-center dark:border-zinc-800 dark:bg-zinc-950">
             <p className="text-zinc-600 dark:text-zinc-400">
-              No encyclopedia terms found. Terms will appear here once added through the admin
-              panel.
+              No encyclopedia terms found. Terms will appear here once added
+              through the admin panel.
             </p>
           </div>
         ) : (

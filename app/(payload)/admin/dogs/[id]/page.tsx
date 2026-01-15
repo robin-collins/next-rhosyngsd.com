@@ -1,23 +1,24 @@
-import { getPayload } from 'payload'
-import config from '@payload-config'
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import DogEditForm from './DogEditForm'
+import { getPayload } from "payload";
+import config from "@payload-config";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import DogEditForm from "./DogEditForm";
 
 export default async function DogEditPage({
   params,
 }: {
-  params: { id: string }
+  params: { id: string };
 }) {
-  const payload = await getPayload({ config })
-  const dogId = parseInt(params.id)
+  const payload = await getPayload({ config });
+  const dogId = parseInt(params.id);
 
   if (isNaN(dogId)) {
-    notFound()
+    notFound();
   }
 
   // Fetch the dog from PostgreSQL
-  const result = await payload.db.drizzle.execute(`
+  const result = await payload.db.drizzle.execute(
+    `
     SELECT
       id, name, sex, date_of_birth, registration_number,
       sire, dam, titles, obedience, grade, classification, certifications,
@@ -29,40 +30,62 @@ export default async function DogEditPage({
       created_at, updated_at
     FROM dogs
     WHERE id = $1
-  `, [dogId])
+  `,
+    [dogId],
+  );
 
-  const dog = result.rows[0]
+  const dog = result.rows[0];
 
   if (!dog) {
-    notFound()
+    notFound();
   }
 
   // Format dates for input fields
   const formattedDog = {
     ...dog,
-    date_of_birth: dog.date_of_birth ? new Date(dog.date_of_birth).toISOString().split('T')[0] : '',
-  }
+    date_of_birth: dog.date_of_birth
+      ? new Date(dog.date_of_birth).toISOString().split("T")[0]
+      : "",
+  };
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-      <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-        <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <div
+      style={{
+        padding: "20px",
+        fontFamily: "system-ui, -apple-system, sans-serif",
+      }}
+    >
+      <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
+        <div
+          style={{
+            marginBottom: "20px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           <div>
-            <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
+            <h1
+              style={{
+                fontSize: "2rem",
+                fontWeight: "bold",
+                marginBottom: "0.5rem",
+              }}
+            >
               Edit Dog: {dog.name}
             </h1>
-            <p style={{ color: '#666', fontSize: '14px' }}>ID: {dog.id}</p>
+            <p style={{ color: "#666", fontSize: "14px" }}>ID: {dog.id}</p>
           </div>
           <Link
             href="/admin/dogs"
             style={{
-              padding: '10px 20px',
-              backgroundColor: '#f5f5f5',
-              color: '#333',
-              textDecoration: 'none',
-              borderRadius: '4px',
-              fontSize: '14px',
-              fontWeight: '500'
+              padding: "10px 20px",
+              backgroundColor: "#f5f5f5",
+              color: "#333",
+              textDecoration: "none",
+              borderRadius: "4px",
+              fontSize: "14px",
+              fontWeight: "500",
             }}
           >
             Back to List
@@ -72,5 +95,5 @@ export default async function DogEditPage({
         <DogEditForm dog={formattedDog} />
       </div>
     </div>
-  )
+  );
 }

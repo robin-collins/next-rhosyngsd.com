@@ -9,13 +9,13 @@ Email-verified contact form for Rhosyn German Shepherds with anti-spam protectio
 Main contact form component with validation and submission handling.
 
 ```tsx
-import { ContactForm } from '@/components/contact';
+import { ContactForm } from "@/components/contact";
 
 export default function ContactPage() {
   return (
-    <section className="py-20 bg-gsd-charcoal">
-      <div className="container max-w-2xl mx-auto px-4">
-        <h1 className="text-4xl font-display font-semibold text-text-on-dark mb-8">
+    <section className="bg-gsd-charcoal py-20">
+      <div className="container mx-auto max-w-2xl px-4">
+        <h1 className="mb-8 font-display text-4xl font-semibold text-text-on-dark">
           Contact Us
         </h1>
         <ContactForm />
@@ -47,6 +47,7 @@ Modal dialog for entering 6-digit verification code. Automatically shown after f
 Submit contact form and send verification email.
 
 **Request Body:**
+
 ```json
 {
   "name": "John Doe",
@@ -58,6 +59,7 @@ Submit contact form and send verification email.
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -72,6 +74,7 @@ Submit contact form and send verification email.
 Verify email code and send contact notification to site owner.
 
 **Request Body:**
+
 ```json
 {
   "email": "john@example.com",
@@ -80,6 +83,7 @@ Verify email code and send contact notification to site owner.
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -94,6 +98,7 @@ Verify email code and send contact notification to site owner.
 Resend verification code to email.
 
 **Request Body:**
+
 ```json
 {
   "email": "john@example.com"
@@ -101,6 +106,7 @@ Resend verification code to email.
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -179,25 +185,26 @@ The contact form follows the STYLE_GUIDE dark section pattern:
 
 ```tsx
 // app/contact/page.tsx
-import { ContactForm } from '@/components/contact';
+import { ContactForm } from "@/components/contact";
 
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-gsd-charcoal">
       <section className="py-20">
-        <div className="container max-w-2xl mx-auto px-4">
+        <div className="container mx-auto max-w-2xl px-4">
           <div className="mb-12 text-center">
-            <h1 className="text-5xl font-display font-semibold text-text-on-dark mb-4">
+            <h1 className="mb-4 font-display text-5xl font-semibold text-text-on-dark">
               Get in Touch
             </h1>
-            <p className="text-white/70 text-lg">
-              Have questions about our German Shepherds? We'd love to hear from you.
+            <p className="text-lg text-white/70">
+              Have questions about our German Shepherds? We'd love to hear from
+              you.
             </p>
           </div>
 
           <ContactForm />
 
-          <div className="mt-8 text-center text-white/50 text-sm">
+          <div className="mt-8 text-center text-sm text-white/50">
             <p>We typically respond within 24-48 hours.</p>
           </div>
         </div>

@@ -135,6 +135,6 @@ export const useUIStore = create<UIStore>()(
         });
       },
     })),
-    { name: "UIStore" }
-  )
+    { name: "UIStore" },
+  ),
 );

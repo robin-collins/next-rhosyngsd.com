@@ -30,10 +30,10 @@ const AchievementBadge: React.FC<{ label: string; value: string }> = ({
 }) => {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-xs font-semibold text-text-muted uppercase tracking-wide">
+      <span className="text-text-muted text-xs font-semibold tracking-wide uppercase">
         {label}
       </span>
-      <span className="text-base font-bold text-text-primary">{value}</span>
+      <span className="text-text-primary text-base font-bold">{value}</span>
     </div>
   );
 };
@@ -47,7 +47,8 @@ export const ShowResults: React.FC<ShowResultsProps> = ({
   showResults,
   className = "",
 }) => {
-  const hasAchievements = titles || grade || classification || obedience || certifications;
+  const hasAchievements =
+    titles || grade || classification || obedience || certifications;
   const hasShowResults = showResults && showResults.trim() !== "";
 
   if (!hasAchievements && !hasShowResults) {
@@ -55,20 +56,24 @@ export const ShowResults: React.FC<ShowResultsProps> = ({
   }
 
   return (
-    <div className={`bg-warm-white border border-soft-gray rounded-lg p-6 ${className}`}>
-      <h2 className="font-display text-2xl font-bold text-text-primary mb-4">
+    <div
+      className={`bg-warm-white border-soft-gray rounded-lg border p-6 ${className}`}
+    >
+      <h2 className="font-display text-text-primary mb-4 text-2xl font-bold">
         Show Results & Achievements
       </h2>
 
       {/* Achievement Badges */}
       {hasAchievements && (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+        <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-3">
           {titles && <AchievementBadge label="Titles" value={titles} />}
           {grade && <AchievementBadge label="Grade" value={grade} />}
           {classification && (
             <AchievementBadge label="Classification" value={classification} />
           )}
-          {obedience && <AchievementBadge label="Obedience" value={obedience} />}
+          {obedience && (
+            <AchievementBadge label="Obedience" value={obedience} />
+          )}
           {certifications && (
             <AchievementBadge label="Certifications" value={certifications} />
           )}
@@ -77,9 +82,9 @@ export const ShowResults: React.FC<ShowResultsProps> = ({
 
       {/* Show Results Text */}
       {hasShowResults && (
-        <div className="mt-4 pt-4 border-t border-soft-gray">
-          <h3 className="font-semibold text-text-primary mb-2">Show History</h3>
-          <div className="prose prose-sm max-w-none text-text-secondary whitespace-pre-line">
+        <div className="border-soft-gray mt-4 border-t pt-4">
+          <h3 className="text-text-primary mb-2 font-semibold">Show History</h3>
+          <div className="prose prose-sm text-text-secondary max-w-none whitespace-pre-line">
             {showResults}
           </div>
         </div>

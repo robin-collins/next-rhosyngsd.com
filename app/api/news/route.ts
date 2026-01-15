@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { cache, CACHE_KEYS, CACHE_TTL } from '@/lib/cache';
-import { z } from 'zod';
+import { NextRequest, NextResponse } from "next/server";
+import { cache, CACHE_KEYS, CACHE_TTL } from "@/lib/cache";
+import { z } from "zod";
 
 /**
  * News API Endpoint
@@ -44,7 +44,7 @@ const NewsArticleSchema = z.object({
     })
     .optional(),
   publishedAt: z.string(),
-  status: z.enum(['draft', 'published']),
+  status: z.enum(["draft", "published"]),
   createdAt: z.string().optional(),
   updatedAt: z.string().optional(),
 });
@@ -65,29 +65,23 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
 
     // Parse pagination parameters
-    const limit = Math.min(
-      parseInt(searchParams.get('limit') || '10', 10),
-      50
-    );
-    const offset = Math.max(
-      parseInt(searchParams.get('offset') || '0', 10),
-      0
-    );
+    const limit = Math.min(parseInt(searchParams.get("limit") || "10", 10), 50);
+    const offset = Math.max(parseInt(searchParams.get("offset") || "0", 10), 0);
 
     // Parse filter parameters
-    const year = searchParams.get('year');
-    const month = searchParams.get('month');
+    const year = searchParams.get("year");
+    const month = searchParams.get("month");
 
     // Validate month requires year
     if (month && !year) {
       return NextResponse.json(
-        { error: 'Month filter requires year parameter' },
-        { status: 400 }
+        { error: "Month filter requires year parameter" },
+        { status: 400 },
       );
     }
 
     // Generate cache key
-    const cacheKey = `${CACHE_KEYS.CONTENT}news:limit:${limit}:offset:${offset}:year:${year || 'all'}:month:${month || 'all'}`;
+    const cacheKey = `${CACHE_KEYS.CONTENT}news:limit:${limit}:offset:${offset}:year:${year || "all"}:month:${month || "all"}`;
 
     // Check cache first
     const cached = await cache.get<NewsResponse>(cacheKey);
@@ -97,7 +91,7 @@ export async function GET(request: NextRequest) {
           ...cached,
           cached: true,
         },
-        { status: 200 }
+        { status: 200 },
       );
     }
 
@@ -119,18 +113,18 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(response, { status: 200 });
   } catch (error) {
-    console.error('[API] News error:', error);
+    console.error("[API] News error:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid data', details: error.issues },
-        { status: 500 }
+        { error: "Invalid data", details: error.issues },
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
+      { error: "Internal server error" },
+      { status: 500 },
     );
   }
 }
@@ -153,13 +147,13 @@ async function fetchNewsFromPayload({
   // Check if PayloadCMS is available
   try {
     // Dynamic import to avoid errors when PayloadCMS is not installed
-    const { getPayload } = await import('payload');
-    const config = await import('@/payload.config');
+    const { getPayload } = await import("payload");
+    const config = await import("@/payload.config");
     const payload = await getPayload({ config: config.default });
 
     // Build where clause for filters
     const where: any = {
-      status: { equals: 'published' },
+      status: { equals: "published" },
     };
 
     // Add date filters if provided
@@ -190,11 +184,11 @@ async function fetchNewsFromPayload({
 
     // Query news collection
     const result = await payload.find({
-      collection: 'news',
+      collection: "news",
       where,
       limit,
       page: Math.floor(offset / limit) + 1,
-      sort: '-publishedAt', // Newest first
+      sort: "-publishedAt", // Newest first
       depth: 2, // Include author and media relations
     });
 
@@ -233,7 +227,7 @@ async function fetchNewsFromPayload({
     };
   } catch (error) {
     // PayloadCMS not installed or error occurred
-    console.log('[API] PayloadCMS not available, returning empty news list');
+    console.log("[API] PayloadCMS not available, returning empty news list");
     return {
       articles: [],
       total: 0,
@@ -250,16 +244,17 @@ export async function POST(request: NextRequest) {
     const cacheKey = `${CACHE_KEYS.CONTENT}news:archives`;
 
     // Check cache first
-    const cached = await cache.get<
-      Array<{ year: number; month: number; count: number }>
-    >(cacheKey);
+    const cached =
+      await cache.get<Array<{ year: number; month: number; count: number }>>(
+        cacheKey,
+      );
     if (cached) {
       return NextResponse.json(
         {
           archives: cached,
           cached: true,
         },
-        { status: 200 }
+        { status: 200 },
       );
     }
 
@@ -274,13 +269,13 @@ export async function POST(request: NextRequest) {
         archives,
         cached: false,
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
-    console.error('[API] News archives error:', error);
+    console.error("[API] News archives error:", error);
     return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
+      { error: "Internal server error" },
+      { status: 500 },
     );
   }
 }
@@ -292,18 +287,18 @@ async function fetchArchivesFromPayload(): Promise<
   Array<{ year: number; month: number; count: number }>
 > {
   try {
-    const { getPayload } = await import('payload');
-    const config = await import('@/payload.config');
+    const { getPayload } = await import("payload");
+    const config = await import("@/payload.config");
     const payload = await getPayload({ config: config.default });
 
     // Get all published articles
     const result = await payload.find({
-      collection: 'news',
+      collection: "news",
       where: {
-        status: { equals: 'published' },
+        status: { equals: "published" },
       },
       limit: 10000, // Get all for counting
-      sort: '-publishedAt',
+      sort: "-publishedAt",
     });
 
     // Group by year and month
@@ -321,7 +316,7 @@ async function fetchArchivesFromPayload(): Promise<
     // Convert to array and sort
     const archives = Array.from(archiveMap.entries())
       .map(([key, count]) => {
-        const [year, month] = key.split('-').map(Number);
+        const [year, month] = key.split("-").map(Number);
         return { year, month, count };
       })
       .sort((a, b) => {
@@ -331,7 +326,7 @@ async function fetchArchivesFromPayload(): Promise<
 
     return archives;
   } catch (error) {
-    console.log('[API] PayloadCMS not available, returning empty archives');
+    console.log("[API] PayloadCMS not available, returning empty archives");
     return [];
   }
 }

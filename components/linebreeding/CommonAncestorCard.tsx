@@ -35,13 +35,13 @@ export default function CommonAncestorCard({
   const coiContributionPercent = (ancestor.coi_contribution * 100).toFixed(2);
 
   return (
-    <div className="border border-gray-200 rounded-lg p-4 hover:border-[var(--rhosyn-red)] transition-colors bg-white shadow-sm">
+    <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-colors hover:border-[var(--rhosyn-red)]">
       <div className="flex items-start gap-4">
         {/* Rank Badge (if provided) */}
         {rank !== undefined && (
           <div className="flex-shrink-0">
             <div
-              className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full font-bold text-white"
               style={{
                 backgroundColor:
                   rank === 1
@@ -57,16 +57,16 @@ export default function CommonAncestorCard({
         )}
 
         {/* Ancestor Information */}
-        <div className="flex-1 min-w-0">
+        <div className="min-w-0 flex-1">
           {/* Name and Link */}
-          <div className="flex items-start justify-between gap-2 mb-2">
+          <div className="mb-2 flex items-start justify-between gap-2">
             <Link
               href={`/dogs/${slug}`}
-              className="text-lg font-semibold text-[var(--rhosyn-red)] hover:text-[var(--rhosyn-crimson)] transition-colors"
+              className="text-lg font-semibold text-[var(--rhosyn-red)] transition-colors hover:text-[var(--rhosyn-crimson)]"
             >
               {ancestor.name}
             </Link>
-            <div className="flex-shrink-0 px-3 py-1 rounded-full bg-[var(--rose-tint)] text-[var(--rhosyn-red)] text-sm font-semibold">
+            <div className="flex-shrink-0 rounded-full bg-[var(--rose-tint)] px-3 py-1 text-sm font-semibold text-[var(--rhosyn-red)]">
               {ancestor.occurrence_count}x
             </div>
           </div>
@@ -79,7 +79,7 @@ export default function CommonAncestorCard({
               {generations.map((gen) => (
                 <span
                   key={gen}
-                  className="px-2 py-1 rounded bg-[var(--soft-gray)] text-[var(--text-secondary)] font-medium"
+                  className="rounded bg-[var(--soft-gray)] px-2 py-1 font-medium text-[var(--text-secondary)]"
                 >
                   {getGenerationLabel(gen)}
                 </span>
@@ -93,12 +93,12 @@ export default function CommonAncestorCard({
                 {ancestor.paths.map((path, idx) => (
                   <div
                     key={idx}
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--cream)] border border-[var(--gsd-tan)]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--gsd-tan)] bg-[var(--cream)] px-3 py-1"
                   >
-                    <code className="text-xs font-mono text-[var(--text-primary)]">
+                    <code className="font-mono text-xs text-[var(--text-primary)]">
                       {path}
                     </code>
-                    <span className="text-xs text-muted">
+                    <span className="text-muted text-xs">
                       {formatPath(path)}
                     </span>
                   </div>
@@ -107,14 +107,12 @@ export default function CommonAncestorCard({
             </div>
 
             {/* COI Contribution */}
-            <div className="flex items-center gap-2 pt-2 border-t border-gray-100">
-              <span className="text-muted font-medium">
-                COI contribution:
-              </span>
+            <div className="flex items-center gap-2 border-t border-gray-100 pt-2">
+              <span className="text-muted font-medium">COI contribution:</span>
               <span className="font-semibold text-[var(--text-primary)]">
                 {coiContributionPercent}%
               </span>
-              <span className="text-xs text-muted">
+              <span className="text-muted text-xs">
                 ({(ancestor.coi_contribution * 100).toFixed(4)}% coefficient)
               </span>
             </div>
@@ -131,25 +129,33 @@ export default function CommonAncestorCard({
  */
 export function PathLegend() {
   return (
-    <div className="bg-[var(--cream)] border border-[var(--gsd-tan)] rounded-lg p-4">
-      <h4 className="font-semibold text-sm text-[var(--text-primary)] mb-2">
+    <div className="rounded-lg border border-[var(--gsd-tan)] bg-[var(--cream)] p-4">
+      <h4 className="mb-2 text-sm font-semibold text-[var(--text-primary)]">
         Path Notation Guide
       </h4>
       <div className="space-y-1 text-sm text-[var(--text-secondary)]">
         <div className="flex items-center gap-2">
-          <code className="px-2 py-0.5 bg-white rounded text-xs font-mono">S</code>
+          <code className="rounded bg-white px-2 py-0.5 font-mono text-xs">
+            S
+          </code>
           <span>= Sire (father)</span>
         </div>
         <div className="flex items-center gap-2">
-          <code className="px-2 py-0.5 bg-white rounded text-xs font-mono">D</code>
+          <code className="rounded bg-white px-2 py-0.5 font-mono text-xs">
+            D
+          </code>
           <span>= Dam (mother)</span>
         </div>
         <div className="flex items-center gap-2">
-          <code className="px-2 py-0.5 bg-white rounded text-xs font-mono">SS</code>
+          <code className="rounded bg-white px-2 py-0.5 font-mono text-xs">
+            SS
+          </code>
           <span>= Sire&apos;s Sire (paternal grandfather)</span>
         </div>
         <div className="flex items-center gap-2">
-          <code className="px-2 py-0.5 bg-white rounded text-xs font-mono">DSD</code>
+          <code className="rounded bg-white px-2 py-0.5 font-mono text-xs">
+            DSD
+          </code>
           <span>= Dam&apos;s Sire&apos;s Dam</span>
         </div>
       </div>

@@ -23,17 +23,11 @@ interface PedigreeViewerProps {
 export function PedigreeViewer({ slug, initialData }: PedigreeViewerProps) {
   const [loading, setLoading] = useState(!initialData);
   const [error, setError] = useState<string | null>(null);
-  const [pedigreeResponse, setPedigreeResponse] = useState<PedigreeResponse | null>(
-    initialData || null
-  );
+  const [pedigreeResponse, setPedigreeResponse] =
+    useState<PedigreeResponse | null>(initialData || null);
 
-  const {
-    setPedigree,
-    generations,
-    setGenerations,
-    expandAll,
-    collapseAll,
-  } = usePedigreeStore();
+  const { setPedigree, generations, setGenerations, expandAll, collapseAll } =
+    usePedigreeStore();
 
   // Fetch pedigree data from API
   const fetchPedigree = useCallback(async () => {
@@ -80,21 +74,21 @@ export function PedigreeViewer({ slug, initialData }: PedigreeViewerProps) {
 
   // Common ancestor names for highlighting
   const commonAncestorNames = new Set(
-    pedigreeResponse?.linebreeding.map((lb) => lb.name) || []
+    pedigreeResponse?.linebreeding.map((lb) => lb.name) || [],
   );
 
   // Filter nodes by generation setting
   const visibleNodes = pedigreeResponse
     ? [pedigreeResponse.target, ...pedigreeResponse.ancestors].filter(
-        (node) => node.gen <= generations
+        (node) => node.gen <= generations,
       )
     : [];
 
   if (loading) {
     return (
       <div className="flex items-center justify-center p-12">
-        <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-rhosyn-red mx-auto"></div>
+        <div className="space-y-4 text-center">
+          <div className="border-rhosyn-red mx-auto h-12 w-12 animate-spin rounded-full border-b-2"></div>
           <p className="text-gray-600">Loading pedigree...</p>
         </div>
       </div>
@@ -110,7 +104,7 @@ export function PedigreeViewer({ slug, initialData }: PedigreeViewerProps) {
         <p className="text-red-700">{error}</p>
         <button
           onClick={fetchPedigree}
-          className="mt-4 rounded bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition"
+          className="mt-4 rounded bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700"
         >
           Try Again
         </button>
@@ -142,7 +136,7 @@ export function PedigreeViewer({ slug, initialData }: PedigreeViewerProps) {
             id="generations"
             value={generations}
             onChange={(e) => setGenerations(parseInt(e.target.value, 10))}
-            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-900 hover:border-gray-400 focus:border-rhosyn-red focus:outline-none focus:ring-2 focus:ring-rhosyn-red focus:ring-opacity-50"
+            className="focus:border-rhosyn-red focus:ring-rhosyn-red focus:ring-opacity-50 rounded border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-900 hover:border-gray-400 focus:ring-2 focus:outline-none"
           >
             <option value={1}>1 Generation</option>
             <option value={2}>2 Generations</option>
@@ -156,13 +150,13 @@ export function PedigreeViewer({ slug, initialData }: PedigreeViewerProps) {
         <div className="flex items-center gap-2">
           <button
             onClick={expandAll}
-            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
+            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
           >
             Expand All
           </button>
           <button
             onClick={collapseAll}
-            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
+            className="rounded border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
           >
             Collapse All
           </button>
@@ -171,13 +165,16 @@ export function PedigreeViewer({ slug, initialData }: PedigreeViewerProps) {
         {/* Stats */}
         <div className="flex items-center gap-4 text-sm">
           <div className="text-gray-600">
-            Total: <span className="font-semibold text-gray-900">{visibleNodes.length}</span>{" "}
+            Total:{" "}
+            <span className="font-semibold text-gray-900">
+              {visibleNodes.length}
+            </span>{" "}
             dogs
           </div>
           {pedigreeResponse.linebreeding.length > 0 && (
             <div className="text-gray-600">
               Common ancestors:{" "}
-              <span className="font-semibold text-gold">
+              <span className="text-gold font-semibold">
                 {pedigreeResponse.linebreeding.length}
               </span>
             </div>
@@ -195,8 +192,8 @@ export function PedigreeViewer({ slug, initialData }: PedigreeViewerProps) {
 
       {/* Linebreeding summary */}
       {pedigreeResponse.linebreeding.length > 0 && (
-        <div className="rounded-lg border border-gold bg-cream p-6">
-          <h3 className="mb-3 text-lg font-semibold text-gsd-black">
+        <div className="border-gold bg-cream rounded-lg border p-6">
+          <h3 className="text-gsd-black mb-3 text-lg font-semibold">
             Linebreeding Analysis
           </h3>
           <div className="space-y-2">
@@ -205,7 +202,7 @@ export function PedigreeViewer({ slug, initialData }: PedigreeViewerProps) {
               {pedigreeResponse.linebreeding_summary}
             </div>
             <div className="mt-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">
+              <div className="mb-2 text-xs font-semibold tracking-wider text-gray-500 uppercase">
                 Common Ancestors
               </div>
               <div className="space-y-1.5">

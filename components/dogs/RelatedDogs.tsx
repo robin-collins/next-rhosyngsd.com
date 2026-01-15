@@ -40,37 +40,27 @@ const TabButton: React.FC<{
   return (
     <button
       onClick={onClick}
-      className={`
-        relative px-6 py-3 font-display text-lg font-semibold
-        transition-all duration-300 ease-smooth
-        border-b-2 focus:outline-none focus:ring-2 focus:ring-rhosyn-red focus:ring-offset-2
-        ${
-          isActive
-            ? "text-rhosyn-red border-rhosyn-red"
-            : "text-text-secondary border-transparent hover:text-text-primary hover:border-soft-gray"
-        }
-      `}
+      className={`font-display ease-smooth focus:ring-rhosyn-red relative border-b-2 px-6 py-3 text-lg font-semibold transition-all duration-300 focus:ring-2 focus:ring-offset-2 focus:outline-none ${
+        isActive
+          ? "text-rhosyn-red border-rhosyn-red"
+          : "text-text-secondary hover:text-text-primary hover:border-soft-gray border-transparent"
+      } `}
       role="tab"
       aria-selected={isActive}
     >
       <span className="flex items-center gap-2">
         {label}
         {loading ? (
-          <span className="inline-flex items-center justify-center min-w-[2rem] h-6 px-2 rounded-full bg-soft-gray animate-pulse">
-            <span className="w-3 h-3"></span>
+          <span className="bg-soft-gray inline-flex h-6 min-w-[2rem] animate-pulse items-center justify-center rounded-full px-2">
+            <span className="h-3 w-3"></span>
           </span>
         ) : count !== null ? (
           <span
-            className={`
-              inline-flex items-center justify-center
-              min-w-[2rem] h-6 px-2 rounded-full
-              text-sm font-bold
-              ${
-                isActive
-                  ? "bg-rhosyn-red text-white"
-                  : "bg-warm-white text-text-secondary border border-soft-gray"
-              }
-            `}
+            className={`inline-flex h-6 min-w-[2rem] items-center justify-center rounded-full px-2 text-sm font-bold ${
+              isActive
+                ? "bg-rhosyn-red text-white"
+                : "bg-warm-white text-text-secondary border-soft-gray border"
+            } `}
           >
             {count}
           </span>
@@ -86,13 +76,16 @@ const TabButton: React.FC<{
 const LoadingSkeleton: React.FC = () => {
   return (
     <div className="space-y-6">
-      <div className="flex gap-4 border-b border-soft-gray">
-        <div className="h-12 w-32 bg-soft-gray animate-pulse rounded"></div>
-        <div className="h-12 w-32 bg-soft-gray animate-pulse rounded"></div>
+      <div className="border-soft-gray flex gap-4 border-b">
+        <div className="bg-soft-gray h-12 w-32 animate-pulse rounded"></div>
+        <div className="bg-soft-gray h-12 w-32 animate-pulse rounded"></div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="h-64 bg-soft-gray animate-pulse rounded-lg"></div>
+          <div
+            key={i}
+            className="bg-soft-gray h-64 animate-pulse rounded-lg"
+          ></div>
         ))}
       </div>
     </div>
@@ -104,9 +97,9 @@ const LoadingSkeleton: React.FC = () => {
  */
 const EmptyState: React.FC<{ dogName: string }> = ({ dogName }) => {
   return (
-    <div className="p-12 text-center bg-warm-white border border-soft-gray rounded-lg">
+    <div className="bg-warm-white border-soft-gray rounded-lg border p-12 text-center">
       <svg
-        className="w-20 h-20 mx-auto mb-6 text-text-muted"
+        className="text-text-muted mx-auto mb-6 h-20 w-20"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -118,7 +111,7 @@ const EmptyState: React.FC<{ dogName: string }> = ({ dogName }) => {
           d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
         />
       </svg>
-      <h3 className="font-display text-xl font-semibold text-text-primary mb-2">
+      <h3 className="font-display text-text-primary mb-2 text-xl font-semibold">
         No Related Dogs
       </h3>
       <p className="text-text-secondary">
@@ -134,7 +127,9 @@ export const RelatedDogs: React.FC<RelatedDogsProps> = ({
   className = "",
 }) => {
   const [activeTab, setActiveTab] = useState<TabType>("offspring");
-  const [siblingsData, setSiblingsData] = useState<SiblingsResponse | null>(null);
+  const [siblingsData, setSiblingsData] = useState<SiblingsResponse | null>(
+    null,
+  );
   const [progenyCount, setProgenyCount] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -186,7 +181,7 @@ export const RelatedDogs: React.FC<RelatedDogsProps> = ({
     return (
       <div className={className}>
         <div className="mb-6">
-          <h2 className="font-display text-3xl font-bold text-text-primary mb-2">
+          <h2 className="font-display text-text-primary mb-2 text-3xl font-bold">
             Related Dogs
           </h2>
           <p className="text-text-secondary">
@@ -203,15 +198,15 @@ export const RelatedDogs: React.FC<RelatedDogsProps> = ({
     return (
       <div className={className}>
         <div className="mb-6">
-          <h2 className="font-display text-3xl font-bold text-text-primary mb-2">
+          <h2 className="font-display text-text-primary mb-2 text-3xl font-bold">
             Related Dogs
           </h2>
         </div>
-        <div className="p-6 bg-red-50 border border-red-200 rounded-lg">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-6">
           <p className="text-red-700">Error loading related dogs: {error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors"
+            className="mt-4 rounded bg-red-600 px-4 py-2 text-white transition-colors hover:bg-red-700"
           >
             Try Again
           </button>
@@ -229,7 +224,7 @@ export const RelatedDogs: React.FC<RelatedDogsProps> = ({
     return (
       <div className={className}>
         <div className="mb-6">
-          <h2 className="font-display text-3xl font-bold text-text-primary mb-2">
+          <h2 className="font-display text-text-primary mb-2 text-3xl font-bold">
             Related Dogs
           </h2>
         </div>
@@ -242,7 +237,7 @@ export const RelatedDogs: React.FC<RelatedDogsProps> = ({
     <div className={className}>
       {/* Section Header */}
       <div className="mb-8">
-        <h2 className="font-display text-3xl font-bold text-text-primary mb-2">
+        <h2 className="font-display text-text-primary mb-2 text-3xl font-bold">
           Related Dogs
         </h2>
         <p className="text-text-secondary">
@@ -252,7 +247,7 @@ export const RelatedDogs: React.FC<RelatedDogsProps> = ({
 
       {/* Tab Navigation */}
       <div
-        className="mb-8 border-b border-soft-gray"
+        className="border-soft-gray mb-8 border-b"
         role="tablist"
         aria-label="Related dogs tabs"
       >
@@ -278,14 +273,11 @@ export const RelatedDogs: React.FC<RelatedDogsProps> = ({
         <div
           role="tabpanel"
           aria-labelledby="offspring-tab"
-          className={`
-            transition-all duration-300 ease-smooth
-            ${
-              activeTab === "offspring"
-                ? "opacity-100 visible relative"
-                : "opacity-0 invisible absolute inset-0 pointer-events-none"
-            }
-          `}
+          className={`ease-smooth transition-all duration-300 ${
+            activeTab === "offspring"
+              ? "visible relative opacity-100"
+              : "pointer-events-none invisible absolute inset-0 opacity-0"
+          } `}
         >
           {activeTab === "offspring" && (
             <ProgenyList
@@ -300,14 +292,11 @@ export const RelatedDogs: React.FC<RelatedDogsProps> = ({
         <div
           role="tabpanel"
           aria-labelledby="siblings-tab"
-          className={`
-            transition-all duration-300 ease-smooth
-            ${
-              activeTab === "siblings"
-                ? "opacity-100 visible relative"
-                : "opacity-0 invisible absolute inset-0 pointer-events-none"
-            }
-          `}
+          className={`ease-smooth transition-all duration-300 ${
+            activeTab === "siblings"
+              ? "visible relative opacity-100"
+              : "pointer-events-none invisible absolute inset-0 opacity-0"
+          } `}
         >
           {activeTab === "siblings" && siblingsData && (
             <SiblingsList

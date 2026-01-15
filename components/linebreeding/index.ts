@@ -6,4 +6,7 @@
 
 export { default as LinebreedingReport } from "./LinebreedingReport";
 export { default as COIGauge } from "./COIGauge";
-export { default as CommonAncestorCard, PathLegend } from "./CommonAncestorCard";
+export {
+  default as CommonAncestorCard,
+  PathLegend,
+} from "./CommonAncestorCard";

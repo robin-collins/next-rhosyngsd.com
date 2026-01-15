@@ -114,29 +114,29 @@ Slideshow Component
 ```typescript
 // Slideshow.tsx internal state
 const [currentIndex, setCurrentIndex] = useState(0);
-  // Tracks which slide is currently visible
-  // Range: 0 to slides.length - 1
+// Tracks which slide is currently visible
+// Range: 0 to slides.length - 1
 
 const [isPaused, setIsPaused] = useState(false);
-  // True when user hovers over slideshow
-  // Pauses auto-advance timer
+// True when user hovers over slideshow
+// Pauses auto-advance timer
 
-const [direction, setDirection] = useState<'next' | 'prev'>('next');
-  // Direction of transition (for future animation enhancements)
+const [direction, setDirection] = useState<"next" | "prev">("next");
+// Direction of transition (for future animation enhancements)
 
 const touchStartX = useRef<number | null>(null);
 const touchEndX = useRef<number | null>(null);
-  // Touch gesture tracking for swipe support
+// Touch gesture tracking for swipe support
 
 const timerRef = useRef<NodeJS.Timeout | null>(null);
-  // Reference to auto-advance interval timer
+// Reference to auto-advance interval timer
 ```
 
 ### Derived State
 
 ```typescript
 const currentSlide = slides[currentIndex];
-  // Active slide object, passed to SlideContent
+// Active slide object, passed to SlideContent
 ```
 
 ## Event Handling
@@ -180,14 +180,15 @@ Auto-Advance Timer
 
 ```typescript
 interface Slide {
-  id: string;              // Unique identifier (required)
-  imageUrl: string;        // Image source path (required)
-  alt: string;             // Accessibility alt text (required)
-  title?: string;          // Main headline (optional)
-  subtitle?: string;       // Supporting text (optional)
-  cta?: {                  // Call-to-action button (optional)
-    label: string;         // Button text
-    href: string;          // Button destination
+  id: string; // Unique identifier (required)
+  imageUrl: string; // Image source path (required)
+  alt: string; // Accessibility alt text (required)
+  title?: string; // Main headline (optional)
+  subtitle?: string; // Supporting text (optional)
+  cta?: {
+    // Call-to-action button (optional)
+    label: string; // Button text
+    href: string; // Button destination
   };
 }
 ```
@@ -196,12 +197,12 @@ interface Slide {
 
 ```typescript
 interface SlideshowProps {
-  slides: Slide[];                  // Array of slides (required)
-  autoAdvance?: boolean;            // Enable auto-play (default: true)
-  interval?: number;                // Time between slides in ms (default: 5000)
-  showIndicators?: boolean;         // Show dot indicators (default: true)
-  showArrows?: boolean;             // Show navigation arrows (default: true)
-  showScrollIndicator?: boolean;    // Show scroll prompt (default: true)
+  slides: Slide[]; // Array of slides (required)
+  autoAdvance?: boolean; // Enable auto-play (default: true)
+  interval?: number; // Time between slides in ms (default: 5000)
+  showIndicators?: boolean; // Show dot indicators (default: true)
+  showArrows?: boolean; // Show navigation arrows (default: true)
+  showScrollIndicator?: boolean; // Show scroll prompt (default: true)
 }
 ```
 
@@ -348,63 +349,71 @@ Refs for Mutable Values
 
 ## Browser Support Matrix
 
-| Feature | Chrome | Firefox | Safari | Edge | Mobile |
-|---------|--------|---------|--------|------|--------|
-| Basic slideshow | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Auto-advance | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Touch gestures | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Ken Burns effect | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Gold shimmer | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Backdrop blur | ✓ | ✓ | ✓ 16+ | ✓ | ✓ iOS 15+ |
-| Background clip | ✓ | ✓ | ✓ -webkit | ✓ | ✓ |
+| Feature          | Chrome | Firefox | Safari    | Edge | Mobile    |
+| ---------------- | ------ | ------- | --------- | ---- | --------- |
+| Basic slideshow  | ✓      | ✓       | ✓         | ✓    | ✓         |
+| Auto-advance     | ✓      | ✓       | ✓         | ✓    | ✓         |
+| Touch gestures   | ✓      | ✓       | ✓         | ✓    | ✓         |
+| Ken Burns effect | ✓      | ✓       | ✓         | ✓    | ✓         |
+| Gold shimmer     | ✓      | ✓       | ✓         | ✓    | ✓         |
+| Backdrop blur    | ✓      | ✓       | ✓ 16+     | ✓    | ✓ iOS 15+ |
+| Background clip  | ✓      | ✓       | ✓ -webkit | ✓    | ✓         |
 
 ## Extension Points
 
 ### Future Enhancements
 
 1. **Custom Transitions**
+
    ```typescript
    interface SlideshowProps {
-     transition?: 'fade' | 'slide' | 'zoom' | 'dissolve';
+     transition?: "fade" | "slide" | "zoom" | "dissolve";
      transitionDuration?: number;
    }
    ```
 
 2. **Video Support**
+
    ```typescript
    interface Slide {
-     type: 'image' | 'video';
+     type: "image" | "video";
      videoUrl?: string;
      videoPoster?: string;
    }
    ```
 
 3. **Progress Bar**
+
    ```tsx
-   {showProgress && (
-     <div className="progress-bar">
-       <div style={{ width: `${progress}%` }} />
-     </div>
-   )}
+   {
+     showProgress && (
+       <div className="progress-bar">
+         <div style={{ width: `${progress}%` }} />
+       </div>
+     );
+   }
    ```
 
 4. **Thumbnail Navigation**
+
    ```tsx
-   {showThumbnails && (
-     <div className="thumbnails">
-       {slides.map((slide, i) => (
-         <button onClick={() => goToSlide(i)}>
-           <Image src={slide.imageUrl} />
-         </button>
-       ))}
-     </div>
-   )}
+   {
+     showThumbnails && (
+       <div className="thumbnails">
+         {slides.map((slide, i) => (
+           <button onClick={() => goToSlide(i)}>
+             <Image src={slide.imageUrl} />
+           </button>
+         ))}
+       </div>
+     );
+   }
    ```
 
 5. **Lazy Loading Strategy**
    ```typescript
    interface SlideshowProps {
-     loadStrategy?: 'eager' | 'lazy' | 'preload-adjacent';
+     loadStrategy?: "eager" | "lazy" | "preload-adjacent";
    }
    ```
 
@@ -412,11 +421,11 @@ Refs for Mutable Values
 
 ```json
 {
-  "next": "^16.1.1",        // Image component, optimization
-  "react": "^19.2.3",        // Component framework
-  "react-dom": "^19.2.3",    // DOM rendering
-  "tailwindcss": "^4",       // Styling utilities
-  "typescript": "^5"         // Type safety
+  "next": "^16.1.1", // Image component, optimization
+  "react": "^19.2.3", // Component framework
+  "react-dom": "^19.2.3", // DOM rendering
+  "tailwindcss": "^4", // Styling utilities
+  "typescript": "^5" // Type safety
 }
 ```
 

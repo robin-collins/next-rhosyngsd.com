@@ -9,10 +9,12 @@ This directory contains the newsletter subscription components for the Rhosyn Ge
 Main newsletter signup component with full validation and feedback.
 
 **Props:**
+
 - `variant?: 'light' | 'dark'` - Color theme (default: 'light')
 - `className?: string` - Additional CSS classes
 
 **Features:**
+
 - Email validation
 - Loading states
 - Success/error feedback
@@ -37,6 +39,7 @@ import NewsletterSignup from '@/components/newsletter/NewsletterSignup';
 Compact newsletter signup for footer sections.
 
 **Features:**
+
 - Horizontal layout
 - Compact design
 - Same functionality as NewsletterSignup
@@ -45,11 +48,11 @@ Compact newsletter signup for footer sections.
 **Usage:**
 
 ```tsx
-import NewsletterFooter from '@/components/newsletter/NewsletterFooter';
+import NewsletterFooter from "@/components/newsletter/NewsletterFooter";
 
 <footer className="bg-gsd-black">
   <NewsletterFooter />
-</footer>
+</footer>;
 ```
 
 ## API Endpoints
@@ -59,6 +62,7 @@ import NewsletterFooter from '@/components/newsletter/NewsletterFooter';
 Subscribe to newsletter with email confirmation.
 
 **Request:**
+
 ```json
 {
   "email": "user@example.com"
@@ -66,6 +70,7 @@ Subscribe to newsletter with email confirmation.
 ```
 
 **Response (Success):**
+
 ```json
 {
   "message": "Please check your email to confirm your subscription.",
@@ -74,6 +79,7 @@ Subscribe to newsletter with email confirmation.
 ```
 
 **Response (Error):**
+
 ```json
 {
   "error": "This email is already subscribed to our newsletter."
@@ -81,6 +87,7 @@ Subscribe to newsletter with email confirmation.
 ```
 
 **Features:**
+
 - Email validation
 - Duplicate detection
 - Rate limiting (3 attempts per 15 minutes per IP)
@@ -92,12 +99,14 @@ Subscribe to newsletter with email confirmation.
 Confirm newsletter subscription via email link.
 
 **Parameters:**
+
 - `token` - Confirmation token from email
 
 **Response:**
 HTML page with confirmation status
 
 **Features:**
+
 - Token validation
 - Expiry checking (24 hours)
 - Activates subscription
@@ -108,6 +117,7 @@ HTML page with confirmation status
 Unsubscribe from newsletter.
 
 **Request (by email):**
+
 ```json
 {
   "email": "user@example.com"
@@ -115,6 +125,7 @@ Unsubscribe from newsletter.
 ```
 
 **Request (by token):**
+
 ```json
 {
   "token": "abc123..."
@@ -122,6 +133,7 @@ Unsubscribe from newsletter.
 ```
 
 **Response:**
+
 ```json
 {
   "message": "You have been successfully unsubscribed from our newsletter."
@@ -133,9 +145,11 @@ Unsubscribe from newsletter.
 Generate unsubscribe token (for internal use in newsletter emails).
 
 **Parameters:**
+
 - `email` - Subscriber email
 
 **Response:**
+
 ```json
 {
   "token": "abc123...",
@@ -177,6 +191,7 @@ Sent when a user subscribes to the newsletter.
 **Template:** `/lib/email/templates/newsletter-confirmation.ts`
 
 **Includes:**
+
 - Confirmation link (24-hour expiry)
 - Branded design matching site style
 - Clear call-to-action button
@@ -257,6 +272,7 @@ For production, consider implementing persistent rate limiting using Redis or da
 To test the newsletter feature:
 
 1. **Start the development server:**
+
    ```bash
    pnpm dev
    ```
@@ -308,6 +324,7 @@ Potential improvements:
 ### Email not sending
 
 Check:
+
 - SMTP configuration in environment variables
 - SMTP credentials are correct
 - SMTP server allows connections from your IP

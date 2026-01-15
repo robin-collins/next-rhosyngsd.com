@@ -8,50 +8,44 @@
  * - Accessible loading state
  */
 
-import React from 'react';
+import React from "react";
 
 interface DogCardSkeletonProps {
   className?: string;
 }
 
 export const DogCardSkeleton: React.FC<DogCardSkeletonProps> = ({
-  className = ''
+  className = "",
 }) => {
   return (
     <div
-      className={`
-        block
-        bg-warm-white rounded-lg overflow-hidden
-        border border-soft-gray
-        animate-pulse
-        ${className}
-      `}
+      className={`bg-warm-white border-soft-gray block animate-pulse overflow-hidden rounded-lg border ${className} `}
       role="status"
       aria-label="Loading dog card"
     >
       {/* Photo Skeleton */}
-      <div className="relative w-full aspect-[4/3] bg-soft-gray">
+      <div className="bg-soft-gray relative aspect-[4/3] w-full">
         {/* Badge placeholders */}
         <div className="absolute top-3 left-3 flex gap-2">
-          <div className="w-20 h-6 bg-text-muted/20 rounded-full" />
+          <div className="bg-text-muted/20 h-6 w-20 rounded-full" />
         </div>
         <div className="absolute top-3 right-3">
-          <div className="w-8 h-8 bg-text-muted/20 rounded-full" />
+          <div className="bg-text-muted/20 h-8 w-8 rounded-full" />
         </div>
       </div>
 
       {/* Content Skeleton */}
       <div className="p-5">
         {/* Name */}
-        <div className="h-7 bg-text-muted/20 rounded mb-2 w-3/4" />
+        <div className="bg-text-muted/20 mb-2 h-7 w-3/4 rounded" />
 
         {/* Registration Number */}
-        <div className="h-4 bg-text-muted/15 rounded mb-3 w-1/2" />
+        <div className="bg-text-muted/15 mb-3 h-4 w-1/2 rounded" />
 
         {/* Additional Info */}
         <div className="flex gap-2">
-          <div className="h-4 bg-text-muted/15 rounded w-16" />
-          <div className="h-4 bg-text-muted/15 rounded w-20" />
+          <div className="bg-text-muted/15 h-4 w-16 rounded" />
+          <div className="bg-text-muted/15 h-4 w-20 rounded" />
         </div>
       </div>
     </div>

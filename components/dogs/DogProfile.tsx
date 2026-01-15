@@ -63,11 +63,7 @@ const SexBadge: React.FC<{ sex: "M" | "F" | null }> = ({ sex }) => {
 
   return (
     <span
-      className={`
-        inline-flex items-center px-3 py-1 rounded-full
-        text-sm font-semibold border
-        ${colorClass}
-      `}
+      className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${colorClass} `}
     >
       {label}
     </span>
@@ -86,10 +82,10 @@ const ParentLink: React.FC<{
 
   const content = (
     <div className="flex flex-col gap-1">
-      <span className="text-xs font-semibold text-text-muted uppercase tracking-wide">
+      <span className="text-text-muted text-xs font-semibold tracking-wide uppercase">
         {label}
       </span>
-      <span className="text-base font-bold text-rhosyn-red hover:text-rhosyn-crimson transition-colors">
+      <span className="text-rhosyn-red hover:text-rhosyn-crimson text-base font-bold transition-colors">
         {name}
       </span>
     </div>
@@ -97,7 +93,10 @@ const ParentLink: React.FC<{
 
   if (slug) {
     return (
-      <Link href={`/dogs/${slug}`} className="block hover:bg-soft-gray p-3 rounded-lg transition-colors">
+      <Link
+        href={`/dogs/${slug}`}
+        className="hover:bg-soft-gray block rounded-lg p-3 transition-colors"
+      >
         {content}
       </Link>
     );
@@ -106,10 +105,10 @@ const ParentLink: React.FC<{
   return (
     <div className="p-3">
       <div className="flex flex-col gap-1">
-        <span className="text-xs font-semibold text-text-muted uppercase tracking-wide">
+        <span className="text-text-muted text-xs font-semibold tracking-wide uppercase">
           {label}
         </span>
-        <span className="text-base font-bold text-text-primary">{name}</span>
+        <span className="text-text-primary text-base font-bold">{name}</span>
       </div>
     </div>
   );
@@ -126,11 +125,13 @@ const TextSection: React.FC<{
   if (!content || content.trim() === "") return null;
 
   return (
-    <div className={`bg-warm-white border border-soft-gray rounded-lg p-6 ${className}`}>
-      <h2 className="font-display text-2xl font-bold text-text-primary mb-4">
+    <div
+      className={`bg-warm-white border-soft-gray rounded-lg border p-6 ${className}`}
+    >
+      <h2 className="font-display text-text-primary mb-4 text-2xl font-bold">
         {title}
       </h2>
-      <div className="prose prose-sm max-w-none text-text-secondary whitespace-pre-line">
+      <div className="prose prose-sm text-text-secondary max-w-none whitespace-pre-line">
         {content}
       </div>
     </div>
@@ -148,11 +149,11 @@ export const DogProfile: React.FC<DogProfileProps> = ({
   const fullName = dog.titles ? `${dog.titles} ${dog.name}` : dog.name;
 
   return (
-    <div className="min-h-screen bg-warm-white">
+    <div className="bg-warm-white min-h-screen">
       {/* Hero Section */}
-      <div className="bg-gradient-to-b from-soft-gray to-warm-white border-b border-soft-gray">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div className="from-soft-gray to-warm-white border-soft-gray border-b bg-gradient-to-b">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
             {/* Photo Carousel */}
             <div className="w-full">
               <DogPhotoCarousel
@@ -165,12 +166,15 @@ export const DogProfile: React.FC<DogProfileProps> = ({
             {/* Basic Info */}
             <div className="space-y-6">
               <div>
-                <h1 className="font-display text-4xl font-bold text-text-primary mb-2">
+                <h1 className="font-display text-text-primary mb-2 text-4xl font-bold">
                   {fullName}
                 </h1>
                 {dog.registration_number && (
-                  <p className="text-lg text-text-secondary">
-                    Registration: <span className="font-mono font-semibold">{dog.registration_number}</span>
+                  <p className="text-text-secondary text-lg">
+                    Registration:{" "}
+                    <span className="font-mono font-semibold">
+                      {dog.registration_number}
+                    </span>
                   </p>
                 )}
               </div>
@@ -179,7 +183,7 @@ export const DogProfile: React.FC<DogProfileProps> = ({
               <div className="flex flex-wrap items-center gap-3">
                 <SexBadge sex={dog.sex ?? null} />
                 {dog.colour && (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-warm-white text-text-primary border border-soft-gray">
+                  <span className="bg-warm-white text-text-primary border-soft-gray inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold">
                     {dog.colour}
                   </span>
                 )}
@@ -187,17 +191,19 @@ export const DogProfile: React.FC<DogProfileProps> = ({
 
               {/* Date of Birth */}
               {dog.date_of_birth && (
-                <div className="bg-warm-white border border-soft-gray rounded-lg p-4">
-                  <span className="text-sm font-semibold text-text-muted">Born:</span>
-                  <p className="text-lg font-bold text-text-primary">
+                <div className="bg-warm-white border-soft-gray rounded-lg border p-4">
+                  <span className="text-text-muted text-sm font-semibold">
+                    Born:
+                  </span>
+                  <p className="text-text-primary text-lg font-bold">
                     {formatDate(dog.date_of_birth)}
                   </p>
                 </div>
               )}
 
               {/* Parents */}
-              <div className="bg-warm-white border border-soft-gray rounded-lg">
-                <div className="grid grid-cols-2 divide-x divide-soft-gray">
+              <div className="bg-warm-white border-soft-gray rounded-lg border">
+                <div className="divide-soft-gray grid grid-cols-2 divide-x">
                   <ParentLink name={dog.sire} slug={sireLink} label="Sire" />
                   <ParentLink name={dog.dam} slug={damLink} label="Dam" />
                 </div>
@@ -213,7 +219,8 @@ export const DogProfile: React.FC<DogProfileProps> = ({
                   )}
                   {dog.breeder && (
                     <p className="text-text-secondary">
-                      <span className="font-semibold">Breeder:</span> {dog.breeder}
+                      <span className="font-semibold">Breeder:</span>{" "}
+                      {dog.breeder}
                     </p>
                   )}
                 </div>
@@ -224,9 +231,9 @@ export const DogProfile: React.FC<DogProfileProps> = ({
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         {/* Health Scores and Show Results */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <HealthScores
             hipScore={dog.hip_score}
             elbowScore={dog.elbow_score}
@@ -252,16 +259,16 @@ export const DogProfile: React.FC<DogProfileProps> = ({
         <TextSection title="Breeding Advice" content={dog.breeding_advice} />
 
         {/* Pedigree Viewer */}
-        <div className="bg-warm-white border border-soft-gray rounded-lg p-6">
-          <h2 className="font-display text-3xl font-bold text-text-primary mb-6">
+        <div className="bg-warm-white border-soft-gray rounded-lg border p-6">
+          <h2 className="font-display text-text-primary mb-6 text-3xl font-bold">
             5-Generation Pedigree
           </h2>
           <PedigreeViewerDynamic slug={slug} />
         </div>
 
         {/* Linebreeding Analysis */}
-        <div className="bg-warm-white border border-soft-gray rounded-lg p-6">
-          <h2 className="font-display text-3xl font-bold text-text-primary mb-6">
+        <div className="bg-warm-white border-soft-gray rounded-lg border p-6">
+          <h2 className="font-display text-text-primary mb-6 text-3xl font-bold">
             Linebreeding Analysis
           </h2>
           <LinebreedingReportDynamic dogName={dog.name} />

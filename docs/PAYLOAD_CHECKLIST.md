@@ -31,12 +31,14 @@
 ### ⏳ Next Steps (Required)
 
 - [ ] **Install dependencies** (REQUIRED FIRST)
+
   ```bash
   cd /home/tech/projects/rhosyngsd.com
   pnpm add payload @payloadcms/next @payloadcms/richtext-lexical @payloadcms/db-postgres
   ```
 
 - [ ] **Verify environment variables in `.env`**
+
   ```bash
   DATABASE_URL=postgresql://rhosyn:password@postgres:5432/rhosyngsd
   PAYLOAD_SECRET=<generate-secure-32-char-string>
@@ -44,12 +46,14 @@
   ```
 
 - [ ] **Create uploads directory**
+
   ```bash
   mkdir -p uploads
   chmod 755 uploads
   ```
 
 - [ ] **Start development server**
+
   ```bash
   pnpm dev
   ```
@@ -60,6 +64,7 @@
   - Set role to "admin"
 
 - [ ] **Generate TypeScript types**
+
   ```bash
   pnpm generate:types
   ```
@@ -71,6 +76,7 @@
   - Test rich text editor
 
 - [ ] **Test API endpoints**
+
   ```bash
   # Test public endpoint
   curl http://localhost:3000/api/articles
@@ -98,24 +104,24 @@ pnpm generate:types
 
 ### File Locations
 
-| Purpose | Path |
-|---------|------|
-| Main config | `/home/tech/projects/rhosyngsd.com/payload.config.ts` |
-| Collections | `/home/tech/projects/rhosyngsd.com/collections/*.ts` |
-| Admin panel | `/home/tech/projects/rhosyngsd.com/app/(payload)/admin/[[...segments]]/page.tsx` |
-| API routes | `/home/tech/projects/rhosyngsd.com/app/(payload)/api/[...slug]/route.ts` |
-| Setup guide | `/home/tech/projects/rhosyngsd.com/PAYLOAD_SETUP.md` |
-| Full summary | `/home/tech/projects/rhosyngsd.com/INTEGRATION_SUMMARY.md` |
+| Purpose      | Path                                                                             |
+| ------------ | -------------------------------------------------------------------------------- |
+| Main config  | `/home/tech/projects/rhosyngsd.com/payload.config.ts`                            |
+| Collections  | `/home/tech/projects/rhosyngsd.com/collections/*.ts`                             |
+| Admin panel  | `/home/tech/projects/rhosyngsd.com/app/(payload)/admin/[[...segments]]/page.tsx` |
+| API routes   | `/home/tech/projects/rhosyngsd.com/app/(payload)/api/[...slug]/route.ts`         |
+| Setup guide  | `/home/tech/projects/rhosyngsd.com/PAYLOAD_SETUP.md`                             |
+| Full summary | `/home/tech/projects/rhosyngsd.com/INTEGRATION_SUMMARY.md`                       |
 
 ### Access URLs (after starting dev server)
 
-| Resource | URL |
-|----------|-----|
-| Admin panel | http://localhost:3000/admin |
-| Articles API | http://localhost:3000/api/articles |
-| News API | http://localhost:3000/api/news |
-| Media API | http://localhost:3000/api/media |
-| FAQ API | http://localhost:3000/api/faq-entries |
+| Resource         | URL                                    |
+| ---------------- | -------------------------------------- |
+| Admin panel      | http://localhost:3000/admin            |
+| Articles API     | http://localhost:3000/api/articles     |
+| News API         | http://localhost:3000/api/news         |
+| Media API        | http://localhost:3000/api/media        |
+| FAQ API          | http://localhost:3000/api/faq-entries  |
 | Encyclopedia API | http://localhost:3000/api/encyclopedia |
 
 ### NPM Scripts
@@ -130,13 +136,17 @@ pnpm build                # Production build
 ## Common First-Time Issues
 
 ### "Cannot find module 'payload'"
+
 **Solution**: Install dependencies first
+
 ```bash
 pnpm add payload @payloadcms/next @payloadcms/richtext-lexical @payloadcms/db-postgres
 ```
 
 ### "Secret not provided" error
+
 **Solution**: Set PAYLOAD_SECRET in `.env`
+
 ```bash
 # Generate a secure secret (32+ characters)
 openssl rand -base64 32
@@ -145,20 +155,26 @@ PAYLOAD_SECRET=<generated_secret>
 ```
 
 ### "Cannot connect to database"
+
 **Solution**: Verify DATABASE_URL and ensure PostgreSQL is running
+
 ```bash
 # Test connection
 psql $DATABASE_URL -c "SELECT version();"
 ```
 
 ### TypeScript errors about @payload-config
+
 **Solution**: Generate types after first run
+
 ```bash
 pnpm generate:types
 ```
 
 ### Admin panel shows 404
+
 **Solution**: Ensure development server is running
+
 ```bash
 pnpm dev
 # Then navigate to http://localhost:3000/admin

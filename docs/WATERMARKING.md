@@ -36,6 +36,7 @@ The watermarking system applies a subtle, semi-transparent "rhosyngsd.com" overl
 ### Utilities
 
 **lib/watermark.ts**
+
 - Configuration management
 - Position calculations
 - Watermark decision logic
@@ -45,26 +46,26 @@ The watermarking system applies a subtle, semi-transparent "rhosyngsd.com" overl
 ### Basic Usage
 
 ```tsx
-import { WatermarkedImage } from '@/components/ui';
+import { WatermarkedImage } from "@/components/ui";
 
 <WatermarkedImage
   src="/path/to/image.jpg"
   alt="Dog photo"
   fill
   sizes="(max-width: 768px) 100vw, 50vw"
-/>
+/>;
 ```
 
 ### Dog Photos
 
 ```tsx
-import { DogPhoto } from '@/components/dogs';
+import { DogPhoto } from "@/components/dogs";
 
 <DogPhoto
   src={dog.photo_url}
   alt={dog.name}
-  watermarked={true}  // Default
-/>
+  watermarked={true} // Default
+/>;
 ```
 
 ### Disable Watermark
@@ -73,7 +74,7 @@ import { DogPhoto } from '@/components/dogs';
 <DogPhoto
   src={dog.photo_url}
   alt={dog.name}
-  watermarked={false}  // Disable for specific image
+  watermarked={false} // Disable for specific image
 />
 ```
 
@@ -86,7 +87,7 @@ import { DogPhoto } from '@/components/dogs';
   fill
   watermarkConfig={{
     opacity: 0.5,
-    position: 'bottom-left',
+    position: "bottom-left",
     padding: 20,
   }}
 />
@@ -139,7 +140,7 @@ Components automatically respect this flag when passed from media queries:
 <WatermarkedImage
   src={media.url}
   alt={media.alt}
-  watermarked={media.watermarked}  // From PayloadCMS
+  watermarked={media.watermarked} // From PayloadCMS
   fill
 />
 ```
@@ -159,7 +160,7 @@ Edit `lib/watermark.ts`:
 ```typescript
 export const DEFAULT_WATERMARK_CONFIG = {
   // ...
-  position: 'bottom-left',  // Change here
+  position: "bottom-left", // Change here
   // ...
 };
 ```
@@ -185,27 +186,31 @@ pnpm add sharp
 Example implementation:
 
 ```typescript
-import sharp from 'sharp';
+import sharp from "sharp";
 
 async function applyServerWatermark(
   inputPath: string,
   outputPath: string,
-  watermarkPath: string
+  watermarkPath: string,
 ) {
   const watermark = await sharp(watermarkPath)
     .resize(200)
-    .composite([{
-      blend: 'over',
-      gravity: 'southeast'
-    }])
+    .composite([
+      {
+        blend: "over",
+        gravity: "southeast",
+      },
+    ])
     .toBuffer();
 
   await sharp(inputPath)
-    .composite([{
-      input: watermark,
-      gravity: 'southeast',
-      blend: 'over'
-    }])
+    .composite([
+      {
+        input: watermark,
+        gravity: "southeast",
+        blend: "over",
+      },
+    ])
     .toFile(outputPath);
 }
 ```
@@ -223,8 +228,8 @@ hooks: {
         // Apply server-side watermark
         await applyServerWatermark(doc.filename);
       }
-    }
-  ]
+    },
+  ];
 }
 ```
 
@@ -252,7 +257,7 @@ Pass custom position:
 <WatermarkedImage
   src={src}
   alt={alt}
-  watermarkConfig={{ position: 'bottom-left' }}
+  watermarkConfig={{ position: "bottom-left" }}
   fill
 />
 ```
@@ -280,11 +285,13 @@ pnpm build
 ## Security Note
 
 CSS watermarks are **display-only protection**. They:
+
 - Deter casual copying
 - Add branding to shared images
 - Do NOT prevent determined users from accessing originals
 
 For maximum protection:
+
 1. Keep high-resolution originals offline
 2. Serve appropriately sized images (not full resolution)
 3. Consider server-side watermarking for downloads

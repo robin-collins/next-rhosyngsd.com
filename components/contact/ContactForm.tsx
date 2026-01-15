@@ -1,45 +1,55 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { z } from 'zod';
-import VerificationModal from './VerificationModal';
+import { useState } from "react";
+import { z } from "zod";
+import VerificationModal from "./VerificationModal";
 
 // Form validation schema
 const contactFormSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters').max(100, 'Name is too long'),
-  email: z.string().email('Please enter a valid email address'),
-  subject: z.enum(['general', 'puppies', 'stud', 'other'], {
-    required_error: 'Please select a subject',
+  name: z
+    .string()
+    .min(2, "Name must be at least 2 characters")
+    .max(100, "Name is too long"),
+  email: z.string().email("Please enter a valid email address"),
+  subject: z.enum(["general", "puppies", "stud", "other"], {
+    required_error: "Please select a subject",
   }),
-  message: z.string().min(10, 'Message must be at least 10 characters').max(2000, 'Message is too long'),
-  honeypot: z.string().max(0, 'Bot detected'), // Honeypot field - should be empty
+  message: z
+    .string()
+    .min(10, "Message must be at least 10 characters")
+    .max(2000, "Message is too long"),
+  honeypot: z.string().max(0, "Bot detected"), // Honeypot field - should be empty
 });
 
 export type ContactFormData = z.infer<typeof contactFormSchema>;
 
 const SUBJECT_OPTIONS = [
-  { value: 'general', label: 'General Inquiry' },
-  { value: 'puppies', label: 'Puppy Availability' },
-  { value: 'stud', label: 'Stud Service' },
-  { value: 'other', label: 'Other' },
+  { value: "general", label: "General Inquiry" },
+  { value: "puppies", label: "Puppy Availability" },
+  { value: "stud", label: "Stud Service" },
+  { value: "other", label: "Other" },
 ] as const;
 
 export default function ContactForm() {
   const [formData, setFormData] = useState<ContactFormData>({
-    name: '',
-    email: '',
-    subject: 'general',
-    message: '',
-    honeypot: '',
+    name: "",
+    email: "",
+    subject: "general",
+    message: "",
+    honeypot: "",
   });
 
-  const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({});
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof ContactFormData, string>>
+  >({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showVerification, setShowVerification] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -79,10 +89,10 @@ export default function ContactForm() {
     setSubmitError(null);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
+      const response = await fetch("/api/contact", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
       });
@@ -90,13 +100,17 @@ export default function ContactForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to submit form');
+        throw new Error(data.error || "Failed to submit form");
       }
 
       // Success - show verification modal
       setShowVerification(true);
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'An error occurred. Please try again.');
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "An error occurred. Please try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -105,11 +119,11 @@ export default function ContactForm() {
   const handleVerificationSuccess = () => {
     // Reset form after successful verification
     setFormData({
-      name: '',
-      email: '',
-      subject: 'general',
-      message: '',
-      honeypot: '',
+      name: "",
+      email: "",
+      subject: "general",
+      message: "",
+      honeypot: "",
     });
     setShowVerification(false);
   };
@@ -129,13 +143,16 @@ export default function ContactForm() {
           onChange={handleChange}
           tabIndex={-1}
           autoComplete="off"
-          className="absolute opacity-0 pointer-events-none"
+          className="pointer-events-none absolute opacity-0"
           aria-hidden="true"
         />
 
         {/* Name field */}
         <div>
-          <label htmlFor="name" className="block text-sm font-semibold text-text-on-dark mb-2">
+          <label
+            htmlFor="name"
+            className="text-text-on-dark mb-2 block text-sm font-semibold"
+          >
             Name <span className="text-rhosyn-light">*</span>
           </label>
           <input
@@ -145,15 +162,15 @@ export default function ContactForm() {
             value={formData.name}
             onChange={handleChange}
             required
-            className={`w-full px-4 py-3 bg-white/5 border ${
-              errors.name ? 'border-rhosyn-red' : 'border-white/10'
-            } rounded focus:outline-none focus:border-rhosyn-red text-text-on-dark placeholder:text-white/30 transition-colors`}
+            className={`w-full border bg-white/5 px-4 py-3 ${
+              errors.name ? "border-rhosyn-red" : "border-white/10"
+            } focus:border-rhosyn-red text-text-on-dark rounded transition-colors placeholder:text-white/30 focus:outline-none`}
             placeholder="Your name"
             aria-invalid={!!errors.name}
-            aria-describedby={errors.name ? 'name-error' : undefined}
+            aria-describedby={errors.name ? "name-error" : undefined}
           />
           {errors.name && (
-            <p id="name-error" className="mt-1 text-sm text-rhosyn-light">
+            <p id="name-error" className="text-rhosyn-light mt-1 text-sm">
               {errors.name}
             </p>
           )}
@@ -161,7 +178,10 @@ export default function ContactForm() {
 
         {/* Email field */}
         <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-text-on-dark mb-2">
+          <label
+            htmlFor="email"
+            className="text-text-on-dark mb-2 block text-sm font-semibold"
+          >
             Email <span className="text-rhosyn-light">*</span>
           </label>
           <input
@@ -171,15 +191,15 @@ export default function ContactForm() {
             value={formData.email}
             onChange={handleChange}
             required
-            className={`w-full px-4 py-3 bg-white/5 border ${
-              errors.email ? 'border-rhosyn-red' : 'border-white/10'
-            } rounded focus:outline-none focus:border-rhosyn-red text-text-on-dark placeholder:text-white/30 transition-colors`}
+            className={`w-full border bg-white/5 px-4 py-3 ${
+              errors.email ? "border-rhosyn-red" : "border-white/10"
+            } focus:border-rhosyn-red text-text-on-dark rounded transition-colors placeholder:text-white/30 focus:outline-none`}
             placeholder="your.email@example.com"
             aria-invalid={!!errors.email}
-            aria-describedby={errors.email ? 'email-error' : undefined}
+            aria-describedby={errors.email ? "email-error" : undefined}
           />
           {errors.email && (
-            <p id="email-error" className="mt-1 text-sm text-rhosyn-light">
+            <p id="email-error" className="text-rhosyn-light mt-1 text-sm">
               {errors.email}
             </p>
           )}
@@ -187,7 +207,10 @@ export default function ContactForm() {
 
         {/* Subject dropdown */}
         <div>
-          <label htmlFor="subject" className="block text-sm font-semibold text-text-on-dark mb-2">
+          <label
+            htmlFor="subject"
+            className="text-text-on-dark mb-2 block text-sm font-semibold"
+          >
             Subject <span className="text-rhosyn-light">*</span>
           </label>
           <select
@@ -196,20 +219,24 @@ export default function ContactForm() {
             value={formData.subject}
             onChange={handleChange}
             required
-            className={`w-full px-4 py-3 bg-white/5 border ${
-              errors.subject ? 'border-rhosyn-red' : 'border-white/10'
-            } rounded focus:outline-none focus:border-rhosyn-red text-text-on-dark transition-colors cursor-pointer`}
+            className={`w-full border bg-white/5 px-4 py-3 ${
+              errors.subject ? "border-rhosyn-red" : "border-white/10"
+            } focus:border-rhosyn-red text-text-on-dark cursor-pointer rounded transition-colors focus:outline-none`}
             aria-invalid={!!errors.subject}
-            aria-describedby={errors.subject ? 'subject-error' : undefined}
+            aria-describedby={errors.subject ? "subject-error" : undefined}
           >
             {SUBJECT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value} className="bg-gsd-charcoal text-text-on-dark">
+              <option
+                key={option.value}
+                value={option.value}
+                className="bg-gsd-charcoal text-text-on-dark"
+              >
                 {option.label}
               </option>
             ))}
           </select>
           {errors.subject && (
-            <p id="subject-error" className="mt-1 text-sm text-rhosyn-light">
+            <p id="subject-error" className="text-rhosyn-light mt-1 text-sm">
               {errors.subject}
             </p>
           )}
@@ -217,7 +244,10 @@ export default function ContactForm() {
 
         {/* Message textarea */}
         <div>
-          <label htmlFor="message" className="block text-sm font-semibold text-text-on-dark mb-2">
+          <label
+            htmlFor="message"
+            className="text-text-on-dark mb-2 block text-sm font-semibold"
+          >
             Message <span className="text-rhosyn-light">*</span>
           </label>
           <textarea
@@ -227,15 +257,15 @@ export default function ContactForm() {
             onChange={handleChange}
             required
             rows={6}
-            className={`w-full px-4 py-3 bg-white/5 border ${
-              errors.message ? 'border-rhosyn-red' : 'border-white/10'
-            } rounded focus:outline-none focus:border-rhosyn-red text-text-on-dark placeholder:text-white/30 transition-colors resize-y`}
+            className={`w-full border bg-white/5 px-4 py-3 ${
+              errors.message ? "border-rhosyn-red" : "border-white/10"
+            } focus:border-rhosyn-red text-text-on-dark resize-y rounded transition-colors placeholder:text-white/30 focus:outline-none`}
             placeholder="Tell us how we can help you..."
             aria-invalid={!!errors.message}
-            aria-describedby={errors.message ? 'message-error' : undefined}
+            aria-describedby={errors.message ? "message-error" : undefined}
           />
           {errors.message && (
-            <p id="message-error" className="mt-1 text-sm text-rhosyn-light">
+            <p id="message-error" className="text-rhosyn-light mt-1 text-sm">
               {errors.message}
             </p>
           )}
@@ -247,7 +277,7 @@ export default function ContactForm() {
         {/* Submit error message */}
         {submitError && (
           <div
-            className="p-4 bg-rhosyn-red/10 border border-rhosyn-red/30 rounded text-rhosyn-light"
+            className="bg-rhosyn-red/10 border-rhosyn-red/30 text-rhosyn-light rounded border p-4"
             role="alert"
           >
             {submitError}
@@ -258,13 +288,14 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full px-6 py-3 bg-rhosyn-red hover:bg-rhosyn-crimson text-white font-semibold rounded transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-rhosyn-red focus:ring-offset-2 focus:ring-offset-gsd-charcoal"
+          className="bg-rhosyn-red hover:bg-rhosyn-crimson focus:ring-rhosyn-red focus:ring-offset-gsd-charcoal w-full rounded px-6 py-3 font-semibold text-white transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isSubmitting ? 'Sending...' : 'Send Message'}
+          {isSubmitting ? "Sending..." : "Send Message"}
         </button>
 
-        <p className="text-xs text-white/50 text-center">
-          By submitting this form, you agree to receive a verification email to confirm your submission.
+        <p className="text-center text-xs text-white/50">
+          By submitting this form, you agree to receive a verification email to
+          confirm your submission.
         </p>
       </form>
 

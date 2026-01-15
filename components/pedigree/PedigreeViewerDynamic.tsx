@@ -15,18 +15,19 @@ import { type PedigreeResponse } from "@/lib/schemas/dog";
 
 // Dynamic import with loading state
 const PedigreeViewer = dynamic(
-  () => import("./PedigreeViewer").then((mod) => ({ default: mod.PedigreeViewer })),
+  () =>
+    import("./PedigreeViewer").then((mod) => ({ default: mod.PedigreeViewer })),
   {
     loading: () => (
       <div className="flex items-center justify-center p-12">
-        <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-rhosyn-red mx-auto"></div>
+        <div className="space-y-4 text-center">
+          <div className="border-rhosyn-red mx-auto h-12 w-12 animate-spin rounded-full border-b-2"></div>
           <p className="text-gray-600">Loading pedigree viewer...</p>
         </div>
       </div>
     ),
     ssr: false, // Only load on client side for better server performance
-  }
+  },
 );
 
 interface PedigreeViewerDynamicProps {
@@ -37,6 +38,9 @@ interface PedigreeViewerDynamicProps {
 /**
  * Wrapper component for dynamic PedigreeViewer
  */
-export default function PedigreeViewerDynamic({ slug, initialData }: PedigreeViewerDynamicProps) {
+export default function PedigreeViewerDynamic({
+  slug,
+  initialData,
+}: PedigreeViewerDynamicProps) {
   return <PedigreeViewer slug={slug} initialData={initialData} />;
 }

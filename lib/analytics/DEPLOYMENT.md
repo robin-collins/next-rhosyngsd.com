@@ -336,10 +336,10 @@ Add to monitoring system (Prometheus, etc.):
 ```yaml
 # prometheus.yml
 scrape_configs:
-  - job_name: 'umami'
+  - job_name: "umami"
     static_configs:
-      - targets: ['umami:3000']
-    metrics_path: '/api/heartbeat'
+      - targets: ["umami:3000"]
+    metrics_path: "/api/heartbeat"
 ```
 
 ### Log Management

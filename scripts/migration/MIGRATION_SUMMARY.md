@@ -94,6 +94,7 @@ Comprehensive data migration scripts for Rhosyn GSD website migration from Maria
 ### Package.json Scripts
 
 Added convenient npm scripts:
+
 ```json
 {
   "migrate": "tsx scripts/migration/index.ts",
@@ -108,7 +109,9 @@ Added convenient npm scripts:
 ## Key Features
 
 ### Name Normalization
+
 Handles German name variants consistently:
+
 - `von der` → `vd`
 - `v.d.` → `vd`
 - `aus der` → `ad`
@@ -116,12 +119,14 @@ Handles German name variants consistently:
 - `vom` → `v`
 
 ### Batch Processing
+
 - Configurable batch size (default: 500)
 - Memory-efficient for 53k+ records
 - Progress bars and statistics
 - Error recovery with continue-on-error mode
 
 ### Validation
+
 - Count matching
 - Featured flags verification
 - Sample data integrity
@@ -129,6 +134,7 @@ Handles German name variants consistently:
 - Comprehensive reporting
 
 ### Safety Features
+
 - Dry-run mode (test without writing)
 - Upsert logic (ON CONFLICT handling)
 - Detailed logging and progress tracking
@@ -136,6 +142,7 @@ Handles German name variants consistently:
 - Validation checks
 
 ### Data Integrity
+
 - Proper type conversions (Y/N → boolean, dates, timestamps)
 - NULL handling for invalid MariaDB dates (0000-00-00)
 - Text sanitization
@@ -170,15 +177,16 @@ Handles German name variants consistently:
 
 Based on ~53,000 dog records:
 
-| Migration | Records | Est. Time | Batch Size |
-|-----------|---------|-----------|------------|
-| Dogs | 53,000 | 5-10 min | 500 |
-| Photos | ~5,000 | 2-5 min | 500 |
-| Content | ~500 | 1-2 min | - |
-| Validation | - | 2-3 min | - |
-| **Total** | **58,500** | **10-20 min** | - |
+| Migration  | Records    | Est. Time     | Batch Size |
+| ---------- | ---------- | ------------- | ---------- |
+| Dogs       | 53,000     | 5-10 min      | 500        |
+| Photos     | ~5,000     | 2-5 min       | 500        |
+| Content    | ~500       | 1-2 min       | -          |
+| Validation | -          | 2-3 min       | -          |
+| **Total**  | **58,500** | **10-20 min** | -          |
 
 Actual time depends on:
+
 - Network latency
 - Database performance
 - Hardware specs
@@ -187,24 +195,28 @@ Actual time depends on:
 ## Technical Highlights
 
 ### TypeScript
+
 - Full type safety
 - Interface definitions for all data structures
 - Proper error handling
 - Async/await patterns
 
 ### Database
+
 - PostgreSQL-specific features (ON CONFLICT)
 - Parameterized queries (SQL injection prevention)
 - Connection pooling
 - Transaction support ready
 
 ### Error Handling
+
 - Try-catch blocks
 - Retry logic with exponential backoff
 - Continue-on-error mode
 - Detailed error messages
 
 ### Performance
+
 - Batch processing
 - Efficient query construction
 - Progress tracking
@@ -237,11 +249,13 @@ pnpm migrate -- --continue-on-error
 ## Dependencies Required
 
 Add to project:
+
 ```bash
 pnpm add -D mysql2 @types/mysql2
 ```
 
 Already available:
+
 - `pg` (PostgreSQL client)
 - `tsx` (TypeScript execution)
 - Node.js built-ins (`fs/promises`, `path`)
@@ -297,6 +311,7 @@ scripts/migration/
 ## Support
 
 See `scripts/migration/README.md` for:
+
 - Detailed documentation
 - Troubleshooting guide
 - Data mapping tables

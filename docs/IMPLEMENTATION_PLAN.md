@@ -6,17 +6,17 @@ This plan covers the migration from legacy PHP/MariaDB to Next.js 16 + PostgreSQ
 
 ## Phase Summary
 
-| Phase | Priority | Description | Tasks |
-|-------|----------|-------------|-------|
-| **Phase 1** | P1 | Foundation & Infrastructure | 6 tasks |
-| **Phase 2** | P1 | Database & Data Layer | 7 tasks |
-| **Phase 3** | P1 | Core Dog Features | 10 tasks |
-| **Phase 4** | P2 | Featured Listings | 4 tasks |
-| **Phase 5** | P2 | Content Management | 6 tasks |
-| **Phase 6** | P2 | Contact & Engagement | 4 tasks |
-| **Phase 7** | P3 | Print & Export | 3 tasks |
-| **Phase 8** | P3 | Legal & SEO | 4 tasks |
-| **Phase 9** | P4 | Polish & Launch | 4 tasks |
+| Phase       | Priority | Description                 | Tasks    |
+| ----------- | -------- | --------------------------- | -------- |
+| **Phase 1** | P1       | Foundation & Infrastructure | 6 tasks  |
+| **Phase 2** | P1       | Database & Data Layer       | 7 tasks  |
+| **Phase 3** | P1       | Core Dog Features           | 10 tasks |
+| **Phase 4** | P2       | Featured Listings           | 4 tasks  |
+| **Phase 5** | P2       | Content Management          | 6 tasks  |
+| **Phase 6** | P2       | Contact & Engagement        | 4 tasks  |
+| **Phase 7** | P3       | Print & Export              | 3 tasks  |
+| **Phase 8** | P3       | Legal & SEO                 | 4 tasks  |
+| **Phase 9** | P4       | Polish & Launch             | 4 tasks  |
 
 ---
 
@@ -24,15 +24,15 @@ This plan covers the migration from legacy PHP/MariaDB to Next.js 16 + PostgreSQ
 
 **Ready to start - no blockers**
 
-| ID | Task | Dependencies |
-|----|------|--------------|
-| `brt` | Setup Docker Compose stack | None |
-| `boo` | Configure Next.js 16 with TypeScript | None |
-| `p8l` | Configure Tailwind CSS v4 with design tokens | boo |
-| `ttg` | Integrate PayloadCMS | boo |
-| `08n` | Setup Google Fonts | boo |
-| `6mk` | Configure Zod validation schemas | boo |
-| `9xh` | Setup Zustand state management | boo |
+| ID    | Task                                         | Dependencies |
+| ----- | -------------------------------------------- | ------------ |
+| `brt` | Setup Docker Compose stack                   | None         |
+| `boo` | Configure Next.js 16 with TypeScript         | None         |
+| `p8l` | Configure Tailwind CSS v4 with design tokens | boo          |
+| `ttg` | Integrate PayloadCMS                         | boo          |
+| `08n` | Setup Google Fonts                           | boo          |
+| `6mk` | Configure Zod validation schemas             | boo          |
+| `9xh` | Setup Zustand state management               | boo          |
 
 **Critical Path:** Docker → Schema → All database work
 
@@ -40,15 +40,15 @@ This plan covers the migration from legacy PHP/MariaDB to Next.js 16 + PostgreSQ
 
 ## Phase 2: Database & Data Layer (P1)
 
-| ID | Task | Dependencies |
-|----|------|--------------|
-| `ej4` | Implement PostgreSQL schema | brt |
-| `6wn` | Create normalize_dog_name() function | ej4 |
-| `gd5` | Setup pg_trgm extension for fuzzy search | ej4 |
-| `dpj` | Create database views | ej4 |
-| `hy6` | Configure PayloadCMS collections | ttg |
-| `zuo` | Build data migration scripts | ej4, hy6 |
-| `bp5` | Configure ValKey caching layer | brt |
+| ID    | Task                                     | Dependencies |
+| ----- | ---------------------------------------- | ------------ |
+| `ej4` | Implement PostgreSQL schema              | brt          |
+| `6wn` | Create normalize_dog_name() function     | ej4          |
+| `gd5` | Setup pg_trgm extension for fuzzy search | ej4          |
+| `dpj` | Create database views                    | ej4          |
+| `hy6` | Configure PayloadCMS collections         | ttg          |
+| `zuo` | Build data migration scripts             | ej4, hy6     |
+| `bp5` | Configure ValKey caching layer           | brt          |
 
 **Critical Path:** Schema → Functions → Migration
 
@@ -56,17 +56,17 @@ This plan covers the migration from legacy PHP/MariaDB to Next.js 16 + PostgreSQ
 
 ## Phase 3: Core Dog Features (P1)
 
-| ID | Task | Dependencies |
-|----|------|--------------|
-| `331` | Create photo slideshow component | p8l |
-| `1v6` | Build pedigree recursive CTE query | ej4 |
-| `gfn` | Build 5-generation pedigree viewer | 1v6 |
-| `l6t` | Implement linebreeding analysis | 1v6 |
-| `tle` | Implement global dog search | 6wn, gd5 |
-| `tbv` | Add progeny search filter | tle |
-| `tig` | Add sibling search filter | tle |
-| `suc` | Create related dogs component | tbv, tig |
-| `wlv` | Create dog card component | 331, p8l |
+| ID    | Task                                  | Dependencies       |
+| ----- | ------------------------------------- | ------------------ |
+| `331` | Create photo slideshow component      | p8l                |
+| `1v6` | Build pedigree recursive CTE query    | ej4                |
+| `gfn` | Build 5-generation pedigree viewer    | 1v6                |
+| `l6t` | Implement linebreeding analysis       | 1v6                |
+| `tle` | Implement global dog search           | 6wn, gd5           |
+| `tbv` | Add progeny search filter             | tle                |
+| `tig` | Add sibling search filter             | tle                |
+| `suc` | Create related dogs component         | tbv, tig           |
+| `wlv` | Create dog card component             | 331, p8l           |
 | `ooz` | Build dog profile page (/dogs/[slug]) | 331, gfn, suc, zuo |
 
 **Critical Path:** CTE → Pedigree → Profile Page
@@ -75,71 +75,71 @@ This plan covers the migration from legacy PHP/MariaDB to Next.js 16 + PostgreSQ
 
 ## Phase 4: Featured Listings (P2)
 
-| ID | Task | Dependencies |
-|----|------|--------------|
-| `eip` | Build stud dogs page | wlv |
-| `20t` | Build breeding females page | wlv |
-| `c1a` | Build excellent graded animals page | wlv |
-| `sy1` | Build front page slideshow | p8l |
+| ID    | Task                                | Dependencies |
+| ----- | ----------------------------------- | ------------ |
+| `eip` | Build stud dogs page                | wlv          |
+| `20t` | Build breeding females page         | wlv          |
+| `c1a` | Build excellent graded animals page | wlv          |
+| `sy1` | Build front page slideshow          | p8l          |
 
 ---
 
 ## Phase 5: Content Management (P2)
 
-| ID | Task | Dependencies |
-|----|------|--------------|
-| `n4m` | Build breed articles section | hy6 |
-| `9xt` | Build news & archives section | hy6 |
-| `jdh` | Build about Rhosyn section | hy6 |
-| `m8t` | Build FAQ system | hy6 |
-| `voe` | Build encyclopedia/glossary | hy6 |
-| `9kb` | Build for-sale listings section | hy6 |
+| ID    | Task                            | Dependencies |
+| ----- | ------------------------------- | ------------ |
+| `n4m` | Build breed articles section    | hy6          |
+| `9xt` | Build news & archives section   | hy6          |
+| `jdh` | Build about Rhosyn section      | hy6          |
+| `m8t` | Build FAQ system                | hy6          |
+| `voe` | Build encyclopedia/glossary     | hy6          |
+| `9kb` | Build for-sale listings section | hy6          |
 
 ---
 
 ## Phase 6: Contact & Engagement (P2)
 
-| ID | Task | Dependencies |
-|----|------|--------------|
-| `lq3` | Configure SMTP email sending | None |
-| `1eq` | Implement rate limiting | None |
-| `n3q` | Build contact form with email verification | lq3, 1eq |
-| `byv` | Build newsletter signup | lq3 |
+| ID    | Task                                       | Dependencies |
+| ----- | ------------------------------------------ | ------------ |
+| `lq3` | Configure SMTP email sending               | None         |
+| `1eq` | Implement rate limiting                    | None         |
+| `n3q` | Build contact form with email verification | lq3, 1eq     |
+| `byv` | Build newsletter signup                    | lq3          |
 
 ---
 
 ## Phase 7: Print & Export (P3)
 
-| ID | Task | Dependencies |
-|----|------|--------------|
-| `829` | Create print stylesheets | gfn, ooz |
-| `ail` | Build PDF pedigree export | gfn |
-| `m03` | Implement image watermarking | ttg |
+| ID    | Task                         | Dependencies |
+| ----- | ---------------------------- | ------------ |
+| `829` | Create print stylesheets     | gfn, ooz     |
+| `ail` | Build PDF pedigree export    | gfn          |
+| `m03` | Implement image watermarking | ttg          |
 
 ---
 
 ## Phase 8: Legal & SEO (P3)
 
-| ID | Task | Dependencies |
-|----|------|--------------|
-| `haz` | Build legal pages (Terms, Privacy, Cookies) | hy6 |
-| `ha8` | Generate XML sitemap | ooz |
-| `cyu` | Implement meta tags and SEO optimization | ooz |
-| `5x1` | Setup robots.txt | ha8 |
+| ID    | Task                                        | Dependencies |
+| ----- | ------------------------------------------- | ------------ |
+| `haz` | Build legal pages (Terms, Privacy, Cookies) | hy6          |
+| `ha8` | Generate XML sitemap                        | ooz          |
+| `cyu` | Implement meta tags and SEO optimization    | ooz          |
+| `5x1` | Setup robots.txt                            | ha8          |
 
 ---
 
 ## Phase 9: Polish & Launch (P4)
 
-| ID | Task | Dependencies |
-|----|------|--------------|
-| `wul` | Build responsive header/footer | 08n, p8l |
-| `9fa` | Build landing page | sy1, wlv, wul |
-| `7j3` | Add click-to-call phone display | wul |
-| `hbe` | Create maintenance page | brt |
-| `cch` | Configure automated database backups | ej4 |
-| `3gn` | Integrate privacy-focused analytics | 9fa |
-| `6ek` | Performance optimization | 9fa |
+| ID    | Task                                 | Dependencies  |
+| ----- | ------------------------------------ | ------------- |
+| `wul` | Build responsive header/footer       | 08n, p8l      |
+| `9fa` | Build landing page                   | sy1, wlv, wul |
+| `7j3` | Add click-to-call phone display      | wul           |
+| `hbe` | Create maintenance page              | brt           |
+| `cch` | Configure automated database backups | ej4           |
+| `3gn` | Integrate privacy-focused analytics  | 9fa           |
+| `6ek` | Performance optimization             | 9fa           |
 
 ---
 

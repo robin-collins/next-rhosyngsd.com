@@ -4,8 +4,8 @@
  */
 
 // Configuration
-export { emailConfig } from './config';
-export type { EmailConfig } from './config';
+export { emailConfig } from "./config";
+export type { EmailConfig } from "./config";
 
 // Client and utilities
 export {
@@ -14,7 +14,7 @@ export {
   closeEmailConnection,
   sendEmail,
   type EmailOptions,
-} from './client';
+} from "./client";
 
 // Main sending functions
 export {
@@ -24,10 +24,10 @@ export {
   sendTestEmail,
   generateVerificationCode,
   getVerificationExpiry,
-} from './send';
+} from "./send";
 
 // Types for templates
-export type { ContactFormData } from './templates/contact';
-export type { NewsletterData } from './templates/newsletter';
-export type { VerificationEmailData } from './templates/verification';
-export type { NewsletterConfirmationData } from './templates/newsletter-confirmation';
+export type { ContactFormData } from "./templates/contact";
+export type { NewsletterData } from "./templates/newsletter";
+export type { VerificationEmailData } from "./templates/verification";
+export type { NewsletterConfirmationData } from "./templates/newsletter-confirmation";

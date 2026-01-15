@@ -41,11 +41,13 @@ The website handles a 53,000+ dog pedigree database with complex queries, image 
 ### Heavy Components Lazy-Loaded
 
 #### PedigreeViewer (~45KB saved)
+
 - **Before**: Loaded on every pedigree page
 - **After**: Dynamically imported, client-side only
 - **File**: `components/pedigree/PedigreeViewerDynamic.tsx`
 
 #### LinebreedingReport (~30KB saved)
+
 - **Before**: Loaded on every pedigree page
 - **After**: Dynamically imported, client-side only
 - **File**: `components/linebreeding/LinebreedingReportDynamic.tsx`
@@ -123,6 +125,7 @@ ANALYZE=true pnpm build
 **File**: `.env.example`
 
 Added performance tuning variables:
+
 - `DB_POOL_MAX` - Max connections (default: 20)
 - `DB_POOL_MIN` - Min idle connections (default: 5)
 - `DB_STATEMENT_TIMEOUT` - Query timeout (default: 10s)
@@ -143,12 +146,12 @@ Added performance tuning variables:
 
 **File**: `next.config.ts`
 
-| Resource | Cache-Control | TTL |
-|----------|---------------|-----|
-| Static Assets | `public, max-age=31536000, immutable` | 1 year |
-| Dog Profiles API | `public, max-age=3600, stale-while-revalidate=86400` | 1 hour |
-| Pedigree API | `public, max-age=86400, stale-while-revalidate=604800` | 24 hours |
-| General API | `no-store, must-revalidate` | No cache |
+| Resource         | Cache-Control                                          | TTL      |
+| ---------------- | ------------------------------------------------------ | -------- |
+| Static Assets    | `public, max-age=31536000, immutable`                  | 1 year   |
+| Dog Profiles API | `public, max-age=3600, stale-while-revalidate=86400`   | 1 hour   |
+| Pedigree API     | `public, max-age=86400, stale-while-revalidate=604800` | 24 hours |
+| General API      | `no-store, must-revalidate`                            | No cache |
 
 ### ValKey/Redis Caching
 
@@ -224,13 +227,13 @@ Added performance tuning variables:
 
 ## Performance Targets
 
-| Metric | Target | Current Status |
-|--------|--------|----------------|
-| LCP (Largest Contentful Paint) | < 2.5s | To be measured |
-| FID (First Input Delay) | < 100ms | To be measured |
-| CLS (Cumulative Layout Shift) | < 0.1 | To be measured |
-| TTFB (Time to First Byte) | < 800ms | To be measured |
-| Initial JS Bundle | < 200KB | To be measured |
+| Metric                         | Target  | Current Status |
+| ------------------------------ | ------- | -------------- |
+| LCP (Largest Contentful Paint) | < 2.5s  | To be measured |
+| FID (First Input Delay)        | < 100ms | To be measured |
+| CLS (Cumulative Layout Shift)  | < 0.1   | To be measured |
+| TTFB (Time to First Byte)      | < 800ms | To be measured |
+| Initial JS Bundle              | < 200KB | To be measured |
 
 ---
 
@@ -266,6 +269,7 @@ pnpm install
 ```
 
 This installs:
+
 - `web-vitals` - Core Web Vitals library
 - `@next/bundle-analyzer` - Bundle analysis tool
 
@@ -332,15 +336,18 @@ pnpm build
 ## Monitoring & Maintenance
 
 ### Weekly
+
 - Review Web Vitals trends
 - Check bundle size in CI/CD
 
 ### Monthly
+
 - Run Lighthouse audits
 - Review database query performance
 - Check cache hit rates
 
 ### Quarterly
+
 - Full performance audit
 - Update dependencies
 - Review and optimize slow pages

@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import { useState } from 'react';
+import Image from "next/image";
+import { useState } from "react";
 
 interface SlideImageProps {
   imageUrl: string;
@@ -9,14 +9,18 @@ interface SlideImageProps {
   priority?: boolean;
 }
 
-export default function SlideImage({ imageUrl, alt, priority = false }: SlideImageProps) {
+export default function SlideImage({
+  imageUrl,
+  alt,
+  priority = false,
+}: SlideImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
     <div className="absolute inset-0 overflow-hidden">
       {/* Loading placeholder */}
       {!isLoaded && (
-        <div className="absolute inset-0 bg-gsd-charcoal animate-pulse" />
+        <div className="bg-gsd-charcoal absolute inset-0 animate-pulse" />
       )}
 
       {/* Main image with Ken Burns effect */}
@@ -27,13 +31,11 @@ export default function SlideImage({ imageUrl, alt, priority = false }: SlideIma
         priority={priority}
         quality={90}
         sizes="100vw"
-        className={`
-          object-cover object-center
-          transition-all duration-[20000ms] ease-linear
-          ${isLoaded ? 'opacity-70 scale-105' : 'opacity-0 scale-100'}
-        `}
+        className={`object-cover object-center transition-all duration-[20000ms] ease-linear ${isLoaded ? "scale-105 opacity-70" : "scale-100 opacity-0"} `}
         style={{
-          animation: isLoaded ? 'kenBurns 20s ease-out infinite alternate' : 'none',
+          animation: isLoaded
+            ? "kenBurns 20s ease-out infinite alternate"
+            : "none",
         }}
         onLoad={() => setIsLoaded(true)}
       />
@@ -47,18 +49,18 @@ export default function SlideImage({ imageUrl, alt, priority = false }: SlideIma
             rgba(13, 13, 13, 0.85) 0%,
             rgba(13, 13, 13, 0.6) 40%,
             rgba(139, 0, 0, 0.3) 100%
-          )`
+          )`,
         }}
       />
 
       {/* Pattern overlay */}
       <div
-        className="absolute inset-0 opacity-0 animate-[patternFade_2s_ease-out_0.5s_forwards]"
+        className="absolute inset-0 animate-[patternFade_2s_ease-out_0.5s_forwards] opacity-0"
         style={{
           backgroundImage: `
             radial-gradient(circle at 20% 80%, rgba(178, 34, 52, 0.15) 0%, transparent 50%),
             radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 40%)
-          `
+          `,
         }}
       />
 

@@ -1,1513 +1,1778 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rhosyn Ezy Peezie | Rhosyn German Shepherds</title>
-    <meta name="description" content="Rhosyn Ezy Peezie BSC 'A' 'Z' Ex - Excellent graded German Shepherd female from Rhosyn Kennels, South Australia.">
+    <meta
+      name="description"
+      content="Rhosyn Ezy Peezie BSC 'A' 'Z' Ex - Excellent graded German Shepherd female from Rhosyn Kennels, South Australia."
+    />
 
     <!-- Google Fonts - Elegant typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>"
+    />
 
     <style>
-        /* ================================================
+      /* ================================================
            CSS CUSTOM PROPERTIES - RHOSYN DESIGN SYSTEM
            ================================================ */
-        :root {
-            /* Rhosyn Red - Welsh Rose Heritage */
-            --rhosyn-red: #B22234;
-            --rhosyn-crimson: #8B0000;
-            --rhosyn-rose: #DC143C;
-            --rhosyn-light: #E8505B;
+      :root {
+        /* Rhosyn Red - Welsh Rose Heritage */
+        --rhosyn-red: #b22234;
+        --rhosyn-crimson: #8b0000;
+        --rhosyn-rose: #dc143c;
+        --rhosyn-light: #e8505b;
 
-            /* Black & Tan - GSD Coloring */
-            --gsd-black: #0d0d0d;
-            --gsd-charcoal: #1a1a1a;
-            --gsd-tan: #C4A35A;
-            --gsd-mahogany: #8B4513;
-            --gsd-copper: #B87333;
+        /* Black & Tan - GSD Coloring */
+        --gsd-black: #0d0d0d;
+        --gsd-charcoal: #1a1a1a;
+        --gsd-tan: #c4a35a;
+        --gsd-mahogany: #8b4513;
+        --gsd-copper: #b87333;
 
-            /* Championship Accents */
-            --gold: #D4AF37;
-            --gold-light: #E5C158;
-            --gold-dark: #B8960C;
-            --green-health: #228B22;
-            --green-light: #2E8B57;
+        /* Championship Accents */
+        --gold: #d4af37;
+        --gold-light: #e5c158;
+        --gold-dark: #b8960c;
+        --green-health: #228b22;
+        --green-light: #2e8b57;
 
-            /* Warm Neutrals */
-            --cream: #FDF5E6;
-            --cream-light: #FFFAF0;
-            --rose-tint: #FFF5F5;
-            --warm-white: #FEFEFE;
-            --soft-gray: #F5F0EB;
+        /* Warm Neutrals */
+        --cream: #fdf5e6;
+        --cream-light: #fffaf0;
+        --rose-tint: #fff5f5;
+        --warm-white: #fefefe;
+        --soft-gray: #f5f0eb;
 
-            /* Text Colors */
-            --text-primary: #1a1a1a;
-            --text-secondary: #4a4a4a;
-            --text-muted: #6a6a6a;
-            --text-light: #888888;
-            --text-on-dark: #F5F0EB;
+        /* Text Colors */
+        --text-primary: #1a1a1a;
+        --text-secondary: #4a4a4a;
+        --text-muted: #6a6a6a;
+        --text-light: #888888;
+        --text-on-dark: #f5f0eb;
 
-            /* Typography */
-            --font-display: 'Cormorant Garamond', Georgia, serif;
-            --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+        /* Typography */
+        --font-display: "Cormorant Garamond", Georgia, serif;
+        --font-body:
+          "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
 
-            /* Spacing Scale */
-            --space-xs: 0.25rem;
-            --space-sm: 0.5rem;
-            --space-md: 1rem;
-            --space-lg: 2rem;
-            --space-xl: 3rem;
-            --space-2xl: 5rem;
-            --space-3xl: 8rem;
+        /* Spacing Scale */
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 2rem;
+        --space-xl: 3rem;
+        --space-2xl: 5rem;
+        --space-3xl: 8rem;
 
-            /* Animation Timing */
-            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-            --ease-elegant: cubic-bezier(0.23, 1, 0.32, 1);
+        /* Animation Timing */
+        --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        --ease-elegant: cubic-bezier(0.23, 1, 0.32, 1);
 
-            /* Shadows */
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
-            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
-            --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
-        }
+        /* Shadows */
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+        --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
 
-        /* ================================================
+      /* ================================================
            RESET & BASE STYLES
            ================================================ */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-        html {
-            scroll-behavior: smooth;
-            font-size: 16px;
-        }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
 
-        body {
-            font-family: var(--font-body);
-            font-weight: 400;
-            line-height: 1.7;
-            color: var(--text-primary);
-            background-color: var(--cream-light);
-            -webkit-font-smoothing: antialiased;
-        }
+      body {
+        font-family: var(--font-body);
+        font-weight: 400;
+        line-height: 1.7;
+        color: var(--text-primary);
+        background-color: var(--cream-light);
+        -webkit-font-smoothing: antialiased;
+      }
 
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.3s var(--ease-smooth);
-        }
+      a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.3s var(--ease-smooth);
+      }
 
-        button {
-            font-family: inherit;
-            cursor: pointer;
-            border: none;
-            background: none;
-        }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
 
-        /* ================================================
+      /* ================================================
            TYPOGRAPHY
            ================================================ */
-        h1, h2, h3, h4, h5, h6 {
-            font-family: var(--font-display);
-            font-weight: 600;
-            line-height: 1.2;
-            color: var(--text-primary);
-        }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-display);
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--text-primary);
+      }
 
-        h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.02em; }
-        h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: -0.01em; }
-        h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
-        h4 { font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+        letter-spacing: -0.01em;
+      }
+      h3 {
+        font-size: clamp(1.25rem, 2vw, 1.75rem);
+      }
+      h4 {
+        font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+      }
 
-        .section-label {
-            font-family: var(--font-body);
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--rhosyn-red);
-            margin-bottom: var(--space-md);
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-        }
+      .section-label {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--rhosyn-red);
+        margin-bottom: var(--space-md);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+      }
 
-        .section-label::before {
-            content: '';
-            width: 2rem;
-            height: 1px;
-            background: var(--rhosyn-red);
-        }
+      .section-label::before {
+        content: "";
+        width: 2rem;
+        height: 1px;
+        background: var(--rhosyn-red);
+      }
 
-        /* ================================================
+      /* ================================================
            UTILITY CLASSES
            ================================================ */
-        .container {
-            width: 100%;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 var(--space-lg);
-        }
+      .container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 var(--space-lg);
+      }
 
-        /* Fade-in animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s var(--ease-elegant), transform 0.8s var(--ease-elegant);
-        }
+      /* Fade-in animations */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.8s var(--ease-elegant),
+          transform 0.8s var(--ease-elegant);
+      }
 
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
 
-        /* ================================================
+      /* ================================================
            BUTTONS
            ================================================ */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-sm);
-            padding: 0.875rem 1.75rem;
-            font-family: var(--font-body);
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            border-radius: 2px;
-            transition: all 0.3s var(--ease-smooth);
-        }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        padding: 0.875rem 1.75rem;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        transition: all 0.3s var(--ease-smooth);
+      }
 
-        .btn--primary {
-            background: var(--rhosyn-red);
-            color: white;
-            box-shadow: var(--shadow-md);
-        }
+      .btn--primary {
+        background: var(--rhosyn-red);
+        color: white;
+        box-shadow: var(--shadow-md);
+      }
 
-        .btn--primary:hover {
-            background: var(--rhosyn-crimson);
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-2px);
-        }
+      .btn--primary:hover {
+        background: var(--rhosyn-crimson);
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-2px);
+      }
 
-        .btn--secondary {
-            background: transparent;
-            color: var(--text-primary);
-            border: 2px solid var(--text-primary);
-        }
+      .btn--secondary {
+        background: transparent;
+        color: var(--text-primary);
+        border: 2px solid var(--text-primary);
+      }
 
-        .btn--secondary:hover {
-            background: var(--text-primary);
-            color: white;
-        }
+      .btn--secondary:hover {
+        background: var(--text-primary);
+        color: white;
+      }
 
-        .btn--ghost {
-            background: rgba(255,255,255,0.1);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-        }
+      .btn--ghost {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
 
-        .btn--ghost:hover {
-            background: rgba(255,255,255,0.2);
-        }
+      .btn--ghost:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
 
-        .btn svg {
-            width: 16px;
-            height: 16px;
-        }
+      .btn svg {
+        width: 16px;
+        height: 16px;
+      }
 
-        /* ================================================
+      /* ================================================
            HEADER
            ================================================ */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: var(--space-md) 0;
-            background: rgba(253, 245, 230, 0.98);
-            backdrop-filter: blur(20px);
-            box-shadow: var(--shadow-sm);
-        }
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: var(--space-md) 0;
+        background: rgba(253, 245, 230, 0.98);
+        backdrop-filter: blur(20px);
+        box-shadow: var(--shadow-sm);
+      }
 
-        .header__inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+      .header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
 
-        .header__logo {
-            display: flex;
-            align-items: center;
-            gap: var(--space-md);
-        }
+      .header__logo {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+      }
 
-        .header__logo-icon {
-            width: 45px;
-            height: 45px;
-        }
+      .header__logo-icon {
+        width: 45px;
+        height: 45px;
+      }
 
-        .header__logo-text {
-            display: flex;
-            flex-direction: column;
-        }
+      .header__logo-text {
+        display: flex;
+        flex-direction: column;
+      }
 
-        .header__logo-name {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            line-height: 1.1;
-        }
+      .header__logo-name {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        line-height: 1.1;
+      }
 
-        .header__logo-tagline {
-            font-size: 0.6rem;
-            font-weight: 500;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-        }
+      .header__logo-tagline {
+        font-size: 0.6rem;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
 
+      .nav {
+        display: none;
+      }
+
+      @media (min-width: 1024px) {
         .nav {
-            display: none;
+          display: flex;
+          align-items: center;
+          gap: var(--space-xl);
         }
+      }
 
-        @media (min-width: 1024px) {
-            .nav {
-                display: flex;
-                align-items: center;
-                gap: var(--space-xl);
-            }
-        }
+      .nav__list {
+        display: flex;
+        align-items: center;
+        gap: var(--space-lg);
+        list-style: none;
+      }
 
-        .nav__list {
-            display: flex;
-            align-items: center;
-            gap: var(--space-lg);
-            list-style: none;
-        }
+      .nav__link {
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        position: relative;
+        padding: var(--space-xs) 0;
+      }
 
-        .nav__link {
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            position: relative;
-            padding: var(--space-xs) 0;
-        }
+      .nav__link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--rhosyn-red);
+        transition: width 0.3s var(--ease-smooth);
+      }
 
-        .nav__link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--rhosyn-red);
-            transition: width 0.3s var(--ease-smooth);
-        }
+      .nav__link:hover {
+        color: var(--rhosyn-red);
+      }
 
-        .nav__link:hover {
-            color: var(--rhosyn-red);
-        }
+      .nav__link:hover::after {
+        width: 100%;
+      }
 
-        .nav__link:hover::after {
-            width: 100%;
-        }
-
-        /* ================================================
+      /* ================================================
            BREADCRUMB
            ================================================ */
-        .breadcrumb {
-            padding: var(--space-md) 0;
-            margin-top: 80px;
-            background: var(--soft-gray);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
+      .breadcrumb {
+        padding: var(--space-md) 0;
+        margin-top: 80px;
+        background: var(--soft-gray);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
 
-        .breadcrumb__list {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            list-style: none;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
+      .breadcrumb__list {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        list-style: none;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
 
-        .breadcrumb__item {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-        }
+      .breadcrumb__item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+      }
 
-        .breadcrumb__item:not(:last-child)::after {
-            content: '›';
-            color: var(--text-light);
-        }
+      .breadcrumb__item:not(:last-child)::after {
+        content: "›";
+        color: var(--text-light);
+      }
 
-        .breadcrumb__link {
-            color: var(--text-secondary);
-        }
+      .breadcrumb__link {
+        color: var(--text-secondary);
+      }
 
-        .breadcrumb__link:hover {
-            color: var(--rhosyn-red);
-        }
+      .breadcrumb__link:hover {
+        color: var(--rhosyn-red);
+      }
 
-        .breadcrumb__current {
-            color: var(--rhosyn-red);
-            font-weight: 500;
-        }
+      .breadcrumb__current {
+        color: var(--rhosyn-red);
+        font-weight: 500;
+      }
 
-        /* ================================================
+      /* ================================================
            DOG HERO SECTION
            ================================================ */
-        .dog-hero {
-            padding: var(--space-2xl) 0;
-            background: var(--cream);
-        }
+      .dog-hero {
+        padding: var(--space-2xl) 0;
+        background: var(--cream);
+      }
 
+      .dog-hero__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-2xl);
+      }
+
+      @media (min-width: 1024px) {
         .dog-hero__grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: var(--space-2xl);
+          grid-template-columns: 1.2fr 1fr;
+          align-items: start;
         }
+      }
 
-        @media (min-width: 1024px) {
-            .dog-hero__grid {
-                grid-template-columns: 1.2fr 1fr;
-                align-items: start;
-            }
-        }
+      /* Photo Gallery */
+      .dog-hero__gallery {
+        position: relative;
+      }
 
-        /* Photo Gallery */
-        .dog-hero__gallery {
-            position: relative;
-        }
+      .dog-hero__main-image {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        border-radius: 4px;
+        box-shadow: var(--shadow-lg);
+      }
 
-        .dog-hero__main-image {
-            width: 100%;
-            aspect-ratio: 4/3;
-            object-fit: cover;
-            border-radius: 4px;
-            box-shadow: var(--shadow-lg);
-        }
+      .dog-hero__thumbnails {
+        display: flex;
+        gap: var(--space-sm);
+        margin-top: var(--space-md);
+        overflow-x: auto;
+        padding-bottom: var(--space-sm);
+      }
 
-        .dog-hero__thumbnails {
-            display: flex;
-            gap: var(--space-sm);
-            margin-top: var(--space-md);
-            overflow-x: auto;
-            padding-bottom: var(--space-sm);
-        }
+      .dog-hero__thumbnail {
+        width: 80px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 2px;
+        opacity: 0.6;
+        cursor: pointer;
+        transition: all 0.3s var(--ease-smooth);
+        border: 2px solid transparent;
+        flex-shrink: 0;
+      }
 
-        .dog-hero__thumbnail {
-            width: 80px;
-            height: 60px;
-            object-fit: cover;
-            border-radius: 2px;
-            opacity: 0.6;
-            cursor: pointer;
-            transition: all 0.3s var(--ease-smooth);
-            border: 2px solid transparent;
-            flex-shrink: 0;
-        }
+      .dog-hero__thumbnail:hover,
+      .dog-hero__thumbnail.active {
+        opacity: 1;
+        border-color: var(--rhosyn-red);
+      }
 
-        .dog-hero__thumbnail:hover,
-        .dog-hero__thumbnail.active {
-            opacity: 1;
-            border-color: var(--rhosyn-red);
-        }
+      /* Dog Info */
+      .dog-hero__info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+      }
 
-        /* Dog Info */
-        .dog-hero__info {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-lg);
-        }
+      .dog-hero__badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+      }
 
-        .dog-hero__badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-sm);
-        }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border-radius: 2px;
+      }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-xs);
-            padding: var(--space-xs) var(--space-sm);
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            border-radius: 2px;
-        }
+      .badge--gold {
+        background: linear-gradient(
+          135deg,
+          var(--gold) 0%,
+          var(--gold-dark) 100%
+        );
+        color: var(--gsd-black);
+      }
 
-        .badge--gold {
-            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-            color: var(--gsd-black);
-        }
+      .badge--health {
+        background: rgba(34, 139, 34, 0.1);
+        color: var(--green-health);
+        border: 1px solid rgba(34, 139, 34, 0.2);
+      }
 
-        .badge--health {
-            background: rgba(34,139,34,0.1);
-            color: var(--green-health);
-            border: 1px solid rgba(34,139,34,0.2);
-        }
+      .badge--red {
+        background: var(--rose-tint);
+        color: var(--rhosyn-red);
+        border: 1px solid rgba(178, 34, 52, 0.2);
+      }
 
-        .badge--red {
-            background: var(--rose-tint);
-            color: var(--rhosyn-red);
-            border: 1px solid rgba(178,34,52,0.2);
-        }
+      .dog-hero__title {
+        color: var(--text-primary);
+      }
 
-        .dog-hero__title {
-            color: var(--text-primary);
-        }
+      .dog-hero__title-accent {
+        color: var(--rhosyn-red);
+        font-style: italic;
+      }
 
-        .dog-hero__title-accent {
-            color: var(--rhosyn-red);
-            font-style: italic;
-        }
+      .dog-hero__subtitle {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-style: italic;
+        color: var(--text-secondary);
+      }
 
-        .dog-hero__subtitle {
-            font-family: var(--font-display);
-            font-size: 1.1rem;
-            font-style: italic;
-            color: var(--text-secondary);
-        }
+      /* Quick Stats */
+      .dog-hero__stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+      }
 
-        /* Quick Stats */
+      @media (min-width: 768px) {
         .dog-hero__stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-md);
+          grid-template-columns: repeat(4, 1fr);
         }
+      }
 
-        @media (min-width: 768px) {
-            .dog-hero__stats {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
+      .stat-card {
+        padding: var(--space-md);
+        background: white;
+        border-radius: 4px;
+        box-shadow: var(--shadow-sm);
+        text-align: center;
+      }
 
-        .stat-card {
-            padding: var(--space-md);
-            background: white;
-            border-radius: 4px;
-            box-shadow: var(--shadow-sm);
-            text-align: center;
-        }
+      .stat-card__label {
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: var(--space-xs);
+      }
 
-        .stat-card__label {
-            font-size: 0.65rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: var(--space-xs);
-        }
+      .stat-card__value {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
 
-        .stat-card__value {
-            font-family: var(--font-display);
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
+      .stat-card__value--health {
+        color: var(--green-health);
+      }
 
-        .stat-card__value--health {
-            color: var(--green-health);
-        }
+      /* Lineage */
+      .dog-hero__lineage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+      }
 
-        /* Lineage */
-        .dog-hero__lineage {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-md);
-        }
+      .lineage-card {
+        padding: var(--space-md);
+        background: white;
+        border-radius: 4px;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s var(--ease-smooth);
+      }
 
-        .lineage-card {
-            padding: var(--space-md);
-            background: white;
-            border-radius: 4px;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s var(--ease-smooth);
-        }
+      .lineage-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+      }
 
-        .lineage-card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
+      .lineage-card__label {
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: var(--space-xs);
+      }
 
-        .lineage-card__label {
-            font-size: 0.65rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: var(--space-xs);
-        }
+      .lineage-card__name {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--rhosyn-red);
+      }
 
-        .lineage-card__name {
-            font-family: var(--font-display);
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--rhosyn-red);
-        }
+      .lineage-card__name:hover {
+        color: var(--rhosyn-crimson);
+        text-decoration: underline;
+      }
 
-        .lineage-card__name:hover {
-            color: var(--rhosyn-crimson);
-            text-decoration: underline;
-        }
+      /* Actions */
+      .dog-hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        padding-top: var(--space-md);
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+      }
 
-        /* Actions */
-        .dog-hero__actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-md);
-            padding-top: var(--space-md);
-            border-top: 1px solid rgba(0,0,0,0.1);
-        }
-
-        /* ================================================
+      /* ================================================
            DOG DETAILS SECTION
            ================================================ */
-        .dog-details {
-            padding: var(--space-2xl) 0;
-            background: var(--cream-light);
-        }
+      .dog-details {
+        padding: var(--space-2xl) 0;
+        background: var(--cream-light);
+      }
 
+      .dog-details__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-2xl);
+      }
+
+      @media (min-width: 1024px) {
         .dog-details__grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: var(--space-2xl);
+          grid-template-columns: 2fr 1fr;
+          align-items: start;
         }
+      }
 
-        @media (min-width: 1024px) {
-            .dog-details__grid {
-                grid-template-columns: 2fr 1fr;
-                align-items: start;
-            }
-        }
+      /* Main Content */
+      .dog-details__main {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xl);
+      }
 
-        /* Main Content */
-        .dog-details__main {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-xl);
-        }
+      .detail-section {
+        background: white;
+        border-radius: 4px;
+        padding: var(--space-xl);
+        box-shadow: var(--shadow-md);
+      }
 
-        .detail-section {
-            background: white;
-            border-radius: 4px;
-            padding: var(--space-xl);
-            box-shadow: var(--shadow-md);
-        }
+      .detail-section__title {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-lg);
+        padding-bottom: var(--space-md);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
 
-        .detail-section__title {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            margin-bottom: var(--space-lg);
-            padding-bottom: var(--space-md);
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
+      .detail-section__title svg {
+        width: 24px;
+        height: 24px;
+        color: var(--gold);
+      }
 
-        .detail-section__title svg {
-            width: 24px;
-            height: 24px;
-            color: var(--gold);
-        }
+      .detail-section__title h3 {
+        margin: 0;
+      }
 
-        .detail-section__title h3 {
-            margin: 0;
-        }
+      .detail-section__content {
+        color: var(--text-secondary);
+        line-height: 1.8;
+      }
 
-        .detail-section__content {
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
+      .detail-section__content p {
+        margin-bottom: var(--space-md);
+      }
 
-        .detail-section__content p {
-            margin-bottom: var(--space-md);
-        }
+      .detail-section__content p:last-child {
+        margin-bottom: 0;
+      }
 
-        .detail-section__content p:last-child {
-            margin-bottom: 0;
-        }
+      /* Sidebar */
+      .dog-details__sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+      }
 
-        /* Sidebar */
-        .dog-details__sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-lg);
-        }
+      /* Info Card */
+      .info-card {
+        background: white;
+        border-radius: 4px;
+        padding: var(--space-lg);
+        box-shadow: var(--shadow-md);
+      }
 
-        /* Info Card */
-        .info-card {
-            background: white;
-            border-radius: 4px;
-            padding: var(--space-lg);
-            box-shadow: var(--shadow-md);
-        }
+      .info-card__title {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        margin-bottom: var(--space-md);
+        padding-bottom: var(--space-sm);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
 
-        .info-card__title {
-            font-family: var(--font-display);
-            font-size: 1.1rem;
-            margin-bottom: var(--space-md);
-            padding-bottom: var(--space-sm);
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
+      .info-card__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
 
-        .info-card__list {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-sm);
-        }
+      .info-card__item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: var(--space-sm) 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        font-size: 0.9rem;
+      }
 
-        .info-card__item {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            padding: var(--space-sm) 0;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            font-size: 0.9rem;
-        }
+      .info-card__item:last-child {
+        border-bottom: none;
+      }
 
-        .info-card__item:last-child {
-            border-bottom: none;
-        }
+      .info-card__label {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
 
-        .info-card__label {
-            color: var(--text-muted);
-            font-weight: 500;
-        }
+      .info-card__value {
+        color: var(--text-primary);
+        text-align: right;
+        font-weight: 500;
+      }
 
-        .info-card__value {
-            color: var(--text-primary);
-            text-align: right;
-            font-weight: 500;
-        }
+      .info-card__value--link {
+        color: var(--rhosyn-red);
+      }
 
-        .info-card__value--link {
-            color: var(--rhosyn-red);
-        }
+      .info-card__value--link:hover {
+        text-decoration: underline;
+      }
 
-        .info-card__value--link:hover {
-            text-decoration: underline;
-        }
+      /* Linebreeding Card */
+      .linebreeding-card {
+        background: linear-gradient(
+          135deg,
+          var(--gsd-charcoal) 0%,
+          rgba(45, 20, 20, 0.95) 100%
+        );
+        color: var(--text-on-dark);
+        border-radius: 4px;
+        padding: var(--space-lg);
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+      }
 
-        /* Linebreeding Card */
-        .linebreeding-card {
-            background: linear-gradient(135deg, var(--gsd-charcoal) 0%, rgba(45,20,20,0.95) 100%);
-            color: var(--text-on-dark);
-            border-radius: 4px;
-            padding: var(--space-lg);
-            box-shadow: var(--shadow-lg);
-            position: relative;
-            overflow: hidden;
-        }
+      .linebreeding-card::before {
+        content: "LB";
+        position: absolute;
+        right: -10px;
+        bottom: -20px;
+        font-family: var(--font-display);
+        font-size: 6rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.03);
+      }
 
-        .linebreeding-card::before {
-            content: 'LB';
-            position: absolute;
-            right: -10px;
-            bottom: -20px;
-            font-family: var(--font-display);
-            font-size: 6rem;
-            font-weight: 700;
-            color: rgba(255,255,255,0.03);
-        }
+      .linebreeding-card__title {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        color: white;
+        margin-bottom: var(--space-md);
+      }
 
-        .linebreeding-card__title {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            font-family: var(--font-display);
-            font-size: 1.1rem;
-            color: white;
-            margin-bottom: var(--space-md);
-        }
+      .linebreeding-card__title svg {
+        width: 20px;
+        height: 20px;
+        color: var(--gold);
+      }
 
-        .linebreeding-card__title svg {
-            width: 20px;
-            height: 20px;
-            color: var(--gold);
-        }
+      .linebreeding-card__content {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.6;
+      }
 
-        .linebreeding-card__content {
-            font-size: 0.9rem;
-            color: rgba(255,255,255,0.85);
-            line-height: 1.6;
-        }
+      .linebreeding-card__ancestor {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        padding: var(--space-xs) var(--space-sm);
+        background: rgba(212, 175, 55, 0.15);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        border-radius: 2px;
+        margin: var(--space-xs) var(--space-xs) var(--space-xs) 0;
+        font-size: 0.8rem;
+      }
 
-        .linebreeding-card__ancestor {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-xs);
-            padding: var(--space-xs) var(--space-sm);
-            background: rgba(212,175,55,0.15);
-            border: 1px solid rgba(212,175,55,0.3);
-            border-radius: 2px;
-            margin: var(--space-xs) var(--space-xs) var(--space-xs) 0;
-            font-size: 0.8rem;
-        }
+      .linebreeding-card__gen {
+        color: var(--gold);
+        font-weight: 600;
+      }
 
-        .linebreeding-card__gen {
-            color: var(--gold);
-            font-weight: 600;
-        }
-
-        /* ================================================
+      /* ================================================
            SHOW RESULTS SECTION
            ================================================ */
-        .show-results {
-            padding: var(--space-2xl) 0;
-            background: var(--gsd-charcoal);
-            position: relative;
-            overflow: hidden;
-        }
+      .show-results {
+        padding: var(--space-2xl) 0;
+        background: var(--gsd-charcoal);
+        position: relative;
+        overflow: hidden;
+      }
 
-        .show-results::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 10% 20%, rgba(178, 34, 52, 0.15) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 40%);
-        }
+      .show-results::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(178, 34, 52, 0.15) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(212, 175, 55, 0.1) 0%,
+            transparent 40%
+          );
+      }
 
-        .show-results__inner {
-            position: relative;
-            z-index: 1;
-        }
+      .show-results__inner {
+        position: relative;
+        z-index: 1;
+      }
 
-        .show-results__header {
-            text-align: center;
-            margin-bottom: var(--space-xl);
-        }
+      .show-results__header {
+        text-align: center;
+        margin-bottom: var(--space-xl);
+      }
 
-        .show-results__header .section-label {
-            color: var(--gold);
-            justify-content: center;
-        }
+      .show-results__header .section-label {
+        color: var(--gold);
+        justify-content: center;
+      }
 
-        .show-results__header .section-label::before {
-            background: var(--gold);
-        }
+      .show-results__header .section-label::before {
+        background: var(--gold);
+      }
 
-        .show-results__header h2 {
-            color: white;
-            margin-bottom: var(--space-sm);
-        }
+      .show-results__header h2 {
+        color: white;
+        margin-bottom: var(--space-sm);
+      }
 
-        .show-results__header p {
-            color: rgba(255,255,255,0.7);
-        }
+      .show-results__header p {
+        color: rgba(255, 255, 255, 0.7);
+      }
 
-        .show-results__list {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-md);
-            max-width: 900px;
-            margin: 0 auto;
-        }
+      .show-results__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        max-width: 900px;
+        margin: 0 auto;
+      }
 
-        .result-item {
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            gap: var(--space-lg);
-            align-items: center;
-            padding: var(--space-md) var(--space-lg);
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 4px;
-            transition: all 0.3s var(--ease-smooth);
-        }
+      .result-item {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: var(--space-lg);
+        align-items: center;
+        padding: var(--space-md) var(--space-lg);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 4px;
+        transition: all 0.3s var(--ease-smooth);
+      }
 
-        .result-item:hover {
-            background: rgba(255,255,255,0.06);
-            border-color: rgba(212,175,55,0.3);
-        }
+      .result-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(212, 175, 55, 0.3);
+      }
 
-        .result-item__date {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--gold);
-            white-space: nowrap;
-        }
+      .result-item__date {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--gold);
+        white-space: nowrap;
+      }
 
-        .result-item__details {
-            flex: 1;
-        }
+      .result-item__details {
+        flex: 1;
+      }
 
-        .result-item__title {
-            font-weight: 600;
-            color: white;
-            margin-bottom: var(--space-xs);
-        }
+      .result-item__title {
+        font-weight: 600;
+        color: white;
+        margin-bottom: var(--space-xs);
+      }
 
-        .result-item__meta {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.6);
-        }
+      .result-item__meta {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
 
-        .result-item__placement {
-            padding: var(--space-xs) var(--space-sm);
-            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-            color: var(--gsd-black);
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            border-radius: 2px;
-            white-space: nowrap;
-        }
+      .result-item__placement {
+        padding: var(--space-xs) var(--space-sm);
+        background: linear-gradient(
+          135deg,
+          var(--gold) 0%,
+          var(--gold-dark) 100%
+        );
+        color: var(--gsd-black);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        white-space: nowrap;
+      }
 
-        /* ================================================
+      /* ================================================
            PEDIGREE CTA SECTION
            ================================================ */
-        .pedigree-cta {
-            padding: var(--space-xl) 0;
-            background: var(--rose-tint);
-            border-top: 1px solid rgba(178,34,52,0.1);
-            border-bottom: 1px solid rgba(178,34,52,0.1);
-        }
+      .pedigree-cta {
+        padding: var(--space-xl) 0;
+        background: var(--rose-tint);
+        border-top: 1px solid rgba(178, 34, 52, 0.1);
+        border-bottom: 1px solid rgba(178, 34, 52, 0.1);
+      }
 
+      .pedigree-cta__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: var(--space-lg);
+      }
+
+      @media (min-width: 768px) {
         .pedigree-cta__inner {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: var(--space-lg);
+          flex-direction: row;
+          text-align: left;
+          justify-content: space-between;
         }
+      }
 
-        @media (min-width: 768px) {
-            .pedigree-cta__inner {
-                flex-direction: row;
-                text-align: left;
-                justify-content: space-between;
-            }
-        }
+      .pedigree-cta__content h3 {
+        margin-bottom: var(--space-sm);
+      }
 
-        .pedigree-cta__content h3 {
-            margin-bottom: var(--space-sm);
-        }
+      .pedigree-cta__content p {
+        color: var(--text-secondary);
+      }
 
-        .pedigree-cta__content p {
-            color: var(--text-secondary);
-        }
+      .pedigree-cta__actions {
+        display: flex;
+        gap: var(--space-md);
+        flex-shrink: 0;
+      }
 
-        .pedigree-cta__actions {
-            display: flex;
-            gap: var(--space-md);
-            flex-shrink: 0;
-        }
-
-        /* ================================================
+      /* ================================================
            RELATED DOGS SECTION
            ================================================ */
-        .related-dogs {
-            padding: var(--space-2xl) 0;
-            background: var(--cream);
-        }
+      .related-dogs {
+        padding: var(--space-2xl) 0;
+        background: var(--cream);
+      }
 
-        .related-dogs__header {
-            text-align: center;
-            margin-bottom: var(--space-xl);
-        }
+      .related-dogs__header {
+        text-align: center;
+        margin-bottom: var(--space-xl);
+      }
 
-        .related-dogs__header h2 {
-            margin-bottom: var(--space-sm);
-        }
+      .related-dogs__header h2 {
+        margin-bottom: var(--space-sm);
+      }
 
+      .related-dogs__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+      }
+
+      @media (min-width: 768px) {
         .related-dogs__grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-lg);
+          grid-template-columns: repeat(3, 1fr);
         }
+      }
 
-        @media (min-width: 768px) {
-            .related-dogs__grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
+      @media (min-width: 1024px) {
+        .related-dogs__grid {
+          grid-template-columns: repeat(4, 1fr);
         }
+      }
 
-        @media (min-width: 1024px) {
-            .related-dogs__grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
+      .related-card {
+        background: white;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        transition: all 0.4s var(--ease-smooth);
+      }
 
-        .related-card {
-            background: white;
-            border-radius: 4px;
-            overflow: hidden;
-            box-shadow: var(--shadow-md);
-            transition: all 0.4s var(--ease-smooth);
-        }
+      .related-card:hover {
+        box-shadow: var(--shadow-xl);
+        transform: translateY(-5px);
+      }
 
-        .related-card:hover {
-            box-shadow: var(--shadow-xl);
-            transform: translateY(-5px);
-        }
+      .related-card__image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        transition: transform 0.6s var(--ease-smooth);
+      }
 
-        .related-card__image {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            transition: transform 0.6s var(--ease-smooth);
-        }
+      .related-card:hover .related-card__image {
+        transform: scale(1.05);
+      }
 
-        .related-card:hover .related-card__image {
-            transform: scale(1.05);
-        }
+      .related-card__content {
+        padding: var(--space-md);
+      }
 
-        .related-card__content {
-            padding: var(--space-md);
-        }
+      .related-card__name {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: var(--space-xs);
+      }
 
-        .related-card__name {
-            font-family: var(--font-display);
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: var(--space-xs);
-        }
+      .related-card__relation {
+        font-size: 0.75rem;
+        color: var(--rhosyn-red);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
 
-        .related-card__relation {
-            font-size: 0.75rem;
-            color: var(--rhosyn-red);
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* ================================================
+      /* ================================================
            FOOTER
            ================================================ */
-        .footer {
-            background: var(--gsd-black);
-            padding: var(--space-xl) 0 var(--space-lg);
-        }
+      .footer {
+        background: var(--gsd-black);
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
 
+      .footer__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-lg);
+        text-align: center;
+      }
+
+      @media (min-width: 768px) {
         .footer__inner {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--space-lg);
-            text-align: center;
+          flex-direction: row;
+          justify-content: space-between;
+          text-align: left;
         }
+      }
 
-        @media (min-width: 768px) {
-            .footer__inner {
-                flex-direction: row;
-                justify-content: space-between;
-                text-align: left;
-            }
-        }
+      .footer__brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+      }
 
-        .footer__brand {
-            display: flex;
-            align-items: center;
-            gap: var(--space-md);
-        }
+      .footer__logo {
+        width: 40px;
+        height: 40px;
+      }
 
-        .footer__logo {
-            width: 40px;
-            height: 40px;
-        }
+      .footer__text {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        color: white;
+      }
 
-        .footer__text {
-            font-family: var(--font-display);
-            font-size: 1.1rem;
-            color: white;
-        }
+      .footer__links {
+        display: flex;
+        gap: var(--space-lg);
+      }
 
-        .footer__links {
-            display: flex;
-            gap: var(--space-lg);
-        }
+      .footer__link {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
 
-        .footer__link {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.6);
-        }
+      .footer__link:hover {
+        color: var(--gold);
+      }
 
-        .footer__link:hover {
-            color: var(--gold);
-        }
+      .footer__copyright {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.4);
+      }
 
-        .footer__copyright {
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.4);
-        }
-
-        /* ================================================
+      /* ================================================
            SVG ICONS
            ================================================ */
-        .icon {
-            width: 24px;
-            height: 24px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
+      .icon {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <!-- Header -->
     <header class="header">
-        <div class="container">
-            <div class="header__inner">
-                <a href="/" class="header__logo">
-                    <svg class="header__logo-icon" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="45" fill="#B22234"/>
-                        <text x="50" y="65" text-anchor="middle" fill="white" font-family="Georgia" font-size="40" font-weight="600">R</text>
-                    </svg>
-                    <div class="header__logo-text">
-                        <span class="header__logo-name">Rhosyn</span>
-                        <span class="header__logo-tagline">German Shepherds</span>
-                    </div>
-                </a>
-
-                <nav class="nav">
-                    <ul class="nav__list">
-                        <li><a href="/#heritage" class="nav__link">Heritage</a></li>
-                        <li><a href="/dogs" class="nav__link" style="color: var(--rhosyn-red);">Our Dogs</a></li>
-                        <li><a href="/#puppies" class="nav__link">Puppies</a></li>
-                        <li><a href="/#health" class="nav__link">Health</a></li>
-                        <li><a href="/#contact" class="nav__link">Contact</a></li>
-                    </ul>
-                    <a href="/#contact" class="btn btn--primary">Enquire Now</a>
-                </nav>
+      <div class="container">
+        <div class="header__inner">
+          <a href="/" class="header__logo">
+            <svg class="header__logo-icon" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" fill="#B22234" />
+              <text
+                x="50"
+                y="65"
+                text-anchor="middle"
+                fill="white"
+                font-family="Georgia"
+                font-size="40"
+                font-weight="600"
+              >
+                R
+              </text>
+            </svg>
+            <div class="header__logo-text">
+              <span class="header__logo-name">Rhosyn</span>
+              <span class="header__logo-tagline">German Shepherds</span>
             </div>
+          </a>
+
+          <nav class="nav">
+            <ul class="nav__list">
+              <li><a href="/#heritage" class="nav__link">Heritage</a></li>
+              <li>
+                <a
+                  href="/dogs"
+                  class="nav__link"
+                  style="color: var(--rhosyn-red)"
+                  >Our Dogs</a
+                >
+              </li>
+              <li><a href="/#puppies" class="nav__link">Puppies</a></li>
+              <li><a href="/#health" class="nav__link">Health</a></li>
+              <li><a href="/#contact" class="nav__link">Contact</a></li>
+            </ul>
+            <a href="/#contact" class="btn btn--primary">Enquire Now</a>
+          </nav>
         </div>
+      </div>
     </header>
 
     <!-- Breadcrumb -->
     <nav class="breadcrumb" aria-label="Breadcrumb">
-        <div class="container">
-            <ol class="breadcrumb__list">
-                <li class="breadcrumb__item">
-                    <a href="/" class="breadcrumb__link">Home</a>
-                </li>
-                <li class="breadcrumb__item">
-                    <a href="/dogs" class="breadcrumb__link">Our Dogs</a>
-                </li>
-                <li class="breadcrumb__item">
-                    <span class="breadcrumb__current">Rhosyn Ezy Peezie</span>
-                </li>
-            </ol>
-        </div>
+      <div class="container">
+        <ol class="breadcrumb__list">
+          <li class="breadcrumb__item">
+            <a href="/" class="breadcrumb__link">Home</a>
+          </li>
+          <li class="breadcrumb__item">
+            <a href="/dogs" class="breadcrumb__link">Our Dogs</a>
+          </li>
+          <li class="breadcrumb__item">
+            <span class="breadcrumb__current">Rhosyn Ezy Peezie</span>
+          </li>
+        </ol>
+      </div>
     </nav>
 
     <main>
-        <!-- Dog Hero Section -->
-        <section class="dog-hero">
-            <div class="container">
-                <div class="dog-hero__grid">
-                    <!-- Photo Gallery -->
-                    <div class="dog-hero__gallery fade-in">
-                        <img
-                            src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=800&q=80"
-                            alt="Rhosyn Ezy Peezie - German Shepherd female"
-                            class="dog-hero__main-image"
-                        >
-                        <div class="dog-hero__thumbnails">
-                            <img src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=200&q=80" alt="View 1" class="dog-hero__thumbnail active">
-                            <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=200&q=80" alt="View 2" class="dog-hero__thumbnail">
-                            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&q=80" alt="View 3" class="dog-hero__thumbnail">
-                            <img src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?w=200&q=80" alt="View 4" class="dog-hero__thumbnail">
-                        </div>
-                    </div>
-
-                    <!-- Dog Info -->
-                    <div class="dog-hero__info fade-in" style="animation-delay: 0.2s">
-                        <div class="dog-hero__badges">
-                            <span class="badge badge--gold">Excellent</span>
-                            <span class="badge badge--health">
-                                <svg class="icon" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                'A' 'Z' Certified
-                            </span>
-                            <span class="badge badge--red">Female</span>
-                        </div>
-
-                        <div>
-                            <h1 class="dog-hero__title">
-                                Rhosyn <span class="dog-hero__title-accent">Ezy Peezie</span>
-                            </h1>
-                            <p class="dog-hero__subtitle">BSC 'A' 'Z' Ex (F)</p>
-                        </div>
-
-                        <!-- Quick Stats -->
-                        <div class="dog-hero__stats">
-                            <div class="stat-card">
-                                <div class="stat-card__label">Date of Birth</div>
-                                <div class="stat-card__value">03/01/2018</div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-card__label">Hip Score</div>
-                                <div class="stat-card__value stat-card__value--health">'A' Normal</div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-card__label">Elbow Score</div>
-                                <div class="stat-card__value stat-card__value--health">'Z' Normal</div>
-                            </div>
-                            <div class="stat-card">
-                                <div class="stat-card__label">Height</div>
-                                <div class="stat-card__value">58cm</div>
-                            </div>
-                        </div>
-
-                        <!-- Lineage -->
-                        <div class="dog-hero__lineage">
-                            <a href="/dogs/vadim-v-huhnegrab" class="lineage-card">
-                                <div class="lineage-card__label">Sire</div>
-                                <div class="lineage-card__name">Vadim v Huhnegrab</div>
-                            </a>
-                            <a href="/dogs/rhosyn-uber-dancer" class="lineage-card">
-                                <div class="lineage-card__label">Dam</div>
-                                <div class="lineage-card__name">Rhosyn Uber Dancer</div>
-                            </a>
-                        </div>
-
-                        <!-- Actions -->
-                        <div class="dog-hero__actions">
-                            <a href="#pedigree" class="btn btn--primary">
-                                <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                                View Pedigree
-                            </a>
-                            <a href="/dogs?progeny=rhosyn-ezy-peezie" class="btn btn--secondary">
-                                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                                View Progeny
-                            </a>
-                        </div>
-                    </div>
-                </div>
+      <!-- Dog Hero Section -->
+      <section class="dog-hero">
+        <div class="container">
+          <div class="dog-hero__grid">
+            <!-- Photo Gallery -->
+            <div class="dog-hero__gallery fade-in">
+              <img
+                src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=800&q=80"
+                alt="Rhosyn Ezy Peezie - German Shepherd female"
+                class="dog-hero__main-image"
+              />
+              <div class="dog-hero__thumbnails">
+                <img
+                  src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=200&q=80"
+                  alt="View 1"
+                  class="dog-hero__thumbnail active"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=200&q=80"
+                  alt="View 2"
+                  class="dog-hero__thumbnail"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&q=80"
+                  alt="View 3"
+                  class="dog-hero__thumbnail"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?w=200&q=80"
+                  alt="View 4"
+                  class="dog-hero__thumbnail"
+                />
+              </div>
             </div>
-        </section>
 
-        <!-- Dog Details Section -->
-        <section class="dog-details">
-            <div class="container">
-                <div class="dog-details__grid">
-                    <!-- Main Content -->
-                    <div class="dog-details__main">
-                        <!-- Breed Critique -->
-                        <article class="detail-section fade-in">
-                            <div class="detail-section__title">
-                                <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                                <h3>Breed Critique</h3>
-                            </div>
-                            <div class="detail-section__content">
-                                <p>
-                                    Large, medium strong, feminine bitch of very good type. Slightly compact in body proportions. Very good head proportions with the desired planes of skull and foreface. The underjaw should be just a little stronger. Very good size and set of ears and the eyes are dark.
-                                </p>
-                                <p>
-                                    Very good length of neck into a high wither and firm back. The croup is not very good length but is just slightly steep. Very good length and placement of shoulder blade and very good length and lay of upper arm. Very good forechest development, slightly short in underchest.
-                                </p>
-                                <p>
-                                    Stands not quite correct in front where the left foot turns slightly out. Very good hind angulation with very good breadth of thigh. Presented in full coat condition however it is just slightly woolly over the croup. Correct coming and going. In movement the reach could be a little more effective and the hindquarter drive is very good. The topline remains firm. Very good character and is genuine.
-                                </p>
-                            </div>
-                        </article>
+            <!-- Dog Info -->
+            <div class="dog-hero__info fade-in" style="animation-delay: 0.2s">
+              <div class="dog-hero__badges">
+                <span class="badge badge--gold">Excellent</span>
+                <span class="badge badge--health">
+                  <svg
+                    class="icon"
+                    style="width: 14px; height: 14px"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                  'A' 'Z' Certified
+                </span>
+                <span class="badge badge--red">Female</span>
+              </div>
 
-                        <!-- Faults & Virtues -->
-                        <article class="detail-section fade-in" style="animation-delay: 0.1s">
-                            <div class="detail-section__title">
-                                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                                <h3>Faults & Virtues</h3>
-                            </div>
-                            <div class="detail-section__content">
-                                <p>
-                                    Very good planes of head however the underjaw should be stronger. The construction of the forequarter is very good.
-                                </p>
-                            </div>
-                        </article>
+              <div>
+                <h1 class="dog-hero__title">
+                  Rhosyn <span class="dog-hero__title-accent">Ezy Peezie</span>
+                </h1>
+                <p class="dog-hero__subtitle">BSC 'A' 'Z' Ex (F)</p>
+              </div>
 
-                        <!-- Breeding Advice -->
-                        <article class="detail-section fade-in" style="animation-delay: 0.2s">
-                            <div class="detail-section__title">
-                                <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                                <h3>Breeding Advice</h3>
-                            </div>
-                            <div class="detail-section__content">
-                                <p>
-                                    No further line breeding on Vegas Hart Hanseat is recommended. Select a male to consolidate her forequarter and head structure. Improvement of body proportions and correct alignment of teeth should be a consideration.
-                                </p>
-                            </div>
-                        </article>
-                    </div>
-
-                    <!-- Sidebar -->
-                    <aside class="dog-details__sidebar">
-                        <!-- Registration Info -->
-                        <div class="info-card fade-in">
-                            <h4 class="info-card__title">Registration Details</h4>
-                            <div class="info-card__list">
-                                <div class="info-card__item">
-                                    <span class="info-card__label">Registration</span>
-                                    <span class="info-card__value">5100100830</span>
-                                </div>
-                                <div class="info-card__item">
-                                    <span class="info-card__label">Microchip</span>
-                                    <span class="info-card__value">941000019476946</span>
-                                </div>
-                                <div class="info-card__item">
-                                    <span class="info-card__label">Grading</span>
-                                    <span class="info-card__value">Excellent</span>
-                                </div>
-                                <div class="info-card__item">
-                                    <span class="info-card__label">Obedience</span>
-                                    <span class="info-card__value">–</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Linebreeding Card -->
-                        <div class="linebreeding-card fade-in" style="animation-delay: 0.1s">
-                            <div class="linebreeding-card__title">
-                                <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                                Linebreeding Analysis
-                            </div>
-                            <div class="linebreeding-card__content">
-                                <div class="linebreeding-card__ancestor">
-                                    Vegas Hart Hanseat <span class="linebreeding-card__gen">3-4, 5-5</span>
-                                </div>
-                                <div class="linebreeding-card__ancestor">
-                                    Haus D'Arriens <span class="linebreeding-card__gen">4-4</span>
-                                </div>
-                                <div class="linebreeding-card__ancestor">
-                                    Karma Uhlmshorse <span class="linebreeding-card__gen">4-5, 5</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Parents Info -->
-                        <div class="info-card fade-in" style="animation-delay: 0.2s">
-                            <h4 class="info-card__title">Parents</h4>
-                            <div class="info-card__list">
-                                <div class="info-card__item">
-                                    <span class="info-card__label">Sire</span>
-                                    <a href="/dogs/vadim-v-huhnegrab" class="info-card__value info-card__value--link">Vadim v Huhnegrab</a>
-                                </div>
-                                <div class="info-card__item">
-                                    <span class="info-card__label">Dam</span>
-                                    <a href="/dogs/rhosyn-uber-dancer" class="info-card__value info-card__value--link">Rhosyn Uber Dancer</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Quick Actions -->
-                        <div class="info-card fade-in" style="animation-delay: 0.3s">
-                            <h4 class="info-card__title">Explore</h4>
-                            <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
-                                <a href="/dogs?progeny=rhosyn-ezy-peezie" class="btn btn--secondary" style="width: 100%; justify-content: flex-start;">
-                                    <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                                    View Progeny
-                                </a>
-                                <a href="/dogs?siblings=rhosyn-ezy-peezie" class="btn btn--secondary" style="width: 100%; justify-content: flex-start;">
-                                    <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                                    View Siblings
-                                </a>
-                            </div>
-                        </div>
-                    </aside>
+              <!-- Quick Stats -->
+              <div class="dog-hero__stats">
+                <div class="stat-card">
+                  <div class="stat-card__label">Date of Birth</div>
+                  <div class="stat-card__value">03/01/2018</div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Show Results Section -->
-        <section class="show-results">
-            <div class="container">
-                <div class="show-results__inner">
-                    <header class="show-results__header fade-in">
-                        <span class="section-label">Competition Record</span>
-                        <h2>Show Results</h2>
-                        <p>A distinguished career in the Australian show ring</p>
-                    </header>
-
-                    <div class="show-results__list">
-                        <article class="result-item fade-in">
-                            <div class="result-item__date">22/08/21</div>
-                            <div class="result-item__details">
-                                <div class="result-item__title">3rd Ex Open</div>
-                                <div class="result-item__meta">Judge: S. Pittelli</div>
-                            </div>
-                            <div class="result-item__placement">3rd Place</div>
-                        </article>
-
-                        <article class="result-item fade-in" style="animation-delay: 0.1s">
-                            <div class="result-item__date">16/08/20</div>
-                            <div class="result-item__details">
-                                <div class="result-item__title">2nd VG Intermediate Bitch</div>
-                                <div class="result-item__meta">Judge: Mrs I De Lucia</div>
-                            </div>
-                            <div class="result-item__placement">2nd Place</div>
-                        </article>
-
-                        <article class="result-item fade-in" style="animation-delay: 0.2s">
-                            <div class="result-item__date">7/3/20</div>
-                            <div class="result-item__details">
-                                <div class="result-item__title">4th VG Junior Bitch</div>
-                                <div class="result-item__meta">Judge: Edward Carlos Serrano (Col)</div>
-                            </div>
-                            <div class="result-item__placement">4th Place</div>
-                        </article>
-
-                        <article class="result-item fade-in" style="animation-delay: 0.3s">
-                            <div class="result-item__date">1/03/20</div>
-                            <div class="result-item__details">
-                                <div class="result-item__title">1st VG Junior Bitch</div>
-                                <div class="result-item__meta">Judge: Ms A O'Loughlin – GSDCSA Member Competition</div>
-                            </div>
-                            <div class="result-item__placement">1st Place</div>
-                        </article>
-
-                        <article class="result-item fade-in" style="animation-delay: 0.4s">
-                            <div class="result-item__date">19/6/19</div>
-                            <div class="result-item__details">
-                                <div class="result-item__title">2nd Puppy Bitch</div>
-                                <div class="result-item__meta">Judge: Mr R Menco – GSDCSA Open Show</div>
-                            </div>
-                            <div class="result-item__placement">2nd Place</div>
-                        </article>
-
-                        <article class="result-item fade-in" style="animation-delay: 0.5s">
-                            <div class="result-item__date">19/5/19</div>
-                            <div class="result-item__details">
-                                <div class="result-item__title">3rd Baby Puppy Bitch</div>
-                                <div class="result-item__meta">Judge: Mrs I Yuen GSDCSA Member Competition</div>
-                            </div>
-                            <div class="result-item__placement">3rd Place</div>
-                        </article>
-                    </div>
+                <div class="stat-card">
+                  <div class="stat-card__label">Hip Score</div>
+                  <div class="stat-card__value stat-card__value--health">
+                    'A' Normal
+                  </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Pedigree CTA -->
-        <section class="pedigree-cta">
-            <div class="container">
-                <div class="pedigree-cta__inner">
-                    <div class="pedigree-cta__content">
-                        <h3>Explore the Full Pedigree</h3>
-                        <p>View the complete 5-generation pedigree with linebreeding analysis</p>
-                    </div>
-                    <div class="pedigree-cta__actions">
-                        <a href="/pedigree/rhosyn-ezy-peezie" class="btn btn--primary">
-                            <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                            View Full Pedigree
-                        </a>
-                        <a href="/pedigree/rhosyn-ezy-peezie/pdf" class="btn btn--secondary">
-                            <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Download PDF
-                        </a>
-                    </div>
+                <div class="stat-card">
+                  <div class="stat-card__label">Elbow Score</div>
+                  <div class="stat-card__value stat-card__value--health">
+                    'Z' Normal
+                  </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Related Dogs -->
-        <section class="related-dogs">
-            <div class="container">
-                <header class="related-dogs__header fade-in">
-                    <span class="section-label">Family Connections</span>
-                    <h2>Related Dogs</h2>
-                </header>
-
-                <div class="related-dogs__grid">
-                    <a href="/dogs/rhosyn-uber-dancer" class="related-card fade-in">
-                        <img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&q=80" alt="Rhosyn Uber Dancer" class="related-card__image">
-                        <div class="related-card__content">
-                            <div class="related-card__name">Rhosyn Uber Dancer</div>
-                            <div class="related-card__relation">Dam</div>
-                        </div>
-                    </a>
-
-                    <a href="/dogs/vadim-v-huhnegrab" class="related-card fade-in" style="animation-delay: 0.1s">
-                        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80" alt="Vadim v Huhnegrab" class="related-card__image">
-                        <div class="related-card__content">
-                            <div class="related-card__name">Vadim v Huhnegrab</div>
-                            <div class="related-card__relation">Sire</div>
-                        </div>
-                    </a>
-
-                    <a href="/dogs/rhosyn-fancy-dancer" class="related-card fade-in" style="animation-delay: 0.2s">
-                        <img src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?w=400&q=80" alt="Rhosyn Fancy Dancer" class="related-card__image">
-                        <div class="related-card__content">
-                            <div class="related-card__name">Rhosyn Fancy Dancer</div>
-                            <div class="related-card__relation">Sibling</div>
-                        </div>
-                    </a>
-
-                    <a href="/dogs/rhosyn-aint-she-sweet" class="related-card fade-in" style="animation-delay: 0.3s">
-                        <img src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=400&q=80" alt="Rhosyn Aint She Sweet" class="related-card__image">
-                        <div class="related-card__content">
-                            <div class="related-card__name">Rhosyn Aint She Sweet</div>
-                            <div class="related-card__relation">Offspring</div>
-                        </div>
-                    </a>
+                <div class="stat-card">
+                  <div class="stat-card__label">Height</div>
+                  <div class="stat-card__value">58cm</div>
                 </div>
+              </div>
+
+              <!-- Lineage -->
+              <div class="dog-hero__lineage">
+                <a href="/dogs/vadim-v-huhnegrab" class="lineage-card">
+                  <div class="lineage-card__label">Sire</div>
+                  <div class="lineage-card__name">Vadim v Huhnegrab</div>
+                </a>
+                <a href="/dogs/rhosyn-uber-dancer" class="lineage-card">
+                  <div class="lineage-card__label">Dam</div>
+                  <div class="lineage-card__name">Rhosyn Uber Dancer</div>
+                </a>
+              </div>
+
+              <!-- Actions -->
+              <div class="dog-hero__actions">
+                <a href="#pedigree" class="btn btn--primary">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                  View Pedigree
+                </a>
+                <a
+                  href="/dogs?progeny=rhosyn-ezy-peezie"
+                  class="btn btn--secondary"
+                >
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  View Progeny
+                </a>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dog Details Section -->
+      <section class="dog-details">
+        <div class="container">
+          <div class="dog-details__grid">
+            <!-- Main Content -->
+            <div class="dog-details__main">
+              <!-- Breed Critique -->
+              <article class="detail-section fade-in">
+                <div class="detail-section__title">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path
+                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                    />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                  </svg>
+                  <h3>Breed Critique</h3>
+                </div>
+                <div class="detail-section__content">
+                  <p>
+                    Large, medium strong, feminine bitch of very good type.
+                    Slightly compact in body proportions. Very good head
+                    proportions with the desired planes of skull and foreface.
+                    The underjaw should be just a little stronger. Very good
+                    size and set of ears and the eyes are dark.
+                  </p>
+                  <p>
+                    Very good length of neck into a high wither and firm back.
+                    The croup is not very good length but is just slightly
+                    steep. Very good length and placement of shoulder blade and
+                    very good length and lay of upper arm. Very good forechest
+                    development, slightly short in underchest.
+                  </p>
+                  <p>
+                    Stands not quite correct in front where the left foot turns
+                    slightly out. Very good hind angulation with very good
+                    breadth of thigh. Presented in full coat condition however
+                    it is just slightly woolly over the croup. Correct coming
+                    and going. In movement the reach could be a little more
+                    effective and the hindquarter drive is very good. The
+                    topline remains firm. Very good character and is genuine.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Faults & Virtues -->
+              <article
+                class="detail-section fade-in"
+                style="animation-delay: 0.1s"
+              >
+                <div class="detail-section__title">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                  </svg>
+                  <h3>Faults & Virtues</h3>
+                </div>
+                <div class="detail-section__content">
+                  <p>
+                    Very good planes of head however the underjaw should be
+                    stronger. The construction of the forequarter is very good.
+                  </p>
+                </div>
+              </article>
+
+              <!-- Breeding Advice -->
+              <article
+                class="detail-section fade-in"
+                style="animation-delay: 0.2s"
+              >
+                <div class="detail-section__title">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path
+                      d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                    />
+                  </svg>
+                  <h3>Breeding Advice</h3>
+                </div>
+                <div class="detail-section__content">
+                  <p>
+                    No further line breeding on Vegas Hart Hanseat is
+                    recommended. Select a male to consolidate her forequarter
+                    and head structure. Improvement of body proportions and
+                    correct alignment of teeth should be a consideration.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="dog-details__sidebar">
+              <!-- Registration Info -->
+              <div class="info-card fade-in">
+                <h4 class="info-card__title">Registration Details</h4>
+                <div class="info-card__list">
+                  <div class="info-card__item">
+                    <span class="info-card__label">Registration</span>
+                    <span class="info-card__value">5100100830</span>
+                  </div>
+                  <div class="info-card__item">
+                    <span class="info-card__label">Microchip</span>
+                    <span class="info-card__value">941000019476946</span>
+                  </div>
+                  <div class="info-card__item">
+                    <span class="info-card__label">Grading</span>
+                    <span class="info-card__value">Excellent</span>
+                  </div>
+                  <div class="info-card__item">
+                    <span class="info-card__label">Obedience</span>
+                    <span class="info-card__value">–</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Linebreeding Card -->
+              <div
+                class="linebreeding-card fade-in"
+                style="animation-delay: 0.1s"
+              >
+                <div class="linebreeding-card__title">
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                  </svg>
+                  Linebreeding Analysis
+                </div>
+                <div class="linebreeding-card__content">
+                  <div class="linebreeding-card__ancestor">
+                    Vegas Hart Hanseat
+                    <span class="linebreeding-card__gen">3-4, 5-5</span>
+                  </div>
+                  <div class="linebreeding-card__ancestor">
+                    Haus D'Arriens
+                    <span class="linebreeding-card__gen">4-4</span>
+                  </div>
+                  <div class="linebreeding-card__ancestor">
+                    Karma Uhlmshorse
+                    <span class="linebreeding-card__gen">4-5, 5</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Parents Info -->
+              <div class="info-card fade-in" style="animation-delay: 0.2s">
+                <h4 class="info-card__title">Parents</h4>
+                <div class="info-card__list">
+                  <div class="info-card__item">
+                    <span class="info-card__label">Sire</span>
+                    <a
+                      href="/dogs/vadim-v-huhnegrab"
+                      class="info-card__value info-card__value--link"
+                      >Vadim v Huhnegrab</a
+                    >
+                  </div>
+                  <div class="info-card__item">
+                    <span class="info-card__label">Dam</span>
+                    <a
+                      href="/dogs/rhosyn-uber-dancer"
+                      class="info-card__value info-card__value--link"
+                      >Rhosyn Uber Dancer</a
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="info-card fade-in" style="animation-delay: 0.3s">
+                <h4 class="info-card__title">Explore</h4>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--space-sm);
+                  "
+                >
+                  <a
+                    href="/dogs?progeny=rhosyn-ezy-peezie"
+                    class="btn btn--secondary"
+                    style="width: 100%; justify-content: flex-start"
+                  >
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    View Progeny
+                  </a>
+                  <a
+                    href="/dogs?siblings=rhosyn-ezy-peezie"
+                    class="btn btn--secondary"
+                    style="width: 100%; justify-content: flex-start"
+                  >
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    View Siblings
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Show Results Section -->
+      <section class="show-results">
+        <div class="container">
+          <div class="show-results__inner">
+            <header class="show-results__header fade-in">
+              <span class="section-label">Competition Record</span>
+              <h2>Show Results</h2>
+              <p>A distinguished career in the Australian show ring</p>
+            </header>
+
+            <div class="show-results__list">
+              <article class="result-item fade-in">
+                <div class="result-item__date">22/08/21</div>
+                <div class="result-item__details">
+                  <div class="result-item__title">3rd Ex Open</div>
+                  <div class="result-item__meta">Judge: S. Pittelli</div>
+                </div>
+                <div class="result-item__placement">3rd Place</div>
+              </article>
+
+              <article
+                class="result-item fade-in"
+                style="animation-delay: 0.1s"
+              >
+                <div class="result-item__date">16/08/20</div>
+                <div class="result-item__details">
+                  <div class="result-item__title">
+                    2nd VG Intermediate Bitch
+                  </div>
+                  <div class="result-item__meta">Judge: Mrs I De Lucia</div>
+                </div>
+                <div class="result-item__placement">2nd Place</div>
+              </article>
+
+              <article
+                class="result-item fade-in"
+                style="animation-delay: 0.2s"
+              >
+                <div class="result-item__date">7/3/20</div>
+                <div class="result-item__details">
+                  <div class="result-item__title">4th VG Junior Bitch</div>
+                  <div class="result-item__meta">
+                    Judge: Edward Carlos Serrano (Col)
+                  </div>
+                </div>
+                <div class="result-item__placement">4th Place</div>
+              </article>
+
+              <article
+                class="result-item fade-in"
+                style="animation-delay: 0.3s"
+              >
+                <div class="result-item__date">1/03/20</div>
+                <div class="result-item__details">
+                  <div class="result-item__title">1st VG Junior Bitch</div>
+                  <div class="result-item__meta">
+                    Judge: Ms A O'Loughlin – GSDCSA Member Competition
+                  </div>
+                </div>
+                <div class="result-item__placement">1st Place</div>
+              </article>
+
+              <article
+                class="result-item fade-in"
+                style="animation-delay: 0.4s"
+              >
+                <div class="result-item__date">19/6/19</div>
+                <div class="result-item__details">
+                  <div class="result-item__title">2nd Puppy Bitch</div>
+                  <div class="result-item__meta">
+                    Judge: Mr R Menco – GSDCSA Open Show
+                  </div>
+                </div>
+                <div class="result-item__placement">2nd Place</div>
+              </article>
+
+              <article
+                class="result-item fade-in"
+                style="animation-delay: 0.5s"
+              >
+                <div class="result-item__date">19/5/19</div>
+                <div class="result-item__details">
+                  <div class="result-item__title">3rd Baby Puppy Bitch</div>
+                  <div class="result-item__meta">
+                    Judge: Mrs I Yuen GSDCSA Member Competition
+                  </div>
+                </div>
+                <div class="result-item__placement">3rd Place</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pedigree CTA -->
+      <section class="pedigree-cta">
+        <div class="container">
+          <div class="pedigree-cta__inner">
+            <div class="pedigree-cta__content">
+              <h3>Explore the Full Pedigree</h3>
+              <p>
+                View the complete 5-generation pedigree with linebreeding
+                analysis
+              </p>
+            </div>
+            <div class="pedigree-cta__actions">
+              <a href="/pedigree/rhosyn-ezy-peezie" class="btn btn--primary">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                View Full Pedigree
+              </a>
+              <a
+                href="/pedigree/rhosyn-ezy-peezie/pdf"
+                class="btn btn--secondary"
+              >
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Dogs -->
+      <section class="related-dogs">
+        <div class="container">
+          <header class="related-dogs__header fade-in">
+            <span class="section-label">Family Connections</span>
+            <h2>Related Dogs</h2>
+          </header>
+
+          <div class="related-dogs__grid">
+            <a href="/dogs/rhosyn-uber-dancer" class="related-card fade-in">
+              <img
+                src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&q=80"
+                alt="Rhosyn Uber Dancer"
+                class="related-card__image"
+              />
+              <div class="related-card__content">
+                <div class="related-card__name">Rhosyn Uber Dancer</div>
+                <div class="related-card__relation">Dam</div>
+              </div>
+            </a>
+
+            <a
+              href="/dogs/vadim-v-huhnegrab"
+              class="related-card fade-in"
+              style="animation-delay: 0.1s"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80"
+                alt="Vadim v Huhnegrab"
+                class="related-card__image"
+              />
+              <div class="related-card__content">
+                <div class="related-card__name">Vadim v Huhnegrab</div>
+                <div class="related-card__relation">Sire</div>
+              </div>
+            </a>
+
+            <a
+              href="/dogs/rhosyn-fancy-dancer"
+              class="related-card fade-in"
+              style="animation-delay: 0.2s"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?w=400&q=80"
+                alt="Rhosyn Fancy Dancer"
+                class="related-card__image"
+              />
+              <div class="related-card__content">
+                <div class="related-card__name">Rhosyn Fancy Dancer</div>
+                <div class="related-card__relation">Sibling</div>
+              </div>
+            </a>
+
+            <a
+              href="/dogs/rhosyn-aint-she-sweet"
+              class="related-card fade-in"
+              style="animation-delay: 0.3s"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=400&q=80"
+                alt="Rhosyn Aint She Sweet"
+                class="related-card__image"
+              />
+              <div class="related-card__content">
+                <div class="related-card__name">Rhosyn Aint She Sweet</div>
+                <div class="related-card__relation">Offspring</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer__inner">
-                <div class="footer__brand">
-                    <svg class="footer__logo" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="45" fill="#B22234"/>
-                        <text x="50" y="65" text-anchor="middle" fill="white" font-family="Georgia" font-size="40" font-weight="600">R</text>
-                    </svg>
-                    <span class="footer__text">Rhosyn German Shepherds</span>
-                </div>
+      <div class="container">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <svg class="footer__logo" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" fill="#B22234" />
+              <text
+                x="50"
+                y="65"
+                text-anchor="middle"
+                fill="white"
+                font-family="Georgia"
+                font-size="40"
+                font-weight="600"
+              >
+                R
+              </text>
+            </svg>
+            <span class="footer__text">Rhosyn German Shepherds</span>
+          </div>
 
-                <nav class="footer__links">
-                    <a href="/privacy" class="footer__link">Privacy</a>
-                    <a href="/terms" class="footer__link">Terms</a>
-                    <a href="/sitemap.xml" class="footer__link">Sitemap</a>
-                </nav>
+          <nav class="footer__links">
+            <a href="/privacy" class="footer__link">Privacy</a>
+            <a href="/terms" class="footer__link">Terms</a>
+            <a href="/sitemap.xml" class="footer__link">Sitemap</a>
+          </nav>
 
-                <p class="footer__copyright">© 2002–2026 Rhosyn Kennels. All rights reserved.</p>
-            </div>
+          <p class="footer__copyright">
+            © 2002–2026 Rhosyn Kennels. All rights reserved.
+          </p>
         </div>
+      </div>
     </footer>
 
     <!-- Intersection Observer for Animations -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.1 });
+      document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
 
-            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-        });
+        document
+          .querySelectorAll(".fade-in")
+          .forEach((el) => observer.observe(el));
+      });
     </script>
-</body>
+  </body>
 </html>

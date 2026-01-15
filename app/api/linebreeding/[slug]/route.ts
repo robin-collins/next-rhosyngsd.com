@@ -28,7 +28,7 @@ import { cache, CACHE_TTL, CACHE_KEYS } from "@/lib/cache";
  */
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ slug: string }> }
+  { params }: { params: Promise<{ slug: string }> },
 ) {
   try {
     const { slug } = await params;
@@ -36,7 +36,7 @@ export async function GET(
     if (!slug) {
       return NextResponse.json(
         { error: "Dog slug is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -47,7 +47,8 @@ export async function GET(
     if (cached) {
       return NextResponse.json(cached, {
         headers: {
-          "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=172800",
+          "Cache-Control":
+            "public, s-maxage=86400, stale-while-revalidate=172800",
           "X-Cache": "HIT",
         },
       });
@@ -201,13 +202,13 @@ export async function GET(
       LEFT JOIN common_ancestors ca ON true
       GROUP BY ls.total_coi, ls.summary;
       `,
-      [dogName]
+      [dogName],
     );
 
     if (result.rows.length === 0) {
       return NextResponse.json(
         { error: "Dog not found or has no pedigree data" },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -241,7 +242,8 @@ export async function GET(
 
     return NextResponse.json(enhancedAnalysis, {
       headers: {
-        "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=172800",
+        "Cache-Control":
+          "public, s-maxage=86400, stale-while-revalidate=172800",
         "X-Cache": "MISS",
       },
     });
@@ -251,13 +253,13 @@ export async function GET(
     if (error instanceof Error) {
       return NextResponse.json(
         { error: "Failed to analyze linebreeding", details: error.message },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

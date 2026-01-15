@@ -12,7 +12,11 @@
  */
 
 import React from "react";
-import { getCOIRiskLevel, getCOIColor, COI_THRESHOLDS } from "@/lib/linebreeding";
+import {
+  getCOIRiskLevel,
+  getCOIColor,
+  COI_THRESHOLDS,
+} from "@/lib/linebreeding";
 
 interface COIGaugeProps {
   coiPercentage: number;
@@ -70,7 +74,7 @@ export default function COIGauge({
       {/* Circular Gauge */}
       <div className={`relative ${config.container}`}>
         <svg
-          className="transform -rotate-90"
+          className="-rotate-90 transform"
           width="100%"
           height="100%"
           viewBox="0 0 120 120"
@@ -104,10 +108,15 @@ export default function COIGauge({
 
         {/* Center text */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <div className={`${config.textSize} font-bold`} style={{ color: colors.bg }}>
+          <div
+            className={`${config.textSize} font-bold`}
+            style={{ color: colors.bg }}
+          >
             {coiPercentage.toFixed(1)}%
           </div>
-          <div className={`${config.labelSize} text-muted uppercase tracking-wider`}>
+          <div
+            className={`${config.labelSize} text-muted tracking-wider uppercase`}
+          >
             COI
           </div>
         </div>
@@ -115,7 +124,7 @@ export default function COIGauge({
 
       {/* Risk Level Badge */}
       <div
-        className="px-4 py-2 rounded-full font-semibold text-sm uppercase tracking-wider"
+        className="rounded-full px-4 py-2 text-sm font-semibold tracking-wider uppercase"
         style={{
           backgroundColor: colors.bg,
           color: colors.text,
@@ -125,25 +134,27 @@ export default function COIGauge({
       </div>
 
       {/* Classification Text */}
-      <div className="text-center text-sm text-secondary max-w-xs">
+      <div className="text-secondary max-w-xs text-center text-sm">
         {classification}
       </div>
 
       {/* Reference Scale */}
-      <div className="w-full max-w-xs mt-2">
-        <div className="text-xs text-muted text-center mb-2">Reference Scale</div>
+      <div className="mt-2 w-full max-w-xs">
+        <div className="text-muted mb-2 text-center text-xs">
+          Reference Scale
+        </div>
         <div className="flex items-center gap-2 text-xs">
           <div className="flex-1 space-y-1">
             <div className="flex items-center gap-2">
               <div
-                className="w-3 h-3 rounded-full"
+                className="h-3 w-3 rounded-full"
                 style={{ backgroundColor: "var(--green-health)" }}
               />
               <span className="text-muted">&lt; {COI_THRESHOLDS.LOW}%</span>
             </div>
             <div className="flex items-center gap-2">
               <div
-                className="w-3 h-3 rounded-full"
+                className="h-3 w-3 rounded-full"
                 style={{ backgroundColor: "var(--gold)" }}
               />
               <span className="text-muted">
@@ -153,14 +164,14 @@ export default function COIGauge({
           </div>
           <div className="flex-1 space-y-1">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-[#FF8C00]" />
+              <div className="h-3 w-3 rounded-full bg-[#FF8C00]" />
               <span className="text-muted">
                 {COI_THRESHOLDS.MODERATE}-{COI_THRESHOLDS.HIGH}%
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div
-                className="w-3 h-3 rounded-full"
+                className="h-3 w-3 rounded-full"
                 style={{ backgroundColor: "var(--rhosyn-red)" }}
               />
               <span className="text-muted">&gt; {COI_THRESHOLDS.HIGH}%</span>

@@ -92,8 +92,8 @@ export const useSearchStore = create<SearchStore>()(
         partialize: (state) => ({
           searchQuery: state.searchQuery,
         }),
-      }
+      },
     ),
-    { name: "SearchStore" }
-  )
+    { name: "SearchStore" },
+  ),
 );

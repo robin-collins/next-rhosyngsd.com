@@ -62,6 +62,7 @@ Created a full-featured, accessible photo slideshow component for the Rhosyn Ger
 ## Features Implemented
 
 ### Core Functionality
+
 - ✅ Full-width hero slideshow
 - ✅ Auto-advancement with configurable interval (default 5000ms)
 - ✅ Manual navigation with prev/next arrow buttons
@@ -72,6 +73,7 @@ Created a full-featured, accessible photo slideshow component for the Rhosyn Ger
 - ✅ Keyboard navigation (left/right arrow keys)
 
 ### Visual Effects
+
 - ✅ Ken Burns effect (subtle zoom and pan on images)
 - ✅ Dark overlay with gradient (per style guide)
 - ✅ Pattern overlay with fade-in animation
@@ -81,6 +83,7 @@ Created a full-featured, accessible photo slideshow component for the Rhosyn Ger
 - ✅ Loading state with placeholder
 
 ### Accessibility
+
 - ✅ ARIA labels and roles
 - ✅ Keyboard navigation support
 - ✅ Focus indicators on interactive elements
@@ -89,6 +92,7 @@ Created a full-featured, accessible photo slideshow component for the Rhosyn Ger
 - ✅ Pause indicator for screen readers
 
 ### Responsive Design
+
 - ✅ Mobile-first approach
 - ✅ Touch gestures for mobile
 - ✅ Responsive typography with clamp()
@@ -98,24 +102,28 @@ Created a full-featured, accessible photo slideshow component for the Rhosyn Ger
 ## Technical Decisions
 
 ### Architecture
+
 - **Component-based**: Separated concerns into `Slideshow`, `SlideImage`, and `SlideContent`
 - **Client-side rendering**: Used `'use client'` directive for interactive features
 - **Type-safe**: Full TypeScript support with exported interfaces
 - **Composable**: Each component can be used independently
 
 ### Performance
+
 - **Next.js Image**: Leverages automatic optimization and lazy loading
 - **CSS animations**: Hardware-accelerated transforms over JavaScript
 - **Efficient state**: Uses React hooks with proper cleanup
 - **Priority loading**: First slide loads with `priority` flag
 
 ### Styling
+
 - **Tailwind CSS**: Uses utility classes for responsive design
 - **CSS-in-JS**: Inline styles for dynamic animations (Ken Burns)
 - **CSS Variables**: Leverages design tokens from `globals.css`
 - **Style Guide**: Follows color palette, typography, and spacing system
 
 ### Accessibility
+
 - **ARIA**: Proper roles, labels, and states
 - **Keyboard**: Arrow key navigation
 - **Screen readers**: Hidden slides marked with `aria-hidden`
@@ -126,16 +134,16 @@ Created a full-featured, accessible photo slideshow component for the Rhosyn Ger
 ### Basic Usage
 
 ```tsx
-import { Slideshow } from '@/components/slideshow';
+import { Slideshow } from "@/components/slideshow";
 
 const slides = [
   {
-    id: 'slide-1',
-    imageUrl: '/images/hero-1.jpg',
-    alt: 'Description',
-    title: 'Main Headline',
-    subtitle: 'Supporting text',
-    cta: { label: 'Call to Action', href: '/link' },
+    id: "slide-1",
+    imageUrl: "/images/hero-1.jpg",
+    alt: "Description",
+    title: "Main Headline",
+    subtitle: "Supporting text",
+    cta: { label: "Call to Action", href: "/link" },
   },
   // ... more slides
 ];
@@ -150,11 +158,11 @@ export default function HomePage() {
 ```tsx
 <Slideshow
   slides={slides}
-  autoAdvance={true}          // Enable auto-play
-  interval={5000}              // 5 second intervals
-  showIndicators={true}        // Show dot indicators
-  showArrows={true}            // Show prev/next arrows
-  showScrollIndicator={true}   // Show scroll prompt
+  autoAdvance={true} // Enable auto-play
+  interval={5000} // 5 second intervals
+  showIndicators={true} // Show dot indicators
+  showArrows={true} // Show prev/next arrows
+  showScrollIndicator={true} // Show scroll prompt
 />
 ```
 
@@ -172,6 +180,7 @@ export default function HomePage() {
 ## Design Alignment
 
 ### Color Palette
+
 - Background: `--gsd-charcoal` (#1a1a1a)
 - Title shimmer: `--gold` to `--gold-light` gradient
 - Subtitle: `--gsd-tan` (#C4A35A)
@@ -179,17 +188,20 @@ export default function HomePage() {
 - Indicators: Gold active, white/40 inactive
 
 ### Typography
+
 - Title: Cormorant Garamond, clamp(2.5rem, 6vw, 5rem)
 - Subtitle: Cormorant Garamond italic, clamp(1.25rem, 2.5vw, 1.75rem)
 - Button: Montserrat, 0.875rem, 600 weight, uppercase
 
 ### Spacing
+
 - Container padding: `--space-lg` (2rem)
 - Content top padding: 120px (accounts for fixed header)
 - Bottom padding: 24px minimum
 - Button gap: `--space-sm` (0.5rem)
 
 ### Animations
+
 - Image fade: 1.5s ease-out, 0.3s delay
 - Pattern fade: 2s ease-out, 0.5s delay
 - Content stagger: 300ms, 500ms, 700ms, 900ms delays

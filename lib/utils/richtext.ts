@@ -37,12 +37,12 @@ export interface LexicalContent {
  * Extract plain text from Lexical rich text content
  */
 export function extractPlainText(content: LexicalContent | string): string {
-  if (typeof content === 'string') {
+  if (typeof content === "string") {
     return content;
   }
 
   if (!content?.root?.children) {
-    return '';
+    return "";
   }
 
   const extractFromNode = (node: LexicalNode): string => {
@@ -51,13 +51,13 @@ export function extractPlainText(content: LexicalContent | string): string {
     }
 
     if (node.children) {
-      return node.children.map(extractFromNode).join('');
+      return node.children.map(extractFromNode).join("");
     }
 
-    return '';
+    return "";
   };
 
-  return content.root.children.map(extractFromNode).join('\n').trim();
+  return content.root.children.map(extractFromNode).join("\n").trim();
 }
 
 /**
@@ -65,17 +65,17 @@ export function extractPlainText(content: LexicalContent | string): string {
  * This is a basic implementation - expand as needed
  */
 export function lexicalToHtml(content: LexicalContent | string): string {
-  if (typeof content === 'string') {
+  if (typeof content === "string") {
     return content;
   }
 
   if (!content?.root?.children) {
-    return '';
+    return "";
   }
 
   const nodeToHtml = (node: LexicalNode): string => {
     // Text node
-    if (node.type === 'text' && node.text !== undefined) {
+    if (node.type === "text" && node.text !== undefined) {
       let text = node.text;
 
       // Handle formatting flags (Lexical uses bitwise flags)
@@ -92,78 +92,81 @@ export function lexicalToHtml(content: LexicalContent | string): string {
     }
 
     // Paragraph
-    if (node.type === 'paragraph') {
-      const children = node.children?.map(nodeToHtml).join('') || '';
+    if (node.type === "paragraph") {
+      const children = node.children?.map(nodeToHtml).join("") || "";
       return `<p>${children}</p>`;
     }
 
     // Headings
-    if (node.type === 'heading' && node.tag) {
-      const children = node.children?.map(nodeToHtml).join('') || '';
+    if (node.type === "heading" && node.tag) {
+      const children = node.children?.map(nodeToHtml).join("") || "";
       // Extract plain text for ID generation
-      const text = node.children?.map((child) => child.text || '').join('') || '';
+      const text =
+        node.children?.map((child) => child.text || "").join("") || "";
       const id = text
         .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
-        .replace(/\s+/g, '-');
+        .replace(/[^\w\s-]/g, "")
+        .replace(/\s+/g, "-");
       return `<${node.tag} id="${id}">${children}</${node.tag}>`;
     }
 
     // Link
-    if (node.type === 'link' && node.url) {
-      const children = node.children?.map(nodeToHtml).join('') || '';
-      const rel = node.rel ? ` rel="${node.rel}"` : '';
-      const target = node.target ? ` target="${node.target}"` : '';
-      const title = node.title ? ` title="${node.title}"` : '';
+    if (node.type === "link" && node.url) {
+      const children = node.children?.map(nodeToHtml).join("") || "";
+      const rel = node.rel ? ` rel="${node.rel}"` : "";
+      const target = node.target ? ` target="${node.target}"` : "";
+      const title = node.title ? ` title="${node.title}"` : "";
       return `<a href="${node.url}"${rel}${target}${title}>${children}</a>`;
     }
 
     // List
-    if (node.type === 'list') {
-      const children = node.children?.map(nodeToHtml).join('') || '';
-      const tag = node.listType === 'number' ? 'ol' : 'ul';
-      const start = node.start && node.start !== 1 ? ` start="${node.start}"` : '';
+    if (node.type === "list") {
+      const children = node.children?.map(nodeToHtml).join("") || "";
+      const tag = node.listType === "number" ? "ol" : "ul";
+      const start =
+        node.start && node.start !== 1 ? ` start="${node.start}"` : "";
       return `<${tag}${start}>${children}</${tag}>`;
     }
 
     // List item
-    if (node.type === 'listitem') {
-      const children = node.children?.map(nodeToHtml).join('') || '';
-      const value = node.value && node.value !== 1 ? ` value="${node.value}"` : '';
+    if (node.type === "listitem") {
+      const children = node.children?.map(nodeToHtml).join("") || "";
+      const value =
+        node.value && node.value !== 1 ? ` value="${node.value}"` : "";
       return `<li${value}>${children}</li>`;
     }
 
     // Quote
-    if (node.type === 'quote') {
-      const children = node.children?.map(nodeToHtml).join('') || '';
+    if (node.type === "quote") {
+      const children = node.children?.map(nodeToHtml).join("") || "";
       return `<blockquote>${children}</blockquote>`;
     }
 
     // Code block
-    if (node.type === 'code') {
-      const children = node.children?.map(nodeToHtml).join('') || '';
+    if (node.type === "code") {
+      const children = node.children?.map(nodeToHtml).join("") || "";
       return `<pre><code>${children}</code></pre>`;
     }
 
     // Line break
-    if (node.type === 'linebreak') {
-      return '<br>';
+    if (node.type === "linebreak") {
+      return "<br>";
     }
 
     // Horizontal rule
-    if (node.type === 'horizontalrule') {
-      return '<hr>';
+    if (node.type === "horizontalrule") {
+      return "<hr>";
     }
 
     // Default: process children if they exist
     if (node.children) {
-      return node.children.map(nodeToHtml).join('');
+      return node.children.map(nodeToHtml).join("");
     }
 
-    return '';
+    return "";
   };
 
-  return content.root.children.map(nodeToHtml).join('');
+  return content.root.children.map(nodeToHtml).join("");
 }
 
 /**
@@ -171,9 +174,9 @@ export function lexicalToHtml(content: LexicalContent | string): string {
  * Returns array of headings with their text and level
  */
 export function extractTableOfContents(
-  content: LexicalContent | string
+  content: LexicalContent | string,
 ): Array<{ id: string; text: string; level: number }> {
-  if (typeof content === 'string') {
+  if (typeof content === "string") {
     return [];
   }
 
@@ -184,22 +187,23 @@ export function extractTableOfContents(
   const headings: Array<{ id: string; text: string; level: number }> = [];
 
   const extractFromNode = (node: LexicalNode): void => {
-    if (node.type === 'heading' && node.tag) {
+    if (node.type === "heading" && node.tag) {
       // Extract heading level (h1 = 1, h2 = 2, etc.)
-      const level = parseInt(node.tag.replace('h', ''), 10);
+      const level = parseInt(node.tag.replace("h", ""), 10);
 
       // Extract text from heading
-      const text = node.children
-        ?.map((child) => child.text || '')
-        .join('')
-        .trim() || '';
+      const text =
+        node.children
+          ?.map((child) => child.text || "")
+          .join("")
+          .trim() || "";
 
       if (text) {
         // Generate ID from text (lowercase, replace spaces with hyphens)
         const id = text
           .toLowerCase()
-          .replace(/[^\w\s-]/g, '')
-          .replace(/\s+/g, '-');
+          .replace(/[^\w\s-]/g, "")
+          .replace(/\s+/g, "-");
 
         headings.push({ id, text, level });
       }

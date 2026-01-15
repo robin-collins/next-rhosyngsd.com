@@ -35,10 +35,10 @@ EMAIL_VERIFICATION_EXPIRY_MINUTES=30
 Send a 6-digit verification code for contact form validation:
 
 ```typescript
-import { sendVerificationEmail, generateVerificationCode } from '@/lib/email';
+import { sendVerificationEmail, generateVerificationCode } from "@/lib/email";
 
 const code = generateVerificationCode(); // "123456"
-await sendVerificationEmail('user@example.com', code);
+await sendVerificationEmail("user@example.com", code);
 ```
 
 ### Contact Form Notifications
@@ -46,18 +46,18 @@ await sendVerificationEmail('user@example.com', code);
 Send contact form submissions to administrators:
 
 ```typescript
-import { sendContactNotification } from '@/lib/email';
+import { sendContactNotification } from "@/lib/email";
 
 await sendContactNotification(
   {
-    name: 'John Doe',
-    email: 'john@example.com',
-    phone: '555-1234',
-    message: 'I am interested in your puppies...',
+    name: "John Doe",
+    email: "john@example.com",
+    phone: "555-1234",
+    message: "I am interested in your puppies...",
     submittedAt: new Date(),
     ipAddress: req.socket.remoteAddress,
   },
-  'admin@rhosyngsd.com'
+  "admin@rhosyngsd.com",
 );
 ```
 
@@ -66,17 +66,14 @@ await sendContactNotification(
 Send newsletters to multiple subscribers:
 
 ```typescript
-import { sendNewsletter } from '@/lib/email';
+import { sendNewsletter } from "@/lib/email";
 
-await sendNewsletter(
-  ['subscriber1@example.com', 'subscriber2@example.com'],
-  {
-    subject: 'Monthly Newsletter - January 2026',
-    preheader: 'News from Rhosyn German Shepherds',
-    content: '<h2>Welcome</h2><p>This month we have exciting news...</p>',
-    unsubscribeUrl: 'https://rhosyngsd.com/unsubscribe?token=xxx',
-  }
-);
+await sendNewsletter(["subscriber1@example.com", "subscriber2@example.com"], {
+  subject: "Monthly Newsletter - January 2026",
+  preheader: "News from Rhosyn German Shepherds",
+  content: "<h2>Welcome</h2><p>This month we have exciting news...</p>",
+  unsubscribeUrl: "https://rhosyngsd.com/unsubscribe?token=xxx",
+});
 ```
 
 ### Testing Configuration
@@ -84,13 +81,13 @@ await sendNewsletter(
 Verify your SMTP setup:
 
 ```typescript
-import { sendTestEmail, verifyEmailConnection } from '@/lib/email';
+import { sendTestEmail, verifyEmailConnection } from "@/lib/email";
 
 // Quick verification
 const isValid = await verifyEmailConnection();
 
 // Send test email
-await sendTestEmail('admin@rhosyngsd.com');
+await sendTestEmail("admin@rhosyngsd.com");
 ```
 
 ## API Reference
@@ -151,7 +148,7 @@ All email functions throw errors on failure. Wrap in try-catch:
 try {
   await sendVerificationEmail(email, code);
 } catch (error) {
-  console.error('Failed to send verification email:', error);
+  console.error("Failed to send verification email:", error);
   // Handle error appropriately
 }
 ```
@@ -159,11 +156,13 @@ try {
 ## Email Templates
 
 All templates include:
+
 - Professional HTML version with responsive design
 - Plain text fallback
 - Consistent branding for Rhosyn German Shepherds
 
 Templates are located in `lib/email/templates/`:
+
 - `verification.ts` - Verification code emails
 - `contact.ts` - Contact form notifications
 - `newsletter.ts` - Newsletter emails
@@ -171,6 +170,7 @@ Templates are located in `lib/email/templates/`:
 ## Rate Limiting
 
 The SMTP client includes built-in rate limiting:
+
 - Max 5 messages per second
 - Connection pooling for performance
 - Automatic retry on transient failures
@@ -191,7 +191,7 @@ Verify configuration on startup:
 
 ```typescript
 // In your app initialization
-import { verifyEmailConnection } from '@/lib/email';
+import { verifyEmailConnection } from "@/lib/email";
 
 await verifyEmailConnection();
 ```
@@ -201,6 +201,7 @@ await verifyEmailConnection();
 ### "Email configuration error"
 
 Check that all required environment variables are set:
+
 - `SMTP_HOST`
 - `SMTP_PORT`
 - `SMTP_USER`

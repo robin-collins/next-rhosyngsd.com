@@ -1,11 +1,11 @@
-import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { getPayloadHMR } from '@payloadcms/next/utilities';
-import config from '@payload-config';
-import LegalPageLayout from '@/components/legal/LegalPageLayout';
-import RichTextContent from '@/components/legal/RichTextContent';
-import { extractTableOfContents } from '@/lib/utils/richtext';
-import type { LexicalContent } from '@/lib/utils/richtext';
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getPayloadHMR } from "@payloadcms/next/utilities";
+import config from "@payload-config";
+import LegalPageLayout from "@/components/legal/LegalPageLayout";
+import RichTextContent from "@/components/legal/RichTextContent";
+import { extractTableOfContents } from "@/lib/utils/richtext";
+import type { LexicalContent } from "@/lib/utils/richtext";
 
 interface LegalPageProps {
   params: Promise<{
@@ -21,7 +21,7 @@ async function getLegalPage(slug: string) {
     const payload = await getPayloadHMR({ config });
 
     const { docs } = await payload.find({
-      collection: 'legal-pages',
+      collection: "legal-pages",
       where: {
         slug: { equals: slug },
       },
@@ -49,7 +49,7 @@ async function getLegalPage(slug: string) {
       },
     };
   } catch (error) {
-    console.error('[Legal Page] Error fetching legal page:', error);
+    console.error("[Legal Page] Error fetching legal page:", error);
     return null;
   }
 }
@@ -63,7 +63,7 @@ export async function generateStaticParams() {
     const payload = await getPayloadHMR({ config });
 
     const { docs } = await payload.find({
-      collection: 'legal-pages',
+      collection: "legal-pages",
       limit: 100,
     });
 
@@ -71,7 +71,7 @@ export async function generateStaticParams() {
       slug: doc.slug,
     }));
   } catch (error) {
-    console.error('[Legal Page] Error generating static params:', error);
+    console.error("[Legal Page] Error generating static params:", error);
     // Return empty array if PayloadCMS isn't set up yet
     return [];
   }
@@ -88,18 +88,20 @@ export async function generateMetadata({
 
   if (!page) {
     return {
-      title: 'Legal Page Not Found',
-      description: 'The requested legal page could not be found.',
+      title: "Legal Page Not Found",
+      description: "The requested legal page could not be found.",
     };
   }
 
   return {
     title: page.seo.title || page.title,
-    description: page.seo.description || `${page.title} - Rhosyn German Shepherds`,
+    description:
+      page.seo.description || `${page.title} - Rhosyn German Shepherds`,
     openGraph: {
       title: page.seo.title || page.title,
-      description: page.seo.description || `${page.title} - Rhosyn German Shepherds`,
-      type: 'website',
+      description:
+        page.seo.description || `${page.title} - Rhosyn German Shepherds`,
+      type: "website",
     },
   };
 }

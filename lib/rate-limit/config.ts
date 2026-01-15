@@ -41,7 +41,7 @@ export const RATE_LIMITS = {
  * Get rate limit configuration by key
  */
 export function getRateLimitConfig(
-  key: keyof typeof RATE_LIMITS
+  key: keyof typeof RATE_LIMITS,
 ): RateLimitConfig {
   return RATE_LIMITS[key];
 }

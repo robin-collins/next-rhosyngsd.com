@@ -7,7 +7,7 @@ Quick guide for integrating the slideshow component into the Rhosyn German Sheph
 In your home page component (`app/page.tsx`):
 
 ```tsx
-import { Slideshow } from '@/components/slideshow';
+import { Slideshow } from "@/components/slideshow";
 ```
 
 ## Step 2: Prepare Slide Data
@@ -17,36 +17,37 @@ Create an array of slides with your content:
 ```tsx
 const heroSlides = [
   {
-    id: 'heritage',
-    imageUrl: '/images/hero-heritage.jpg',
-    alt: 'Majestic German Shepherd in show stance at Rhosyn Kennels',
-    title: 'Breeding Excellence',
-    subtitle: 'One of Australia\'s most decorated German Shepherd kennels, renowned for soundness of character',
+    id: "heritage",
+    imageUrl: "/images/hero-heritage.jpg",
+    alt: "Majestic German Shepherd in show stance at Rhosyn Kennels",
+    title: "Breeding Excellence",
+    subtitle:
+      "One of Australia's most decorated German Shepherd kennels, renowned for soundness of character",
     cta: {
-      label: 'Inquire About Puppies',
-      href: '/contact',
+      label: "Inquire About Puppies",
+      href: "/contact",
     },
   },
   {
-    id: 'champions',
-    imageUrl: '/images/hero-champions.jpg',
-    alt: 'Champion German Shepherd with rosette and handler',
-    title: 'Championship Bloodlines',
-    subtitle: 'Over 50 years of breeding exceptional quality and temperament',
+    id: "champions",
+    imageUrl: "/images/hero-champions.jpg",
+    alt: "Champion German Shepherd with rosette and handler",
+    title: "Championship Bloodlines",
+    subtitle: "Over 50 years of breeding exceptional quality and temperament",
     cta: {
-      label: 'View Our Champions',
-      href: '/dogs',
+      label: "View Our Champions",
+      href: "/dogs",
     },
   },
   {
-    id: 'family',
-    imageUrl: '/images/hero-family.jpg',
-    alt: 'German Shepherd family with puppies in natural setting',
-    title: 'Family Companions',
-    subtitle: 'Raised with care in Willunga, South Australia since 1973',
+    id: "family",
+    imageUrl: "/images/hero-family.jpg",
+    alt: "German Shepherd family with puppies in natural setting",
+    title: "Family Companions",
+    subtitle: "Raised with care in Willunga, South Australia since 1973",
     cta: {
-      label: 'Learn Our Story',
-      href: '#heritage',
+      label: "Learn Our Story",
+      href: "#heritage",
     },
   },
 ];
@@ -71,7 +72,7 @@ export default function HomePage() {
       />
 
       {/* Rest of page content */}
-      <section id="heritage" className="py-3xl bg-cream">
+      <section id="heritage" className="bg-cream py-3xl">
         {/* Heritage section content */}
       </section>
 
@@ -86,6 +87,7 @@ export default function HomePage() {
 ### Option A: Using Static Images (Recommended for Launch)
 
 1. Place images in `/public/images/` directory:
+
    ```
    /public/images/hero-heritage.jpg
    /public/images/hero-champions.jpg
@@ -94,13 +96,13 @@ export default function HomePage() {
 
 2. Update `imageUrl` paths:
    ```tsx
-   imageUrl: '/images/hero-heritage.jpg'
+   imageUrl: "/images/hero-heritage.jpg";
    ```
 
 ### Option B: Using External URLs (Temporary for Development)
 
 ```tsx
-imageUrl: 'https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=1920&q=80'
+imageUrl: "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=1920&q=80";
 ```
 
 ### Image Requirements
@@ -115,16 +117,19 @@ imageUrl: 'https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=1920&q
 ## Step 5: Content Guidelines
 
 ### Title Text
+
 - Keep it short: 2-5 words
 - Use action words: "Breeding", "Champion", "Excellence"
 - Highlight unique value proposition
 
 ### Subtitle Text
+
 - 1-2 sentences maximum
 - Focus on benefits or credentials
 - Maintain warm, professional tone
 
 ### CTA Button
+
 - Action-oriented labels: "Inquire", "View", "Learn", "Discover"
 - Link to relevant pages or sections
 - Test all links before deployment
@@ -132,22 +137,26 @@ imageUrl: 'https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=1920&q
 ## Step 6: Customize Behavior (Optional)
 
 ### Slower Rotation
+
 ```tsx
 interval={8000}  // 8 seconds per slide
 ```
 
 ### No Auto-Advance
+
 ```tsx
 autoAdvance={false}
 ```
 
 ### Hide Controls
+
 ```tsx
 showIndicators={false}
 showArrows={false}
 ```
 
 ### Single Static Hero
+
 ```tsx
 slides={[singleSlide]}
 autoAdvance={false}
@@ -158,17 +167,20 @@ showArrows={false}
 ## Step 7: Test Across Devices
 
 ### Desktop Testing
+
 - [ ] Chrome (latest)
 - [ ] Firefox (latest)
 - [ ] Safari (latest)
 - [ ] Edge (latest)
 
 ### Mobile Testing
+
 - [ ] iPhone Safari
 - [ ] Android Chrome
 - [ ] Tablet (iPad/Android)
 
 ### Interaction Testing
+
 - [ ] Arrow buttons work
 - [ ] Dot indicators work
 - [ ] Swipe gestures work on mobile
@@ -178,6 +190,7 @@ showArrows={false}
 - [ ] Scroll indicator is visible
 
 ### Accessibility Testing
+
 - [ ] Screen reader announces slides
 - [ ] Focus indicators visible
 - [ ] Keyboard navigation works
@@ -187,41 +200,50 @@ showArrows={false}
 ## Step 8: Performance Optimization
 
 ### Image Optimization
+
 Use Next.js image optimization:
+
 ```bash
 # Install sharp for optimized image processing
 pnpm add sharp
 ```
 
 ### Lazy Loading
+
 The component already uses Next.js Image with lazy loading for non-priority slides.
 
 ### Preload Critical Images
+
 The first slide automatically loads with `priority={true}`.
 
 ## Common Issues & Solutions
 
 ### Images Not Loading
+
 - Verify file paths are correct
 - Check image files exist in `/public/images/`
 - Ensure file names match exactly (case-sensitive)
 
 ### Text Not Visible
+
 - Check image contrast (images may be too light)
 - Adjust overlay opacity in `SlideImage.tsx` if needed
 - Ensure sufficient padding for mobile viewports
 
 ### Transitions Not Smooth
+
 - Verify CSS animations are enabled in browser
 - Check for conflicting CSS in parent components
 - Test on different devices (some have reduced motion settings)
 
 ### Auto-Advance Not Working
+
 - Check `autoAdvance` prop is set to `true`
 - Verify `interval` is a positive number
 - Check browser console for errors
 
 ### Mobile Swipe Not Working
+
 - Test on actual device (not just browser DevTools)
 - Check for conflicting touch event handlers
 - Ensure no overlay elements blocking touch events
@@ -250,16 +272,17 @@ To update slides in the future:
 4. **Deploy**: Commit changes and deploy to production
 
 Example:
+
 ```tsx
 // Add new slide
 const heroSlides = [
   {
-    id: 'new-slide',
-    imageUrl: '/images/hero-new.jpg',
-    alt: 'Description of new image',
-    title: 'New Headline',
-    subtitle: 'New supporting text',
-    cta: { label: 'New CTA', href: '/page' },
+    id: "new-slide",
+    imageUrl: "/images/hero-new.jpg",
+    alt: "Description of new image",
+    title: "New Headline",
+    subtitle: "New supporting text",
+    cta: { label: "New CTA", href: "/page" },
   },
   // ... existing slides
 ];

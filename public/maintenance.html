@@ -1,241 +1,282 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rhosyn German Shepherds - Maintenance</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --rhosyn-red: #B22234;
-      --rhosyn-crimson: #8B0000;
-      --gold: #D4AF37;
-      --gsd-charcoal: #1a1a1a;
-      --text-primary: #1a1a1a;
-      --text-secondary: #4a4a4a;
-      --warm-white: #FAF8F5;
-      --text-on-dark: #F5F0EB;
-    }
-
-    body {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: linear-gradient(135deg, var(--gsd-charcoal) 0%, #2a2a2a 100%);
-      color: var(--text-on-dark);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Subtle background pattern */
-    body::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background:
-        radial-gradient(circle at 10% 20%, rgba(178, 34, 52, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 40%);
-      z-index: 0;
-    }
-
-    main {
-      position: relative;
-      z-index: 1;
-      max-width: 600px;
-      width: 100%;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      padding: 3rem 2rem;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    }
-
-    .logo {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 600;
-      color: var(--warm-white);
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.01em;
-    }
-
-    .tagline {
-      font-size: 0.875rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 3rem;
-      opacity: 0.9;
-    }
-
-    .icon {
-      margin-bottom: 2rem;
-    }
-
-    .icon svg {
-      width: 64px;
-      height: 64px;
-      stroke: var(--gold);
-      animation: rotate 3s linear infinite;
-    }
-
-    @keyframes rotate {
-      from {
-        transform: rotate(0deg);
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhosyn German Shepherds - Maintenance</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
       }
-      to {
-        transform: rotate(360deg);
+
+      :root {
+        --rhosyn-red: #b22234;
+        --rhosyn-crimson: #8b0000;
+        --gold: #d4af37;
+        --gsd-charcoal: #1a1a1a;
+        --text-primary: #1a1a1a;
+        --text-secondary: #4a4a4a;
+        --warm-white: #faf8f5;
+        --text-on-dark: #f5f0eb;
       }
-    }
 
-    h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      font-weight: 600;
-      color: var(--warm-white);
-      margin-bottom: 1.5rem;
-      letter-spacing: -0.01em;
-    }
+      body {
+        font-family:
+          "Montserrat",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--gsd-charcoal) 0%,
+          #2a2a2a 100%
+        );
+        color: var(--text-on-dark);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
 
-    p {
-      font-size: 1rem;
-      line-height: 1.7;
-      color: rgba(255, 255, 255, 0.7);
-      margin-bottom: 1rem;
-    }
+      /* Subtle background pattern */
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(178, 34, 52, 0.15) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(212, 175, 55, 0.1) 0%,
+            transparent 40%
+          );
+        z-index: 0;
+      }
 
-    .contact-info {
-      margin-top: 2.5rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .contact-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1rem;
-    }
-
-    .contact-details {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      font-size: 0.95rem;
-    }
-
-    .contact-item a {
-      color: rgba(255, 255, 255, 0.85);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .contact-item a:hover {
-      color: var(--gold);
-    }
-
-    .contact-item svg {
-      width: 18px;
-      height: 18px;
-      stroke: var(--gold);
-      flex-shrink: 0;
-    }
-
-    .footer {
-      margin-top: 2rem;
-      font-size: 0.875rem;
-      color: rgba(255, 255, 255, 0.5);
-    }
-
-    @media (max-width: 640px) {
       main {
-        padding: 2rem 1.5rem;
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: 3rem 2rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
       }
 
       .logo {
-        font-size: 2rem;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 600;
+        color: var(--warm-white);
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.01em;
       }
 
       .tagline {
-        font-size: 0.75rem;
-        letter-spacing: 0.12em;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 3rem;
+        opacity: 0.9;
+      }
+
+      .icon {
+        margin-bottom: 2rem;
+      }
+
+      .icon svg {
+        width: 64px;
+        height: 64px;
+        stroke: var(--gold);
+        animation: rotate 3s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
       }
 
       h1 {
-        font-size: 1.75rem;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 600;
+        color: var(--warm-white);
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.01em;
       }
 
       p {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 1rem;
+      }
+
+      .contact-info {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .contact-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1rem;
+      }
+
+      .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
         font-size: 0.95rem;
       }
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <div class="logo">Rhosyn German Shepherds</div>
-    <div class="tagline">Since 1973</div>
 
-    <div class="icon" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-      </svg>
-    </div>
+      .contact-item a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
 
-    <h1>We'll be back soon!</h1>
+      .contact-item a:hover {
+        color: var(--gold);
+      }
 
-    <p>
-      Our website is currently undergoing scheduled maintenance to serve you better.
-    </p>
+      .contact-item svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--gold);
+        flex-shrink: 0;
+      }
 
-    <p>
-      We expect to be back online shortly. Thank you for your patience.
-    </p>
+      .footer {
+        margin-top: 2rem;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
 
-    <div class="contact-info">
-      <div class="contact-label">For Urgent Inquiries</div>
-      <div class="contact-details">
-        <div class="contact-item">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-          </svg>
-          <a href="mailto:info@rhosyngsd.com">info@rhosyngsd.com</a>
-        </div>
-        <div class="contact-item">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-          </svg>
-          <a href="tel:+61XXXXXXXXX">+61 XXX XXX XXX</a>
+      @media (max-width: 640px) {
+        main {
+          padding: 2rem 1.5rem;
+        }
+
+        .logo {
+          font-size: 2rem;
+        }
+
+        .tagline {
+          font-size: 0.75rem;
+          letter-spacing: 0.12em;
+        }
+
+        h1 {
+          font-size: 1.75rem;
+        }
+
+        p {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo">Rhosyn German Shepherds</div>
+      <div class="tagline">Since 1973</div>
+
+      <div class="icon" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"
+          />
+        </svg>
+      </div>
+
+      <h1>We'll be back soon!</h1>
+
+      <p>
+        Our website is currently undergoing scheduled maintenance to serve you
+        better.
+      </p>
+
+      <p>We expect to be back online shortly. Thank you for your patience.</p>
+
+      <div class="contact-info">
+        <div class="contact-label">For Urgent Inquiries</div>
+        <div class="contact-details">
+          <div class="contact-item">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+              />
+            </svg>
+            <a href="mailto:info@rhosyngsd.com">info@rhosyngsd.com</a>
+          </div>
+          <div class="contact-item">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"
+              />
+            </svg>
+            <a href="tel:+61XXXXXXXXX">+61 XXX XXX XXX</a>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="footer">
-      Rhosyn German Shepherds &copy; 2026
-    </div>
-  </main>
-</body>
+      <div class="footer">Rhosyn German Shepherds &copy; 2026</div>
+    </main>
+  </body>
 </html>

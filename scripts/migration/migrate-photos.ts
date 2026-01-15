@@ -16,29 +16,29 @@
  * - If not set, only metadata is migrated (files uploaded separately)
  */
 
-import mysql from 'mysql2/promise';
-import { getPayload } from 'payload';
-import config from '../../payload.config';
-import type { MigrationConfig, MigrationStats } from './config';
-import { createStats, printStats } from './config';
+import mysql from "mysql2/promise";
+import { getPayload } from "payload";
+import config from "../../payload.config";
+import type { MigrationConfig, MigrationStats } from "./config";
+import { createStats, printStats } from "./config";
 import {
   yesNoToBoolean,
   sanitizeText,
   progressBar,
   formatNumber,
   chunk,
-} from './utils';
-import { existsSync } from 'fs';
-import { readFile } from 'fs/promises';
-import { join } from 'path';
+} from "./utils";
+import { existsSync } from "fs";
+import { readFile } from "fs/promises";
+import { join } from "path";
 
 interface LegacyPhoto {
   PhotoID: number;
   FileName: string;
   DogName: string;
   PhotoDesc: string;
-  PhotoClass: 'Content' | 'Dogs';
-  activated: 'Y' | 'N';
+  PhotoClass: "Content" | "Dogs";
+  activated: "Y" | "N";
   userID: string;
 }
 
@@ -58,11 +58,11 @@ interface PhotoRecord {
  * 2. Full migration with file uploads (if LEGACY_PHOTOS_DIR is set)
  */
 export async function migratePhotos(
-  config: MigrationConfig
+  config: MigrationConfig,
 ): Promise<MigrationStats> {
   const stats = createStats();
 
-  console.log('\n📸 Starting Photos Migration to PayloadCMS...\n');
+  console.log("\n📸 Starting Photos Migration to PayloadCMS...\n");
 
   // Check if legacy photos directory is configured
   const legacyPhotosDir = process.env.LEGACY_PHOTOS_DIR;
@@ -70,10 +70,14 @@ export async function migratePhotos(
 
   if (hasPhotoFiles) {
     console.log(`✅ Legacy photos directory found: ${legacyPhotosDir}`);
-    console.log('   Will upload image files during migration\n');
+    console.log("   Will upload image files during migration\n");
   } else {
-    console.log('⚠️  Legacy photos directory not configured (LEGACY_PHOTOS_DIR)');
-    console.log('   Migrating metadata only - files must be uploaded separately\n');
+    console.log(
+      "⚠️  Legacy photos directory not configured (LEGACY_PHOTOS_DIR)",
+    );
+    console.log(
+      "   Migrating metadata only - files must be uploaded separately\n",
+    );
   }
 
   // Connect to legacy database
@@ -86,13 +90,13 @@ export async function migratePhotos(
   });
 
   // Initialize PayloadCMS
-  console.log('Initializing PayloadCMS...');
+  console.log("Initializing PayloadCMS...");
   const payload = await getPayload({ config: config as any });
-  console.log('✅ PayloadCMS initialized\n');
+  console.log("✅ PayloadCMS initialized\n");
 
   try {
     // Fetch all photos from legacy database
-    console.log('Fetching photos from legacy database...');
+    console.log("Fetching photos from legacy database...");
     const [photos] = await sourceConn.query<LegacyPhoto[]>(`
       SELECT
         PhotoID,
@@ -111,7 +115,7 @@ export async function migratePhotos(
     console.log(`Found ${formatNumber(stats.total)} photos\n`);
 
     if (config.options.dryRun) {
-      console.log('DRY RUN MODE - No data will be written\n');
+      console.log("DRY RUN MODE - No data will be written\n");
     }
 
     // Group photos by dog for display order
@@ -130,7 +134,7 @@ export async function migratePhotos(
     let processed = 0;
 
     for (const [dogName, dogPhotos] of photosByDog) {
-      if (!dogName || dogName === '') {
+      if (!dogName || dogName === "") {
         if (config.options.verbose) {
           console.warn(`⚠ Skipping photos with no dog name`);
         }
@@ -169,7 +173,7 @@ export async function migratePhotos(
             if (filePath) {
               // Upload with actual file
               await payload.create({
-                collection: 'dog-photos',
+                collection: "dog-photos",
                 data: photoData,
                 filePath: filePath,
               });
@@ -178,7 +182,7 @@ export async function migratePhotos(
               // Note: PayloadCMS upload collections typically require a file
               // This will create a record but may require manual file upload
               await payload.create({
-                collection: 'dog-photos',
+                collection: "dog-photos",
                 data: photoData,
               });
             }
@@ -190,7 +194,7 @@ export async function migratePhotos(
         } catch (error) {
           console.error(
             `\n❌ Error migrating photo ${photo.PhotoID} (${photo.FileName}):`,
-            error
+            error,
           );
           stats.errors++;
 
@@ -205,7 +209,7 @@ export async function migratePhotos(
         if (stats.total > 100 && processed % 50 === 0) {
           const progress = progressBar(processed, stats.total);
           process.stdout.write(
-            `\r${progress} ${formatNumber(processed)}/${formatNumber(stats.total)} photos`
+            `\r${progress} ${formatNumber(processed)}/${formatNumber(stats.total)} photos`,
           );
         }
       }
@@ -214,17 +218,19 @@ export async function migratePhotos(
     console.log(`\n\nMigrated ${formatNumber(stats.migrated)} photos\n`);
 
     if (!hasPhotoFiles) {
-      console.log('⚠️  IMPORTANT: Photo files were not uploaded');
-      console.log('Next steps:');
-      console.log('1. Upload image files to PayloadCMS admin panel:');
-      console.log('   http://localhost:3000/admin/collections/dog-photos');
-      console.log('2. OR: Set LEGACY_PHOTOS_DIR environment variable and re-run\n');
+      console.log("⚠️  IMPORTANT: Photo files were not uploaded");
+      console.log("Next steps:");
+      console.log("1. Upload image files to PayloadCMS admin panel:");
+      console.log("   http://localhost:3000/admin/collections/dog-photos");
+      console.log(
+        "2. OR: Set LEGACY_PHOTOS_DIR environment variable and re-run\n",
+      );
     }
   } finally {
     await sourceConn.end();
   }
 
-  printStats(stats, 'Photos Migration to PayloadCMS');
+  printStats(stats, "Photos Migration to PayloadCMS");
   return stats;
 }
 
@@ -236,9 +242,9 @@ export async function migratePhotos(
  */
 export async function exportPhotoFileMapping(
   config: MigrationConfig,
-  outputPath: string
+  outputPath: string,
 ): Promise<void> {
-  console.log('\n📋 Exporting photo file mapping...\n');
+  console.log("\n📋 Exporting photo file mapping...\n");
 
   const sourceConn = await mysql.createConnection({
     host: config.source.host,
@@ -283,12 +289,14 @@ export async function exportPhotoFileMapping(
       }
     }
 
-    const fs = await import('fs/promises');
+    const fs = await import("fs/promises");
     await fs.writeFile(outputPath, JSON.stringify(mapping, null, 2));
 
     console.log(`✅ Exported ${mapping.length} photo records to ${outputPath}`);
-    console.log('\nUse this file to upload images to PayloadCMS in order.');
-    console.log('Each record shows the dog name, display order, and upload URL.\n');
+    console.log("\nUse this file to upload images to PayloadCMS in order.");
+    console.log(
+      "Each record shows the dog name, display order, and upload URL.\n",
+    );
   } finally {
     await sourceConn.end();
   }
@@ -300,7 +308,7 @@ export async function exportPhotoFileMapping(
  * This helps identify orphaned photos that reference non-existent dogs
  */
 export async function verifyDogNames(config: MigrationConfig): Promise<void> {
-  console.log('\n🔍 Verifying dog names...\n');
+  console.log("\n🔍 Verifying dog names...\n");
 
   const sourceConn = await mysql.createConnection({
     host: config.source.host,
@@ -333,7 +341,7 @@ export async function verifyDogNames(config: MigrationConfig): Promise<void> {
       // Query PostgreSQL directly via drizzle
       const result = await payload.db.drizzle.execute(
         `SELECT id FROM dogs WHERE name = $1 AND activated = TRUE LIMIT 1`,
-        [dogName]
+        [dogName],
       );
 
       if (result.rows && result.rows.length > 0) {
@@ -344,23 +352,23 @@ export async function verifyDogNames(config: MigrationConfig): Promise<void> {
       }
     }
 
-    console.log('='.repeat(60));
-    console.log('Dog Name Verification Results');
-    console.log('='.repeat(60));
+    console.log("=".repeat(60));
+    console.log("Dog Name Verification Results");
+    console.log("=".repeat(60));
     console.log(`Total unique dog names: ${photoNames.length}`);
     console.log(`Found in database:      ${foundCount}`);
     console.log(`Missing from database:  ${missingCount}`);
-    console.log('='.repeat(60));
+    console.log("=".repeat(60));
 
     if (missingCount > 0) {
-      console.log('\n⚠️  Missing dog names:');
+      console.log("\n⚠️  Missing dog names:");
       missingDogs.slice(0, 20).forEach((name) => console.log(`   - ${name}`));
       if (missingDogs.length > 20) {
         console.log(`   ... and ${missingDogs.length - 20} more`);
       }
-      console.log('\nThese photos will be skipped during migration.');
+      console.log("\nThese photos will be skipped during migration.");
     } else {
-      console.log('\n✅ All dog names found in database!');
+      console.log("\n✅ All dog names found in database!");
     }
   } finally {
     await sourceConn.end();

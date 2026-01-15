@@ -82,7 +82,7 @@ export default function OptimizedImage({
   };
 
   // Determine blur placeholder
-  const placeholder = blurDataURL ? "blur" as const : "empty" as const;
+  const placeholder = blurDataURL ? ("blur" as const) : ("empty" as const);
   const blurURL = blurDataURL || generateBlurPlaceholder();
 
   // Base image props
@@ -104,17 +104,13 @@ export default function OptimizedImage({
   // Render with fill or fixed dimensions
   if (fill) {
     return (
-      <div className="relative w-full h-full">
+      <div className="relative h-full w-full">
         {isLoading && (
-          <div className="absolute inset-0 bg-gray-200 animate-pulse" />
+          <div className="absolute inset-0 animate-pulse bg-gray-200" />
         )}
-        <Image
-          {...baseProps}
-          fill
-          sizes={sizes || "100vw"}
-        />
+        <Image {...baseProps} fill sizes={sizes || "100vw"} />
         {hasError && imgSrc === fallbackSrc && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-gray-400 text-sm">
+          <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-sm text-gray-400">
             Image unavailable
           </div>
         )}
@@ -124,7 +120,9 @@ export default function OptimizedImage({
 
   // Fixed dimensions
   if (!width || !height) {
-    console.error("OptimizedImage: width and height are required when fill is false");
+    console.error(
+      "OptimizedImage: width and height are required when fill is false",
+    );
     return null;
   }
 
@@ -132,19 +130,14 @@ export default function OptimizedImage({
     <div className="relative" style={{ width, height }}>
       {isLoading && (
         <div
-          className="absolute inset-0 bg-gray-200 animate-pulse rounded"
+          className="absolute inset-0 animate-pulse rounded bg-gray-200"
           style={{ width, height }}
         />
       )}
-      <Image
-        {...baseProps}
-        width={width}
-        height={height}
-        sizes={sizes}
-      />
+      <Image {...baseProps} width={width} height={height} sizes={sizes} />
       {hasError && imgSrc === fallbackSrc && (
         <div
-          className="absolute inset-0 flex items-center justify-center bg-gray-100 text-gray-400 text-sm"
+          className="absolute inset-0 flex items-center justify-center bg-gray-100 text-sm text-gray-400"
           style={{ width, height }}
         >
           Image unavailable
@@ -160,7 +153,7 @@ export default function OptimizedImage({
 export function ImageSkeleton({
   width,
   height,
-  className = ""
+  className = "",
 }: {
   width?: number;
   height?: number;
@@ -170,10 +163,10 @@ export function ImageSkeleton({
 
   return (
     <div
-      className={`bg-gray-200 rounded animate-pulse ${className}`}
+      className={`animate-pulse rounded bg-gray-200 ${className}`}
       style={style}
     >
-      <div className="w-full h-full bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 animate-shimmer" />
+      <div className="animate-shimmer h-full w-full bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200" />
     </div>
   );
 }

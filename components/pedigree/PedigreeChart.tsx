@@ -118,7 +118,7 @@ export function PedigreeChart({
   // Calculate total chart dimensions
   const chartWidth = maxGenerations * generationGap + nodeWidth + 40;
   const maxNodesInGen = Math.max(
-    ...Array.from(nodesByGeneration.values()).map((g) => g.length)
+    ...Array.from(nodesByGeneration.values()).map((g) => g.length),
   );
   const chartHeight = maxNodesInGen * (nodeHeight + verticalSpacing) + 40;
 
@@ -134,7 +134,7 @@ export function PedigreeChart({
       >
         {/* SVG for connecting lines */}
         <svg
-          className="absolute inset-0 pointer-events-none"
+          className="pointer-events-none absolute inset-0"
           width={chartWidth}
           height={chartHeight}
         >
@@ -187,7 +187,7 @@ export function PedigreeChart({
         {Array.from(nodesByGeneration.keys()).map((gen) => (
           <div
             key={`gen-label-${gen}`}
-            className="absolute text-xs font-semibold text-gray-400 uppercase tracking-wider"
+            className="absolute text-xs font-semibold tracking-wider text-gray-400 uppercase"
             style={{
               left: `${gen * generationGap + nodeWidth / 2 - 40}px`,
               top: "-24px",
@@ -209,7 +209,7 @@ export function PedigreeChart({
           <span className="text-gray-600">Female</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="h-5 w-5 rounded-full bg-gold flex items-center justify-center text-[10px] font-bold text-gsd-black">
+          <div className="bg-gold text-gsd-black flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold">
             LB
           </div>
           <span className="text-gray-600">Common Ancestor (Linebreeding)</span>

@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 
 /**
  * Health check endpoint for Docker container health monitoring
@@ -7,10 +7,10 @@ import { NextResponse } from 'next/server';
 export async function GET() {
   return NextResponse.json(
     {
-      status: 'healthy',
+      status: "healthy",
       timestamp: new Date().toISOString(),
-      service: 'rhosyngsd.com',
+      service: "rhosyngsd.com",
     },
-    { status: 200 }
+    { status: 200 },
   );
 }

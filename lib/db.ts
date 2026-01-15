@@ -23,7 +23,7 @@ const DB_CONFIG = {
   idleTimeoutMillis: parseInt(process.env.DB_IDLE_TIMEOUT ?? "30000", 10),
   connectionTimeoutMillis: parseInt(
     process.env.DB_CONNECTION_TIMEOUT ?? "3000",
-    10
+    10,
   ), // Increased from 2s
   // Performance optimizations
   statement_timeout: parseInt(process.env.DB_STATEMENT_TIMEOUT ?? "10000", 10), // 10s max query time
@@ -50,7 +50,7 @@ export const pool = new Pool(DB_CONFIG);
  */
 export async function query<T = unknown>(
   text: string,
-  params?: unknown[]
+  params?: unknown[],
 ): Promise<T[]> {
   const client = await pool.connect();
   try {
@@ -68,7 +68,7 @@ export async function query<T = unknown>(
  * @returns Promise resolving to the callback's return value
  */
 export async function transaction<T>(
-  callback: (client: PoolClient) => Promise<T>
+  callback: (client: PoolClient) => Promise<T>,
 ): Promise<T> {
   const client = await pool.connect();
   try {
@@ -107,9 +107,9 @@ export const db = {
   /**
    * Get featured dogs (stud dogs, females, upcoming)
    */
-  async getFeaturedDogs(_type?: "stud" | "female" | "upcoming"): Promise<
-    unknown[]
-  > {
+  async getFeaturedDogs(
+    _type?: "stud" | "female" | "upcoming",
+  ): Promise<unknown[]> {
     throw new Error("Database not configured");
   },
 

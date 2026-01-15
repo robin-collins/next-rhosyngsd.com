@@ -76,6 +76,9 @@ CREATE TABLE dogs (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Name must be unique for pedigree generation and lineage lookups
+ALTER TABLE dogs ADD CONSTRAINT dogs_name_unique UNIQUE (name);
+
 -- Name lookup (primary search and pedigree joins)
 CREATE INDEX idx_dogs_name ON dogs(name);
 CREATE INDEX idx_dogs_name_lower ON dogs(LOWER(name));

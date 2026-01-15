@@ -1,87 +1,81 @@
-import { NextResponse } from 'next/server'
-import { db } from '@/lib/db'
+import { NextResponse } from "next/server";
+import { db } from "@/lib/db";
 
 interface DogUpdateData {
-  name: string
-  sex: string | null
-  date_of_birth: string | null
-  registration_number: string | null
-  sire: string | null
-  dam: string | null
-  titles: string | null
-  obedience: string | null
-  grade: string | null
-  classification: string | null
-  certifications: string | null
-  hip_score: string | null
-  elbow_score: string | null
-  hneg: string | null
-  colour: string | null
-  height: string | null
-  eye_colour: string | null
-  owner: string | null
-  breeder: string | null
-  imported: string | null
-  microchip_tattoo: string | null
-  survey_critique: string | null
-  surveyor: string | null
-  faults_virtues: string | null
-  breeding_advice: string | null
-  linebreeding: string | null
-  show_results: string | null
-  is_stud_dog: boolean
-  is_female: boolean
-  is_upcoming: boolean
-  display_order: number
-  activated: boolean
+  name: string;
+  sex: string | null;
+  date_of_birth: string | null;
+  registration_number: string | null;
+  sire: string | null;
+  dam: string | null;
+  titles: string | null;
+  obedience: string | null;
+  grade: string | null;
+  classification: string | null;
+  certifications: string | null;
+  hip_score: string | null;
+  elbow_score: string | null;
+  hneg: string | null;
+  colour: string | null;
+  height: string | null;
+  eye_colour: string | null;
+  owner: string | null;
+  breeder: string | null;
+  imported: string | null;
+  microchip_tattoo: string | null;
+  survey_critique: string | null;
+  surveyor: string | null;
+  faults_virtues: string | null;
+  breeding_advice: string | null;
+  linebreeding: string | null;
+  show_results: string | null;
+  is_stud_dog: boolean;
+  is_female: boolean;
+  is_upcoming: boolean;
+  display_order: number;
+  activated: boolean;
 }
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: { id: string } },
 ) {
   try {
-    const dogId = parseInt(params.id)
+    const dogId = parseInt(params.id);
 
     if (isNaN(dogId)) {
-      return NextResponse.json({ error: 'Invalid dog ID' }, { status: 400 })
+      return NextResponse.json({ error: "Invalid dog ID" }, { status: 400 });
     }
 
-    const result = await db.query(
-      `SELECT * FROM dogs WHERE id = $1`,
-      [dogId]
-    )
+    const result = await db.query(`SELECT * FROM dogs WHERE id = $1`, [dogId]);
 
     if (result.rows.length === 0) {
-      return NextResponse.json({ error: 'Dog not found' }, { status: 404 })
+      return NextResponse.json({ error: "Dog not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ dog: result.rows[0] })
+    return NextResponse.json({ dog: result.rows[0] });
   } catch (error) {
-    console.error('Error fetching dog:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch dog' },
-      { status: 500 }
-    )
+    console.error("Error fetching dog:", error);
+    return NextResponse.json({ error: "Failed to fetch dog" }, { status: 500 });
   }
 }
 
 export async function PUT(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: { id: string } },
 ) {
   try {
-    const dogId = parseInt(params.id)
+    const dogId = parseInt(params.id);
 
     if (isNaN(dogId)) {
-      return NextResponse.json({ error: 'Invalid dog ID' }, { status: 400 })
+      return NextResponse.json({ error: "Invalid dog ID" }, { status: 400 });
     }
 
-    const body: DogUpdateData = await request.json()
+    const body: DogUpdateData = await request.json();
 
     // Validate required fields
-    if (!body.name || body.name.trim() === '') {
-      return NextResponse.json({ error: 'Name is required' }, { status: 400 })
+    if (!body.name || body.name.trim() === "") {
+      return NextResponse.json({ error: "Name is required" }, { status: 400 });
     }
 
     const result = await db.query(
@@ -155,19 +149,19 @@ export async function PUT(
         body.display_order,
         body.activated,
         dogId,
-      ]
-    )
+      ],
+    );
 
     if (result.rows.length === 0) {
-      return NextResponse.json({ error: 'Dog not found' }, { status: 404 })
+      return NextResponse.json({ error: "Dog not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ dog: result.rows[0] })
+    return NextResponse.json({ dog: result.rows[0] });
   } catch (error) {
-    console.error('Error updating dog:', error)
+    console.error("Error updating dog:", error);
     return NextResponse.json(
-      { error: 'Failed to update dog' },
-      { status: 500 }
-    )
+      { error: "Failed to update dog" },
+      { status: 500 },
+    );
   }
 }

@@ -1,18 +1,19 @@
-import { Header, Footer } from '@/components/layout';
+import { Header, Footer } from "@/components/layout";
 
 export default function TestLayoutPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen py-3xl">
-        <div className="container mx-auto px-lg">
-          <div className="max-w-narrow mx-auto space-y-xl">
+      <main className="py-3xl min-h-screen">
+        <div className="px-lg container mx-auto">
+          <div className="max-w-narrow space-y-xl mx-auto">
             <div>
               <h1 className="text-h1 font-display text-text-primary mb-md">
                 Header & Footer Test Page
               </h1>
-              <p className="text-lg text-text-secondary">
-                This page demonstrates the responsive header and footer components.
+              <p className="text-text-secondary text-lg">
+                This page demonstrates the responsive header and footer
+                components.
               </p>
             </div>
 
@@ -21,7 +22,7 @@ export default function TestLayoutPage() {
                 <h2 className="text-h2 font-display text-text-primary mb-md">
                   Header Features
                 </h2>
-                <ul className="list-disc list-inside space-y-2 text-text-secondary">
+                <ul className="text-text-secondary list-inside list-disc space-y-2">
                   <li>Fixed/sticky positioning with scroll detection</li>
                   <li>Rhosyn logo with branding</li>
                   <li>Desktop navigation links</li>
@@ -35,7 +36,7 @@ export default function TestLayoutPage() {
                 <h2 className="text-h2 font-display text-text-primary mb-md">
                   Footer Features
                 </h2>
-                <ul className="list-disc list-inside space-y-2 text-text-secondary">
+                <ul className="text-text-secondary list-inside list-disc space-y-2">
                   <li>Dark background with gradient pattern</li>
                   <li>Three-column layout on desktop (stacks on mobile)</li>
                   <li>Brand section with logo and social links</li>
@@ -50,7 +51,7 @@ export default function TestLayoutPage() {
                 <h2 className="text-h2 font-display text-text-primary mb-md">
                   Design Elements
                 </h2>
-                <ul className="list-disc list-inside space-y-2 text-text-secondary">
+                <ul className="text-text-secondary list-inside list-disc space-y-2">
                   <li>Follows STYLE_GUIDE.md color palette</li>
                   <li>Uses Cormorant Garamond for display text</li>
                   <li>Uses Montserrat for body text</li>
@@ -72,8 +73,9 @@ export default function TestLayoutPage() {
                         Section {i + 1}
                       </h3>
                       <p className="text-text-secondary">
-                        Scroll down to see the header transition with a shadow effect.
-                        The header remains fixed at the top of the viewport as you scroll.
+                        Scroll down to see the header transition with a shadow
+                        effect. The header remains fixed at the top of the
+                        viewport as you scroll.
                       </p>
                     </div>
                   ))}

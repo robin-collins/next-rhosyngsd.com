@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import { slugify } from '@/lib/slugify';
-import type { EncyclopediaTerm } from '@/components/encyclopedia/TermCard';
-import React from 'react';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { slugify } from "@/lib/slugify";
+import type { EncyclopediaTerm } from "@/components/encyclopedia/TermCard";
+import React from "react";
 
 interface EncyclopediaTermPageProps {
   params: Promise<{
@@ -13,31 +13,34 @@ interface EncyclopediaTermPageProps {
 }
 
 const CATEGORY_LABELS = {
-  german: 'German Terminology',
-  anatomy: 'Canine Anatomy',
-  breeding: 'Breeding Terms',
-  show: 'Show & Titles',
-  general: 'General',
+  german: "German Terminology",
+  anatomy: "Canine Anatomy",
+  breeding: "Breeding Terms",
+  show: "Show & Titles",
+  general: "General",
 } as const;
 
 const CATEGORY_COLORS = {
-  german: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300',
-  anatomy: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300',
-  breeding: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300',
-  show: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
-  general: 'bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300',
+  german: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
+  anatomy: "bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300",
+  breeding:
+    "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300",
+  show: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+  general: "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300",
 } as const;
 
 // Fetch a single encyclopedia term
-async function getEncyclopediaTerm(slug: string): Promise<EncyclopediaTerm | null> {
+async function getEncyclopediaTerm(
+  slug: string,
+): Promise<EncyclopediaTerm | null> {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
     const response = await fetch(`${baseUrl}/api/encyclopedia?limit=500`, {
       next: { revalidate: 86400 }, // Revalidate every 24 hours
     });
 
     if (!response.ok) {
-      console.error('Failed to fetch encyclopedia terms:', response.statusText);
+      console.error("Failed to fetch encyclopedia terms:", response.statusText);
       return null;
     }
 
@@ -48,7 +51,7 @@ async function getEncyclopediaTerm(slug: string): Promise<EncyclopediaTerm | nul
     const term = terms.find((t) => slugify(t.term) === slug);
     return term || null;
   } catch (error) {
-    console.error('Error fetching encyclopedia term:', error);
+    console.error("Error fetching encyclopedia term:", error);
     return null;
   }
 }
@@ -61,37 +64,46 @@ export async function generateMetadata({
 
   if (!term) {
     return {
-      title: 'Term Not Found',
+      title: "Term Not Found",
     };
   }
 
   // Extract plain text from Lexical richText for description
   const getPlainText = (definition: any): string => {
-    if (!definition?.root?.children) return '';
+    if (!definition?.root?.children) return "";
     const extractText = (node: any): string => {
-      if (node.type === 'text') return node.text || '';
-      if (node.children) return node.children.map(extractText).join('');
-      return '';
+      if (node.type === "text") return node.text || "";
+      if (node.children) return node.children.map(extractText).join("");
+      return "";
     };
-    return definition.root.children.map(extractText).join(' ').slice(0, 160);
+    return definition.root.children.map(extractText).join(" ").slice(0, 160);
   };
 
   return {
     title: `${term.term} - Encyclopedia`,
     description: getPlainText(term.definition) || `Learn about ${term.term}`,
-    keywords: [term.term, CATEGORY_LABELS[term.category], 'German Shepherd', 'terminology'],
+    keywords: [
+      term.term,
+      CATEGORY_LABELS[term.category],
+      "German Shepherd",
+      "terminology",
+    ],
   };
 }
 
 // Render Lexical richText content as HTML
 function renderLexicalContent(content: any): React.ReactNode {
   if (!content?.root?.children) {
-    return <p className="text-zinc-600 dark:text-zinc-400">No definition available.</p>;
+    return (
+      <p className="text-zinc-600 dark:text-zinc-400">
+        No definition available.
+      </p>
+    );
   }
 
   const renderNode = (node: any, index: number): React.ReactNode => {
-    if (node.type === 'text') {
-      let text: React.ReactNode = node.text || '';
+    if (node.type === "text") {
+      let text: React.ReactNode = node.text || "";
 
       // Apply text formatting
       if (node.format) {
@@ -105,7 +117,7 @@ function renderLexicalContent(content: any): React.ReactNode {
       return text;
     }
 
-    if (node.type === 'paragraph') {
+    if (node.type === "paragraph") {
       return (
         <p key={index} className="mb-4 text-zinc-700 dark:text-zinc-300">
           {node.children?.map(renderNode)}
@@ -113,44 +125,45 @@ function renderLexicalContent(content: any): React.ReactNode {
       );
     }
 
-    if (node.type === 'heading') {
-      const tag = node.tag || 'h2';
-      const className = tag === 'h2'
-        ? 'mb-3 mt-6 text-2xl font-semibold text-zinc-900 dark:text-zinc-50'
-        : 'mb-2 mt-4 text-xl font-semibold text-zinc-900 dark:text-zinc-50';
+    if (node.type === "heading") {
+      const tag = node.tag || "h2";
+      const className =
+        tag === "h2"
+          ? "mb-3 mt-6 text-2xl font-semibold text-zinc-900 dark:text-zinc-50"
+          : "mb-2 mt-4 text-xl font-semibold text-zinc-900 dark:text-zinc-50";
 
       return React.createElement(
         `h${tag}`,
         { key: index, className },
-        node.children?.map(renderNode)
+        node.children?.map(renderNode),
       );
     }
 
-    if (node.type === 'list') {
-      const listTag = node.listType === 'bullet' ? 'ul' : 'ol';
+    if (node.type === "list") {
+      const listTag = node.listType === "bullet" ? "ul" : "ol";
       return React.createElement(
         listTag,
-        { key: index, className: 'mb-4 ml-6 list-disc space-y-2 text-zinc-700 dark:text-zinc-300' },
-        node.children?.map(renderNode)
+        {
+          key: index,
+          className:
+            "mb-4 ml-6 list-disc space-y-2 text-zinc-700 dark:text-zinc-300",
+        },
+        node.children?.map(renderNode),
       );
     }
 
-    if (node.type === 'listitem') {
-      return (
-        <li key={index}>
-          {node.children?.map(renderNode)}
-        </li>
-      );
+    if (node.type === "listitem") {
+      return <li key={index}>{node.children?.map(renderNode)}</li>;
     }
 
-    if (node.type === 'link') {
+    if (node.type === "link") {
       return (
         <a
           key={index}
           href={node.url}
           className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-          target={node.url.startsWith('http') ? '_blank' : undefined}
-          rel={node.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+          target={node.url.startsWith("http") ? "_blank" : undefined}
+          rel={node.url.startsWith("http") ? "noopener noreferrer" : undefined}
         >
           {node.children?.map(renderNode)}
         </a>
@@ -165,10 +178,16 @@ function renderLexicalContent(content: any): React.ReactNode {
     return null;
   };
 
-  return <div className="prose dark:prose-invert max-w-none">{content.root.children.map(renderNode)}</div>;
+  return (
+    <div className="prose dark:prose-invert max-w-none">
+      {content.root.children.map(renderNode)}
+    </div>
+  );
 }
 
-export default async function EncyclopediaTermPage({ params }: EncyclopediaTermPageProps) {
+export default async function EncyclopediaTermPage({
+  params,
+}: EncyclopediaTermPageProps) {
   const { slug } = await params;
   const term = await getEncyclopediaTerm(slug);
 
@@ -190,7 +209,9 @@ export default async function EncyclopediaTermPage({ params }: EncyclopediaTermP
           </Link>
 
           <div className="mb-4 flex items-start justify-between gap-4">
-            <h1 className="text-4xl font-bold text-zinc-900 dark:text-zinc-50">{term.term}</h1>
+            <h1 className="text-4xl font-bold text-zinc-900 dark:text-zinc-50">
+              {term.term}
+            </h1>
             <span
               className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
                 CATEGORY_COLORS[term.category]
@@ -201,7 +222,7 @@ export default async function EncyclopediaTermPage({ params }: EncyclopediaTermP
           </div>
 
           {term.pronunciation && (
-            <p className="text-lg italic text-zinc-600 dark:text-zinc-400">
+            <p className="text-lg text-zinc-600 italic dark:text-zinc-400">
               Pronunciation: {term.pronunciation}
             </p>
           )}

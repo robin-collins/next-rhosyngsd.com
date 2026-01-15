@@ -54,13 +54,7 @@ export function PedigreeNode({
 
   return (
     <div
-      className={`
-        relative rounded border transition-all
-        ${sexColor}
-        ${onClick ? "cursor-pointer hover:shadow-md hover:scale-105" : ""}
-        ${isCommonAncestor ? "ring-2 ring-gold ring-offset-2" : ""}
-        ${compact ? "px-2 py-1.5 text-xs" : "px-3 py-2 text-sm"}
-      `}
+      className={`relative rounded border transition-all ${sexColor} ${onClick ? "cursor-pointer hover:scale-105 hover:shadow-md" : ""} ${isCommonAncestor ? "ring-gold ring-2 ring-offset-2" : ""} ${compact ? "px-2 py-1.5 text-xs" : "px-3 py-2 text-sm"} `}
       onClick={handleClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
@@ -74,7 +68,7 @@ export function PedigreeNode({
       {/* Common ancestor badge */}
       {isCommonAncestor && (
         <div className="absolute -top-2 -right-2 z-10">
-          <div className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-gsd-black shadow-md">
+          <div className="bg-gold text-gsd-black flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold shadow-md">
             LB
           </div>
         </div>
@@ -84,7 +78,7 @@ export function PedigreeNode({
       <div className="space-y-0.5">
         {/* Name */}
         <div
-          className={`font-semibold leading-tight ${
+          className={`leading-tight font-semibold ${
             compact ? "max-w-[120px]" : "max-w-[180px]"
           }`}
           title={node.name}
@@ -102,7 +96,7 @@ export function PedigreeNode({
 
             {/* Registration number */}
             {node.registration_number && (
-              <div className="text-[10px] font-mono opacity-60">
+              <div className="font-mono text-[10px] opacity-60">
                 {node.registration_number}
               </div>
             )}
@@ -116,7 +110,7 @@ export function PedigreeNode({
 
             {/* Health scores */}
             {(node.hip_score || node.elbow_score) && (
-              <div className="flex gap-1.5 text-[9px] font-mono opacity-60">
+              <div className="flex gap-1.5 font-mono text-[9px] opacity-60">
                 {node.hip_score && (
                   <span title="Hip Score">HD: {node.hip_score}</span>
                 )}
@@ -131,21 +125,17 @@ export function PedigreeNode({
 
       {/* Sex indicator badge */}
       <div
-        className={`
-        absolute bottom-1 right-1 flex h-4 w-4 items-center justify-center
-        rounded-full text-[9px] font-bold
-        ${node.sex === "M" ? "bg-blue-600 text-white" : ""}
-        ${node.sex === "F" ? "bg-pink-600 text-white" : ""}
-        ${!node.sex ? "bg-gray-400 text-white" : ""}
-      `}
-        title={node.sex === "M" ? "Male" : node.sex === "F" ? "Female" : "Unknown"}
+        className={`absolute right-1 bottom-1 flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold ${node.sex === "M" ? "bg-blue-600 text-white" : ""} ${node.sex === "F" ? "bg-pink-600 text-white" : ""} ${!node.sex ? "bg-gray-400 text-white" : ""} `}
+        title={
+          node.sex === "M" ? "Male" : node.sex === "F" ? "Female" : "Unknown"
+        }
       >
         {node.sex || "?"}
       </div>
 
       {/* Generation indicator (subtle) */}
       <div
-        className="absolute top-0.5 left-0.5 text-[8px] opacity-30 font-mono"
+        className="absolute top-0.5 left-0.5 font-mono text-[8px] opacity-30"
         title={`Generation ${node.gen}`}
       >
         G{node.gen}

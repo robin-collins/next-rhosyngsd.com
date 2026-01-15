@@ -40,7 +40,7 @@ interface DogProfileResponse {
  */
 export async function GET(
   _request: NextRequest,
-  context: { params: Promise<{ slug: string }> }
+  context: { params: Promise<{ slug: string }> },
 ) {
   try {
     const { slug } = await context.params;
@@ -106,10 +106,7 @@ export async function GET(
     const dogRows = await query<Dog>(dogQuery, [dogName]);
 
     if (dogRows.length === 0) {
-      return NextResponse.json(
-        { error: "Dog not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Dog not found" }, { status: 404 });
     }
 
     const dog = DogSchema.parse(dogRows[0]);
@@ -165,13 +162,13 @@ export async function GET(
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: "Invalid dog data", details: error.issues },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
       { error: "Failed to fetch dog profile" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -1,146 +1,158 @@
-'use client'
+"use client";
 
-import { useField } from '@payloadcms/ui'
-import { useState, useMemo, useEffect, useRef } from 'react'
+import { useField } from "@payloadcms/ui";
+import { useState, useMemo, useEffect, useRef } from "react";
 
 interface DogSuggestion {
-  id: number
-  name: string
-  sex: 'M' | 'F' | null
-  date_of_birth: string | null
+  id: number;
+  name: string;
+  sex: "M" | "F" | null;
+  date_of_birth: string | null;
 }
 
 interface FieldConfig {
-  label?: string
-  required?: boolean
+  label?: string;
+  required?: boolean;
   admin?: {
-    description?: string
-  }
+    description?: string;
+  };
 }
 
 interface DogTypeaheadFieldProps {
-  path: string
-  field: FieldConfig
+  path: string;
+  field: FieldConfig;
 }
 
 // Custom debounce function (no lodash dependency)
 function debounce<T extends (...args: unknown[]) => unknown>(
   func: T,
-  wait: number
+  wait: number,
 ): (...args: Parameters<T>) => void {
-  let timeout: NodeJS.Timeout | null = null
+  let timeout: NodeJS.Timeout | null = null;
 
   return (...args: Parameters<T>) => {
-    if (timeout) clearTimeout(timeout)
-    timeout = setTimeout(() => func(...args), wait)
-  }
+    if (timeout) clearTimeout(timeout);
+    timeout = setTimeout(() => func(...args), wait);
+  };
 }
 
-export const DogTypeaheadField: React.FC<DogTypeaheadFieldProps> = ({ path, field }) => {
-  const { value, setValue } = useField<string>({ path })
-  const [suggestions, setSuggestions] = useState<DogSuggestion[]>([])
-  const [isOpen, setIsOpen] = useState(false)
-  const [inputValue, setInputValue] = useState(value || '')
-  const [isLoading, setIsLoading] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
+export const DogTypeaheadField: React.FC<DogTypeaheadFieldProps> = ({
+  path,
+  field,
+}) => {
+  const { value, setValue } = useField<string>({ path });
+  const [suggestions, setSuggestions] = useState<DogSuggestion[]>([]);
+  const [isOpen, setIsOpen] = useState(false);
+  const [inputValue, setInputValue] = useState(value || "");
+  const [isLoading, setIsLoading] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Update input value when field value changes externally
   useEffect(() => {
     if (value !== inputValue) {
-      setInputValue(value || '')
+      setInputValue(value || "");
     }
-  }, [value, inputValue])
+  }, [value, inputValue]);
 
   // Debounced search function - using useMemo to create the debounced function once
   const searchDogs = useMemo(
     () =>
       debounce(async (query: string) => {
         if (query.length < 2) {
-          setSuggestions([])
-          setIsLoading(false)
-          return
+          setSuggestions([]);
+          setIsLoading(false);
+          return;
         }
 
         try {
-          setIsLoading(true)
-          const res = await fetch(`/api/dogs/search?q=${encodeURIComponent(query)}`)
+          setIsLoading(true);
+          const res = await fetch(
+            `/api/dogs/search?q=${encodeURIComponent(query)}`,
+          );
 
           if (!res.ok) {
-            throw new Error('Search request failed')
+            throw new Error("Search request failed");
           }
 
-          const data = (await res.json()) as { dogs: DogSuggestion[] }
-          setSuggestions(data.dogs || [])
-          setIsOpen(true)
+          const data = (await res.json()) as { dogs: DogSuggestion[] };
+          setSuggestions(data.dogs || []);
+          setIsOpen(true);
         } catch (error) {
-          console.error('Dog search error:', error)
-          setSuggestions([])
+          console.error("Dog search error:", error);
+          setSuggestions([]);
         } finally {
-          setIsLoading(false)
+          setIsLoading(false);
         }
       }, 300),
-    [setSuggestions, setIsLoading, setIsOpen]
-  )
+    [setSuggestions, setIsLoading, setIsOpen],
+  );
 
   // Handle input change
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newValue = e.target.value
-    setInputValue(newValue)
+    const newValue = e.target.value;
+    setInputValue(newValue);
 
     if (newValue.length >= 2) {
-      setIsLoading(true)
-      searchDogs(newValue)
+      setIsLoading(true);
+      searchDogs(newValue);
     } else {
-      setSuggestions([])
-      setIsOpen(false)
-      setIsLoading(false)
+      setSuggestions([]);
+      setIsOpen(false);
+      setIsLoading(false);
     }
-  }
+  };
 
   // Handle selection
   const handleSelect = (dog: DogSuggestion) => {
-    setInputValue(dog.name)
-    setValue(dog.name)
-    setIsOpen(false)
-    setSuggestions([])
-  }
+    setInputValue(dog.name);
+    setValue(dog.name);
+    setIsOpen(false);
+    setSuggestions([]);
+  };
 
   // Handle click outside to close dropdown
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false)
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
       }
-    }
+    };
 
-    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [])
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   // Format date of birth
   const formatDate = (dateString: string | null) => {
-    if (!dateString) return null
+    if (!dateString) return null;
     try {
-      const date = new Date(dateString)
-      return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+      const date = new Date(dateString);
+      return date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
     } catch {
-      return dateString
+      return dateString;
     }
-  }
+  };
 
   // Format sex display
-  const formatSex = (sex: 'M' | 'F' | null) => {
-    if (sex === 'M') return 'Male'
-    if (sex === 'F') return 'Female'
-    return 'Unknown'
-  }
+  const formatSex = (sex: "M" | "F" | null) => {
+    if (sex === "M") return "Male";
+    if (sex === "F") return "Female";
+    return "Unknown";
+  };
 
   return (
     <div className="field-type text" ref={dropdownRef}>
       <label className="field-label">
-        {field.label || 'Dog Name'}
+        {field.label || "Dog Name"}
         {field.required && <span className="required">*</span>}
       </label>
 
@@ -148,38 +160,38 @@ export const DogTypeaheadField: React.FC<DogTypeaheadFieldProps> = ({ path, fiel
         <div className="field-description">{field.admin.description}</div>
       )}
 
-      <div style={{ position: 'relative' }}>
+      <div style={{ position: "relative" }}>
         <input
           type="text"
           value={inputValue}
           onChange={handleInputChange}
           onFocus={() => {
             if (inputValue.length >= 2 && suggestions.length > 0) {
-              setIsOpen(true)
+              setIsOpen(true);
             }
           }}
           placeholder="Start typing dog name..."
           className="field-type__input"
           style={{
-            width: '100%',
-            padding: '10px',
-            border: '1px solid var(--theme-elevation-150)',
-            borderRadius: '4px',
-            fontSize: '14px',
-            backgroundColor: 'var(--theme-elevation-0)',
-            color: 'var(--theme-elevation-1000)',
+            width: "100%",
+            padding: "10px",
+            border: "1px solid var(--theme-elevation-150)",
+            borderRadius: "4px",
+            fontSize: "14px",
+            backgroundColor: "var(--theme-elevation-0)",
+            color: "var(--theme-elevation-1000)",
           }}
         />
 
         {isLoading && (
           <div
             style={{
-              position: 'absolute',
-              right: '10px',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              fontSize: '12px',
-              color: 'var(--theme-elevation-500)',
+              position: "absolute",
+              right: "10px",
+              top: "50%",
+              transform: "translateY(-50%)",
+              fontSize: "12px",
+              color: "var(--theme-elevation-500)",
             }}
           >
             Loading...
@@ -189,21 +201,21 @@ export const DogTypeaheadField: React.FC<DogTypeaheadFieldProps> = ({ path, fiel
         {isOpen && suggestions.length > 0 && (
           <ul
             style={{
-              position: 'absolute',
-              top: '100%',
+              position: "absolute",
+              top: "100%",
               left: 0,
               right: 0,
-              background: 'var(--theme-elevation-0)',
-              border: '1px solid var(--theme-elevation-150)',
-              borderTop: 'none',
-              borderRadius: '0 0 4px 4px',
-              maxHeight: '300px',
-              overflowY: 'auto',
-              listStyle: 'none',
+              background: "var(--theme-elevation-0)",
+              border: "1px solid var(--theme-elevation-150)",
+              borderTop: "none",
+              borderRadius: "0 0 4px 4px",
+              maxHeight: "300px",
+              overflowY: "auto",
+              listStyle: "none",
               margin: 0,
               padding: 0,
               zIndex: 100,
-              boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+              boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
             }}
           >
             {suggestions.map((dog) => (
@@ -211,65 +223,70 @@ export const DogTypeaheadField: React.FC<DogTypeaheadFieldProps> = ({ path, fiel
                 key={dog.id}
                 onClick={() => handleSelect(dog)}
                 style={{
-                  padding: '12px',
-                  cursor: 'pointer',
-                  borderBottom: '1px solid var(--theme-elevation-100)',
-                  transition: 'background-color 0.15s ease',
+                  padding: "12px",
+                  cursor: "pointer",
+                  borderBottom: "1px solid var(--theme-elevation-100)",
+                  transition: "background-color 0.15s ease",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = 'var(--theme-elevation-50)'
+                  e.currentTarget.style.background =
+                    "var(--theme-elevation-50)";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'transparent'
+                  e.currentTarget.style.background = "transparent";
                 }}
               >
                 <div
                   style={{
-                    fontWeight: 'bold',
-                    fontSize: '14px',
-                    marginBottom: '4px',
-                    color: 'var(--theme-elevation-1000)',
+                    fontWeight: "bold",
+                    fontSize: "14px",
+                    marginBottom: "4px",
+                    color: "var(--theme-elevation-1000)",
                   }}
                 >
                   {dog.name}
                 </div>
                 <div
                   style={{
-                    fontSize: '12px',
-                    color: 'var(--theme-elevation-600)',
+                    fontSize: "12px",
+                    color: "var(--theme-elevation-600)",
                   }}
                 >
                   {formatSex(dog.sex)}
-                  {dog.date_of_birth && ` | Born: ${formatDate(dog.date_of_birth)}`}
+                  {dog.date_of_birth &&
+                    ` | Born: ${formatDate(dog.date_of_birth)}`}
                 </div>
               </li>
             ))}
           </ul>
         )}
 
-        {isOpen && !isLoading && suggestions.length === 0 && inputValue.length >= 2 && (
-          <div
-            style={{
-              position: 'absolute',
-              top: '100%',
-              left: 0,
-              right: 0,
-              background: 'var(--theme-elevation-0)',
-              border: '1px solid var(--theme-elevation-150)',
-              borderTop: 'none',
-              borderRadius: '0 0 4px 4px',
-              padding: '12px',
-              fontSize: '12px',
-              color: 'var(--theme-elevation-600)',
-              zIndex: 100,
-            }}
-          >
-            No dogs found matching &quot;{inputValue}&quot;
-          </div>
-        )}
+        {isOpen &&
+          !isLoading &&
+          suggestions.length === 0 &&
+          inputValue.length >= 2 && (
+            <div
+              style={{
+                position: "absolute",
+                top: "100%",
+                left: 0,
+                right: 0,
+                background: "var(--theme-elevation-0)",
+                border: "1px solid var(--theme-elevation-150)",
+                borderTop: "none",
+                borderRadius: "0 0 4px 4px",
+                padding: "12px",
+                fontSize: "12px",
+                color: "var(--theme-elevation-600)",
+                zIndex: 100,
+              }}
+            >
+              No dogs found matching &quot;{inputValue}&quot;
+            </div>
+          )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default DogTypeaheadField
+export default DogTypeaheadField;

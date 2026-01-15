@@ -17,9 +17,13 @@ export interface ContactFormData {
  * Generate plain text version of contact notification
  */
 export function generateContactText(data: ContactFormData): string {
-  const phoneSection = data.phone ? `Phone: ${data.phone}\n` : '';
-  const subjectSection = data.subject ? `Subject: ${formatSubject(data.subject)}\n` : '';
-  const ipSection = data.ipAddress ? `\nSubmitted from IP: ${data.ipAddress}` : '';
+  const phoneSection = data.phone ? `Phone: ${data.phone}\n` : "";
+  const subjectSection = data.subject
+    ? `Subject: ${formatSubject(data.subject)}\n`
+    : "";
+  const ipSection = data.ipAddress
+    ? `\nSubmitted from IP: ${data.ipAddress}`
+    : "";
 
   return `
 NEW CONTACT FORM SUBMISSION
@@ -27,9 +31,9 @@ NEW CONTACT FORM SUBMISSION
 From: ${data.name}
 Email: ${data.email}
 ${phoneSection}${subjectSection}
-Submitted: ${data.submittedAt.toLocaleString('en-US', {
-    dateStyle: 'full',
-    timeStyle: 'short'
+Submitted: ${data.submittedAt.toLocaleString("en-US", {
+    dateStyle: "full",
+    timeStyle: "short",
   })}
 
 MESSAGE:
@@ -44,10 +48,10 @@ Rhosyn German Shepherds Contact System
 
 function formatSubject(subject: string): string {
   const subjectMap: Record<string, string> = {
-    general: 'General Inquiry',
-    puppies: 'Puppy Availability',
-    stud: 'Stud Service',
-    other: 'Other',
+    general: "General Inquiry",
+    puppies: "Puppy Availability",
+    stud: "Stud Service",
+    other: "Other",
   };
   return subjectMap[subject] || subject;
 }
@@ -63,7 +67,7 @@ export function generateContactHtml(data: ContactFormData): string {
         <td style="padding: 10px; color: #212529;">${escapeHtml(data.phone)}</td>
       </tr>
     `
-    : '';
+    : "";
 
   const subjectRow = data.subject
     ? `
@@ -76,7 +80,7 @@ export function generateContactHtml(data: ContactFormData): string {
         </td>
       </tr>
     `
-    : '';
+    : "";
 
   const ipSection = data.ipAddress
     ? `
@@ -84,7 +88,7 @@ export function generateContactHtml(data: ContactFormData): string {
         <strong>Technical Info:</strong> Submitted from IP ${data.ipAddress}
       </div>
     `
-    : '';
+    : "";
 
   return `
 <!DOCTYPE html>
@@ -200,9 +204,9 @@ export function generateContactHtml(data: ContactFormData): string {
       <tr>
         <td style="padding: 10px; font-weight: 600; color: #495057;">Submitted:</td>
         <td style="padding: 10px; color: #212529;">
-          ${data.submittedAt.toLocaleString('en-US', {
-            dateStyle: 'full',
-            timeStyle: 'short'
+          ${data.submittedAt.toLocaleString("en-US", {
+            dateStyle: "full",
+            timeStyle: "short",
           })}
         </td>
       </tr>
@@ -244,11 +248,11 @@ export function getContactSubject(name: string): string {
  */
 function escapeHtml(text: string): string {
   const map: Record<string, string> = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;',
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;",
   };
   return text.replace(/[&<>"']/g, (char) => map[char] || char);
 }

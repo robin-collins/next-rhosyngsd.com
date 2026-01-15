@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { query } from '@/lib/db';
-import { cache, featuredDogsKey, CACHE_TTL } from '@/lib/cache';
-import { DogSchema } from '@/lib/schemas/dog';
-import type { Dog } from '@/lib/schemas/dog';
-import { z } from 'zod';
+import { NextRequest, NextResponse } from "next/server";
+import { query } from "@/lib/db";
+import { cache, featuredDogsKey, CACHE_TTL } from "@/lib/cache";
+import { DogSchema } from "@/lib/schemas/dog";
+import type { Dog } from "@/lib/schemas/dog";
+import { z } from "zod";
 
 /**
  * Breeding Females API Endpoint
@@ -23,15 +23,15 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
 
     // Parse pagination parameters
-    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
+    const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
     const limit = Math.min(
-      Math.max(1, parseInt(searchParams.get('limit') || '20', 10)),
-      100
+      Math.max(1, parseInt(searchParams.get("limit") || "20", 10)),
+      100,
     );
     const offset = (page - 1) * limit;
 
     // Generate cache key
-    const cacheKey = `${featuredDogsKey('female')}:page-${page}:limit-${limit}`;
+    const cacheKey = `${featuredDogsKey("female")}:page-${page}:limit-${limit}`;
 
     // Check cache first
     const cached = await cache.get<{ dogs: Dog[]; total: number }>(cacheKey);
@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
           totalPages: Math.ceil(cached.total / limit),
           cached: true,
         },
-        { status: 200 }
+        { status: 200 },
       );
     }
 
@@ -108,7 +108,7 @@ export async function GET(request: NextRequest) {
       query<{ total: string }>(countSql),
     ]);
 
-    const total = parseInt(countResult[0]?.total || '0', 10);
+    const total = parseInt(countResult[0]?.total || "0", 10);
 
     // Validate results with Zod
     const validatedDogs = dogsResult.map((row) => DogSchema.parse(row));
@@ -125,21 +125,21 @@ export async function GET(request: NextRequest) {
         totalPages: Math.ceil(total / limit),
         cached: false,
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
-    console.error('[API] Breeding females error:', error);
+    console.error("[API] Breeding females error:", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Invalid data format', details: error.issues },
-        { status: 500 }
+        { error: "Invalid data format", details: error.issues },
+        { status: 500 },
       );
     }
 
     return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
+      { error: "Internal server error" },
+      { status: 500 },
     );
   }
 }

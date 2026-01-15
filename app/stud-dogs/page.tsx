@@ -1,19 +1,19 @@
-import { Metadata } from 'next';
-import { query } from '@/lib/db';
-import { DogSchema } from '@/lib/schemas/dog';
-import type { Dog } from '@/lib/schemas/dog';
-import { DogCard } from '@/components/dogs/DogCard';
-import { DogCardGrid } from '@/components/dogs/DogCardGrid';
-import Link from 'next/link';
+import { Metadata } from "next";
+import { query } from "@/lib/db";
+import { DogSchema } from "@/lib/schemas/dog";
+import type { Dog } from "@/lib/schemas/dog";
+import { DogCard } from "@/components/dogs/DogCard";
+import { DogCardGrid } from "@/components/dogs/DogCardGrid";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Stud Dogs',
+  title: "Stud Dogs",
   description:
-    'Available stud dogs at Rhosyn German Shepherds. Champion bloodlines with comprehensive health testing and pedigree information.',
+    "Available stud dogs at Rhosyn German Shepherds. Champion bloodlines with comprehensive health testing and pedigree information.",
   openGraph: {
-    title: 'Stud Dogs | Rhosyn German Shepherds',
+    title: "Stud Dogs | Rhosyn German Shepherds",
     description:
-      'Available stud dogs at Rhosyn German Shepherds. Champion bloodlines with comprehensive health testing.',
+      "Available stud dogs at Rhosyn German Shepherds. Champion bloodlines with comprehensive health testing.",
   },
 };
 
@@ -68,7 +68,7 @@ async function getStudDogs(): Promise<Dog[]> {
     const dogs = await query<Dog>(sql);
     return dogs.map((dog) => DogSchema.parse(dog));
   } catch (error) {
-    console.error('[Stud Dogs Page] Error fetching stud dogs:', error);
+    console.error("[Stud Dogs Page] Error fetching stud dogs:", error);
     return [];
   }
 }
@@ -82,20 +82,20 @@ export default async function StudDogsPage() {
   const studDogs = await getStudDogs();
 
   return (
-    <div className="min-h-screen bg-warm-white">
+    <div className="bg-warm-white min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-gsd-black via-gsd-charcoal to-gsd-black text-warm-white">
+      <section className="from-gsd-black via-gsd-charcoal to-gsd-black text-warm-white bg-gradient-to-br">
         <div className="max-w-container mx-auto px-6 py-16 md:py-24">
           <div className="max-w-3xl">
             <h1 className="font-display text-h1 mb-6">
               <span className="gold-shimmer">Stud Dogs</span>
             </h1>
-            <p className="text-lg md:text-xl text-text-on-dark leading-relaxed mb-8">
+            <p className="text-text-on-dark mb-8 text-lg leading-relaxed md:text-xl">
               Our carefully selected stud dogs represent the finest in German
               Shepherd breeding. Each dog has been health tested, titled, and
               evaluated for temperament, structure, and working ability.
             </p>
-            <p className="text-base md:text-lg text-text-light">
+            <p className="text-text-light text-base md:text-lg">
               All stud dogs have comprehensive health clearances including hip
               and elbow certifications. Frozen semen available for select dogs.
             </p>
@@ -106,8 +106,8 @@ export default async function StudDogsPage() {
       {/* Stud Dogs Grid */}
       <section className="max-w-container mx-auto px-6 py-12 md:py-16">
         {studDogs.length === 0 ? (
-          <div className="text-center py-16">
-            <p className="text-xl text-text-secondary mb-4">
+          <div className="py-16 text-center">
+            <p className="text-text-secondary mb-4 text-xl">
               No stud dogs currently available.
             </p>
             <p className="text-text-muted">
@@ -118,8 +118,8 @@ export default async function StudDogsPage() {
           <>
             <div className="mb-8">
               <p className="text-text-secondary">
-                Showing {studDogs.length} stud{' '}
-                {studDogs.length === 1 ? 'dog' : 'dogs'}
+                Showing {studDogs.length} stud{" "}
+                {studDogs.length === 1 ? "dog" : "dogs"}
               </p>
             </div>
 
@@ -135,42 +135,25 @@ export default async function StudDogsPage() {
       {/* Contact CTA Section */}
       <section className="bg-soft-gray">
         <div className="max-w-container mx-auto px-6 py-16 md:py-20">
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="font-display text-h3 mb-6 text-text-primary">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-h3 text-text-primary mb-6">
               Interested in Breeding?
             </h2>
-            <p className="text-lg text-text-secondary mb-8 leading-relaxed">
+            <p className="text-text-secondary mb-8 text-lg leading-relaxed">
               Contact us to discuss stud services, health clearances, pedigree
               analysis, and breeding recommendations. We work closely with
               breeders to ensure the best possible matches.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col justify-center gap-4 sm:flex-row">
               <Link
                 href="/contact"
-                className="
-                  inline-flex items-center justify-center
-                  px-8 py-4
-                  bg-rhosyn-red text-warm-white
-                  font-semibold rounded-lg
-                  hover:bg-rhosyn-crimson
-                  transition-colors duration-300
-                  shadow-md hover:shadow-lg
-                "
+                className="bg-rhosyn-red text-warm-white hover:bg-rhosyn-crimson inline-flex items-center justify-center rounded-lg px-8 py-4 font-semibold shadow-md transition-colors duration-300 hover:shadow-lg"
               >
                 Contact Us
               </Link>
               <Link
                 href="/search"
-                className="
-                  inline-flex items-center justify-center
-                  px-8 py-4
-                  bg-warm-white text-text-primary
-                  font-semibold rounded-lg
-                  border-2 border-text-secondary
-                  hover:border-text-primary hover:bg-soft-gray
-                  transition-all duration-300
-                  shadow-sm hover:shadow-md
-                "
+                className="bg-warm-white text-text-primary border-text-secondary hover:border-text-primary hover:bg-soft-gray inline-flex items-center justify-center rounded-lg border-2 px-8 py-4 font-semibold shadow-sm transition-all duration-300 hover:shadow-md"
               >
                 Search Database
               </Link>

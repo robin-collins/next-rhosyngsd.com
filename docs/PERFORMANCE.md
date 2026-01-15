@@ -18,6 +18,7 @@ This document outlines the performance optimizations implemented for rhosyngsd.c
 ## Overview
 
 Key performance metrics targets:
+
 - **LCP (Largest Contentful Paint)**: < 2.5s
 - **FID (First Input Delay)**: < 100ms
 - **CLS (Cumulative Layout Shift)**: < 0.1
@@ -86,6 +87,7 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 ## Code Splitting
 
 ### Automatic Splitting (Next.js App Router)
+
 - Route-based code splitting by default
 - Each page loads only required JavaScript
 
@@ -94,10 +96,11 @@ import OptimizedImage from "@/components/ui/OptimizedImage";
 Heavy components are lazy-loaded:
 
 #### 1. PedigreeViewer (lazy-loaded)
+
 ```tsx
 import PedigreeViewerDynamic from "@/components/pedigree/PedigreeViewerDynamic";
 
-<PedigreeViewerDynamic slug={slug} />
+<PedigreeViewerDynamic slug={slug} />;
 ```
 
 **Why**: Complex recursive rendering for 5 generations, Zustand state management
@@ -105,10 +108,11 @@ import PedigreeViewerDynamic from "@/components/pedigree/PedigreeViewerDynamic";
 **Impact**: ~45KB reduction in initial bundle
 
 #### 2. LinebreedingReport (lazy-loaded)
+
 ```tsx
 import LinebreedingReportDynamic from "@/components/linebreeding/LinebreedingReportDynamic";
 
-<LinebreedingReportDynamic dogName={dogName} />
+<LinebreedingReportDynamic dogName={dogName} />;
 ```
 
 **Why**: COI calculations, data visualization components
@@ -118,6 +122,7 @@ import LinebreedingReportDynamic from "@/components/linebreeding/LinebreedingRep
 ### Package Optimization
 
 Configured in `next.config.ts`:
+
 ```typescript
 experimental: {
   optimizePackageImports: ["zod", "zustand", "lucide-react"],
@@ -141,6 +146,7 @@ ANALYZE=true pnpm build
 ```
 
 This opens an interactive visualization showing:
+
 - Bundle composition
 - Large dependencies
 - Duplicate code
@@ -158,12 +164,13 @@ This opens an interactive visualization showing:
 1. **Lazy Load** components not needed for initial render
 2. **Dynamic Import** heavy libraries (e.g., PDF generation, charts)
 3. **Tree Shaking**: Import only what you need
+
    ```tsx
    // Good
-   import { specificFunction } from 'library';
+   import { specificFunction } from "library";
 
    // Bad
-   import * as library from 'library';
+   import * as library from "library";
    ```
 
 ---
@@ -210,6 +217,7 @@ DB_QUERY_TIMEOUT=10000      # Alternative query timeout
 2. **Cache Results**: Use ValKey/Redis (see Caching Strategy)
 
 3. **Limit Result Sets**: Always paginate large queries
+
    ```sql
    SELECT * FROM dogs
    WHERE activated = TRUE
@@ -218,7 +226,7 @@ DB_QUERY_TIMEOUT=10000      # Alternative query timeout
 
 4. **Prepared Statements**: Use parameterized queries
    ```typescript
-   await query('SELECT * FROM dogs WHERE name = $1', [name]);
+   await query("SELECT * FROM dogs WHERE name = $1", [name]);
    ```
 
 ---
@@ -231,23 +239,23 @@ Already configured in `lib/cache.ts`:
 
 ```typescript
 CACHE_TTL = {
-  SHORT: 300,      // 5 minutes
-  MEDIUM: 3600,    // 1 hour - Dog profiles, search results
-  LONG: 86400,     // 24 hours - Pedigree data (expensive)
-  WEEK: 604800,    // 7 days - Static content
-}
+  SHORT: 300, // 5 minutes
+  MEDIUM: 3600, // 1 hour - Dog profiles, search results
+  LONG: 86400, // 24 hours - Pedigree data (expensive)
+  WEEK: 604800, // 7 days - Static content
+};
 ```
 
 ### HTTP Cache Headers
 
 Configured in `next.config.ts`:
 
-| Resource | Cache-Control | TTL |
-|----------|---------------|-----|
-| Static Assets (images, fonts) | `public, max-age=31536000, immutable` | 1 year |
-| API Endpoints (general) | `no-store, must-revalidate` | No cache |
-| Dog Profiles API | `public, max-age=3600, stale-while-revalidate=86400` | 1 hour |
-| Pedigree API | `public, max-age=86400, stale-while-revalidate=604800` | 24 hours |
+| Resource                      | Cache-Control                                          | TTL      |
+| ----------------------------- | ------------------------------------------------------ | -------- |
+| Static Assets (images, fonts) | `public, max-age=31536000, immutable`                  | 1 year   |
+| API Endpoints (general)       | `no-store, must-revalidate`                            | No cache |
+| Dog Profiles API              | `public, max-age=3600, stale-while-revalidate=86400`   | 1 hour   |
+| Pedigree API                  | `public, max-age=86400, stale-while-revalidate=604800` | 24 hours |
 
 ### ISR (Incremental Static Regeneration)
 
@@ -258,8 +266,8 @@ Used on homepage and featured listings:
 export const revalidate = 3600; // Revalidate every hour
 
 // Or in fetch
-fetch('/api/featured-dogs', {
-  next: { revalidate: 3600 }
+fetch("/api/featured-dogs", {
+  next: { revalidate: 3600 },
 });
 ```
 
@@ -287,10 +295,7 @@ Web Vitals component automatically tracks Core Web Vitals:
 // Already configured in app/layout.tsx
 import { WebVitals } from "@/components/analytics/WebVitals";
 
-<WebVitals
-  enabled={true}
-  debug={process.env.NODE_ENV === "development"}
-/>
+<WebVitals enabled={true} debug={process.env.NODE_ENV === "development"} />;
 ```
 
 ### Metrics Tracked
@@ -324,6 +329,7 @@ import { WebVitals } from "@/components/analytics/WebVitals";
 **Development**: Check browser console for color-coded metrics
 
 **Production**:
+
 - Metrics logged to browser console (if debug enabled)
 - Can send to custom analytics endpoint
 - Integration with Google Analytics 4 (uncomment in WebVitals.tsx)
@@ -337,9 +343,9 @@ export async function POST(request: Request) {
   const vitals = await request.json();
 
   // Store in database or send to analytics service
-  console.log('Web Vitals:', vitals);
+  console.log("Web Vitals:", vitals);
 
-  return new Response('OK', { status: 200 });
+  return new Response("OK", { status: 200 });
 }
 ```
 

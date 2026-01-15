@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import { FAQAccordion } from '@/components/faq';
+import type { Metadata } from "next";
+import { FAQAccordion } from "@/components/faq";
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions - Rhosyn German Shepherds',
+  title: "Frequently Asked Questions - Rhosyn German Shepherds",
   description:
-    'Find answers to common questions about German Shepherds, breeding, health, training, and our kennel practices at Rhosyn German Shepherds.',
+    "Find answers to common questions about German Shepherds, breeding, health, training, and our kennel practices at Rhosyn German Shepherds.",
 };
 
 // Revalidate every hour (3600 seconds)
@@ -36,20 +36,20 @@ async function getFAQData(): Promise<FAQData | null> {
     const baseUrl =
       process.env.NEXT_PUBLIC_SITE_URL ||
       process.env.PAYLOAD_PUBLIC_SERVER_URL ||
-      'http://localhost:3000';
+      "http://localhost:3000";
 
     const response = await fetch(`${baseUrl}/api/faq`, {
       next: { revalidate: 3600 }, // Cache for 1 hour
     });
 
     if (!response.ok) {
-      console.error('Failed to fetch FAQ data:', response.statusText);
+      console.error("Failed to fetch FAQ data:", response.statusText);
       return null;
     }
 
     return await response.json();
   } catch (error) {
-    console.error('Error fetching FAQ data:', error);
+    console.error("Error fetching FAQ data:", error);
     return null;
   }
 }
@@ -58,11 +58,11 @@ export default async function FAQPage() {
   const faqData = await getFAQData();
 
   return (
-    <div className="min-h-screen bg-zinc-50 px-6 py-16 dark:bg-zinc-900 sm:px-8">
+    <div className="min-h-screen bg-zinc-50 px-6 py-16 sm:px-8 dark:bg-zinc-900">
       <div className="mx-auto max-w-4xl">
         {/* Hero Section */}
         <div className="mb-12 text-center">
-          <h1 className="mb-4 text-4xl font-bold text-zinc-900 dark:text-zinc-50 sm:text-5xl">
+          <h1 className="mb-4 text-4xl font-bold text-zinc-900 sm:text-5xl dark:text-zinc-50">
             Frequently Asked Questions
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
@@ -74,7 +74,7 @@ export default async function FAQPage() {
         {/* Quick Navigation (Categories) */}
         {faqData && faqData.categories.length > 1 && (
           <div className="mb-8 rounded-lg border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+            <h2 className="mb-3 text-sm font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
               Jump to Category
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -113,8 +113,8 @@ export default async function FAQPage() {
             Still have questions?
           </h2>
           <p className="mb-4 text-zinc-600 dark:text-zinc-400">
-            If you couldn&apos;t find the answer you were looking for, feel free to
-            contact us directly.
+            If you couldn&apos;t find the answer you were looking for, feel free
+            to contact us directly.
           </p>
           <a
             href="/contact"

@@ -11,16 +11,16 @@
  * - Hover effect with shadow elevation
  */
 
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 export interface Article {
   id: string;
   slug: string;
   title: string;
   excerpt: string;
-  category: 'health' | 'standards' | 'dentition' | 'general';
+  category: "health" | "standards" | "dentition" | "general";
   featuredImage?: {
     url: string;
     alt: string;
@@ -38,12 +38,26 @@ interface ArticleCardProps {
 /**
  * Get category display info
  */
-const getCategoryInfo = (category: string): { label: string; color: string } => {
+const getCategoryInfo = (
+  category: string,
+): { label: string; color: string } => {
   const categoryMap: Record<string, { label: string; color: string }> = {
-    health: { label: 'Health Conditions', color: 'bg-blue-100 text-blue-700 border-blue-300' },
-    standards: { label: 'Breed Standards', color: 'bg-green-100 text-green-700 border-green-300' },
-    dentition: { label: 'Dentition', color: 'bg-purple-100 text-purple-700 border-purple-300' },
-    general: { label: 'General Information', color: 'bg-zinc-100 text-zinc-700 border-zinc-300' },
+    health: {
+      label: "Health Conditions",
+      color: "bg-blue-100 text-blue-700 border-blue-300",
+    },
+    standards: {
+      label: "Breed Standards",
+      color: "bg-green-100 text-green-700 border-green-300",
+    },
+    dentition: {
+      label: "Dentition",
+      color: "bg-purple-100 text-purple-700 border-purple-300",
+    },
+    general: {
+      label: "General Information",
+      color: "bg-zinc-100 text-zinc-700 border-zinc-300",
+    },
   };
 
   return categoryMap[category] || categoryMap.general;
@@ -54,31 +68,24 @@ const getCategoryInfo = (category: string): { label: string; color: string } => 
  */
 const formatDate = (dateString: string): string => {
   const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 };
 
 export const ArticleCard: React.FC<ArticleCardProps> = ({
   article,
   priority = false,
-  className = '',
+  className = "",
 }) => {
   const categoryInfo = getCategoryInfo(article.category);
 
   return (
     <Link
       href={`/articles/${article.slug}`}
-      className={`
-        group block
-        bg-warm-white rounded-lg overflow-hidden
-        border border-soft-gray
-        transition-all duration-300 ease-smooth
-        hover:shadow-lg hover:-translate-y-1
-        ${className}
-      `}
+      className={`group bg-warm-white border-soft-gray ease-smooth block overflow-hidden rounded-lg border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${className} `}
     >
       {/* Featured Image */}
       {article.featuredImage ? (
@@ -94,22 +101,17 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
           {/* Category Badge Overlay */}
           <div className="absolute top-3 left-3">
             <span
-              className={`
-                inline-flex items-center px-3 py-1
-                text-xs font-semibold
-                border rounded-full shadow-md
-                ${categoryInfo.color}
-              `}
+              className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold shadow-md ${categoryInfo.color} `}
             >
               {categoryInfo.label}
             </span>
           </div>
         </div>
       ) : (
-        <div className="relative h-48 w-full bg-gradient-to-br from-zinc-100 to-zinc-200 flex items-center justify-center">
+        <div className="relative flex h-48 w-full items-center justify-center bg-gradient-to-br from-zinc-100 to-zinc-200">
           {/* Fallback icon */}
           <svg
-            className="w-16 h-16 text-zinc-400"
+            className="h-16 w-16 text-zinc-400"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -124,12 +126,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
           {/* Category Badge */}
           <div className="absolute top-3 left-3">
             <span
-              className={`
-                inline-flex items-center px-3 py-1
-                text-xs font-semibold
-                border rounded-full shadow-md
-                ${categoryInfo.color}
-              `}
+              className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold shadow-md ${categoryInfo.color} `}
             >
               {categoryInfo.label}
             </span>
@@ -140,29 +137,21 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
       {/* Card Content */}
       <div className="p-5">
         {/* Article Title */}
-        <h3
-          className="
-            font-display text-xl font-semibold mb-3
-            text-text-primary
-            transition-colors duration-300
-            group-hover:text-rhosyn-red
-            line-clamp-2
-          "
-        >
+        <h3 className="font-display text-text-primary group-hover:text-rhosyn-red mb-3 line-clamp-2 text-xl font-semibold transition-colors duration-300">
           {article.title}
         </h3>
 
         {/* Excerpt */}
-        <p className="text-sm text-text-secondary mb-4 line-clamp-3">
+        <p className="text-text-secondary mb-4 line-clamp-3 text-sm">
           {article.excerpt}
         </p>
 
         {/* Meta Info */}
-        <div className="flex items-center justify-between text-xs text-text-muted">
+        <div className="text-text-muted flex items-center justify-between text-xs">
           {/* Author */}
           <div className="flex items-center gap-1.5">
             <svg
-              className="w-4 h-4"
+              className="h-4 w-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -180,7 +169,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
           {/* Publish Date */}
           <div className="flex items-center gap-1.5">
             <svg
-              className="w-4 h-4"
+              className="h-4 w-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

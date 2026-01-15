@@ -38,11 +38,7 @@ export { RATE_LIMITS, getRateLimitConfig } from "./config";
 export type { RateLimitConfig } from "./config";
 
 // Store
-export {
-  createRateLimitStore,
-  defaultStore,
-  setDefaultStore,
-} from "./store";
+export { createRateLimitStore, defaultStore, setDefaultStore } from "./store";
 export type { RateLimitStore } from "./store";
 
 // Limiter

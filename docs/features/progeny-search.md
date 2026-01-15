@@ -15,11 +15,13 @@ This feature enables searching for a dog's progeny (offspring) by querying dogs 
 **Endpoint:** `GET /api/dogs/[slug]/progeny`
 
 **Query Parameters:**
+
 - `sex` (optional): Filter by sex - `'M'`, `'F'`, or `'all'` (default: `'all'`)
 - `page` (optional): Page number for pagination (default: `1`)
 - `limit` (optional): Results per page, max 100 (default: `20`)
 
 **Example Requests:**
+
 ```bash
 # Get all offspring
 curl http://localhost:3000/api/dogs/rhosyn-maximus/progeny
@@ -32,6 +34,7 @@ curl http://localhost:3000/api/dogs/rhosyn-maximus/progeny?page=2&limit=50
 ```
 
 **Response Format:**
+
 ```json
 {
   "progeny": [
@@ -55,6 +58,7 @@ curl http://localhost:3000/api/dogs/rhosyn-maximus/progeny?page=2&limit=50
 ```
 
 **Features:**
+
 - Uses `normalize_dog_name()` function for accurate name matching
 - Handles German shepherd name variants (von/v/vom/vd)
 - Pagination support with configurable page size
@@ -64,6 +68,7 @@ curl http://localhost:3000/api/dogs/rhosyn-maximus/progeny?page=2&limit=50
 - Proper error handling with detailed error messages
 
 **Database Query:**
+
 ```sql
 SELECT * FROM dogs
 WHERE activated = TRUE
@@ -81,16 +86,18 @@ LIMIT $3 OFFSET $4
 **Location:** `/components/dogs/ProgenyList.tsx`
 
 **Props:**
+
 ```typescript
 interface ProgenyListProps {
-  dogSlug: string;         // URL slug of the parent dog
-  dogName: string;         // Display name of the parent dog
-  className?: string;      // Optional custom CSS classes
-  initialSexFilter?: "M" | "F" | "all";  // Initial filter state
+  dogSlug: string; // URL slug of the parent dog
+  dogName: string; // Display name of the parent dog
+  className?: string; // Optional custom CSS classes
+  initialSexFilter?: "M" | "F" | "all"; // Initial filter state
 }
 ```
 
 **Features:**
+
 - Responsive grid layout using `DogCardGrid`
 - Sex filter buttons (All/Males/Females) with visual feedback
 - Count badge showing total offspring
@@ -101,8 +108,9 @@ interface ProgenyListProps {
 - Smooth transitions and hover effects
 
 **Usage Example:**
+
 ```tsx
-import { ProgenyList } from '@/components/dogs';
+import { ProgenyList } from "@/components/dogs";
 
 export function DogProfilePage({ dog }) {
   return (
@@ -110,11 +118,7 @@ export function DogProfilePage({ dog }) {
       {/* Dog profile content */}
 
       {/* Offspring section */}
-      <ProgenyList
-        dogSlug={dog.slug}
-        dogName={dog.name}
-        className="mt-12"
-      />
+      <ProgenyList dogSlug={dog.slug} dogName={dog.name} className="mt-12" />
     </div>
   );
 }
@@ -145,6 +149,7 @@ export type ProgenyResponse = z.infer<typeof ProgenyResponseSchema>;
 **Location:** `/lib/cache.ts`
 
 **Added Function:**
+
 ```typescript
 /**
  * Generate cache key for progeny
@@ -153,13 +158,14 @@ export function progenyKey(
   slug: string,
   sex: string = "all",
   page: number = 1,
-  limit: number = 20
+  limit: number = 20,
 ): string {
   return `${CACHE_KEYS.DOG_SEARCH}progeny:${slug}:${sex}:${page}:${limit}`;
 }
 ```
 
 **Cache Strategy:**
+
 - TTL: 1 hour (`CACHE_TTL.MEDIUM`)
 - Keys include all query parameters to ensure correct cache hits
 - Automatic cache invalidation available via `invalidateDogCache()`
@@ -266,12 +272,14 @@ Possible improvements for future iterations:
 ## Files Modified/Created
 
 ### Created:
+
 - `/app/api/dogs/[slug]/progeny/route.ts` - API endpoint
 - `/components/dogs/ProgenyList.tsx` - React component
 - `/components/dogs/ProgenyList.example.tsx` - Usage examples
 - `/docs/features/progeny-search.md` - This documentation
 
 ### Modified:
+
 - `/lib/schemas/dog.ts` - Added ProgenyResponseSchema
 - `/lib/cache.ts` - Added progenyKey() helper function
 - `/components/dogs/index.ts` - Added ProgenyList export

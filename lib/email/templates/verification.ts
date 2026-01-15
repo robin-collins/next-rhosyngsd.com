@@ -152,5 +152,5 @@ export function generateVerificationHtml(data: VerificationEmailData): string {
  * Email subject line for verification emails
  */
 export function getVerificationSubject(): string {
-  return 'Rhosyn German Shepherds - Email Verification Code';
+  return "Rhosyn German Shepherds - Email Verification Code";
 }

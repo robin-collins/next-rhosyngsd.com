@@ -13,7 +13,7 @@ export interface RateLimitStore {
    */
   increment(
     key: string,
-    windowMs: number
+    windowMs: number,
   ): Promise<{ count: number; resetTime: number }>;
 
   /**
@@ -34,14 +34,11 @@ export interface RateLimitStore {
  * In-memory rate limit store for development
  */
 class InMemoryStore implements RateLimitStore {
-  private store: Map<
-    string,
-    { count: number; resetTime: number }
-  > = new Map();
+  private store: Map<string, { count: number; resetTime: number }> = new Map();
 
   async increment(
     key: string,
-    windowMs: number
+    windowMs: number,
   ): Promise<{ count: number; resetTime: number }> {
     const now = Date.now();
     const existing = this.store.get(key);
@@ -113,7 +110,7 @@ class RedisStore implements RateLimitStore {
 
   async increment(
     key: string,
-    windowMs: number
+    windowMs: number,
   ): Promise<{ count: number; resetTime: number }> {
     const now = Date.now();
     const resetTime = now + windowMs;

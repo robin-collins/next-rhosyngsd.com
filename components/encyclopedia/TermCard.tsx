@@ -1,11 +1,11 @@
-import Link from 'next/link';
-import { slugify } from '@/lib/slugify';
+import Link from "next/link";
+import { slugify } from "@/lib/slugify";
 
 export interface EncyclopediaTerm {
   id: number;
   term: string;
   definition: any; // Lexical richText format
-  category: 'german' | 'anatomy' | 'breeding' | 'show' | 'general';
+  category: "german" | "anatomy" | "breeding" | "show" | "general";
   pronunciation?: string;
   relatedTerms?: Array<{
     id: number;
@@ -22,19 +22,20 @@ interface TermCardProps {
 }
 
 const CATEGORY_LABELS = {
-  german: 'German Terminology',
-  anatomy: 'Canine Anatomy',
-  breeding: 'Breeding Terms',
-  show: 'Show & Titles',
-  general: 'General',
+  german: "German Terminology",
+  anatomy: "Canine Anatomy",
+  breeding: "Breeding Terms",
+  show: "Show & Titles",
+  general: "General",
 } as const;
 
 const CATEGORY_COLORS = {
-  german: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300',
-  anatomy: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300',
-  breeding: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300',
-  show: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
-  general: 'bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300',
+  german: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
+  anatomy: "bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300",
+  breeding:
+    "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300",
+  show: "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+  general: "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300",
 } as const;
 
 export function TermCard({ term, showCategory = true }: TermCardProps) {
@@ -42,17 +43,17 @@ export function TermCard({ term, showCategory = true }: TermCardProps) {
 
   // Extract plain text from Lexical richText format
   const getPlainTextDefinition = (definition: any): string => {
-    if (!definition?.root?.children) return '';
+    if (!definition?.root?.children) return "";
 
     const extractText = (node: any): string => {
-      if (node.type === 'text') return node.text || '';
+      if (node.type === "text") return node.text || "";
       if (node.children) {
-        return node.children.map(extractText).join('');
+        return node.children.map(extractText).join("");
       }
-      return '';
+      return "";
     };
 
-    const text = definition.root.children.map(extractText).join(' ');
+    const text = definition.root.children.map(extractText).join(" ");
     return text.length > 200 ? `${text.slice(0, 200)}...` : text;
   };
 
@@ -79,14 +80,12 @@ export function TermCard({ term, showCategory = true }: TermCardProps) {
       </div>
 
       {term.pronunciation && (
-        <p className="mb-2 text-sm italic text-zinc-600 dark:text-zinc-400">
+        <p className="mb-2 text-sm text-zinc-600 italic dark:text-zinc-400">
           {term.pronunciation}
         </p>
       )}
 
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
-        {plainTextDef}
-      </p>
+      <p className="text-sm text-zinc-600 dark:text-zinc-400">{plainTextDef}</p>
 
       {term.relatedTerms && term.relatedTerms.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">

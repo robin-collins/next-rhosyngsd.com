@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { cache, pedigreeKey, CACHE_TTL } from "@/lib/cache";
-import { PedigreeResponseSchema, type PedigreeResponse } from "@/lib/schemas/dog";
+import {
+  PedigreeResponseSchema,
+  type PedigreeResponse,
+} from "@/lib/schemas/dog";
 
 /**
  * GET /api/pedigree/[slug]
@@ -10,7 +13,7 @@ import { PedigreeResponseSchema, type PedigreeResponse } from "@/lib/schemas/dog
  */
 export async function GET(
   _request: NextRequest,
-  context: { params: Promise<{ slug: string }> }
+  context: { params: Promise<{ slug: string }> },
 ) {
   try {
     const { slug } = await context.params;
@@ -184,10 +187,7 @@ export async function GET(
     const rows = await query<any>(pedigreeQuery, [dogName]);
 
     if (rows.length === 0) {
-      return NextResponse.json(
-        { error: "Dog not found" },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Dog not found" }, { status: 404 });
     }
 
     // Extract target dog (gen 0)
@@ -195,7 +195,7 @@ export async function GET(
     if (!targetRow) {
       return NextResponse.json(
         { error: "Invalid pedigree data" },
-        { status: 500 }
+        { status: 500 },
       );
     }
 
@@ -277,7 +277,7 @@ export async function GET(
     console.error("[API] Error fetching pedigree:", error);
     return NextResponse.json(
       { error: "Failed to fetch pedigree data" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

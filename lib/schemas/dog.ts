@@ -231,7 +231,11 @@ export const DogPhotoSchema = z.object({
  * Dog Create Input Schema - For creating new dogs
  * Makes id optional and enforces required fields
  */
-export const DogCreateSchema = DogSchema.omit({ id: true, created_at: true, updated_at: true });
+export const DogCreateSchema = DogSchema.omit({
+  id: true,
+  created_at: true,
+  updated_at: true,
+});
 
 /**
  * Dog Update Input Schema - For updating dogs

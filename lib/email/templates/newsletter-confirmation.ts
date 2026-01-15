@@ -11,7 +11,7 @@ export interface NewsletterConfirmationData {
  * Generate plain text version of newsletter confirmation email
  */
 export function generateNewsletterConfirmationText(
-  data: NewsletterConfirmationData
+  data: NewsletterConfirmationData,
 ): string {
   return `
 Welcome to Rhosyn German Shepherds Newsletter!
@@ -36,7 +36,7 @@ Website: https://rhosyngsd.com
  * Generate HTML version of newsletter confirmation email
  */
 export function generateNewsletterConfirmationHtml(
-  data: NewsletterConfirmationData
+  data: NewsletterConfirmationData,
 ): string {
   return `
 <!DOCTYPE html>

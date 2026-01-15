@@ -18,6 +18,7 @@ pnpm start      # Start production server
 ## Architecture
 
 **Tech Stack:**
+
 - Next.js 16 (App Router, React 19, TypeScript strict mode)
 - Tailwind CSS v4 with PostCSS
 - PostgreSQL (schema at `reference/schema.sql`)
@@ -26,17 +27,20 @@ pnpm start      # Start production server
 - Docker Compose deployment
 
 **Key Directories:**
+
 - `app/` — Next.js App Router pages and layouts
 - `reference/` — Database schemas, migration scripts, legacy system documentation
 - `.beads/` — Issue tracker configuration
 
 **Database Design:**
+
 - `dogs` table: 53k records with name-based parent links (sire/dam as VARCHAR, not FK)
 - Featured flags: `is_stud_dog`, `is_female`, `is_upcoming` booleans
 - PayloadCMS collections: users, media, articles, news, FAQ, encyclopedia, legal pages
 - Name normalization function handles German variants (von/v/vom/vd)
 
 **Hybrid Dog Management Architecture:**
+
 - **Dog records**: PostgreSQL `dogs` table (performance for 53k records and complex pedigree queries)
 - **Dog photos**: PayloadCMS `dog-photos` collection (admin UX and media management)
 - **Custom admin**: `/admin/dogs` routes bridge PostgreSQL and PayloadCMS
@@ -44,12 +48,14 @@ pnpm start      # Start production server
 - **Full details**: See `DOGS_PAYLOAD_INTEGRATION.md` for architecture decision rationale
 
 **Key API Endpoints:**
+
 - `GET /api/dogs/search?q=<query>` — Typeahead search with pg_trgm fuzzy matching
 - `GET /api/dogs/[id]` — Get dog details from PostgreSQL
 - `PUT /api/dogs/[id]` — Update dog record
 - `GET /api/dogs/[id]/photos` — Get PayloadCMS photos for a dog
 
 **Rendering Strategy:**
+
 - SSG for stable pages (legal, FAQ)
 - SSR/ISR for dogs and dynamic content
 
@@ -75,6 +81,7 @@ bd sync               # Sync with git
 ## Session Completion
 
 Before ending any session, complete this checklist:
+
 1. Run quality gates if code changed (build, lint)
 2. Update issue status (`bd close` for finished work)
 3. Push all changes: `git pull --rebase && bd sync && git push`

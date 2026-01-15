@@ -13,6 +13,7 @@ The photo migration has been redesigned to use PayloadCMS directly instead of Po
 ## Prerequisites
 
 1. PayloadCMS initialized and running:
+
    ```bash
    pnpm payload:init
    ```
@@ -33,6 +34,7 @@ pnpm tsx scripts/migration/migrate-photos.ts
 ```
 
 **Workflow:**
+
 1. Script creates PayloadCMS records with dog name, caption, display order
 2. Upload image files manually via admin panel: `http://localhost:3000/admin/collections/dog-photos`
 3. PayloadCMS automatically links files to existing metadata records
@@ -52,6 +54,7 @@ pnpm tsx scripts/migration/migrate-photos.ts
 ```
 
 **Workflow:**
+
 1. Script reads metadata from MariaDB
 2. Locates corresponding image files in `LEGACY_PHOTOS_DIR`
 3. Uploads files to PayloadCMS with metadata
@@ -103,13 +106,14 @@ CONTINUE_ON_ERROR=true pnpm tsx scripts/migration/migrate-photos.ts
 Generate a JSON file listing all photos for manual upload reference:
 
 ```typescript
-import { exportPhotoFileMapping } from './migrate-photos';
-import { getConfig } from './config';
+import { exportPhotoFileMapping } from "./migrate-photos";
+import { getConfig } from "./config";
 
-await exportPhotoFileMapping(getConfig(), './photo-mapping.json');
+await exportPhotoFileMapping(getConfig(), "./photo-mapping.json");
 ```
 
 This creates a file like:
+
 ```json
 [
   {
@@ -128,13 +132,14 @@ This creates a file like:
 Check that all dog names in photos exist in the target database:
 
 ```typescript
-import { verifyDogNames } from './migrate-photos';
-import { getConfig } from './config';
+import { verifyDogNames } from "./migrate-photos";
+import { getConfig } from "./config";
 
 await verifyDogNames(getConfig());
 ```
 
 Output:
+
 ```
 ============================================================
 Dog Name Verification Results
@@ -175,6 +180,7 @@ Missing from database:  2
 ## Migration Workflow (Recommended)
 
 ### Step 1: Verify Dog Names
+
 ```bash
 # Check for orphaned photos
 pnpm tsx -e "
@@ -185,24 +191,28 @@ verifyDogNames(getConfig());
 ```
 
 ### Step 2: Dry Run
+
 ```bash
 # Test migration without writing data
 DRY_RUN=true pnpm tsx scripts/migration/migrate-photos.ts
 ```
 
 ### Step 3: Metadata Migration
+
 ```bash
 # Migrate metadata only
 pnpm tsx scripts/migration/migrate-photos.ts
 ```
 
 ### Step 4: Manual File Upload (if no LEGACY_PHOTOS_DIR)
+
 1. Open PayloadCMS admin: `http://localhost:3000/admin/collections/dog-photos`
 2. For each record, click "Edit"
 3. Upload corresponding image file
 4. PayloadCMS generates thumbnails automatically
 
 ### Step 5: Full Migration (if LEGACY_PHOTOS_DIR available)
+
 ```bash
 # Set photo directory and run full migration
 export LEGACY_PHOTOS_DIR=/path/to/legacy/photos
@@ -212,22 +222,26 @@ pnpm tsx scripts/migration/migrate-photos.ts
 ## Differences from Old Approach
 
 ### Old Approach (PostgreSQL)
+
 ```
 MariaDB → PostgreSQL dog_photos table → Manual PayloadCMS upload → Update media IDs
 ```
 
 Problems:
+
 - Three-step process
 - Placeholder media IDs
 - Manual mapping required
 - Separate scripts for each step
 
 ### New Approach (PayloadCMS)
+
 ```
 MariaDB → PayloadCMS dog-photos collection
 ```
 
 Benefits:
+
 - Single-step migration
 - Direct file uploads
 - No placeholder IDs
@@ -237,30 +251,39 @@ Benefits:
 ## Troubleshooting
 
 ### Error: "File not found"
+
 If using `LEGACY_PHOTOS_DIR`, ensure:
+
 - Directory path is correct
 - File names match exactly (case-sensitive)
 - File permissions allow reading
 
 ### Error: "Dog name not found"
+
 The dog must exist in PostgreSQL `dogs` table:
+
 ```sql
 SELECT id, name FROM dogs WHERE name = 'Dog Name Here';
 ```
 
 If missing, migrate dogs first:
+
 ```bash
 pnpm tsx scripts/migration/migrate-dogs.ts
 ```
 
 ### Error: "PayloadCMS upload collection requires file"
+
 PayloadCMS upload collections typically require a file. If no file is provided:
+
 - Migration creates metadata-only record
 - Upload file manually via admin panel later
 - Or set `LEGACY_PHOTOS_DIR` and re-run
 
 ### Performance Issues
+
 For large photo collections (1000+ photos):
+
 - Use batching (built into script)
 - Monitor disk space (thumbnails generated)
 - Consider migrating in chunks by dog name ranges
@@ -268,6 +291,7 @@ For large photo collections (1000+ photos):
 ## Post-Migration
 
 ### Verify Migration
+
 ```bash
 # Check record count
 curl http://localhost:3000/api/dog-photos?limit=0
@@ -277,22 +301,23 @@ curl "http://localhost:3000/api/dog-photos?where[dogName][equals]=Bruno vom Rhos
 ```
 
 ### Update Frontend
+
 Update dog profile pages to fetch photos from PayloadCMS:
 
 ```typescript
 // lib/dogs.ts
-import { getPayload } from 'payload';
-import config from '@payload-config';
+import { getPayload } from "payload";
+import config from "@payload-config";
 
 export async function getDogPhotos(dogName: string) {
   const payload = await getPayload({ config });
 
   const photos = await payload.find({
-    collection: 'dog-photos',
+    collection: "dog-photos",
     where: {
       dogName: { equals: dogName },
     },
-    sort: 'displayOrder',
+    sort: "displayOrder",
   });
 
   return photos.docs;
@@ -300,9 +325,11 @@ export async function getDogPhotos(dogName: string) {
 ```
 
 ### Remove Old Infrastructure
+
 Once migration is complete and verified:
 
 1. Drop PostgreSQL `dog_photos` table (if it exists):
+
    ```sql
    DROP TABLE IF EXISTS dog_photos;
    ```
@@ -315,6 +342,7 @@ Once migration is complete and verified:
 ## Support
 
 For issues or questions:
+
 - Review `DOGS_PAYLOAD_INTEGRATION.md` for architecture decisions
 - Check PayloadCMS documentation: https://payloadcms.com/docs
 - Inspect migration logs for detailed error messages

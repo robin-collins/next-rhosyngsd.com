@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState, useCallback } from 'react';
-import { Search, X, Loader2 } from 'lucide-react';
-import { useSearchStore } from '@/lib/stores/search';
-import { useRouter } from 'next/navigation';
-import type { Dog } from '@/lib/schemas/dog';
+import { useEffect, useRef, useState, useCallback } from "react";
+import { Search, X, Loader2 } from "lucide-react";
+import { useSearchStore } from "@/lib/stores/search";
+import { useRouter } from "next/navigation";
+import type { Dog } from "@/lib/schemas/dog";
 
 interface SearchBarProps {
   onResultsOpen?: () => void;
@@ -29,49 +29,55 @@ export default function SearchBar({
 }: SearchBarProps) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
-  const [localQuery, setLocalQuery] = useState('');
+  const [localQuery, setLocalQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
-  const { searchQuery, isLoading, setQuery, setLoading, clearSearch } = useSearchStore();
+  const { searchQuery, isLoading, setQuery, setLoading, clearSearch } =
+    useSearchStore();
 
   // Debounce timer
   const debounceTimer = useRef<NodeJS.Timeout | null>(null);
 
   // Handle input change with debouncing
-  const handleInputChange = useCallback((value: string) => {
-    setLocalQuery(value);
+  const handleInputChange = useCallback(
+    (value: string) => {
+      setLocalQuery(value);
 
-    // Clear existing timer
-    if (debounceTimer.current) {
-      clearTimeout(debounceTimer.current);
-    }
-
-    // Set loading state immediately if value is not empty
-    if (value.trim()) {
-      setLoading(true);
-    }
-
-    // Debounce the actual search
-    debounceTimer.current = setTimeout(() => {
-      setQuery(value);
-
-      // Fetch search results
-      if (value.trim()) {
-        fetchSearchResults(value.trim());
-      } else {
-        clearSearch();
+      // Clear existing timer
+      if (debounceTimer.current) {
+        clearTimeout(debounceTimer.current);
       }
-    }, 300);
-  }, [setQuery, setLoading, clearSearch]);
+
+      // Set loading state immediately if value is not empty
+      if (value.trim()) {
+        setLoading(true);
+      }
+
+      // Debounce the actual search
+      debounceTimer.current = setTimeout(() => {
+        setQuery(value);
+
+        // Fetch search results
+        if (value.trim()) {
+          fetchSearchResults(value.trim());
+        } else {
+          clearSearch();
+        }
+      }, 300);
+    },
+    [setQuery, setLoading, clearSearch],
+  );
 
   // Fetch search results from API
   const fetchSearchResults = async (query: string) => {
     try {
       setLoading(true);
-      const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+      const response = await fetch(
+        `/api/search?q=${encodeURIComponent(query)}`,
+      );
 
       if (!response.ok) {
-        throw new Error('Search request failed');
+        throw new Error("Search request failed");
       }
 
       const data = await response.json();
@@ -81,7 +87,7 @@ export default function SearchBar({
         onResultsOpen();
       }
     } catch (error) {
-      console.error('Search error:', error);
+      console.error("Search error:", error);
       useSearchStore.getState().setResults([]);
     } finally {
       setLoading(false);
@@ -90,7 +96,7 @@ export default function SearchBar({
 
   // Handle clear button
   const handleClear = useCallback(() => {
-    setLocalQuery('');
+    setLocalQuery("");
     clearSearch();
     if (onResultsClose) {
       onResultsClose();
@@ -101,20 +107,20 @@ export default function SearchBar({
   // Keyboard shortcut: Cmd/Ctrl+K to focus
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
         inputRef.current?.focus();
       }
 
       // Escape to clear and blur
-      if (e.key === 'Escape' && isFocused) {
+      if (e.key === "Escape" && isFocused) {
         handleClear();
         inputRef.current?.blur();
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleClear, isFocused]);
 
   // Sync local state with store on mount
@@ -145,11 +151,11 @@ export default function SearchBar({
     <div className="relative w-full max-w-md">
       <div className="relative">
         {/* Search Icon or Loading Spinner */}
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
+        <div className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2">
           {isLoading ? (
-            <Loader2 className="w-4 h-4 text-text-muted animate-spin" />
+            <Loader2 className="text-text-muted h-4 w-4 animate-spin" />
           ) : (
-            <Search className="w-4 h-4 text-text-muted" />
+            <Search className="text-text-muted h-4 w-4" />
           )}
         </div>
 
@@ -162,9 +168,7 @@ export default function SearchBar({
           onFocus={handleFocus}
           onBlur={handleBlur}
           placeholder="Search dogs... (⌘K)"
-          className="w-full pl-10 pr-10 py-2 text-sm border border-gray-300 rounded-md
-                     focus:outline-none focus:ring-2 focus:ring-rhosyn-red focus:border-transparent
-                     placeholder:text-text-muted transition-all duration-200"
+          className="focus:ring-rhosyn-red placeholder:text-text-muted w-full rounded-md border border-gray-300 py-2 pr-10 pl-10 text-sm transition-all duration-200 focus:border-transparent focus:ring-2 focus:outline-none"
           aria-label="Search dogs"
         />
 
@@ -173,20 +177,18 @@ export default function SearchBar({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-100
-                       rounded-full transition-colors duration-200"
+            className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 transition-colors duration-200 hover:bg-gray-100"
             aria-label="Clear search"
           >
-            <X className="w-4 h-4 text-text-muted" />
+            <X className="text-text-muted h-4 w-4" />
           </button>
         )}
       </div>
 
       {/* Keyboard shortcut hint */}
-      <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+      <div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2">
         {!localQuery && !isFocused && (
-          <kbd className="hidden lg:inline-block px-2 py-1 text-xs font-mono text-text-light
-                         bg-gray-100 border border-gray-200 rounded">
+          <kbd className="text-text-light hidden rounded border border-gray-200 bg-gray-100 px-2 py-1 font-mono text-xs lg:inline-block">
             ⌘K
           </kbd>
         )}

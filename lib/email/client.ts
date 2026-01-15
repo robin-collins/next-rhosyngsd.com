@@ -1,6 +1,6 @@
-import nodemailer from 'nodemailer';
-import type { Transporter } from 'nodemailer';
-import { emailConfig } from './config';
+import nodemailer from "nodemailer";
+import type { Transporter } from "nodemailer";
+import { emailConfig } from "./config";
 
 /**
  * Nodemailer transporter instance with connection pooling
@@ -29,13 +29,13 @@ export function getEmailClient(): Transporter {
     });
 
     // Handle connection errors
-    transporter.on('error', (error) => {
-      console.error('SMTP connection error:', error);
+    transporter.on("error", (error) => {
+      console.error("SMTP connection error:", error);
     });
 
     // Log idle state for debugging
-    transporter.on('idle', () => {
-      console.debug('SMTP transporter is idle and ready');
+    transporter.on("idle", () => {
+      console.debug("SMTP transporter is idle and ready");
     });
   }
 
@@ -50,10 +50,10 @@ export async function verifyEmailConnection(): Promise<boolean> {
   try {
     const client = getEmailClient();
     await client.verify();
-    console.log('Email connection verified successfully');
+    console.log("Email connection verified successfully");
     return true;
   } catch (error) {
-    console.error('Email connection verification failed:', error);
+    console.error("Email connection verification failed:", error);
     return false;
   }
 }
@@ -66,7 +66,7 @@ export function closeEmailConnection(): void {
   if (transporter) {
     transporter.close();
     transporter = null;
-    console.log('Email connection closed');
+    console.log("Email connection closed");
   }
 }
 
@@ -101,13 +101,15 @@ export async function sendEmail(options: EmailOptions): Promise<void> {
       bcc: options.bcc,
     });
 
-    console.log('Email sent successfully:', {
+    console.log("Email sent successfully:", {
       messageId: info.messageId,
       to: options.to,
       subject: options.subject,
     });
   } catch (error) {
-    console.error('Failed to send email:', error);
-    throw new Error(`Email delivery failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    console.error("Failed to send email:", error);
+    throw new Error(
+      `Email delivery failed: ${error instanceof Error ? error.message : "Unknown error"}`,
+    );
   }
 }

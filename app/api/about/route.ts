@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { cache, CACHE_KEYS, CACHE_TTL } from '@/lib/cache';
+import { NextRequest, NextResponse } from "next/server";
+import { cache, CACHE_KEYS, CACHE_TTL } from "@/lib/cache";
 
 /**
  * About Pages API Endpoint
@@ -29,7 +29,7 @@ interface AboutPage {
     description?: string;
   };
   order: number;
-  status: 'draft' | 'published';
+  status: "draft" | "published";
   createdAt: string;
   updatedAt: string;
 }
@@ -51,13 +51,10 @@ export async function GET(request: NextRequest) {
 
     // Parse pagination parameters
     const limit = Math.min(
-      parseInt(searchParams.get('limit') || '20', 10),
-      100
+      parseInt(searchParams.get("limit") || "20", 10),
+      100,
     );
-    const offset = Math.max(
-      parseInt(searchParams.get('offset') || '0', 10),
-      0
-    );
+    const offset = Math.max(parseInt(searchParams.get("offset") || "0", 10), 0);
     const page = Math.floor(offset / limit) + 1;
 
     // Generate cache key
@@ -71,24 +68,25 @@ export async function GET(request: NextRequest) {
           ...cached,
           cached: true,
         },
-        { status: 200 }
+        { status: 200 },
       );
     }
 
     // Fetch from PayloadCMS REST API
-    const payloadUrl = process.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3000';
-    const apiUrl = new URL('/api/about-pages', payloadUrl);
+    const payloadUrl =
+      process.env.PAYLOAD_PUBLIC_SERVER_URL || "http://localhost:3000";
+    const apiUrl = new URL("/api/about-pages", payloadUrl);
 
     // Add query parameters
-    apiUrl.searchParams.set('limit', limit.toString());
-    apiUrl.searchParams.set('page', page.toString());
-    apiUrl.searchParams.set('sort', 'order'); // Sort by display order
-    apiUrl.searchParams.set('where[status][equals]', 'published'); // Only published pages
+    apiUrl.searchParams.set("limit", limit.toString());
+    apiUrl.searchParams.set("page", page.toString());
+    apiUrl.searchParams.set("sort", "order"); // Sort by display order
+    apiUrl.searchParams.set("where[status][equals]", "published"); // Only published pages
 
     const response = await fetch(apiUrl.toString(), {
-      method: 'GET',
+      method: "GET",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
       },
       // Use Next.js fetch cache with revalidation
       next: {
@@ -97,7 +95,9 @@ export async function GET(request: NextRequest) {
     });
 
     if (!response.ok) {
-      throw new Error(`PayloadCMS API error: ${response.status} ${response.statusText}`);
+      throw new Error(
+        `PayloadCMS API error: ${response.status} ${response.statusText}`,
+      );
     }
 
     const data: AboutPagesResponse = await response.json();
@@ -110,17 +110,17 @@ export async function GET(request: NextRequest) {
         ...data,
         cached: false,
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
-    console.error('[API] About pages error:', error);
+    console.error("[API] About pages error:", error);
 
     return NextResponse.json(
       {
-        error: 'Failed to fetch about pages',
-        message: error instanceof Error ? error.message : 'Unknown error',
+        error: "Failed to fetch about pages",
+        message: error instanceof Error ? error.message : "Unknown error",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -132,14 +132,11 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     // Simple auth check - require a secret token
-    const authHeader = request.headers.get('authorization');
+    const authHeader = request.headers.get("authorization");
     const expectedToken = process.env.API_SECRET_TOKEN;
 
     if (!expectedToken || authHeader !== `Bearer ${expectedToken}`) {
-      return NextResponse.json(
-        { error: 'Unauthorized' },
-        { status: 401 }
-      );
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     // Invalidate all about pages caches
@@ -148,16 +145,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: 'About pages cache invalidated',
+        message: "About pages cache invalidated",
       },
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
-    console.error('[API] About pages cache invalidation error:', error);
+    console.error("[API] About pages cache invalidation error:", error);
 
     return NextResponse.json(
-      { error: 'Failed to invalidate cache' },
-      { status: 500 }
+      { error: "Failed to invalidate cache" },
+      { status: 500 },
     );
   }
 }

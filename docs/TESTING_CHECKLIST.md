@@ -5,12 +5,14 @@ Issue: 6ek - Performance optimizations for 53k dog database
 ## Pre-Deployment Testing
 
 ### 1. Bundle Analysis
+
 ```bash
 # Run bundle analyzer
 pnpm analyze
 ```
 
 **Expected Results**:
+
 - [ ] Initial JS bundle < 200KB
 - [ ] No unexpected large dependencies
 - [ ] Clear separation of route bundles
@@ -18,11 +20,13 @@ pnpm analyze
 ### 2. Image Optimization
 
 **Test Pages**:
+
 - [ ] Homepage (`/`) - Hero slideshow with blur placeholders
 - [ ] Dog profile pages (`/dogs/[slug]`) - Lazy-loaded images
 - [ ] Pedigree pages (`/pedigree/[slug]`) - Optimized thumbnails
 
 **Verify**:
+
 - [ ] Images serve in AVIF format (check Network tab)
 - [ ] Blur placeholders visible before full image loads
 - [ ] Off-screen images lazy-load (check Network tab)
@@ -33,6 +37,7 @@ pnpm analyze
 **Test Page**: `/pedigree/[slug]`
 
 **Verify**:
+
 - [ ] Page loads without PedigreeViewer initially
 - [ ] PedigreeViewer loads when scrolling into view
 - [ ] LinebreedingReport loads dynamically
@@ -40,16 +45,19 @@ pnpm analyze
 - [ ] No hydration errors in console
 
 **Check DevTools**:
+
 ```javascript
 // In browser console, check loaded chunks
-performance.getEntriesByType('resource')
-  .filter(r => r.name.includes('.js'))
-  .map(r => ({ name: r.name.split('/').pop(), size: r.transferSize }))
+performance
+  .getEntriesByType("resource")
+  .filter((r) => r.name.includes(".js"))
+  .map((r) => ({ name: r.name.split("/").pop(), size: r.transferSize }));
 ```
 
 ### 4. Database Connection Pooling
 
 **Environment Variables** (add to `.env.local`):
+
 ```bash
 DB_POOL_MAX=20
 DB_POOL_MIN=5
@@ -57,12 +65,14 @@ DB_STATEMENT_TIMEOUT=10000
 ```
 
 **Test Load**:
+
 ```bash
 # Run load test (if available)
 # Or manually test with multiple concurrent requests
 ```
 
 **Verify**:
+
 - [ ] Multiple concurrent users don't timeout
 - [ ] Database connections are reused
 - [ ] No "too many connections" errors
@@ -71,6 +81,7 @@ DB_STATEMENT_TIMEOUT=10000
 ### 5. Caching Headers
 
 **Test with curl**:
+
 ```bash
 # Static assets (should cache for 1 year)
 curl -I https://rhosyngsd.com/images/hero.jpg | grep -i cache
@@ -83,6 +94,7 @@ curl -I https://rhosyngsd.com/api/pedigree/rhosyn-champion | grep -i cache
 ```
 
 **Expected Headers**:
+
 - [ ] Static assets: `max-age=31536000, immutable`
 - [ ] Dog profiles: `max-age=3600, stale-while-revalidate=86400`
 - [ ] Pedigree: `max-age=86400, stale-while-revalidate=604800`
@@ -90,11 +102,13 @@ curl -I https://rhosyngsd.com/api/pedigree/rhosyn-champion | grep -i cache
 ### 6. Web Vitals Monitoring
 
 **Development**:
+
 ```bash
 pnpm dev
 ```
 
 **Verify in Browser Console**:
+
 - [ ] Web Vitals initialization message appears
 - [ ] Metrics logged with color codes:
   - 🟢 Green = Good
@@ -102,12 +116,14 @@ pnpm dev
   - 🔴 Red = Poor
 
 **Metrics to Check**:
+
 - [ ] CLS < 0.1 (green)
 - [ ] FID < 100ms (green)
 - [ ] LCP < 2.5s (green)
 - [ ] TTFB < 800ms (green)
 
 **Production**:
+
 - [ ] Web Vitals sent to Umami Analytics
 - [ ] Custom events tracked correctly
 
@@ -116,12 +132,14 @@ pnpm dev
 ### Lighthouse Audit
 
 Run on key pages:
+
 1. Homepage (`/`)
 2. Dog profile (`/dogs/[slug]`)
 3. Pedigree page (`/pedigree/[slug]`)
 4. Search page (`/search`)
 
 **Target Scores**:
+
 - [ ] Performance: > 90
 - [ ] Accessibility: > 95
 - [ ] Best Practices: > 90
@@ -130,11 +148,13 @@ Run on key pages:
 ### WebPageTest
 
 Test from multiple locations:
+
 - [ ] North America
 - [ ] Europe
 - [ ] Asia-Pacific
 
 **Target Metrics**:
+
 - [ ] First Contentful Paint < 1.8s
 - [ ] Speed Index < 3.0s
 - [ ] Time to Interactive < 3.5s
@@ -144,12 +164,14 @@ Test from multiple locations:
 ### Concurrent Users
 
 Test with increasing load:
+
 ```bash
 # Example with Apache Bench (if available)
 ab -n 1000 -c 50 https://rhosyngsd.com/
 ```
 
 **Verify**:
+
 - [ ] 50 concurrent users: No errors
 - [ ] 100 concurrent users: < 1% error rate
 - [ ] Database connection pool handles load
@@ -158,12 +180,14 @@ ab -n 1000 -c 50 https://rhosyngsd.com/
 ### Database Performance
 
 **Test Queries**:
+
 1. Search dogs by name (partial match)
 2. Get pedigree (5 generations)
 3. Calculate linebreeding (COI)
 4. Get progeny list (paginated)
 
 **Target Response Times**:
+
 - [ ] Simple queries: < 100ms
 - [ ] Pedigree queries: < 500ms
 - [ ] Linebreeding: < 1s
@@ -172,6 +196,7 @@ ab -n 1000 -c 50 https://rhosyngsd.com/
 ## Browser Compatibility
 
 Test on:
+
 - [ ] Chrome (latest)
 - [ ] Firefox (latest)
 - [ ] Safari (latest)
@@ -180,6 +205,7 @@ Test on:
 - [ ] Mobile Chrome (Android)
 
 **Verify**:
+
 - [ ] Images load correctly
 - [ ] AVIF/WebP fallback works
 - [ ] Dynamic imports work
@@ -188,6 +214,7 @@ Test on:
 ## Regression Testing
 
 After deployment, verify:
+
 - [ ] All existing pages still work
 - [ ] No hydration errors
 - [ ] No console errors
@@ -228,18 +255,21 @@ Document any known issues or limitations:
 ## Sign-Off
 
 ### Developer
+
 - [ ] All optimizations implemented
 - [ ] Code reviewed
 - [ ] Documentation complete
 - [ ] Local testing passed
 
 ### QA
+
 - [ ] Performance benchmarks meet targets
 - [ ] No regressions found
 - [ ] Browser compatibility verified
 - [ ] Load testing passed
 
 ### DevOps
+
 - [ ] Environment variables configured
 - [ ] Monitoring setup complete
 - [ ] Alerts configured

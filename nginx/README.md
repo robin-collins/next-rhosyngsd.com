@@ -5,7 +5,9 @@ This directory contains nginx configuration files for the rhosyngsd.com website.
 ## Files
 
 ### `rhosyngsd.conf`
+
 Complete nginx server block configuration for production deployment, including:
+
 - HTTP to HTTPS redirect
 - SSL/TLS configuration
 - Security headers
@@ -17,11 +19,13 @@ Complete nginx server block configuration for production deployment, including:
 **Usage**: Deploy this as your main nginx configuration file.
 
 ### `maintenance.conf`
+
 Standalone maintenance mode configuration snippet that can be included in an existing nginx configuration.
 
 **Usage**: Include in your existing nginx config when you want modular maintenance mode control.
 
 ### `/public/maintenance.html`
+
 Static HTML maintenance page with Rhosyn brand styling. Located in the project root's `public/` directory.
 
 ## Quick Start
@@ -29,17 +33,20 @@ Static HTML maintenance page with Rhosyn brand styling. Located in the project r
 ### Production Deployment
 
 1. **Copy configuration to nginx**:
+
    ```bash
    sudo cp rhosyngsd.conf /etc/nginx/sites-available/rhosyngsd.com
    sudo ln -s /etc/nginx/sites-available/rhosyngsd.com /etc/nginx/sites-enabled/
    ```
 
 2. **Copy maintenance page**:
+
    ```bash
    sudo cp ../public/maintenance.html /usr/share/nginx/html/
    ```
 
 3. **Test configuration**:
+
    ```bash
    sudo nginx -t
    ```
@@ -54,11 +61,13 @@ Static HTML maintenance page with Rhosyn brand styling. Located in the project r
 ### Method 1: Using rhosyngsd.conf (Recommended)
 
 Edit `/etc/nginx/sites-available/rhosyngsd.com` and uncomment:
+
 ```nginx
 set $maintenance_mode 1;
 ```
 
 Reload nginx:
+
 ```bash
 sudo nginx -s reload
 ```
@@ -66,6 +75,7 @@ sudo nginx -s reload
 ### Method 2: Using maintenance.conf snippet
 
 In your existing nginx config, add:
+
 ```nginx
 include /etc/nginx/conf.d/maintenance.conf;
 ```
@@ -73,11 +83,13 @@ include /etc/nginx/conf.d/maintenance.conf;
 ## Disabling Maintenance Mode
 
 Comment out the maintenance mode line:
+
 ```nginx
 # set $maintenance_mode 1;
 ```
 
 Reload nginx:
+
 ```bash
 sudo nginx -s reload
 ```
@@ -115,12 +127,14 @@ curl https://rhosyngsd.com
 ### Update Contact Information
 
 Edit `/usr/share/nginx/html/maintenance.html`:
+
 - Line ~217: Change email address
 - Line ~224: Change phone number
 
 ### Modify Styling
 
 The maintenance page uses inline CSS for independence. Edit the `<style>` block in `maintenance.html` to customize:
+
 - Colors (CSS variables in `:root`)
 - Layout and spacing
 - Typography
@@ -135,6 +149,7 @@ Edit the content between `<h1>` and `</h1>` tags, and the `<p>` paragraph tags.
 ### Security Headers
 
 The `rhosyngsd.conf` includes essential security headers:
+
 - `Strict-Transport-Security` - Force HTTPS
 - `X-Frame-Options` - Prevent clickjacking
 - `X-Content-Type-Options` - Prevent MIME sniffing
@@ -143,6 +158,7 @@ The `rhosyngsd.conf` includes essential security headers:
 ### SSL/TLS Configuration
 
 Update these paths in `rhosyngsd.conf`:
+
 ```nginx
 ssl_certificate /etc/letsencrypt/live/rhosyngsd.com/fullchain.pem;
 ssl_certificate_key /etc/letsencrypt/live/rhosyngsd.com/privkey.pem;
@@ -151,11 +167,13 @@ ssl_certificate_key /etc/letsencrypt/live/rhosyngsd.com/privkey.pem;
 ### Proxy Configuration
 
 The configuration proxies to the Docker container:
+
 ```nginx
 proxy_pass http://rhosyngsd_web:3000;
 ```
 
 If not using Docker, change to:
+
 ```nginx
 proxy_pass http://localhost:3000;
 ```
@@ -165,11 +183,13 @@ proxy_pass http://localhost:3000;
 ### Maintenance page not showing
 
 1. Verify file exists:
+
    ```bash
    ls -la /usr/share/nginx/html/maintenance.html
    ```
 
 2. Check nginx error logs:
+
    ```bash
    sudo tail -f /var/log/nginx/error.log
    ```
@@ -182,6 +202,7 @@ proxy_pass http://localhost:3000;
 ### 502 Bad Gateway
 
 The application container may be down. Check:
+
 ```bash
 docker ps | grep rhosyngsd_web
 docker logs rhosyngsd_web
@@ -190,6 +211,7 @@ docker logs rhosyngsd_web
 ### SSL certificate errors
 
 Renew Let's Encrypt certificates:
+
 ```bash
 sudo certbot renew
 sudo systemctl reload nginx

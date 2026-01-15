@@ -64,6 +64,7 @@ pnpm migrate:dry-run
 ```
 
 This will:
+
 - Connect to both databases
 - Process all data
 - Show statistics
@@ -84,6 +85,7 @@ pnpm migrate:content   # Content export only
 ```
 
 Expected time:
+
 - Dogs (53k records): 5-10 minutes
 - Photos: 2-5 minutes
 - Content: 1-2 minutes
@@ -95,6 +97,7 @@ pnpm migrate:validate
 ```
 
 This checks:
+
 - Record counts match
 - Featured flags are correct
 - Sample data integrity
@@ -149,6 +152,7 @@ Use PayloadCMS admin interface or API to import these files.
 ### Connection Refused
 
 Check:
+
 - Database servers are running
 - Credentials are correct
 - Firewall allows connections
@@ -172,6 +176,7 @@ pnpm migrate -- --batch-size=100
 ### Validation Fails
 
 Check specific issues in validation output. Common causes:
+
 - Migration didn't complete
 - Database constraints issue
 - Data loss during transfer

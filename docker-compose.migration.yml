@@ -1,4 +1,4 @@
-version: '3.9'
+name: rhosyngsd-migrate
 
 # Migration profile for database setup and data migration
 # Used to migrate data from legacy MariaDB to PostgreSQL
@@ -19,7 +19,11 @@ services:
       # Schema auto-initialization on first start (when volume is empty)
       - ./reference/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rhosyn} -d ${POSTGRES_DB:-rhosyngsd}"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-rhosyn} -d ${POSTGRES_DB:-rhosyngsd}",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -42,7 +46,16 @@ services:
       # Standard Docker behavior: only runs when data directory is empty
       - ./mariadb_backup:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u${MARIADB_USER:-rhosyn}", "-p${MARIADB_PASSWORD}"]
+      test:
+        [
+          "CMD",
+          "mariadb-admin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u${MARIADB_USER:-rhosyn}",
+          "-p${MARIADB_PASSWORD}",
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -54,7 +67,10 @@ services:
   # Waits for both databases to be healthy before allowing exec commands
   # Use: docker-compose -f docker-compose.migration.yml exec migration-runner pnpm migrate --all
   migration-runner:
-    image: node:20-alpine
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile.migration
+    image: rhosyngsd_mirations:latest
     container_name: rhosyngsd_migration_runner
     restart: "no"
     env_file: .env
@@ -65,10 +81,10 @@ services:
         condition: service_healthy
     environment:
       # Override hosts to use container names (not localhost)
-      POSTGRES_HOST: postgres
-      MARIADB_HOST: mariadb
+      #POSTGRES_HOST: postgres
+      #MARIADB_HOST: mariadb
       # Computed value for Payload/Next.js
-      DATABASE_URL: postgresql://${POSTGRES_USER:-rhosyn}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-rhosyngsd}
+      #DATABASE_URL: postgresql://${POSTGRES_USER:-rhosyn}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-rhosyngsd}
       NODE_ENV: development
     volumes:
       # Mount project directory for migration scripts access

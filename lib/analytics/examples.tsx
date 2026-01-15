@@ -5,9 +5,9 @@
  * throughout the Rhosyn German Shepherds website.
  */
 
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 import {
   trackEvent,
   trackDogProfile,
@@ -15,7 +15,7 @@ import {
   trackContactForm,
   trackLink,
   AnalyticsEvents,
-} from './index';
+} from "./index";
 
 /**
  * Example 1: Track Dog Profile Views
@@ -29,7 +29,9 @@ export function DogProfilePageExample({ dog }: { dog: any }) {
     trackDogProfile(dog.id, dog.name, {
       isStudDog: dog.is_stud_dog,
       isFemale: dog.is_female,
-      birthYear: dog.birth_date ? new Date(dog.birth_date).getFullYear() : undefined,
+      birthYear: dog.birth_date
+        ? new Date(dog.birth_date).getFullYear()
+        : undefined,
       country: dog.country,
     });
   }, [dog.id]);
@@ -85,7 +87,7 @@ export function LinebreedingAnalysisExample({
     trackEvent(AnalyticsEvents.DOG_LINEBREEDING_VIEW, {
       dogId,
       coefficient: coefficient.toFixed(2),
-      highCoefficient: coefficient > 10 ? 'yes' : 'no',
+      highCoefficient: coefficient > 10 ? "yes" : "no",
     });
   }, [dogId, coefficient]);
 
@@ -136,7 +138,7 @@ export function SearchFormExample() {
         placeholder="Search dogs..."
         onChange={(e) => handleSearch(e.target.value, {})}
       />
-      <select onChange={(e) => handleFilterChange('country', e.target.value)}>
+      <select onChange={(e) => handleFilterChange("country", e.target.value)}>
         <option value="">All Countries</option>
         <option value="DE">Germany</option>
         <option value="US">United States</option>
@@ -158,40 +160,42 @@ async function searchDogs(query: string, filters: any) {
 export function ContactFormExample() {
   useEffect(() => {
     // Track when user views the contact form
-    trackContactForm('view');
+    trackContactForm("view");
   }, []);
 
   const handleSubmit = async (formData: FormData) => {
-    const inquiryType = formData.get('inquiryType') as string;
+    const inquiryType = formData.get("inquiryType") as string;
 
     // Track submission attempt
-    trackContactForm('submit', {
+    trackContactForm("submit", {
       inquiryType,
-      hasPhone: formData.get('phone') ? 'yes' : 'no',
+      hasPhone: formData.get("phone") ? "yes" : "no",
     });
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
+      const response = await fetch("/api/contact", {
+        method: "POST",
         body: formData,
       });
 
       if (response.ok) {
         // Track successful submission
-        trackContactForm('success', {
+        trackContactForm("success", {
           inquiryType,
         });
       }
     } catch (error) {
-      console.error('Failed to submit contact form:', error);
+      console.error("Failed to submit contact form:", error);
     }
   };
 
   return (
-    <form onSubmit={(e) => {
-      e.preventDefault();
-      handleSubmit(new FormData(e.currentTarget));
-    }}>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        handleSubmit(new FormData(e.currentTarget));
+      }}
+    >
       <select name="inquiryType">
         <option value="puppy">Puppy Inquiry</option>
         <option value="stud">Stud Service</option>
@@ -215,7 +219,7 @@ export function NavigationMenuExample() {
   const handleMenuToggle = (isOpen: boolean) => {
     if (isOpen) {
       trackEvent(AnalyticsEvents.MENU_OPEN, {
-        device: window.innerWidth < 768 ? 'mobile' : 'desktop',
+        device: window.innerWidth < 768 ? "mobile" : "desktop",
       });
     }
   };
@@ -232,7 +236,9 @@ export function NavigationMenuExample() {
       <button onClick={() => handleMenuToggle(true)}>Menu</button>
       <a
         href="https://example.com"
-        onClick={() => handleExternalLink('https://example.com', 'Partner Site')}
+        onClick={() =>
+          handleExternalLink("https://example.com", "Partner Site")
+        }
       >
         Partner Site
       </a>
@@ -265,8 +271,8 @@ export function ArticlePageExample({ article }: { article: any }) {
     <article>
       <h1>{article.title}</h1>
       <div>{article.content}</div>
-      <button onClick={() => handleShare('facebook')}>Share on Facebook</button>
-      <button onClick={() => handleShare('twitter')}>Share on Twitter</button>
+      <button onClick={() => handleShare("facebook")}>Share on Facebook</button>
+      <button onClick={() => handleShare("twitter")}>Share on Twitter</button>
     </article>
   );
 }
@@ -276,7 +282,13 @@ export function ArticlePageExample({ article }: { article: any }) {
  *
  * Track which FAQ items are most frequently accessed.
  */
-export function FAQItemExample({ question, answer }: { question: string; answer: string }) {
+export function FAQItemExample({
+  question,
+  answer,
+}: {
+  question: string;
+  answer: string;
+}) {
   const handleExpand = () => {
     trackEvent(AnalyticsEvents.FAQ_EXPAND, {
       question: question.substring(0, 100), // Truncate for analytics
@@ -308,11 +320,13 @@ export function NewsletterFormExample({ location }: { location: string }) {
   };
 
   return (
-    <form onSubmit={(e) => {
-      e.preventDefault();
-      const email = new FormData(e.currentTarget).get('email') as string;
-      handleSubscribe(email);
-    }}>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const email = new FormData(e.currentTarget).get("email") as string;
+        handleSubscribe(email);
+      }}
+    >
       <input type="email" name="email" placeholder="Your email" required />
       <button type="submit">Subscribe</button>
     </form>

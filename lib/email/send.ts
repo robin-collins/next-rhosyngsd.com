@@ -3,24 +3,24 @@
  * Provides high-level interfaces for sending different types of emails
  */
 
-import { sendEmail, type EmailOptions } from './client';
-import { emailConfig } from './config';
+import { sendEmail, type EmailOptions } from "./client";
+import { emailConfig } from "./config";
 import {
   generateVerificationText,
   generateVerificationHtml,
   getVerificationSubject,
-} from './templates/verification';
+} from "./templates/verification";
 import {
   generateContactText,
   generateContactHtml,
   getContactSubject,
   type ContactFormData,
-} from './templates/contact';
+} from "./templates/contact";
 import {
   generateNewsletterText,
   generateNewsletterHtml,
   type NewsletterData,
-} from './templates/newsletter';
+} from "./templates/newsletter";
 
 /**
  * Generate a random 6-digit verification code
@@ -53,7 +53,10 @@ export function getVerificationExpiry(): Date {
  * const code = generateVerificationCode();
  * await sendVerificationEmail('user@example.com', code);
  */
-export async function sendVerificationEmail(email: string, code: string): Promise<void> {
+export async function sendVerificationEmail(
+  email: string,
+  code: string,
+): Promise<void> {
   const data = {
     code,
     expiryMinutes: emailConfig.verification.expiryMinutes,
@@ -88,7 +91,7 @@ export async function sendVerificationEmail(email: string, code: string): Promis
  */
 export async function sendContactNotification(
   formData: ContactFormData,
-  adminEmail: string | string[]
+  adminEmail: string | string[],
 ): Promise<void> {
   const emailOptions: EmailOptions = {
     to: adminEmail,
@@ -123,7 +126,7 @@ export async function sendContactNotification(
 export async function sendNewsletter(
   subscribers: string[],
   content: NewsletterData,
-  batchSize: number = 50
+  batchSize: number = 50,
 ): Promise<void> {
   // Send emails in batches to avoid overwhelming the SMTP server
   const batches: string[][] = [];
@@ -131,11 +134,15 @@ export async function sendNewsletter(
     batches.push(subscribers.slice(i, i + batchSize));
   }
 
-  console.log(`Sending newsletter to ${subscribers.length} subscribers in ${batches.length} batches`);
+  console.log(
+    `Sending newsletter to ${subscribers.length} subscribers in ${batches.length} batches`,
+  );
 
   for (let i = 0; i < batches.length; i++) {
     const batch = batches[i];
-    console.log(`Processing batch ${i + 1}/${batches.length} (${batch.length} recipients)`);
+    console.log(
+      `Processing batch ${i + 1}/${batches.length} (${batch.length} recipients)`,
+    );
 
     // Send all emails in batch concurrently
     const promises = batch.map((email) =>
@@ -148,7 +155,7 @@ export async function sendNewsletter(
         // Log error but don't fail the entire batch
         console.error(`Failed to send newsletter to ${email}:`, error);
         return null;
-      })
+      }),
     );
 
     await Promise.all(promises);
@@ -159,7 +166,7 @@ export async function sendNewsletter(
     }
   }
 
-  console.log('Newsletter sending complete');
+  console.log("Newsletter sending complete");
 }
 
 /**
@@ -174,7 +181,7 @@ export async function sendNewsletter(
 export async function sendTestEmail(testEmail: string): Promise<void> {
   const emailOptions: EmailOptions = {
     to: testEmail,
-    subject: 'Test Email - Rhosyn GSD Email System',
+    subject: "Test Email - Rhosyn GSD Email System",
     text: `
 This is a test email from the Rhosyn German Shepherds email system.
 

@@ -12,18 +12,18 @@
  * The actual import happens through PayloadCMS admin or API.
  */
 
-import mysql from 'mysql2/promise';
-import type { MigrationConfig, MigrationStats } from './config';
-import { createStats, printStats } from './config';
+import mysql from "mysql2/promise";
+import type { MigrationConfig, MigrationStats } from "./config";
+import { createStats, printStats } from "./config";
 import {
   sanitizeText,
   cleanHtmlContent,
   convertTimestamp,
   trueFalseToBoolean,
   slugify,
-} from './utils';
-import * as fs from 'fs/promises';
-import * as path from 'path';
+} from "./utils";
+import * as fs from "fs/promises";
+import * as path from "path";
 
 // Legacy type definitions
 interface LegacyArticle {
@@ -31,7 +31,7 @@ interface LegacyArticle {
   cid: string;
   title: string;
   subtitle: string;
-  active: 'False' | 'True';
+  active: "False" | "True";
   page_header: string;
   text: string;
   page_footer: string;
@@ -73,7 +73,7 @@ interface LegacyEncyclopedia {
   eid: number;
   title: string;
   description: string;
-  active: 'False' | 'True';
+  active: "False" | "True";
 }
 
 interface LegacyEncyclopediaText {
@@ -88,19 +88,19 @@ interface LegacyEncyclopediaText {
  */
 async function migrateArticles(
   sourceConn: mysql.Connection,
-  outputDir: string
+  outputDir: string,
 ): Promise<number> {
-  console.log('\n📄 Migrating Articles...');
+  console.log("\n📄 Migrating Articles...");
 
   const [articles] = await sourceConn.query<LegacyArticle[]>(`
     SELECT * FROM dogsBreedArticles ORDER BY pid
   `);
 
   const transformed = articles.map((article) => ({
-    title: sanitizeText(article.title) || 'Untitled',
+    title: sanitizeText(article.title) || "Untitled",
     slug: slugify(article.title || `article-${article.pid}`),
     subtitle: sanitizeText(article.subtitle),
-    category: sanitizeText(article.cid) || 'default',
+    category: sanitizeText(article.cid) || "default",
     active: trueFalseToBoolean(article.active),
     header: cleanHtmlContent(article.page_header),
     content: cleanHtmlContent(article.text),
@@ -112,7 +112,7 @@ async function migrateArticles(
     _migrationId: article.pid,
   }));
 
-  const outputPath = path.join(outputDir, 'articles.json');
+  const outputPath = path.join(outputDir, "articles.json");
   await fs.writeFile(outputPath, JSON.stringify(transformed, null, 2));
 
   console.log(`  ✅ Exported ${transformed.length} articles to ${outputPath}`);
@@ -124,16 +124,16 @@ async function migrateArticles(
  */
 async function migrateAboutPages(
   sourceConn: mysql.Connection,
-  outputDir: string
+  outputDir: string,
 ): Promise<number> {
-  console.log('\n📄 Migrating About Pages...');
+  console.log("\n📄 Migrating About Pages...");
 
   const [pages] = await sourceConn.query<LegacyAboutPage[]>(`
     SELECT * FROM about_rhosyn ORDER BY \`order\`
   `);
 
   const transformed = pages.map((page) => ({
-    title: sanitizeText(page.name) || 'Untitled',
+    title: sanitizeText(page.name) || "Untitled",
     slug: slugify(page.name || `about-${page.id}`),
     content: cleanHtmlContent(page.content),
     displayOrder: page.order,
@@ -145,10 +145,12 @@ async function migrateAboutPages(
     _migrationId: page.id,
   }));
 
-  const outputPath = path.join(outputDir, 'about-pages.json');
+  const outputPath = path.join(outputDir, "about-pages.json");
   await fs.writeFile(outputPath, JSON.stringify(transformed, null, 2));
 
-  console.log(`  ✅ Exported ${transformed.length} about pages to ${outputPath}`);
+  console.log(
+    `  ✅ Exported ${transformed.length} about pages to ${outputPath}`,
+  );
   return transformed.length;
 }
 
@@ -157,16 +159,16 @@ async function migrateAboutPages(
  */
 async function migrateNews(
   sourceConn: mysql.Connection,
-  outputDir: string
+  outputDir: string,
 ): Promise<number> {
-  console.log('\n📰 Migrating News...');
+  console.log("\n📰 Migrating News...");
 
   const [news] = await sourceConn.query<LegacyNews[]>(`
     SELECT * FROM rhosyn_news ORDER BY publish_date DESC
   `);
 
   const transformed = news.map((item) => ({
-    title: sanitizeText(item.title) || 'Untitled',
+    title: sanitizeText(item.title) || "Untitled",
     slug: slugify(item.title || `news-${item.ID}`),
     content: cleanHtmlContent(item.content),
     author: sanitizeText(item.created_by),
@@ -177,10 +179,12 @@ async function migrateNews(
     _migrationId: item.ID,
   }));
 
-  const outputPath = path.join(outputDir, 'news.json');
+  const outputPath = path.join(outputDir, "news.json");
   await fs.writeFile(outputPath, JSON.stringify(transformed, null, 2));
 
-  console.log(`  ✅ Exported ${transformed.length} news items to ${outputPath}`);
+  console.log(
+    `  ✅ Exported ${transformed.length} news items to ${outputPath}`,
+  );
   return transformed.length;
 }
 
@@ -189,9 +193,9 @@ async function migrateNews(
  */
 async function migrateFAQ(
   sourceConn: mysql.Connection,
-  outputDir: string
+  outputDir: string,
 ): Promise<number> {
-  console.log('\n❓ Migrating FAQ...');
+  console.log("\n❓ Migrating FAQ...");
 
   const [faqs] = await sourceConn.query<LegacyFAQ[]>(`
     SELECT * FROM dogsFAQ ORDER BY id_cat, id
@@ -200,7 +204,7 @@ async function migrateFAQ(
   // Group by category
   const categories = new Map<string, LegacyFAQ[]>();
   for (const faq of faqs) {
-    const cat = faq.id_cat || 'default';
+    const cat = faq.id_cat || "default";
     if (!categories.has(cat)) {
       categories.set(cat, []);
     }
@@ -210,21 +214,23 @@ async function migrateFAQ(
   // Create category structure
   const categoryData = Array.from(categories.entries()).map(
     ([categoryName, items], index) => ({
-      name: categoryName === 'default' ? 'General' : categoryName,
+      name: categoryName === "default" ? "General" : categoryName,
       slug: slugify(categoryName),
       displayOrder: index,
       entries: items.map((faq) => ({
-        question: sanitizeText(faq.question) || 'No question',
-        answer: cleanHtmlContent(faq.answer) || '',
+        question: sanitizeText(faq.question) || "No question",
+        answer: cleanHtmlContent(faq.answer) || "",
         _migrationId: faq.id,
       })),
-    })
+    }),
   );
 
-  const outputPath = path.join(outputDir, 'faq.json');
+  const outputPath = path.join(outputDir, "faq.json");
   await fs.writeFile(outputPath, JSON.stringify(categoryData, null, 2));
 
-  console.log(`  ✅ Exported ${categories.size} FAQ categories with ${faqs.length} entries to ${outputPath}`);
+  console.log(
+    `  ✅ Exported ${categories.size} FAQ categories with ${faqs.length} entries to ${outputPath}`,
+  );
   return faqs.length;
 }
 
@@ -233,9 +239,9 @@ async function migrateFAQ(
  */
 async function migrateEncyclopedia(
   sourceConn: mysql.Connection,
-  outputDir: string
+  outputDir: string,
 ): Promise<number> {
-  console.log('\n📚 Migrating Encyclopedia...');
+  console.log("\n📚 Migrating Encyclopedia...");
 
   const [entries] = await sourceConn.query<LegacyEncyclopedia[]>(`
     SELECT * FROM dogs_encyclopedia ORDER BY title
@@ -264,7 +270,7 @@ async function migrateEncyclopedia(
       }));
 
       return {
-        term: sanitizeText(entry.title) || 'Untitled',
+        term: sanitizeText(entry.title) || "Untitled",
         slug: slugify(entry.title || `term-${entry.eid}`),
         description: sanitizeText(entry.description),
         sections,
@@ -273,10 +279,12 @@ async function migrateEncyclopedia(
       };
     });
 
-  const outputPath = path.join(outputDir, 'encyclopedia.json');
+  const outputPath = path.join(outputDir, "encyclopedia.json");
   await fs.writeFile(outputPath, JSON.stringify(transformed, null, 2));
 
-  console.log(`  ✅ Exported ${transformed.length} encyclopedia entries to ${outputPath}`);
+  console.log(
+    `  ✅ Exported ${transformed.length} encyclopedia entries to ${outputPath}`,
+  );
   return transformed.length;
 }
 
@@ -285,11 +293,11 @@ async function migrateEncyclopedia(
  */
 export async function migrateContent(
   config: MigrationConfig,
-  outputDir: string = './migration-output'
+  outputDir: string = "./migration-output",
 ): Promise<MigrationStats> {
   const stats = createStats();
 
-  console.log('\n📦 Starting Content Migration...\n');
+  console.log("\n📦 Starting Content Migration...\n");
   console.log(`Output directory: ${outputDir}\n`);
 
   // Ensure output directory exists
@@ -316,20 +324,22 @@ export async function migrateContent(
     stats.total = Object.values(counts).reduce((sum, count) => sum + count, 0);
     stats.migrated = stats.total;
 
-    console.log('\n' + '='.repeat(60));
-    console.log('Content Migration Summary');
-    console.log('='.repeat(60));
+    console.log("\n" + "=".repeat(60));
+    console.log("Content Migration Summary");
+    console.log("=".repeat(60));
     console.log(`Articles:      ${counts.articles}`);
     console.log(`About Pages:   ${counts.aboutPages}`);
     console.log(`News:          ${counts.news}`);
     console.log(`FAQ:           ${counts.faq}`);
     console.log(`Encyclopedia:  ${counts.encyclopedia}`);
-    console.log('='.repeat(60));
+    console.log("=".repeat(60));
     console.log(`Total:         ${stats.total}`);
-    console.log('='.repeat(60));
+    console.log("=".repeat(60));
 
-    console.log('\n⚠ IMPORTANT: Import these JSON files into PayloadCMS');
-    console.log('Use the PayloadCMS admin interface or API to create collections.\n');
+    console.log("\n⚠ IMPORTANT: Import these JSON files into PayloadCMS");
+    console.log(
+      "Use the PayloadCMS admin interface or API to create collections.\n",
+    );
   } finally {
     await sourceConn.end();
   }

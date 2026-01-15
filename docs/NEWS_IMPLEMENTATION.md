@@ -55,6 +55,7 @@ Implemented complete news and archives functionality for rhosyngsd.com with Payl
 ## Features Implemented
 
 ### News Listing
+
 - Paginated display (10 articles per page)
 - Year/month filtering via query parameters
 - Archive sidebar with collapsible years
@@ -63,6 +64,7 @@ Implemented complete news and archives functionality for rhosyngsd.com with Payl
 - Empty state messaging
 
 ### Individual Articles
+
 - Full article display with featured image
 - Author and date metadata
 - Rich text content area
@@ -72,17 +74,20 @@ Implemented complete news and archives functionality for rhosyngsd.com with Payl
 - Open Graph tags
 
 ### API Endpoints
+
 - `/api/news?limit=10&offset=0` - Get articles
 - `/api/news?year=2024&month=12` - Filter by date
 - `/api/news` (POST) - Get archive counts
 
 ### Caching Strategy
+
 - 1 hour TTL for news listings
 - 1 hour TTL for archive counts
 - Cache keys include pagination and filter parameters
 - ValKey/Redis integration
 
 ### PayloadCMS Integration
+
 - Queries 'news' collection when available
 - Graceful fallback when PayloadCMS not installed
 - Filters for published articles only
@@ -110,7 +115,7 @@ interface NewsArticle {
     description?: string;
   };
   publishedAt: string;
-  status: 'draft' | 'published';
+  status: "draft" | "published";
   createdAt?: string;
   updatedAt?: string;
 }
@@ -145,6 +150,7 @@ All components use the project's design tokens:
 ### When PayloadCMS is Installed
 
 1. Install PayloadCMS dependencies:
+
    ```bash
    pnpm add payload @payloadcms/next @payloadcms/richtext-lexical @payloadcms/db-postgres
    ```
@@ -205,6 +211,7 @@ All components use the project's design tokens:
 ## Documentation
 
 All components include JSDoc comments explaining:
+
 - Purpose and features
 - Props and their types
 - Usage examples
@@ -213,6 +220,7 @@ All components include JSDoc comments explaining:
 ## Issue Status
 
 Issue 9xt completed:
+
 - ✅ News listing page created
 - ✅ Individual article pages created
 - ✅ API endpoints implemented

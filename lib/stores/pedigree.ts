@@ -155,6 +155,6 @@ export const usePedigreeStore = create<PedigreeStore>()(
         });
       },
     })),
-    { name: "PedigreeStore" }
-  )
+    { name: "PedigreeStore" },
+  ),
 );

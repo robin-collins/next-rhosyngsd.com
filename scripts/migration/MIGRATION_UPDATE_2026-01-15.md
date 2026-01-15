@@ -7,6 +7,7 @@ The photo migration script has been **completely rewritten** to use PayloadCMS A
 ## What Changed
 
 ### Before (Old Approach)
+
 ```
 MariaDB → PostgreSQL dog_photos table (with placeholder IDs)
        → Manual PayloadCMS upload
@@ -14,6 +15,7 @@ MariaDB → PostgreSQL dog_photos table (with placeholder IDs)
 ```
 
 **Problems:**
+
 - Three-step process
 - Required placeholder media IDs (negative numbers)
 - Manual mapping between old and new IDs
@@ -21,11 +23,13 @@ MariaDB → PostgreSQL dog_photos table (with placeholder IDs)
 - Complex update script needed
 
 ### After (New Approach)
+
 ```
 MariaDB → PayloadCMS dog-photos collection (direct upload)
 ```
 
 **Benefits:**
+
 - Single-step migration
 - Direct file uploads (if files available)
 - No placeholder IDs
@@ -37,6 +41,7 @@ MariaDB → PayloadCMS dog-photos collection (direct upload)
 ### 1. `/scripts/migration/migrate-photos.ts` - REWRITTEN
 
 **Key Changes:**
+
 - Imports PayloadCMS instead of PostgreSQL client
 - Uses `payload.create()` instead of SQL INSERT
 - Supports two modes:
@@ -47,11 +52,13 @@ MariaDB → PayloadCMS dog-photos collection (direct upload)
 - Added dog name verification function
 
 **New Functions:**
+
 - `migratePhotos(config)` - Main migration (now uses PayloadCMS)
 - `exportPhotoFileMapping(config, outputPath)` - Export reference file
 - `verifyDogNames(config)` - Verify dog names exist (NEW)
 
 **Environment Variables:**
+
 - `LEGACY_PHOTOS_DIR` - Optional path to legacy photo files
 
 ### 2. `/scripts/migration/update-photo-media-ids.ts` - DEPRECATED
@@ -59,6 +66,7 @@ MariaDB → PayloadCMS dog-photos collection (direct upload)
 **Status:** Kept for historical reference but marked as deprecated
 
 **Why Deprecated:**
+
 - No longer needed with PayloadCMS approach
 - Photos are uploaded directly without placeholder IDs
 - Running this script will display an error message and exit
@@ -66,6 +74,7 @@ MariaDB → PayloadCMS dog-photos collection (direct upload)
 ### 3. `/scripts/migration/README.md` - UPDATED
 
 **Changes:**
+
 - Updated overview to mention PayloadCMS upload collection
 - Rewrote Step 3 (Migrate Photos) with new instructions
 - Rewrote Photo Upload Process section
@@ -76,6 +85,7 @@ MariaDB → PayloadCMS dog-photos collection (direct upload)
 ### 4. `/scripts/migration/index.ts` - UPDATED
 
 **Changes:**
+
 - Updated "Next Steps" message to reference PayloadCMS admin
 - Added conditional message for manual file upload
 - Removed references to placeholder ID updates
@@ -83,6 +93,7 @@ MariaDB → PayloadCMS dog-photos collection (direct upload)
 ### 5. `/scripts/migration/PHOTO_MIGRATION.md` - NEW
 
 **Content:**
+
 - Comprehensive guide to photo migration
 - Two migration modes explained in detail
 - Configuration and environment variables
@@ -114,11 +125,13 @@ See [PHOTO_MIGRATION.md](./PHOTO_MIGRATION.md) for complete instructions.
 ### Mode 1: Metadata Only
 
 **When to use:**
+
 - Legacy photo files not accessible
 - Files need cleanup/processing first
 - Small number of photos (easier to upload manually)
 
 **Workflow:**
+
 1. Run migration script (creates PayloadCMS records)
 2. Open PayloadCMS admin panel
 3. Edit each record and upload corresponding file
@@ -127,11 +140,13 @@ See [PHOTO_MIGRATION.md](./PHOTO_MIGRATION.md) for complete instructions.
 ### Mode 2: Full Migration
 
 **When to use:**
+
 - Legacy photo files are organized and accessible
 - Large number of photos (automated upload faster)
 - Files are ready for production use
 
 **Workflow:**
+
 1. Set `LEGACY_PHOTOS_DIR` environment variable
 2. Run migration script (uploads files during migration)
 3. Verify in PayloadCMS admin panel
@@ -141,6 +156,7 @@ See [PHOTO_MIGRATION.md](./PHOTO_MIGRATION.md) for complete instructions.
 ### PayloadCMS Integration
 
 The script now:
+
 1. Initializes PayloadCMS: `getPayload({ config })`
 2. Creates upload collection records: `payload.create({ collection: 'dog-photos', data, filePath })`
 3. PayloadCMS automatically handles:
@@ -176,6 +192,7 @@ The script now:
 ### Error Handling
 
 The script handles:
+
 - Missing dog names (skips photo with warning)
 - Missing files (creates metadata-only record)
 - Dog name not found in database (skips with error)
@@ -188,6 +205,7 @@ The script handles:
 If you've already run the old photo migration script:
 
 1. **Check for dog_photos table:**
+
    ```sql
    SELECT COUNT(*) FROM dog_photos;
    ```
@@ -197,6 +215,7 @@ If you've already run the old photo migration script:
    - Option B: Keep existing data (but no PayloadCMS integration)
 
 3. **Delete old records (if re-migrating):**
+
    ```sql
    DROP TABLE IF EXISTS dog_photos;
    ```
@@ -209,11 +228,13 @@ If you've already run the old photo migration script:
 ### For Database Schema
 
 The `dog_photos` PostgreSQL table is **no longer needed** with this approach:
+
 - Photos are stored in PayloadCMS collections table
 - Files are stored in `uploads/dogs/` directory
 - No need for separate PostgreSQL table
 
 **To remove (after migration verified):**
+
 ```sql
 DROP TABLE IF EXISTS dog_photos;
 ```
@@ -242,6 +263,7 @@ pnpm tsx scripts/migration/index.ts --validate
 ## Documentation Updates
 
 All documentation has been updated to reflect the new approach:
+
 - `README.md` - Main migration guide
 - `PHOTO_MIGRATION.md` - Detailed photo migration guide (NEW)
 - `DOGS_PAYLOAD_INTEGRATION.md` - Architecture decisions (already existed)
@@ -250,11 +272,13 @@ All documentation has been updated to reflect the new approach:
 ## Next Steps
 
 1. **Test the migration:**
+
    ```bash
    DRY_RUN=true pnpm tsx scripts/migration/index.ts --photos
    ```
 
 2. **Run actual migration:**
+
    ```bash
    # With files
    export LEGACY_PHOTOS_DIR=/path/to/photos
@@ -277,6 +301,7 @@ All documentation has been updated to reflect the new approach:
 ## Support
 
 For questions or issues:
+
 - Review `PHOTO_MIGRATION.md` for detailed instructions
 - Check `DOGS_PAYLOAD_INTEGRATION.md` for architecture context
 - Inspect error messages for specific issues
@@ -287,17 +312,20 @@ For questions or issues:
 If issues arise:
 
 1. **Stop migration:**
+
    ```bash
    # Ctrl+C to stop running script
    ```
 
 2. **Delete PayloadCMS records:**
+
    ```bash
    # Via PayloadCMS API or admin panel
    # Or database: DELETE FROM payload_dog_photos;
    ```
 
 3. **Revert to old script:**
+
    ```bash
    # Checkout previous version from git
    git checkout HEAD~1 scripts/migration/migrate-photos.ts
