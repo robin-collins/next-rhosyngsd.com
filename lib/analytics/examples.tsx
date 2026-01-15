@@ -156,6 +156,7 @@ export function SearchFormExample() {
 }
 
 // Mock search function for examples
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function searchDogs(_query: string, _filters: SearchFilters) {
   return [];
 }
@@ -325,6 +326,7 @@ export function FAQItemExample({
  * Track newsletter signup conversions from different locations.
  */
 export function NewsletterFormExample({ location }: { location: string }) {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleSubscribe = async (_email: string) => {
     trackEvent(AnalyticsEvents.NEWSLETTER_SUBSCRIBE, {
       location, // 'footer', 'sidebar', 'popup', etc.

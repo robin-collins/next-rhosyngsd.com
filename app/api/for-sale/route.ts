@@ -68,7 +68,8 @@ export async function GET(request: NextRequest) {
     // Fetch all matching listings from PayloadCMS
     const { docs } = await payload.find({
       collection: "for-sale",
-      where: where as any,
+       
+      where: where as Parameters<typeof payload.find>[0]["where"],
       sort: "-publishedAt",
       limit: 100,
     });

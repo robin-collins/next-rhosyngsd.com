@@ -86,7 +86,8 @@ export async function GET(request: NextRequest) {
     // Fetch published articles from PayloadCMS
     const { docs, totalDocs } = await payload.find({
       collection: "articles",
-      where: where as any,
+       
+      where: where as Parameters<typeof payload.find>[0]["where"],
       sort: "-publishedAt",
       limit,
     });

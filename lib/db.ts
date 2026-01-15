@@ -92,6 +92,7 @@ export const db = {
    * Get a dog by slug (normalized name)
    * Uses the normalize_dog_name() function from schema
    */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async getDogBySlug(_slug: string): Promise<unknown> {
     throw new Error("Database not configured");
   },
@@ -100,6 +101,7 @@ export const db = {
    * Get pedigree with linebreeding analysis
    * Uses the recursive CTE from reference/pedigree-with-lb.sql
    */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async getPedigreeWithLinebreeding(_slug: string): Promise<unknown> {
     throw new Error("Database not configured");
   },
@@ -108,6 +110,7 @@ export const db = {
    * Get featured dogs (stud dogs, females, upcoming)
    */
   async getFeaturedDogs(
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     _type?: "stud" | "female" | "upcoming",
   ): Promise<unknown[]> {
     throw new Error("Database not configured");
@@ -116,6 +119,7 @@ export const db = {
   /**
    * Search dogs by name
    */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async searchDogs(_query: string, _limit?: number): Promise<unknown[]> {
     throw new Error("Database not configured");
   },

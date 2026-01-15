@@ -65,6 +65,7 @@ export async function exampleNewsletterHandler(request: NextRequest) {
     );
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { email: _email, name: _name } = await request.json();
 
   // Your newsletter signup logic here...
@@ -91,6 +92,7 @@ export async function exampleVerificationHandler(request: NextRequest) {
     );
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { email: _email } = await request.json();
 
   // Generate 6-digit code

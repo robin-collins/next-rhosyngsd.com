@@ -49,7 +49,8 @@ export async function GET(request: NextRequest) {
     // Fetch legal pages from PayloadCMS
     const { docs } = await payload.find({
       collection: "legal-pages",
-      where: where as any,
+       
+      where: where as Parameters<typeof payload.find>[0]["where"],
       sort: "-updatedAt",
       limit: slug ? 1 : 100,
     });
