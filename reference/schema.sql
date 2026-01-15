@@ -1,7 +1,7 @@
 -- PostgreSQL Schema for rhosyngsd.com
 -- Migrated from MariaDB legacy database
 --
--- Note: PayloadCMS manages its own tables for:
+-- Note: PayloadCMS manages its own tables in the 'payload' schema for:
 --   - Users (admin authentication)
 --   - Media (images with watermarking)
 --   - Articles (breed articles, about rhosyn, news)
@@ -10,7 +10,14 @@
 --   - For Sale (listings)
 --   - Legal Pages (terms, privacy, cookies)
 --
--- This schema covers dog-specific data and site operations.
+-- This schema covers dog-specific data in the 'public' schema.
+
+-- ============================================================================
+-- SCHEMA SETUP
+-- Create separate schema for PayloadCMS to avoid conflicts with dogs table
+-- ============================================================================
+
+CREATE SCHEMA IF NOT EXISTS payload;
 
 -- ============================================================================
 -- DOGS TABLE

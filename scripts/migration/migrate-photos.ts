@@ -2,7 +2,7 @@
  * Photos Migration Script (PayloadCMS Version)
  *
  * Migrates dog photos from MariaDB to PayloadCMS dog-photos collection:
- * - Reads photo metadata from legacy MariaDB dogsPhoto table
+ * - Reads photo metadata from legacy MariaDB 'images' table
  * - Creates records in PayloadCMS dog-photos upload collection
  * - Handles image file uploads if files are available
  * - Preserves photo descriptions and display order
@@ -14,6 +14,17 @@
  * Environment Variables:
  * - LEGACY_PHOTOS_DIR: Path to legacy photo files (optional)
  * - If not set, only metadata is migrated (files uploaded separately)
+ *
+ * Legacy 'images' table schema:
+ * - image_id: int(11) - Primary key
+ * - image_name: varchar(200) - Display name
+ * - image_desc: text - Description/caption
+ * - image_animal_name: varchar(200) - Dog name reference
+ * - image_catagory: varchar(100) - Category (aliased to image_category)
+ * - image_file: text - Full-size file path
+ * - image_file_small: text - Thumbnail file path
+ * - image_date_added: timestamp - Upload timestamp
+ * - admin_name: varchar(200) - Uploader name
  */
 
 import mysql from "mysql2/promise";
@@ -26,13 +37,15 @@ import { existsSync } from "fs";
 import { join } from "path";
 
 interface LegacyPhoto {
-  PhotoID: number;
-  FileName: string;
-  DogName: string;
-  PhotoDesc: string;
-  PhotoClass: "Content" | "Dogs";
-  activated: "Y" | "N";
-  userID: string;
+  image_id: number;
+  image_name: string;
+  image_desc: string;
+  image_animal_name: string;
+  image_category: string; // Aliased from legacy 'image_catagory' column
+  image_file: string;
+  image_file_small: string;
+  image_date_added: Date | string;
+  admin_name: string;
 }
 
 
@@ -85,16 +98,17 @@ export async function migratePhotos(
     console.log("Fetching photos from legacy database...");
     const [photos] = await sourceConn.query<LegacyPhoto[]>(`
       SELECT
-        PhotoID,
-        FileName,
-        DogName,
-        PhotoDesc,
-        PhotoClass,
-        activated,
-        userID
-      FROM dogsPhoto
-      WHERE activated = 'Y'
-      ORDER BY DogName, PhotoID
+        image_id,
+        image_name,
+        image_desc,
+        image_animal_name,
+        image_catagory AS image_category,
+        image_file,
+        image_file_small,
+        image_date_added,
+        admin_name
+      FROM images
+      ORDER BY image_animal_name, image_id
     `);
 
     stats.total = photos.length;
@@ -107,7 +121,7 @@ export async function migratePhotos(
     // Group photos by dog for display order
     const photosByDog = new Map<string, LegacyPhoto[]>();
     for (const photo of photos) {
-      const dogName = photo.DogName.trim();
+      const dogName = photo.image_animal_name.trim();
       if (!photosByDog.has(dogName)) {
         photosByDog.set(dogName, []);
       }
@@ -129,8 +143,8 @@ export async function migratePhotos(
         continue;
       }
 
-      // Order photos by PhotoID (original order)
-      dogPhotos.sort((a, b) => a.PhotoID - b.PhotoID);
+      // Order photos by image_id (original order)
+      dogPhotos.sort((a, b) => a.image_id - b.image_id);
 
       for (let i = 0; i < dogPhotos.length; i++) {
         const photo = dogPhotos[i];
@@ -141,17 +155,24 @@ export async function migratePhotos(
             const photoData = {
               dogName: dogName,
               displayOrder: i, // 0-indexed order
-              caption: sanitizeText(photo.PhotoDesc) || undefined,
+              caption: sanitizeText(photo.image_desc) || undefined,
             };
 
-            // Check if file exists
+            // Check if file exists (try full-size image first, then thumbnail)
             let filePath: string | undefined;
             if (hasPhotoFiles && legacyPhotosDir) {
-              const potentialPath = join(legacyPhotosDir, photo.FileName);
+              // Try the main image file first
+              const potentialPath = join(legacyPhotosDir, photo.image_file);
               if (existsSync(potentialPath)) {
                 filePath = potentialPath;
-              } else if (config.options.verbose) {
-                console.warn(`⚠ File not found: ${photo.FileName}`);
+              } else {
+                // Fall back to small/thumbnail version
+                const smallPath = join(legacyPhotosDir, photo.image_file_small);
+                if (existsSync(smallPath)) {
+                  filePath = smallPath;
+                } else if (config.options.verbose) {
+                  console.warn(`⚠ File not found: ${photo.image_file} or ${photo.image_file_small}`);
+                }
               }
             }
 
@@ -179,7 +200,7 @@ export async function migratePhotos(
           }
         } catch (error) {
           console.error(
-            `\n❌ Error migrating photo ${photo.PhotoID} (${photo.FileName}):`,
+            `\n❌ Error migrating photo ${photo.image_id} (${photo.image_file}):`,
             error,
           );
           stats.errors++;
@@ -242,16 +263,24 @@ export async function exportPhotoFileMapping(
 
   try {
     const [photos] = await sourceConn.query<LegacyPhoto[]>(`
-      SELECT PhotoID, FileName, DogName, PhotoDesc
-      FROM dogsPhoto
-      WHERE activated = 'Y'
-      ORDER BY DogName, PhotoID
+      SELECT
+        image_id,
+        image_name,
+        image_desc,
+        image_animal_name,
+        image_catagory AS image_category,
+        image_file,
+        image_file_small,
+        image_date_added,
+        admin_name
+      FROM images
+      ORDER BY image_animal_name, image_id
     `);
 
     // Group by dog and assign display order
     const photosByDog = new Map<string, LegacyPhoto[]>();
     for (const photo of photos) {
-      const dogName = photo.DogName.trim();
+      const dogName = photo.image_animal_name.trim();
       if (!photosByDog.has(dogName)) {
         photosByDog.set(dogName, []);
       }
@@ -261,22 +290,26 @@ export async function exportPhotoFileMapping(
     const mapping: {
       photoId: number;
       fileName: string;
+      fileNameSmall: string;
       dogName: string;
       displayOrder: number;
       caption: string;
+      category: string;
       uploadUrl: string;
     }[] = [];
     for (const [dogName, dogPhotos] of photosByDog) {
-      dogPhotos.sort((a, b) => a.PhotoID - b.PhotoID);
+      dogPhotos.sort((a, b) => a.image_id - b.image_id);
 
       for (let i = 0; i < dogPhotos.length; i++) {
         const photo = dogPhotos[i];
         mapping.push({
-          photoId: photo.PhotoID,
-          fileName: photo.FileName,
+          photoId: photo.image_id,
+          fileName: photo.image_file,
+          fileNameSmall: photo.image_file_small,
           dogName: dogName,
           displayOrder: i,
-          caption: photo.PhotoDesc,
+          caption: photo.image_desc,
+          category: photo.image_category,
           uploadUrl: `http://localhost:3000/admin/collections/dog-photos/create`,
         });
       }
@@ -315,11 +348,11 @@ export async function verifyDogNames(config: MigrationConfig): Promise<void> {
 
   try {
     // Get all unique dog names from photos
-    const [photoNames] = await sourceConn.query<{ DogName: string }[]>(`
-      SELECT DISTINCT DogName
-      FROM dogsPhoto
-      WHERE activated = 'Y' AND DogName IS NOT NULL AND DogName != ''
-      ORDER BY DogName
+    const [photoNames] = await sourceConn.query<{ image_animal_name: string }[]>(`
+      SELECT DISTINCT image_animal_name
+      FROM images
+      WHERE image_animal_name IS NOT NULL AND image_animal_name != ''
+      ORDER BY image_animal_name
     `);
 
     console.log(`Found ${photoNames.length} unique dog names in photos\n`);
@@ -328,8 +361,8 @@ export async function verifyDogNames(config: MigrationConfig): Promise<void> {
     let missingCount = 0;
     const missingDogs: string[] = [];
 
-    for (const { DogName } of photoNames) {
-      const dogName = DogName.trim();
+    for (const { image_animal_name } of photoNames) {
+      const dogName = image_animal_name.trim();
 
       // Query PostgreSQL directly via drizzle
       const result = await payload.db.drizzle.execute(

@@ -47,10 +47,13 @@ export default buildConfig({
   editor: lexicalEditor({}),
 
   // Database adapter
+  // Use separate 'payload' schema to avoid conflicts with the 'dogs' table in public schema
+  // This prevents Drizzle from trying to manage/delete the dogs table during schema push
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL,
     },
+    schemaName: "payload",
   }),
 
   // Secret for JWT tokens

@@ -8,6 +8,8 @@
  * - Handles name normalization
  */
 
+import * as fs from "fs/promises";
+import * as path from "path";
 import mysql from "mysql2/promise";
 import pg from "pg";
 import type { MigrationConfig, MigrationStats } from "./config";
@@ -28,6 +30,14 @@ import {
   formatCheckpointInfo,
   type CheckpointData,
 } from "./checkpoint";
+
+interface SkippedRecord {
+  dogID: number;
+  name: string | null;
+  reason: string;
+  batchIndex: number;
+  timestamp: string;
+}
 
 interface LegacyDog {
   dogID: number;
@@ -113,6 +123,7 @@ export async function migrateDogs(
 ): Promise<MigrationStats> {
   const stats = createStats();
   const MIGRATION_NAME = "dogs";
+  const skippedRecords: SkippedRecord[] = [];
 
   console.log("\n📦 Starting Dogs Migration...\n");
 
@@ -232,7 +243,7 @@ export async function migrateDogs(
       }
 
       const batch = batches[i];
-      const targetDogs: TargetDog[] = [];
+      const targetDogs: Array<{ data: TargetDog; sourceDogID: number }> = [];
       let lastDogId = 0;
 
       for (const dog of batch) {
@@ -242,6 +253,13 @@ export async function migrateDogs(
           if (config.options.verbose) {
             console.warn(`⚠ Skipping dog ${dog.dogID}: No name`);
           }
+          skippedRecords.push({
+            dogID: dog.dogID,
+            name: dog.Name,
+            reason: "No name or empty name",
+            batchIndex: i,
+            timestamp: new Date().toISOString(),
+          });
           stats.skipped++;
           continue;
         }
@@ -296,17 +314,36 @@ export async function migrateDogs(
             convertTimestamp(dog.doginfoTSTAMP) || new Date().toISOString(),
         };
 
-        targetDogs.push(targetDog);
+        targetDogs.push({ data: targetDog, sourceDogID: dog.dogID });
       }
 
       if (!config.options.dryRun && targetDogs.length > 0) {
         // Deduplicate by name within the batch (keep last occurrence)
         // PostgreSQL's ON CONFLICT DO UPDATE cannot affect the same row twice in one statement
-        const uniqueDogs = new Map<string, TargetDog>();
-        for (const dog of targetDogs) {
-          uniqueDogs.set(dog.name.toLowerCase(), dog);
+        const uniqueDogs = new Map<string, { data: TargetDog; sourceDogID: number }>();
+        const seenNames = new Map<string, number>(); // Track first occurrence index for duplicates
+
+        for (let idx = 0; idx < targetDogs.length; idx++) {
+          const entry = targetDogs[idx];
+          const nameKey = entry.data.name.toLowerCase();
+
+          if (uniqueDogs.has(nameKey)) {
+            // This is a duplicate - the earlier record is being replaced
+            const originalIdx = seenNames.get(nameKey)!;
+            const originalEntry = targetDogs[originalIdx];
+            skippedRecords.push({
+              dogID: originalEntry.sourceDogID,
+              name: originalEntry.data.name,
+              reason: `Duplicate name within batch - superseded by dogID ${entry.sourceDogID}`,
+              batchIndex: i,
+              timestamp: new Date().toISOString(),
+            });
+          }
+
+          seenNames.set(nameKey, idx);
+          uniqueDogs.set(nameKey, entry);
         }
-        const deduplicatedDogs = Array.from(uniqueDogs.values());
+        const deduplicatedDogs = Array.from(uniqueDogs.values()).map((e) => e.data);
 
         if (
           config.options.verbose &&
@@ -469,6 +506,34 @@ export async function migrateDogs(
         checkpointPath: config.options.checkpointPath,
       });
       console.log("✓ Migration complete - checkpoint cleared\n");
+    }
+
+    // Write skipped records to file
+    if (skippedRecords.length > 0) {
+      const outputDir = "./migration-output";
+      await fs.mkdir(outputDir, { recursive: true });
+      const skippedPath = path.join(outputDir, "skipped.json");
+      const skippedOutput = {
+        generatedAt: new Date().toISOString(),
+        totalSkipped: skippedRecords.length,
+        summary: {
+          noName: skippedRecords.filter((r) =>
+            r.reason.includes("No name"),
+          ).length,
+          duplicates: skippedRecords.filter((r) =>
+            r.reason.includes("Duplicate"),
+          ).length,
+        },
+        records: skippedRecords,
+      };
+      await fs.writeFile(skippedPath, JSON.stringify(skippedOutput, null, 2));
+      console.log(`📝 Skipped records written to: ${skippedPath}`);
+      console.log(
+        `   - No name: ${skippedOutput.summary.noName} records`,
+      );
+      console.log(
+        `   - Duplicates: ${skippedOutput.summary.duplicates} records\n`,
+      );
     }
   } finally {
     await sourceConn.end();
