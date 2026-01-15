@@ -159,19 +159,22 @@ export async function migratePhotos(
             };
 
             // Check if file exists (try full-size image first, then thumbnail)
+            // Files are stored in subfolders based on image_category (e.g., "default" -> /default/)
             let filePath: string | undefined;
             if (hasPhotoFiles && legacyPhotosDir) {
+              const categoryFolder = photo.image_category || "default";
+
               // Try the main image file first
-              const potentialPath = join(legacyPhotosDir, photo.image_file);
+              const potentialPath = join(legacyPhotosDir, categoryFolder, photo.image_file);
               if (existsSync(potentialPath)) {
                 filePath = potentialPath;
               } else {
                 // Fall back to small/thumbnail version
-                const smallPath = join(legacyPhotosDir, photo.image_file_small);
+                const smallPath = join(legacyPhotosDir, categoryFolder, photo.image_file_small);
                 if (existsSync(smallPath)) {
                   filePath = smallPath;
                 } else if (config.options.verbose) {
-                  console.warn(`⚠ File not found: ${photo.image_file} or ${photo.image_file_small}`);
+                  console.warn(`⚠ File not found: ${categoryFolder}/${photo.image_file} or ${categoryFolder}/${photo.image_file_small}`);
                 }
               }
             }
