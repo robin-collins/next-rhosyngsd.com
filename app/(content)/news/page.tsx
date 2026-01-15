@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { NewsCard, type NewsArticle } from "@/components/news/NewsCard";
 import { ArchiveSidebar } from "@/components/news/ArchiveSidebar";
 
@@ -142,12 +143,12 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
                   {year || month ? " for this period" : ""}.
                 </p>
                 {(year || month) && (
-                  <a
+                  <Link
                     href="/news"
                     className="text-rhosyn-red mt-4 inline-block hover:underline"
                   >
                     View all news
-                  </a>
+                  </Link>
                 )}
               </div>
             )}

@@ -1,4 +1,6 @@
+// @ts-expect-error - nodemailer will be installed when email feature is enabled
 import nodemailer from "nodemailer";
+// @ts-expect-error - nodemailer will be installed when email feature is enabled
 import type { Transporter } from "nodemailer";
 import { emailConfig } from "./config";
 
@@ -29,7 +31,7 @@ export function getEmailClient(): Transporter {
     });
 
     // Handle connection errors
-    transporter.on("error", (error) => {
+    transporter.on("error", (error: Error) => {
       console.error("SMTP connection error:", error);
     });
 

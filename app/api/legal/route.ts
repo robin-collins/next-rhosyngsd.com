@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
     const cacheKey = legalPageKey(slug || type || "all");
 
     // Try to get from cache first
-    const cached = await cache.get<any>(cacheKey);
+    const cached = await cache.get<Record<string, unknown>>(cacheKey);
     if (cached) {
       return NextResponse.json(cached);
     }
@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
     const payload = await getPayloadHMR({ config });
 
     // Build query filter
-    const where: any = {};
+    const where: Record<string, unknown> = {};
 
     // Filter by slug or type
     if (slug) {
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
     // Fetch legal pages from PayloadCMS
     const { docs } = await payload.find({
       collection: "legal-pages",
-      where,
+      where: where as any,
       sort: "-updatedAt",
       limit: slug ? 1 : 100,
     });
@@ -66,20 +66,27 @@ export async function GET(request: NextRequest) {
     }
 
     // Transform the documents
-    const pages = docs.map((doc: any) => ({
-      id: doc.id,
-      slug: doc.slug,
-      title: doc.title,
-      type: doc.type,
-      content: doc.content,
-      effectiveDate: doc.effectiveDate,
-      updatedAt: doc.updatedAt,
-      createdAt: doc.createdAt,
-      seo: {
-        title: doc.seo?.title || doc.title,
-        description: doc.seo?.description || null,
-      },
-    }));
+    const pages = docs.map((doc: Record<string, unknown>) => {
+      const seo =
+        doc.seo && typeof doc.seo === "object" && doc.seo !== null
+          ? (doc.seo as { title?: string; description?: string })
+          : null;
+
+      return {
+        id: doc.id,
+        slug: doc.slug,
+        title: doc.title,
+        type: doc.type,
+        content: doc.content,
+        effectiveDate: doc.effectiveDate,
+        updatedAt: doc.updatedAt,
+        createdAt: doc.createdAt,
+        seo: {
+          title: seo?.title || doc.title,
+          description: seo?.description || null,
+        },
+      };
+    });
 
     // Return single page if slug specified, otherwise return all pages
     const response = slug ? pages[0] : { pages };

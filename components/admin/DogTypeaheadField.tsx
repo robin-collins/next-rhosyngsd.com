@@ -1,5 +1,6 @@
 "use client";
 
+// @ts-expect-error - PayloadCMS UI is provided by the PayloadCMS admin
 import { useField } from "@payloadcms/ui";
 import { useState, useMemo, useEffect, useRef } from "react";
 
@@ -24,7 +25,7 @@ interface DogTypeaheadFieldProps {
 }
 
 // Custom debounce function (no lodash dependency)
-function debounce<T extends (...args: unknown[]) => unknown>(
+function debounce<T extends (...args: string[]) => void | Promise<void>>(
   func: T,
   wait: number,
 ): (...args: Parameters<T>) => void {

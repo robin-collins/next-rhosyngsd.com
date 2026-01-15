@@ -13,27 +13,47 @@ function latestNewsKey(limit: number): string {
 /**
  * Format news item for API response
  */
-function formatNewsItem(doc: any) {
+function formatNewsItem(doc: Record<string, unknown>) {
+  // Type guard for featured image
+  const featuredImage =
+    doc.featuredImage &&
+    typeof doc.featuredImage === "object" &&
+    doc.featuredImage !== null
+      ? (doc.featuredImage as {
+          id?: string | number;
+          url?: string;
+          filename?: string;
+          alt?: string;
+          width?: number;
+          height?: number;
+        })
+      : null;
+
+  // Type guard for author
+  const author =
+    doc.author && typeof doc.author === "object" && doc.author !== null
+      ? (doc.author as { id?: string | number; name?: string })
+      : null;
+
   return {
     id: doc.id,
     title: doc.title,
     slug: doc.slug,
     excerpt: doc.excerpt || null,
     publishedAt: doc.publishedAt,
-    featuredImage: doc.featuredImage
+    featuredImage: featuredImage
       ? {
-          id: doc.featuredImage.id,
-          url:
-            doc.featuredImage.url || `/api/media/${doc.featuredImage.filename}`,
-          alt: doc.featuredImage.alt || doc.title,
-          width: doc.featuredImage.width,
-          height: doc.featuredImage.height,
+          id: featuredImage.id,
+          url: featuredImage.url || `/api/media/${featuredImage.filename || ""}`,
+          alt: featuredImage.alt || doc.title,
+          width: featuredImage.width,
+          height: featuredImage.height,
         }
       : null,
-    author: doc.author
+    author: author
       ? {
-          id: doc.author.id,
-          name: doc.author.name || "Rhosyn Team",
+          id: author.id,
+          name: author.name || "Rhosyn Team",
         }
       : null,
   };
@@ -56,7 +76,7 @@ export async function GET(request: NextRequest) {
 
     // Try to get from cache first
     const cacheKey = latestNewsKey(limit);
-    const cached = await cache.get<any>(cacheKey);
+    const cached = await cache.get<Record<string, unknown>>(cacheKey);
 
     if (cached) {
       return NextResponse.json({

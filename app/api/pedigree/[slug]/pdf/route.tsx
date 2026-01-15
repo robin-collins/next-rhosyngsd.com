@@ -14,6 +14,34 @@ import type { LinebreedingAnalysis } from '@/lib/linebreeding';
 import { PedigreePDF } from '@/lib/pdf/PedigreePDF';
 
 /**
+ * SQL row result from pedigree query
+ */
+interface PedigreeRow {
+  gen: number;
+  path: string;
+  id: number;
+  name: string;
+  sex: string | null;
+  date_of_birth: string | null;
+  registration_number: string | null;
+  titles: string | null;
+  obedience: string | null;
+  grade: string | null;
+  classification: string | null;
+  certifications: string | null;
+  hip_score: string | null;
+  elbow_score: string | null;
+  hneg: boolean | null;
+  sire: string | null;
+  dam: string | null;
+  primary_photo_id: number | null;
+  is_common_ancestor: boolean;
+  occurrence_count: number | null;
+  appears_in_generations: string | null;
+  linebreeding_summary: string | null;
+}
+
+/**
  * GET /api/pedigree/[slug]/pdf
  * Generate and download PDF pedigree
  */
@@ -111,7 +139,7 @@ export async function GET(
         ORDER BY p.gen, p.path;
       `;
 
-      const rows = await query<any>(pedigreeQuery, [dogName]);
+      const rows = await query<PedigreeRow>(pedigreeQuery, [dogName]);
 
       if (rows.length === 0) {
         return NextResponse.json(
@@ -133,8 +161,8 @@ export async function GET(
         .map((r) => ({
           id: r.id,
           name: r.name,
-          sex: r.sex,
-          date_of_birth: r.date_of_birth ? new Date(r.date_of_birth) : null,
+          sex: r.sex as "M" | "F" | null,
+          date_of_birth: r.date_of_birth && typeof r.date_of_birth === "string" ? new Date(r.date_of_birth) : null,
           registration_number: r.registration_number,
           titles: r.titles,
           obedience: r.obedience,
@@ -143,7 +171,7 @@ export async function GET(
           certifications: r.certifications,
           hip_score: r.hip_score,
           elbow_score: r.elbow_score,
-          hneg: r.hneg,
+          hneg: r.hneg ? String(r.hneg) : null,
           sire: r.sire,
           dam: r.dam,
           path: r.path,
@@ -153,7 +181,7 @@ export async function GET(
 
       const linebreeding = rows
         .filter((r) => r.is_common_ancestor && r.gen > 0)
-        .reduce((acc: any[], r) => {
+        .reduce((acc: Array<{ name: string; lb_gens: string; min_gen: number }>, r) => {
           if (!acc.find((a) => a.name === r.name)) {
             acc.push({
               name: r.name,
@@ -168,8 +196,8 @@ export async function GET(
         target: {
           id: targetRow.id,
           name: targetRow.name,
-          sex: targetRow.sex,
-          date_of_birth: targetRow.date_of_birth ? new Date(targetRow.date_of_birth) : null,
+          sex: targetRow.sex as "M" | "F" | null,
+          date_of_birth: targetRow.date_of_birth && typeof targetRow.date_of_birth === "string" ? new Date(targetRow.date_of_birth) : null,
           registration_number: targetRow.registration_number,
           titles: targetRow.titles,
           obedience: targetRow.obedience,
@@ -178,7 +206,7 @@ export async function GET(
           certifications: targetRow.certifications,
           hip_score: targetRow.hip_score,
           elbow_score: targetRow.elbow_score,
-          hneg: targetRow.hneg,
+          hneg: targetRow.hneg ? String(targetRow.hneg) : null,
           sire: targetRow.sire,
           dam: targetRow.dam,
           path: targetRow.path,
@@ -296,9 +324,9 @@ export async function GET(
     );
 
     // Convert stream to buffer
-    const chunks: Uint8Array[] = [];
+    const chunks: Buffer[] = [];
     for await (const chunk of pdfStream) {
-      chunks.push(chunk);
+      chunks.push(Buffer.from(chunk));
     }
     const pdfBuffer = Buffer.concat(chunks);
 

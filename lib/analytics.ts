@@ -66,6 +66,6 @@ export function trackPageView(path?: string) {
   const umami = window.umami;
 
   if (umami && typeof umami.track === "function") {
-    umami.track((view) => view(path));
+    umami.track((view: (path?: string) => void) => view(path));
   }
 }

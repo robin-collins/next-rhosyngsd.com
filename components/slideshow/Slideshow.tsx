@@ -35,7 +35,6 @@ export default function Slideshow({
 }: SlideshowProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [direction, setDirection] = useState<"next" | "prev">("next");
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -47,7 +46,6 @@ export default function Slideshow({
     }
 
     timerRef.current = setInterval(() => {
-      setDirection("next");
       setCurrentIndex((prev) => (prev + 1) % slides.length);
     }, interval);
 
@@ -62,37 +60,34 @@ export default function Slideshow({
   const goToSlide = useCallback(
     (index: number) => {
       if (index === currentIndex) return;
-      setDirection(index > currentIndex ? "next" : "prev");
       setCurrentIndex(index);
     },
     [currentIndex],
   );
 
   const goToPrevious = useCallback(() => {
-    setDirection("prev");
     setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
   }, [slides.length]);
 
   const goToNext = useCallback(() => {
-    setDirection("next");
     setCurrentIndex((prev) => (prev + 1) % slides.length);
   }, [slides.length]);
 
   // Touch/swipe support
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+  const handleTouchStart = (e: React.TouchEvent): void => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.touches[0].clientX;
+  const handleTouchMove = (e: React.TouchEvent): void => {
+    touchEndX.current = e.touches[0]?.clientX ?? null;
   };
 
-  const handleTouchEnd = () => {
+  const handleTouchEnd = (): void => {
     if (touchStartX.current === null || touchEndX.current === null) {
       return;
     }
 
-    const swipeDistance = touchStartX.current - touchEndX.current;
+    const swipeDistance: number = touchStartX.current - touchEndX.current;
     const minSwipeDistance = 50;
 
     if (Math.abs(swipeDistance) > minSwipeDistance) {
@@ -121,7 +116,7 @@ export default function Slideshow({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [goToPrevious, goToNext]);
 
-  const currentSlide = slides[currentIndex];
+  const currentSlide = slides[currentIndex]!;
 
   return (
     <section

@@ -2,7 +2,6 @@
 
 import { useSearchStore } from "@/lib/stores/search";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import type { Dog } from "@/lib/schemas/dog";
 
 interface SearchResultsProps {
@@ -27,14 +26,14 @@ export default function SearchResults({ isOpen, onClose }: SearchResultsProps) {
 
   if (!isOpen) return null;
 
-  const handleResultClick = (dogName: string) => {
+  const handleResultClick = (dogName: string): void => {
     // Navigate to dog page
-    const slug = dogName.toLowerCase().replace(/\s+/g, "-");
+    const slug: string = dogName.toLowerCase().replace(/\s+/g, "-");
     router.push(`/dogs/${slug}`);
     onClose();
   };
 
-  const handleViewAll = () => {
+  const handleViewAll = (): void => {
     router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
     onClose();
   };

@@ -28,6 +28,10 @@ async function getPrivacyPage() {
 
     const doc = docs[0];
 
+    if (!doc) {
+      return null;
+    }
+
     return {
       id: doc.id,
       slug: doc.slug,

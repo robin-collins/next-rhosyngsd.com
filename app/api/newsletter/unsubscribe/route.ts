@@ -60,7 +60,7 @@ async function handleEmailUnsubscribe(email: string) {
   const validation = unsubscribeByEmailSchema.safeParse({ email });
   if (!validation.success) {
     return NextResponse.json(
-      { error: validation.error.errors[0].message },
+      { error: validation.error.issues[0]?.message ?? "Validation error" },
       { status: 400 },
     );
   }
@@ -81,6 +81,12 @@ async function handleEmailUnsubscribe(email: string) {
   }
 
   const subscriber = subscribers[0];
+  if (!subscriber) {
+    return NextResponse.json(
+      { error: "This email address is not subscribed to our newsletter." },
+      { status: 404 },
+    );
+  }
 
   if (!subscriber.is_active) {
     return NextResponse.json(
@@ -111,7 +117,7 @@ async function handleTokenUnsubscribe(token: string) {
   const validation = unsubscribeByTokenSchema.safeParse({ token });
   if (!validation.success) {
     return NextResponse.json(
-      { error: validation.error.errors[0].message },
+      { error: validation.error.issues[0]?.message ?? "Validation error" },
       { status: 400 },
     );
   }

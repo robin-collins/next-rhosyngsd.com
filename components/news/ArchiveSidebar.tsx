@@ -13,7 +13,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 export interface ArchiveMonth {
   year: number;
@@ -45,7 +45,6 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
   archives,
   className = "",
 }) => {
-  const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentYear = searchParams.get("year");
   const currentMonth = searchParams.get("month");
@@ -56,7 +55,7 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
       if (!acc[archive.year]) {
         acc[archive.year] = [];
       }
-      acc[archive.year].push(archive);
+      acc[archive.year]!.push(archive);
       return acc;
     },
     {} as Record<number, ArchiveMonth[]>,
@@ -87,7 +86,7 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
     });
   };
 
-  const isActive = (year: number, month?: number) => {
+  const isActive = (year: number, month?: number): boolean => {
     if (month === undefined) {
       return currentYear === year.toString() && !currentMonth;
     }
@@ -117,9 +116,9 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
       {/* Years List */}
       <div className="space-y-2">
         {years.map((year) => {
-          const yearArchives = archivesByYear[year].sort(
+          const yearArchives = archivesByYear[year]?.sort(
             (a, b) => b.month - a.month,
-          );
+          ) ?? [];
           const isExpanded = expandedYears.has(year);
           const totalCount = yearArchives.reduce(
             (sum, archive) => sum + archive.count,

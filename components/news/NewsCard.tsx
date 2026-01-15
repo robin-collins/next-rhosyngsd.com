@@ -14,12 +14,24 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
+interface LexicalNode {
+  type: string;
+  text?: string;
+  children?: LexicalNode[];
+}
+
+export interface LexicalContent {
+  root?: {
+    children?: LexicalNode[];
+  };
+}
+
 export interface NewsArticle {
   id: string | number;
   title: string;
   slug: string;
   excerpt?: string;
-  content?: any; // Rich text content
+  content?: LexicalContent; // Rich text content
   featuredImage?: {
     url: string;
     alt?: string;
@@ -48,8 +60,8 @@ export const NewsCard: React.FC<NewsCardProps> = ({
   priority = false,
   className = "",
 }) => {
-  const publishDate = new Date(article.publishedAt);
-  const formattedDate = publishDate.toLocaleDateString("en-US", {
+  const publishDate: Date = new Date(article.publishedAt);
+  const formattedDate: string = publishDate.toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",

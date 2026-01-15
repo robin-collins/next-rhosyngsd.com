@@ -61,11 +61,10 @@ export function PedigreeChart({
   const nodePositions = useMemo(() => {
     const positions = new Map<string, { x: number; y: number }>();
 
-    nodesByGeneration.forEach((genNodes, gen) => {
-      const totalHeight = genNodes.length * (nodeHeight + verticalSpacing);
+    nodesByGeneration.forEach((genNodes: PedigreeNodeType[], gen: number) => {
       const startY = 0;
 
-      genNodes.forEach((node, index) => {
+      genNodes.forEach((node: PedigreeNodeType, index: number) => {
         const x = gen * generationGap;
         const y = startY + index * (nodeHeight + verticalSpacing);
         positions.set(node.path, { x, y });
@@ -86,20 +85,20 @@ export function PedigreeChart({
       childPath: string;
     }> = [];
 
-    nodes.forEach((node) => {
+    nodes.forEach((node: PedigreeNodeType) => {
       if (node.gen === 0) return; // Skip target dog (no parent to connect to)
 
       // Find parent node (one generation back, path minus last character)
-      const parentPath = node.path.slice(0, -1);
+      const parentPath: string = node.path.slice(0, -1);
       const parentPos = nodePositions.get(parentPath);
       const childPos = nodePositions.get(node.path);
 
       if (parentPos && childPos) {
         // Line from right edge of parent to left edge of child
-        const x1 = parentPos.x + nodeWidth;
-        const y1 = parentPos.y + nodeHeight / 2;
-        const x2 = childPos.x;
-        const y2 = childPos.y + nodeHeight / 2;
+        const x1: number = parentPos.x + nodeWidth;
+        const y1: number = parentPos.y + nodeHeight / 2;
+        const x2: number = childPos.x;
+        const y2: number = childPos.y + nodeHeight / 2;
 
         lines.push({
           x1,
@@ -138,9 +137,9 @@ export function PedigreeChart({
           width={chartWidth}
           height={chartHeight}
         >
-          {connectionLines.map((line, index) => {
+          {connectionLines.map((line, index: number) => {
             // Calculate control points for smooth curved lines
-            const midX = (line.x1 + line.x2) / 2;
+            const midX: number = (line.x1 + line.x2) / 2;
 
             return (
               <path
@@ -157,11 +156,11 @@ export function PedigreeChart({
         </svg>
 
         {/* Render nodes */}
-        {nodes.map((node) => {
+        {nodes.map((node: PedigreeNodeType) => {
           const position = nodePositions.get(node.path);
           if (!position) return null;
 
-          const isCommonAncestor = commonAncestorNames.has(node.name);
+          const isCommonAncestor: boolean = commonAncestorNames.has(node.name);
 
           return (
             <div

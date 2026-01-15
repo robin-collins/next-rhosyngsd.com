@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 
 interface AlphabetNavProps {
   availableLetters: string[];
@@ -15,11 +15,10 @@ export function AlphabetNav({
   onLetterClick,
   currentLetter,
 }: AlphabetNavProps) {
-  const [activeLetters, setActiveLetters] = useState<Set<string>>(new Set());
-
-  useEffect(() => {
-    setActiveLetters(new Set(availableLetters.map((l) => l.toUpperCase())));
-  }, [availableLetters]);
+  const activeLetters = useMemo(
+    () => new Set(availableLetters.map((l) => l.toUpperCase())),
+    [availableLetters]
+  );
 
   const handleLetterClick = (letter: string) => {
     if (activeLetters.has(letter)) {

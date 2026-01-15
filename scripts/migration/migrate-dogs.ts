@@ -318,12 +318,12 @@ export async function migrateDogs(
         }
 
         // Build bulk insert query
-        const values: any[] = [];
+        const values: (string | boolean | number | null)[] = [];
         const placeholders: string[] = [];
         let paramIndex = 1;
 
         for (const dog of deduplicatedDogs) {
-          const params: any[] = [
+          const params: (string | boolean | number | null)[] = [
             dog.name,
             dog.sex,
             dog.date_of_birth,

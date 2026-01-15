@@ -69,9 +69,21 @@ export async function generateMetadata({
   }
 
   // Extract plain text from Lexical richText for description
-  const getPlainText = (definition: any): string => {
+  interface LexicalNode {
+    type?: string;
+    text?: string;
+    children?: LexicalNode[];
+  }
+
+  interface LexicalContent {
+    root?: {
+      children?: LexicalNode[];
+    };
+  }
+
+  const getPlainText = (definition: LexicalContent): string => {
     if (!definition?.root?.children) return "";
-    const extractText = (node: any): string => {
+    const extractText = (node: LexicalNode): string => {
       if (node.type === "text") return node.text || "";
       if (node.children) return node.children.map(extractText).join("");
       return "";
@@ -92,7 +104,23 @@ export async function generateMetadata({
 }
 
 // Render Lexical richText content as HTML
-function renderLexicalContent(content: any): React.ReactNode {
+interface RenderLexicalNode {
+  type?: string;
+  text?: string;
+  format?: number;
+  tag?: string;
+  children?: RenderLexicalNode[];
+  listType?: string;
+  url?: string;
+}
+
+interface RenderLexicalContent {
+  root?: {
+    children?: RenderLexicalNode[];
+  };
+}
+
+function renderLexicalContent(content: RenderLexicalContent): React.ReactNode {
   if (!content?.root?.children) {
     return (
       <p className="text-zinc-600 dark:text-zinc-400">
@@ -101,7 +129,7 @@ function renderLexicalContent(content: any): React.ReactNode {
     );
   }
 
-  const renderNode = (node: any, index: number): React.ReactNode => {
+  const renderNode = (node: RenderLexicalNode, index: number): React.ReactNode => {
     if (node.type === "text") {
       let text: React.ReactNode = node.text || "";
 
@@ -157,13 +185,14 @@ function renderLexicalContent(content: any): React.ReactNode {
     }
 
     if (node.type === "link") {
+      const isExternal = node.url?.startsWith("http") ?? false;
       return (
         <a
           key={index}
           href={node.url}
           className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-          target={node.url.startsWith("http") ? "_blank" : undefined}
-          rel={node.url.startsWith("http") ? "noopener noreferrer" : undefined}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
         >
           {node.children?.map(renderNode)}
         </a>

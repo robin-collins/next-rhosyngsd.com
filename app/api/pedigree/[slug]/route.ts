@@ -7,6 +7,34 @@ import {
 } from "@/lib/schemas/dog";
 
 /**
+ * SQL row result from pedigree query
+ */
+interface PedigreeRow {
+  gen: number;
+  path: string;
+  id: number;
+  name: string;
+  sex: string | null;
+  date_of_birth: string | null;
+  registration_number: string | null;
+  titles: string | null;
+  obedience: string | null;
+  grade: string | null;
+  classification: string | null;
+  certifications: string | null;
+  hip_score: string | null;
+  elbow_score: string | null;
+  hneg: boolean | null;
+  sire: string | null;
+  dam: string | null;
+  primary_photo_id: number | null;
+  is_common_ancestor: boolean;
+  occurrence_count: number | null;
+  appears_in_generations: string | null;
+  linebreeding_summary: string | null;
+}
+
+/**
  * GET /api/pedigree/[slug]
  * Fetch 5-generation pedigree with linebreeding analysis
  * Uses recursive CTE from reference/pedigree-with-lb.sql
@@ -184,7 +212,7 @@ export async function GET(
       ORDER BY p.gen, p.path;
     `;
 
-    const rows = await query<any>(pedigreeQuery, [dogName]);
+    const rows = await query<PedigreeRow>(pedigreeQuery, [dogName]);
 
     if (rows.length === 0) {
       return NextResponse.json({ error: "Dog not found" }, { status: 404 });
@@ -205,7 +233,7 @@ export async function GET(
       .map((r) => ({
         id: r.id,
         name: r.name,
-        sex: r.sex,
+        sex: r.sex as "M" | "F" | null,
         date_of_birth: r.date_of_birth ? new Date(r.date_of_birth) : null,
         registration_number: r.registration_number,
         titles: r.titles,
@@ -215,7 +243,7 @@ export async function GET(
         certifications: r.certifications,
         hip_score: r.hip_score,
         elbow_score: r.elbow_score,
-        hneg: r.hneg,
+        hneg: r.hneg ? String(r.hneg) : null,
         sire: r.sire,
         dam: r.dam,
         path: r.path,
@@ -226,7 +254,7 @@ export async function GET(
     // Extract linebreeding information
     const linebreeding = rows
       .filter((r) => r.is_common_ancestor && r.gen > 0)
-      .reduce((acc: any[], r) => {
+      .reduce((acc: Array<{ name: string; lb_gens: string; min_gen: number }>, r) => {
         // Only add each unique ancestor once
         if (!acc.find((a) => a.name === r.name)) {
           acc.push({
@@ -242,7 +270,7 @@ export async function GET(
       target: {
         id: targetRow.id,
         name: targetRow.name,
-        sex: targetRow.sex,
+        sex: targetRow.sex as "M" | "F" | null,
         date_of_birth: targetRow.date_of_birth
           ? new Date(targetRow.date_of_birth)
           : null,
@@ -254,7 +282,7 @@ export async function GET(
         certifications: targetRow.certifications,
         hip_score: targetRow.hip_score,
         elbow_score: targetRow.elbow_score,
-        hneg: targetRow.hneg,
+        hneg: targetRow.hneg ? String(targetRow.hneg) : null,
         sire: targetRow.sire,
         dam: targetRow.dam,
         path: targetRow.path,

@@ -12,7 +12,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import type { Metadata } from "next";
 import { ArticleCard, Article } from "@/components/articles/ArticleCard";
 import {
   CategoryFilter,

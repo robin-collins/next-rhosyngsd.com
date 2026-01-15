@@ -140,6 +140,7 @@ export async function sendNewsletter(
 
   for (let i = 0; i < batches.length; i++) {
     const batch = batches[i];
+    if (!batch) continue;
     console.log(
       `Processing batch ${i + 1}/${batches.length} (${batch.length} recipients)`,
     );

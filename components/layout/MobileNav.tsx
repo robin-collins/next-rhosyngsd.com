@@ -29,6 +29,7 @@ export default function MobileNav({
       document.addEventListener("keydown", handleEscape);
       return () => document.removeEventListener("keydown", handleEscape);
     }
+    return undefined;
   }, [isOpen, onClose]);
 
   const handleSearchClick = () => {

@@ -34,6 +34,10 @@ async function getLegalPage(slug: string) {
 
     const doc = docs[0];
 
+    if (!doc) {
+      return null;
+    }
+
     return {
       id: doc.id,
       slug: doc.slug,
@@ -67,8 +71,8 @@ export async function generateStaticParams() {
       limit: 100,
     });
 
-    return docs.map((doc: any) => ({
-      slug: doc.slug,
+    return docs.map((doc) => ({
+      slug: doc.slug as string,
     }));
   } catch (error) {
     console.error("[Legal Page] Error generating static params:", error);

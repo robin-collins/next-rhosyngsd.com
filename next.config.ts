@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
         protocol: "http",
         hostname: "localhost",
       },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
     ],
   },
 
@@ -92,6 +96,8 @@ const nextConfig: NextConfig = {
 // Bundle analyzer support (run with ANALYZE=true pnpm build)
 let config = nextConfig;
 if (process.env.ANALYZE === "true") {
+  // Dynamic import for bundle analyzer (only in analyze mode)
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const withBundleAnalyzer = require("@next/bundle-analyzer")({
     enabled: true,
   });

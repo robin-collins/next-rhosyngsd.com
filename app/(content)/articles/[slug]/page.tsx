@@ -26,9 +26,9 @@ import {
 import { ArticleCard } from "@/components/articles/ArticleCard";
 
 interface ArticlePageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 /**
@@ -192,11 +192,10 @@ async function getArticleData(slug: string) {
     limit: 1,
   });
 
-  if (!docs || docs.length === 0) {
+  const article = docs?.[0];
+  if (!article) {
     return null;
   }
-
-  const article = docs[0];
 
   // Get related articles (same category)
   const { docs: relatedDocs } = await payload.find({
@@ -214,7 +213,8 @@ async function getArticleData(slug: string) {
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
-  const data = await getArticleData(params.slug).catch((error) => {
+  const { slug } = await params;
+  const data = await getArticleData(slug).catch((error) => {
     console.error("Error loading article:", error);
     return null;
   });
@@ -244,22 +244,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const tocItems = extractTOCFromLexical(article.content);
 
   const relatedArticles = relatedDocs.map((doc) => ({
-    id: doc.id,
+    id: String(doc.id),
     slug: doc.slug,
     title: doc.title,
     excerpt: doc.excerpt || "",
-    category: doc.category,
+    category: doc.category as "health" | "standards" | "dentition" | "general",
     featuredImage: doc.featuredImage
       ? {
           url:
-            doc.featuredImage.url ||
-            `/api/media/${doc.featuredImage.filename}`,
+            (doc.featuredImage as { url?: string; filename?: string }).url ||
+            `/api/media/${(doc.featuredImage as { filename?: string }).filename}`,
           alt: doc.title,
         }
       : null,
     author:
-      typeof doc.author === "object"
-        ? doc.author.name || "Unknown"
+      typeof doc.author === "object" && doc.author !== null
+        ? (doc.author as { name?: string }).name || "Unknown"
         : "Unknown",
     publishedAt: doc.publishedAt || doc.createdAt,
   }));
@@ -445,24 +445,25 @@ export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
   try {
+    const { slug } = await params;
     const payload = await getPayloadHMR({ config });
 
     const { docs } = await payload.find({
       collection: "articles",
       where: {
-        slug: { equals: params.slug },
+        slug: { equals: slug },
         status: { equals: "published" },
       },
       limit: 1,
     });
 
-    if (!docs || docs.length === 0) {
+    const article = docs?.[0];
+    if (!article) {
       return {
         title: "Article Not Found",
       };
     }
 
-    const article = docs[0];
     const metaTitle = article.seo?.title || article.title;
     const metaDescription = article.seo?.description || article.excerpt || "";
 
@@ -493,7 +494,7 @@ export async function generateMetadata({
         images: featuredImageUrl
           ? [{ url: featuredImageUrl, alt: article.title }]
           : undefined,
-        url: `https://rhosyngsd.com/articles/${params.slug}`,
+        url: `https://rhosyngsd.com/articles/${slug}`,
       },
       twitter: {
         card: "summary_large_image",

@@ -41,7 +41,16 @@ async function getLegalPages() {
       limit: 100,
     });
 
-    return docs.map((doc: any) => ({
+    interface LegalPageDoc {
+      id: string | number;
+      slug: string;
+      title: string;
+      type: string;
+      effectiveDate?: string;
+      updatedAt: string;
+    }
+
+    return (docs as LegalPageDoc[]).map((doc) => ({
       id: doc.id,
       slug: doc.slug,
       title: doc.title,
@@ -155,7 +164,7 @@ export default async function LegalIndexPage() {
           </h2>
           <p className="mb-6 text-zinc-600 dark:text-zinc-400">
             If you have any questions about our legal policies or need
-            clarification on any matter, please don't hesitate to reach out to
+            clarification on any matter, please don&apos;t hesitate to reach out to
             us.
           </p>
           <Link

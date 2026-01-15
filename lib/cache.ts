@@ -400,9 +400,9 @@ export async function getCacheStats(): Promise<{
 
     for (const line of lines) {
       if (line.startsWith("keyspace_hits:")) {
-        hits = parseInt(line.split(":")[1], 10);
+        hits = parseInt(line.split(":")[1] ?? "0", 10);
       } else if (line.startsWith("keyspace_misses:")) {
-        misses = parseInt(line.split(":")[1], 10);
+        misses = parseInt(line.split(":")[1] ?? "0", 10);
       }
     }
 

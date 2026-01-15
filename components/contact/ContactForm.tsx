@@ -12,7 +12,7 @@ const contactFormSchema = z.object({
     .max(100, "Name is too long"),
   email: z.string().email("Please enter a valid email address"),
   subject: z.enum(["general", "puppies", "stud", "other"], {
-    required_error: "Please select a subject",
+    message: "Please select a subject",
   }),
   message: z
     .string()
@@ -68,7 +68,7 @@ export default function ContactForm() {
     } catch (error) {
       if (error instanceof z.ZodError) {
         const newErrors: Partial<Record<keyof ContactFormData, string>> = {};
-        error.errors.forEach((err) => {
+        error.issues.forEach((err) => {
           const field = err.path[0] as keyof ContactFormData;
           newErrors[field] = err.message;
         });

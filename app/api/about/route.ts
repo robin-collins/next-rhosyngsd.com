@@ -19,7 +19,7 @@ interface AboutPage {
   id: string;
   title: string;
   slug: string;
-  content: any; // Lexical rich text
+  content: Record<string, unknown>; // Lexical rich text
   author: {
     id: string;
     name: string;

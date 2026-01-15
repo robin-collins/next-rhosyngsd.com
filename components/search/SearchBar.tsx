@@ -3,13 +3,10 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Search, X, Loader2 } from "lucide-react";
 import { useSearchStore } from "@/lib/stores/search";
-import { useRouter } from "next/navigation";
-import type { Dog } from "@/lib/schemas/dog";
 
 interface SearchBarProps {
   onResultsOpen?: () => void;
   onResultsClose?: () => void;
-  showResults?: boolean;
 }
 
 /**
@@ -25,9 +22,7 @@ interface SearchBarProps {
 export default function SearchBar({
   onResultsOpen,
   onResultsClose,
-  showResults = true,
 }: SearchBarProps) {
-  const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [localQuery, setLocalQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
@@ -37,6 +32,32 @@ export default function SearchBar({
 
   // Debounce timer
   const debounceTimer = useRef<NodeJS.Timeout | null>(null);
+
+  // Fetch search results from API
+  const fetchSearchResults = useCallback(async (query: string) => {
+    try {
+      setLoading(true);
+      const response = await fetch(
+        `/api/search?q=${encodeURIComponent(query)}`,
+      );
+
+      if (!response.ok) {
+        throw new Error("Search request failed");
+      }
+
+      const data = await response.json();
+      useSearchStore.getState().setResults(data.results || []);
+
+      if (onResultsOpen && data.results.length > 0) {
+        onResultsOpen();
+      }
+    } catch (error: unknown) {
+      console.error("Search error:", error);
+      useSearchStore.getState().setResults([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [setLoading, onResultsOpen]);
 
   // Handle input change with debouncing
   const handleInputChange = useCallback(
@@ -65,34 +86,8 @@ export default function SearchBar({
         }
       }, 300);
     },
-    [setQuery, setLoading, clearSearch],
+    [setQuery, setLoading, clearSearch, fetchSearchResults],
   );
-
-  // Fetch search results from API
-  const fetchSearchResults = async (query: string) => {
-    try {
-      setLoading(true);
-      const response = await fetch(
-        `/api/search?q=${encodeURIComponent(query)}`,
-      );
-
-      if (!response.ok) {
-        throw new Error("Search request failed");
-      }
-
-      const data = await response.json();
-      useSearchStore.getState().setResults(data.results || []);
-
-      if (onResultsOpen && data.results.length > 0) {
-        onResultsOpen();
-      }
-    } catch (error) {
-      console.error("Search error:", error);
-      useSearchStore.getState().setResults([]);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   // Handle clear button
   const handleClear = useCallback(() => {

@@ -134,7 +134,7 @@ export async function GET(request: NextRequest) {
 
     // Execute queries
     const [terms, countResult, lettersResult] = await Promise.all([
-      query<any>(sql, params),
+      query<Record<string, unknown>>(sql, params),
       query<{ total: string }>(countSql, params.slice(0, -2)),
       query<{ letter: string }>(lettersSql),
     ]);

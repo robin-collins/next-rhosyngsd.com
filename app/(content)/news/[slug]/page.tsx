@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
-import { NewsCard, type NewsArticle } from "@/components/news/NewsCard";
+import { NewsCard, type NewsArticle, type LexicalContent } from "@/components/news/NewsCard";
 
 interface NewsArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -265,17 +265,29 @@ async function fetchArticle(slug: string): Promise<NewsArticle | null> {
       depth: 2,
     });
 
-    if (result.docs.length === 0) {
+    const doc = result.docs[0] as {
+      id: string | number;
+      title: string;
+      slug: string;
+      excerpt?: string;
+      content: unknown;
+      featuredImage?: { url?: string; alt?: string };
+      author?: { name?: string };
+      seo?: { title?: string; description?: string };
+      publishedAt: string;
+      status: string;
+    } | undefined;
+
+    if (!doc) {
       return null;
     }
 
-    const doc = result.docs[0];
     return {
       id: doc.id,
       title: doc.title,
       slug: doc.slug,
       excerpt: doc.excerpt || undefined,
-      content: doc.content,
+      content: doc.content as LexicalContent | undefined,
       featuredImage: doc.featuredImage?.url
         ? {
             url: doc.featuredImage.url,
@@ -285,12 +297,29 @@ async function fetchArticle(slug: string): Promise<NewsArticle | null> {
       author: doc.author?.name ? { name: doc.author.name } : undefined,
       seo: doc.seo,
       publishedAt: doc.publishedAt,
-      status: doc.status,
+      status: doc.status as "draft" | "published",
     };
   } catch (error) {
     console.log("[News] PayloadCMS not available:", error);
     return null;
   }
+}
+
+interface PayloadNewsDoc {
+  id: string | number;
+  title: string;
+  slug: string;
+  excerpt?: string;
+  content: unknown;
+  featuredImage?: {
+    url: string;
+    alt?: string;
+  };
+  author?: {
+    name: string;
+  };
+  publishedAt: string;
+  status: string;
 }
 
 /**
@@ -315,12 +344,12 @@ async function fetchRelatedArticles(
       depth: 1,
     });
 
-    return result.docs.map((doc: any) => ({
+    return (result.docs as PayloadNewsDoc[]).map((doc) => ({
       id: doc.id,
       title: doc.title,
       slug: doc.slug,
       excerpt: doc.excerpt || undefined,
-      content: doc.content,
+      content: doc.content as LexicalContent | undefined,
       featuredImage: doc.featuredImage?.url
         ? {
             url: doc.featuredImage.url,
@@ -329,9 +358,9 @@ async function fetchRelatedArticles(
         : null,
       author: doc.author?.name ? { name: doc.author.name } : undefined,
       publishedAt: doc.publishedAt,
-      status: doc.status,
+      status: doc.status as "draft" | "published",
     }));
-  } catch (error) {
+  } catch {
     console.log("[News] Related articles not available");
     return [];
   }
@@ -340,7 +369,7 @@ async function fetchRelatedArticles(
 /**
  * Render rich text content (Lexical)
  */
-function renderRichText(content: any): React.ReactNode {
+function renderRichText(content: unknown): React.ReactNode {
   if (!content) {
     return <p className="text-text-muted">No content available.</p>;
   }

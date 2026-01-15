@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import Image from "next/image";
 import Slideshow from "@/components/slideshow/Slideshow";
 import { DogCardGrid } from "@/components/dogs/DogCardGrid";
 import { DogCard } from "@/components/dogs/DogCard";
 import Link from "next/link";
+import type { Dog } from "@/lib/schemas/dog";
 
 export const metadata: Metadata = {
   title: "Rhosyn German Shepherds - German Shepherd Breeders Australia",
@@ -163,7 +165,7 @@ export default async function Home() {
             </div>
 
             <DogCardGrid columns={3}>
-              {studDogs.map((dog: any) => (
+              {studDogs.map((dog: Dog) => (
                 <DogCard key={dog.id} dog={dog} priority={true} />
               ))}
             </DogCardGrid>
@@ -232,10 +234,11 @@ export default async function Home() {
             </div>
 
             <div className="relative h-96 min-h-96 overflow-hidden rounded-xl shadow-lg md:h-full">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1568393691622-c7ba131d63b4?w=800&q=80"
                 alt="Rhosyn German Shepherds heritage"
-                className="absolute inset-0 h-full w-full object-cover"
+                fill
+                className="object-cover"
               />
             </div>
           </div>
@@ -257,7 +260,7 @@ export default async function Home() {
             </div>
 
             <DogCardGrid columns={3}>
-              {females.map((dog: any) => (
+              {females.map((dog: Dog) => (
                 <DogCard key={dog.id} dog={dog} />
               ))}
             </DogCardGrid>
@@ -289,7 +292,14 @@ export default async function Home() {
             </div>
 
             <div className="grid gap-8 md:grid-cols-3">
-              {latestNews.map((newsItem: any) => (
+              {latestNews.map((newsItem: {
+                id: number | string;
+                slug: string;
+                featuredImage?: { url: string; alt: string };
+                publishedAt: string;
+                title: string;
+                excerpt?: string;
+              }) => (
                 <Link
                   key={newsItem.id}
                   href={`/news/${newsItem.slug}`}
@@ -297,9 +307,11 @@ export default async function Home() {
                 >
                   {newsItem.featuredImage && (
                     <div className="relative h-48 overflow-hidden">
-                      <img
+                      <Image
                         src={newsItem.featuredImage.url}
                         alt={newsItem.featuredImage.alt}
+                        width={800}
+                        height={192}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
@@ -352,8 +364,8 @@ export default async function Home() {
         <div className="max-w-narrow container mx-auto px-4 text-center">
           <h2 className="font-display text-h2 mb-md">Ready to Learn More?</h2>
           <p className="text-text-on-dark mb-xl text-lg">
-            Whether you're looking for a family companion, show prospect, or
-            breeding partner, we'd love to hear from you.
+            Whether you&apos;re looking for a family companion, show prospect, or
+            breeding partner, we&apos;d love to hear from you.
           </p>
 
           <div className="flex flex-col justify-center gap-4 sm:flex-row">

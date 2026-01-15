@@ -7,17 +7,18 @@ import DogEditForm from "./DogEditForm";
 export default async function DogEditPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
   const payload = await getPayload({ config });
-  const dogId = parseInt(params.id);
+  const { id } = await params;
+  const dogId = parseInt(id);
 
   if (isNaN(dogId)) {
     notFound();
   }
 
   // Fetch the dog from PostgreSQL
-  const result = await payload.db.drizzle.execute(
+  const result = await (payload.db.drizzle.execute as (sql: string, params: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>)(
     `
     SELECT
       id, name, sex, date_of_birth, registration_number,
@@ -44,8 +45,42 @@ export default async function DogEditPage({
   const formattedDog = {
     ...dog,
     date_of_birth: dog.date_of_birth
-      ? new Date(dog.date_of_birth).toISOString().split("T")[0]
+      ? new Date(dog.date_of_birth as string).toISOString().split("T")[0]
       : "",
+  } as {
+    id: number;
+    name: string;
+    sex: string | null;
+    date_of_birth: string | null;
+    registration_number: string | null;
+    sire: string | null;
+    dam: string | null;
+    titles: string | null;
+    obedience: string | null;
+    grade: string | null;
+    classification: string | null;
+    certifications: string | null;
+    hip_score: string | null;
+    elbow_score: string | null;
+    hneg: string | null;
+    colour: string | null;
+    height: string | null;
+    eye_colour: string | null;
+    owner: string | null;
+    breeder: string | null;
+    imported: string | null;
+    microchip_tattoo: string | null;
+    survey_critique: string | null;
+    surveyor: string | null;
+    faults_virtues: string | null;
+    breeding_advice: string | null;
+    linebreeding: string | null;
+    show_results: string | null;
+    is_stud_dog: boolean;
+    is_female: boolean;
+    is_upcoming: boolean;
+    display_order: number;
+    activated: boolean;
   };
 
   return (
@@ -72,9 +107,9 @@ export default async function DogEditPage({
                 marginBottom: "0.5rem",
               }}
             >
-              Edit Dog: {dog.name}
+              Edit Dog: {dog.name as string}
             </h1>
-            <p style={{ color: "#666", fontSize: "14px" }}>ID: {dog.id}</p>
+            <p style={{ color: "#666", fontSize: "14px" }}>ID: {dog.id as number}</p>
           </div>
           <Link
             href="/admin/dogs"

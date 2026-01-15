@@ -38,7 +38,7 @@ export async function exampleContactFormHandler(request: NextRequest) {
   }
 
   // Process request (validation, verification, etc.)
-  const body = await request.json();
+  void await request.json();
 
   // Your contact form logic here...
   const success = true; // placeholder
@@ -65,7 +65,7 @@ export async function exampleNewsletterHandler(request: NextRequest) {
     );
   }
 
-  const { email, name } = await request.json();
+  const { email: _email, name: _name } = await request.json();
 
   // Your newsletter signup logic here...
   const success = true; // placeholder
@@ -91,10 +91,10 @@ export async function exampleVerificationHandler(request: NextRequest) {
     );
   }
 
-  const { email } = await request.json();
+  const { email: _email } = await request.json();
 
   // Generate 6-digit code
-  const code = Math.floor(100000 + Math.random() * 900000).toString();
+  void Math.floor(100000 + Math.random() * 900000).toString();
 
   // Your verification logic here...
   // - Store code in database with expiry

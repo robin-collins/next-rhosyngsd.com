@@ -11,7 +11,11 @@
 import mysql from "mysql2/promise";
 import pg from "pg";
 import type { MigrationConfig } from "./config";
-import { normalizeDogName, formatNumber } from "./utils";
+import { formatNumber } from "./utils";
+
+interface RowCount {
+  count: number | string;
+}
 
 interface ValidationResult {
   category: string;
@@ -31,14 +35,14 @@ async function validateDogs(
   console.log("\n🔍 Validating Dogs Migration...\n");
 
   // 1. Count validation
-  const [sourceCount] = await sourceConn.query<any[]>(
+  const [sourceCount] = await sourceConn.query<RowCount[]>(
     "SELECT COUNT(*) as count FROM dogsInfo",
   );
   const targetCount = await targetPool.query(
     "SELECT COUNT(*) as count FROM dogs",
   );
 
-  const sourceTotal = sourceCount[0].count;
+  const sourceTotal = Number(sourceCount[0].count);
   const targetTotal = parseInt(targetCount.rows[0].count);
 
   results.push({
@@ -48,7 +52,7 @@ async function validateDogs(
   });
 
   // 2. Activated dogs count
-  const [sourceActive] = await sourceConn.query<any[]>(
+  const [sourceActive] = await sourceConn.query<RowCount[]>(
     "SELECT COUNT(*) as count FROM dogsInfo WHERE activated = 'Y'",
   );
   const targetActive = await targetPool.query(
@@ -57,12 +61,12 @@ async function validateDogs(
 
   results.push({
     category: "Active Dogs",
-    passed: sourceActive[0].count === parseInt(targetActive.rows[0].count),
-    details: `Source: ${formatNumber(sourceActive[0].count)}, Target: ${formatNumber(targetActive.rows[0].count)}`,
+    passed: Number(sourceActive[0].count) === parseInt(targetActive.rows[0].count),
+    details: `Source: ${formatNumber(Number(sourceActive[0].count))}, Target: ${formatNumber(targetActive.rows[0].count)}`,
   });
 
   // 3. Featured flags validation
-  const [sourceStudDogs] = await sourceConn.query<any[]>(
+  const [sourceStudDogs] = await sourceConn.query<RowCount[]>(
     "SELECT COUNT(*) as count FROM dogsStudDogs",
   );
   const targetStudDogs = await targetPool.query(
@@ -71,11 +75,11 @@ async function validateDogs(
 
   results.push({
     category: "Stud Dogs",
-    passed: sourceStudDogs[0].count === parseInt(targetStudDogs.rows[0].count),
+    passed: Number(sourceStudDogs[0].count) === parseInt(targetStudDogs.rows[0].count),
     details: `Source: ${sourceStudDogs[0].count}, Target: ${targetStudDogs.rows[0].count}`,
   });
 
-  const [sourceFemales] = await sourceConn.query<any[]>(
+  const [sourceFemales] = await sourceConn.query<RowCount[]>(
     "SELECT COUNT(*) as count FROM dogsFemales",
   );
   const targetFemales = await targetPool.query(
@@ -84,11 +88,11 @@ async function validateDogs(
 
   results.push({
     category: "Breeding Females",
-    passed: sourceFemales[0].count === parseInt(targetFemales.rows[0].count),
+    passed: Number(sourceFemales[0].count) === parseInt(targetFemales.rows[0].count),
     details: `Source: ${sourceFemales[0].count}, Target: ${targetFemales.rows[0].count}`,
   });
 
-  const [sourceUpcoming] = await sourceConn.query<any[]>(
+  const [sourceUpcoming] = await sourceConn.query<RowCount[]>(
     "SELECT COUNT(*) as count FROM dogsupncoming",
   );
   const targetUpcoming = await targetPool.query(
@@ -97,12 +101,21 @@ async function validateDogs(
 
   results.push({
     category: "Upcoming Dogs",
-    passed: sourceUpcoming[0].count === parseInt(targetUpcoming.rows[0].count),
+    passed: Number(sourceUpcoming[0].count) === parseInt(targetUpcoming.rows[0].count),
     details: `Source: ${sourceUpcoming[0].count}, Target: ${targetUpcoming.rows[0].count}`,
   });
 
   // 4. Sample data integrity (check 100 random dogs)
-  const [sampleDogs] = await sourceConn.query<any[]>(`
+  interface SampleDog {
+    dogID: number;
+    Name: string;
+    Sex: string | null;
+    DOB: Date | string | null;
+    Sire: string | null;
+    Dam: string | null;
+    RegNo: string | null;
+  }
+  const [sampleDogs] = await sourceConn.query<SampleDog[]>(`
     SELECT di.dogID, di.Name, di.Sex, di.DOB, di.Sire, di.Dam, di.RegNo
     FROM dogsInfo di
     ORDER BY RAND()
@@ -181,7 +194,7 @@ async function validatePhotos(
   console.log("\n🔍 Validating Photos Migration...\n");
 
   // 1. Count validation
-  const [sourceCount] = await sourceConn.query<any[]>(
+  const [sourceCount] = await sourceConn.query<RowCount[]>(
     "SELECT COUNT(*) as count FROM dogsPhoto",
   );
   const targetCount = await targetPool.query(
@@ -190,12 +203,12 @@ async function validatePhotos(
 
   results.push({
     category: "Photos Count",
-    passed: sourceCount[0].count === parseInt(targetCount.rows[0].count),
-    details: `Source: ${formatNumber(sourceCount[0].count)}, Target: ${formatNumber(targetCount.rows[0].count)}`,
+    passed: Number(sourceCount[0].count) === parseInt(targetCount.rows[0].count),
+    details: `Source: ${formatNumber(Number(sourceCount[0].count))}, Target: ${formatNumber(targetCount.rows[0].count)}`,
   });
 
   // 2. Active photos
-  const [sourceActive] = await sourceConn.query<any[]>(
+  const [sourceActive] = await sourceConn.query<RowCount[]>(
     "SELECT COUNT(*) as count FROM dogsPhoto WHERE activated = 'Y'",
   );
   const targetActive = await targetPool.query(
@@ -204,12 +217,16 @@ async function validatePhotos(
 
   results.push({
     category: "Active Photos",
-    passed: sourceActive[0].count === parseInt(targetActive.rows[0].count),
-    details: `Source: ${formatNumber(sourceActive[0].count)}, Target: ${formatNumber(targetActive.rows[0].count)}`,
+    passed: Number(sourceActive[0].count) === parseInt(targetActive.rows[0].count),
+    details: `Source: ${formatNumber(Number(sourceActive[0].count))}, Target: ${formatNumber(targetActive.rows[0].count)}`,
   });
 
   // 3. Photos per dog distribution
-  const [sourceDistribution] = await sourceConn.query<any[]>(`
+  interface DistributionRow {
+    dogs_with_photos: number | string;
+    avg_photos_per_dog: number | string | null;
+  }
+  const [sourceDistribution] = await sourceConn.query<DistributionRow[]>(`
     SELECT
       COUNT(DISTINCT DogName) as dogs_with_photos,
       AVG(photo_count) as avg_photos_per_dog

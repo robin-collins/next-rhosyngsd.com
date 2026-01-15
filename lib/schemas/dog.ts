@@ -4,17 +4,15 @@ import { z } from "zod";
  * Dog Sex Enum
  */
 export const DogSexSchema = z.enum(["M", "F"], {
-  errorMap: () => ({ message: "Sex must be 'M' (Male) or 'F' (Female)" }),
+  message: "Sex must be 'M' (Male) or 'F' (Female)",
 });
 
 /**
  * Dog Grade Enum - Common breed survey grades
  */
 export const DogGradeSchema = z.enum(["Ex", "VG", "G", "SG", "P"], {
-  errorMap: () => ({
-    message:
-      "Grade must be one of: Ex (Excellent), VG (Very Good), G (Good), SG (Satisfactory Good), P (Promising)",
-  }),
+  message:
+    "Grade must be one of: Ex (Excellent), VG (Very Good), G (Good), SG (Satisfactory Good), P (Promising)",
 });
 
 /**
@@ -216,9 +214,7 @@ export const DogPhotoSchema = z.object({
   description: z.string().nullable().optional(),
   photo_class: z
     .enum(["Content", "Dogs"], {
-      errorMap: () => ({
-        message: "Photo class must be 'Content' or 'Dogs'",
-      }),
+      message: "Photo class must be 'Content' or 'Dogs'",
     })
     .default("Dogs"),
   display_order: z.number().int().default(0),
@@ -257,10 +253,8 @@ export const DogSearchResultSchema = z.object({
  * Defines the type of sibling relationship
  */
 export const SiblingCategorySchema = z.enum(["full", "paternal", "maternal"], {
-  errorMap: () => ({
-    message:
-      "Sibling category must be 'full' (same sire and dam), 'paternal' (same sire), or 'maternal' (same dam)",
-  }),
+  message:
+    "Sibling category must be 'full' (same sire and dam), 'paternal' (same sire), or 'maternal' (same dam)",
 });
 
 /**

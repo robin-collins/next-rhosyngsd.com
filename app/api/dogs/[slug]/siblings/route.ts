@@ -62,6 +62,9 @@ export async function GET(
     }
 
     const targetDog = targetDogRows[0];
+    if (!targetDog) {
+      return NextResponse.json({ error: "Dog not found" }, { status: 404 });
+    }
 
     // If dog has no parents, no siblings possible
     if (!targetDog.sire && !targetDog.dam) {

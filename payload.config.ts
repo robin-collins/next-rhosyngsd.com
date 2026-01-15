@@ -21,8 +21,10 @@ export default buildConfig({
     user: Users.slug,
     meta: {
       titleSuffix: "- Rhosyn German Shepherds",
-      favicon: "/favicon.ico",
-      ogImage: "/og-image.jpg",
+      icons: [{ url: "/favicon.ico" }],
+      openGraph: {
+        images: [{ url: "/og-image.jpg" }],
+      },
     },
   },
 

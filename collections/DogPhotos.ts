@@ -42,13 +42,15 @@ export const DogPhotos: CollectionConfig = {
     beforeChange: [
       async ({ data, req }) => {
         if (data?.dogName) {
-          // Query PostgreSQL to get dog ID from name
-          const result = await req.payload.db.drizzle.execute(
-            `SELECT id FROM dogs WHERE name = $1 AND activated = TRUE LIMIT 1`,
-            [data.dogName],
-          );
-          if (result.rows?.[0]) {
-            data.dogId = result.rows[0].id;
+          // Query PostgreSQL to get dog ID from name using raw query
+          const dogName = data.dogName;
+          const result = await req.payload.db.drizzle.execute({
+            sql: "SELECT id FROM dogs WHERE name = $1 AND activated = TRUE LIMIT 1",
+            params: [dogName],
+          } as unknown as Parameters<typeof req.payload.db.drizzle.execute>[0]);
+          const rows = (result as unknown as { rows?: { id: number }[] }).rows;
+          if (rows?.[0]) {
+            data.dogId = rows[0].id;
           }
         }
         return data;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
+import Image from "next/image";
 
 /**
  * AboutSection Component
@@ -9,9 +10,22 @@ import { useState } from "react";
  * Features smooth animations, image support, and responsive layout.
  */
 
+interface LexicalNode {
+  type: string;
+  text?: string;
+  tag?: string;
+  children?: LexicalNode[];
+}
+
+interface LexicalContent {
+  root?: {
+    children?: LexicalNode[];
+  };
+}
+
 interface AboutSectionProps {
   title: string;
-  content: any; // Lexical rich text content from PayloadCMS
+  content: string | LexicalContent; // Lexical rich text content from PayloadCMS
   order?: number;
   variant?: "default" | "dark" | "highlight";
   imageUrl?: string;
@@ -31,7 +45,7 @@ export function AboutSection({
 
   // Parse Lexical content to plain text/HTML
   // This is a simplified version - you may need to enhance it based on your content structure
-  const renderContent = (lexicalContent: any) => {
+  const renderContent = (lexicalContent: string | LexicalContent) => {
     if (!lexicalContent) {
       return <p className="text-text-secondary">No content available</p>;
     }
@@ -50,13 +64,13 @@ export function AboutSection({
     if (lexicalContent.root && lexicalContent.root.children) {
       return (
         <div className="space-y-4">
-          {lexicalContent.root.children.map((node: any, index: number) => {
+          {lexicalContent.root.children.map((node: LexicalNode, index: number) => {
             if (node.type === "paragraph") {
               return (
                 <p key={index} className="text-text-secondary leading-relaxed">
-                  {node.children?.map((child: any, childIndex: number) => {
+                  {node.children?.map((child: LexicalNode, childIndex: number) => {
                     if (child.type === "text") {
-                      return child.text;
+                      return <React.Fragment key={childIndex}>{child.text}</React.Fragment>;
                     }
                     return null;
                   })}
@@ -64,13 +78,14 @@ export function AboutSection({
               );
             }
             if (node.type === "heading") {
-              const HeadingTag = `h${node.tag}` as keyof JSX.IntrinsicElements;
+              const HeadingTag = `h${node.tag}` as React.ElementType;
+              const headingText = node.children?.map((child: LexicalNode) => child.text ?? "").join("") ?? "";
               return (
                 <HeadingTag
                   key={index}
                   className="font-display text-text-primary mt-6 mb-3 font-semibold"
                 >
-                  {node.children?.map((child: any) => child.text).join("")}
+                  {headingText}
                 </HeadingTag>
               );
             }
@@ -147,11 +162,12 @@ export function AboutSection({
                 className={`${imagePosition === "left" ? "md:order-1" : "md:order-2"}`}
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg shadow-md">
-                  <img
+                  <Image
                     src={imageUrl}
                     alt={imageAlt || title}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 </div>
               </div>

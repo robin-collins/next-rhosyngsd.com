@@ -13,23 +13,36 @@ function articlesKey(category?: string): string {
 /**
  * Extract plain text from Lexical rich text content
  */
-function extractTextFromLexical(content: any): string {
+function extractTextFromLexical(content: Record<string, unknown>): string {
   if (!content) return "";
 
   if (typeof content === "string") {
     return content;
   }
 
-  if (content.root?.children) {
-    return content.root.children
-      .map((node: any) => {
-        if (node.children) {
-          return node.children.map((child: any) => child.text || "").join("");
-        }
-        return "";
-      })
-      .join(" ")
-      .substring(0, 200);
+  if (content.root && typeof content.root === "object" && content.root !== null) {
+    const root = content.root as { children?: unknown[] };
+    if (Array.isArray(root.children)) {
+      return root.children
+        .map((node: unknown) => {
+          if (node && typeof node === "object" && "children" in node) {
+            const nodeObj = node as { children?: unknown[] };
+            if (Array.isArray(nodeObj.children)) {
+              return nodeObj.children
+                .map((child: unknown) => {
+                  if (child && typeof child === "object" && "text" in child) {
+                    return (child as { text?: string }).text || "";
+                  }
+                  return "";
+                })
+                .join("");
+            }
+          }
+          return "";
+        })
+        .join(" ")
+        .substring(0, 200);
+    }
   }
 
   return "";
@@ -51,7 +64,7 @@ export async function GET(request: NextRequest) {
 
     // Try to get from cache first (24 hour TTL as specified in requirements)
     const cacheKey = articlesKey(category);
-    const cached = await cache.get<any>(cacheKey);
+    const cached = await cache.get<Record<string, unknown>>(cacheKey);
 
     if (cached) {
       return NextResponse.json(cached);
@@ -61,7 +74,7 @@ export async function GET(request: NextRequest) {
     const payload = await getPayloadHMR({ config });
 
     // Build query filter
-    const where: any = {
+    const where: Record<string, unknown> = {
       status: { equals: "published" },
     };
 
@@ -73,13 +86,13 @@ export async function GET(request: NextRequest) {
     // Fetch published articles from PayloadCMS
     const { docs, totalDocs } = await payload.find({
       collection: "articles",
-      where,
+      where: where as any,
       sort: "-publishedAt",
       limit,
     });
 
     // Transform articles
-    const articles = docs.map((doc: any) => {
+    const articles = docs.map((doc: Record<string, unknown>) => {
       // Extract featured image URL
       let featuredImageUrl = null;
       if (doc.featuredImage) {
@@ -87,8 +100,9 @@ export async function GET(request: NextRequest) {
           typeof doc.featuredImage === "object" &&
           doc.featuredImage !== null
         ) {
+          const imgObj = doc.featuredImage as { url?: string; filename?: string };
           featuredImageUrl =
-            doc.featuredImage.url || `/api/media/${doc.featuredImage.filename}`;
+            imgObj.url || `/api/media/${imgObj.filename || ""}`;
         }
       }
 
@@ -96,14 +110,15 @@ export async function GET(request: NextRequest) {
       let authorName = "Unknown";
       if (doc.author) {
         if (typeof doc.author === "object" && doc.author !== null) {
-          authorName = doc.author.name || doc.author.email || "Unknown";
+          const authorObj = doc.author as { name?: string; email?: string };
+          authorName = authorObj.name || authorObj.email || "Unknown";
         }
       }
 
       // Extract excerpt or generate from content
       let excerpt = doc.excerpt || "";
-      if (!excerpt && doc.content) {
-        excerpt = extractTextFromLexical(doc.content);
+      if (!excerpt && doc.content && typeof doc.content === "object") {
+        excerpt = extractTextFromLexical(doc.content as Record<string, unknown>);
       }
 
       return {
@@ -126,10 +141,10 @@ export async function GET(request: NextRequest) {
 
     // Group articles by category
     const byCategory = {
-      health: articles.filter((a: any) => a.category === "health"),
-      standards: articles.filter((a: any) => a.category === "standards"),
-      dentition: articles.filter((a: any) => a.category === "dentition"),
-      general: articles.filter((a: any) => a.category === "general"),
+      health: articles.filter((a: Record<string, unknown>) => a.category === "health"),
+      standards: articles.filter((a: Record<string, unknown>) => a.category === "standards"),
+      dentition: articles.filter((a: Record<string, unknown>) => a.category === "dentition"),
+      general: articles.filter((a: Record<string, unknown>) => a.category === "general"),
     };
 
     const response = {

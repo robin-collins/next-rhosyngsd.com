@@ -18,18 +18,11 @@
 
 import mysql from "mysql2/promise";
 import { getPayload } from "payload";
-import config from "../../payload.config";
+import payloadConfig from "../../payload.config";
 import type { MigrationConfig, MigrationStats } from "./config";
 import { createStats, printStats } from "./config";
-import {
-  yesNoToBoolean,
-  sanitizeText,
-  progressBar,
-  formatNumber,
-  chunk,
-} from "./utils";
+import { sanitizeText, progressBar, formatNumber } from "./utils";
 import { existsSync } from "fs";
-import { readFile } from "fs/promises";
 import { join } from "path";
 
 interface LegacyPhoto {
@@ -42,13 +35,6 @@ interface LegacyPhoto {
   userID: string;
 }
 
-interface PhotoRecord {
-  dogName: string;
-  fileName: string;
-  caption: string | null;
-  displayOrder: number;
-  legacyPhotoId: number;
-}
 
 /**
  * Migrate photos to PayloadCMS dog-photos collection
@@ -91,7 +77,7 @@ export async function migratePhotos(
 
   // Initialize PayloadCMS
   console.log("Initializing PayloadCMS...");
-  const payload = await getPayload({ config: config as any });
+  const payload = await getPayload({ config: payloadConfig });
   console.log("✅ PayloadCMS initialized\n");
 
   try {
@@ -272,7 +258,14 @@ export async function exportPhotoFileMapping(
       photosByDog.get(dogName)!.push(photo);
     }
 
-    const mapping: any[] = [];
+    const mapping: {
+      photoId: number;
+      fileName: string;
+      dogName: string;
+      displayOrder: number;
+      caption: string;
+      uploadUrl: string;
+    }[] = [];
     for (const [dogName, dogPhotos] of photosByDog) {
       dogPhotos.sort((a, b) => a.PhotoID - b.PhotoID);
 
@@ -318,7 +311,7 @@ export async function verifyDogNames(config: MigrationConfig): Promise<void> {
     database: config.source.database,
   });
 
-  const payload = await getPayload({ config: config as any });
+  const payload = await getPayload({ config: payloadConfig });
 
   try {
     // Get all unique dog names from photos

@@ -35,9 +35,9 @@ interface OptimizedImageProps {
  * Generate a simple blur placeholder data URL
  * This creates a tiny 10x10px gray gradient image
  */
-function generateBlurPlaceholder(): string {
+const generateBlurPlaceholder = (): string => {
   return "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHZpZXdCb3g9IjAgMCAxMCAxMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiNlNWU3ZWIiLz48L3N2Zz4=";
-}
+};
 
 /**
  * Default fallback image (transparent gray placeholder)
@@ -65,13 +65,13 @@ export default function OptimizedImage({
   const [hasError, setHasError] = useState(false);
 
   // Handle image load
-  const handleLoad = () => {
+  const handleLoad = (): void => {
     setIsLoading(false);
     if (onLoad) onLoad();
   };
 
   // Handle image error with fallback
-  const handleError = () => {
+  const handleError = (): void => {
     console.warn(`Failed to load image: ${imgSrc}`);
     setHasError(true);
     setIsLoading(false);
@@ -108,7 +108,7 @@ export default function OptimizedImage({
         {isLoading && (
           <div className="absolute inset-0 animate-pulse bg-gray-200" />
         )}
-        <Image {...baseProps} fill sizes={sizes || "100vw"} />
+        <Image {...baseProps} alt={alt} fill sizes={sizes || "100vw"} />
         {hasError && imgSrc === fallbackSrc && (
           <div className="absolute inset-0 flex items-center justify-center bg-gray-100 text-sm text-gray-400">
             Image unavailable
@@ -134,7 +134,7 @@ export default function OptimizedImage({
           style={{ width, height }}
         />
       )}
-      <Image {...baseProps} width={width} height={height} sizes={sizes} />
+      <Image {...baseProps} alt={alt} width={width} height={height} sizes={sizes} />
       {hasError && imgSrc === fallbackSrc && (
         <div
           className="absolute inset-0 flex items-center justify-center bg-gray-100 text-sm text-gray-400"

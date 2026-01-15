@@ -172,6 +172,7 @@ export async function GET(request: NextRequest) {
 
     // Validate results with Zod
     const validatedResults = results.map((row) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { similarity_score, ...dogData } = row;
       return DogSchema.parse(dogData);
     });

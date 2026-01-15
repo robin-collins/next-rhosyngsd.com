@@ -27,7 +27,7 @@ import { cache, CACHE_TTL, CACHE_KEYS } from "@/lib/cache";
  * Returns linebreeding analysis for a dog by slug (normalized name)
  */
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: Promise<{ slug: string }> },
 ) {
   try {

@@ -1,10 +1,22 @@
 import Link from "next/link";
 import { slugify } from "@/lib/slugify";
 
+interface LexicalNode {
+  type: string;
+  text?: string;
+  children?: LexicalNode[];
+}
+
+interface LexicalDefinition {
+  root?: {
+    children?: LexicalNode[];
+  };
+}
+
 export interface EncyclopediaTerm {
   id: number;
   term: string;
-  definition: any; // Lexical richText format
+  definition: LexicalDefinition; // Lexical richText format
   category: "german" | "anatomy" | "breeding" | "show" | "general";
   pronunciation?: string;
   relatedTerms?: Array<{
@@ -42,11 +54,11 @@ export function TermCard({ term, showCategory = true }: TermCardProps) {
   const slug = slugify(term.term);
 
   // Extract plain text from Lexical richText format
-  const getPlainTextDefinition = (definition: any): string => {
+  const getPlainTextDefinition = (definition: LexicalDefinition): string => {
     if (!definition?.root?.children) return "";
 
-    const extractText = (node: any): string => {
-      if (node.type === "text") return node.text || "";
+    const extractText = (node: LexicalNode): string => {
+      if (node.type === "text") return node.text ?? "";
       if (node.children) {
         return node.children.map(extractText).join("");
       }

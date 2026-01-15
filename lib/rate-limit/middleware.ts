@@ -32,7 +32,8 @@ export function getClientIp(request: NextRequest): string {
   if (forwardedFor) {
     // X-Forwarded-For can contain multiple IPs: "client, proxy1, proxy2"
     // Take the first one (original client)
-    return forwardedFor.split(",")[0].trim();
+    const firstIp = forwardedFor.split(",")[0];
+    return firstIp ? firstIp.trim() : "unknown";
   }
 
   // Check X-Real-IP (nginx)
@@ -47,8 +48,9 @@ export function getClientIp(request: NextRequest): string {
     return cfIp.trim();
   }
 
-  // Fallback to Next.js ip property
-  const ip = request.ip;
+  // Fallback to Next.js ip property (may not exist in all environments)
+  // @ts-expect-error - ip property may not exist on NextRequest in all versions
+  const ip = request.ip as string | undefined;
   if (ip) {
     return ip;
   }

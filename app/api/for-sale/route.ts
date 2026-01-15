@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
 
     // Try to get from cache first
     const cacheKey = forSaleKey(`${category}-${status}`);
-    const cached = await cache.get<any>(cacheKey);
+    const cached = await cache.get<Record<string, unknown>>(cacheKey);
 
     if (cached) {
       return NextResponse.json(cached);
@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
     const payload = await getPayloadHMR({ config });
 
     // Build query filter
-    const where: any = {};
+    const where: Record<string, unknown> = {};
 
     // Filter by status (only show available to public by default)
     if (status === "available") {
@@ -68,22 +68,23 @@ export async function GET(request: NextRequest) {
     // Fetch all matching listings from PayloadCMS
     const { docs } = await payload.find({
       collection: "for-sale",
-      where,
+      where: where as any,
       sort: "-publishedAt",
       limit: 100,
     });
 
     // Transform and categorize listings
-    const listings = docs.map((doc: any) => {
+    const listings = docs.map((doc: Record<string, unknown>) => {
       // Extract image URLs from media relations
       const images = Array.isArray(doc.images)
         ? doc.images
-            .map((img: any) => {
-              if (typeof img === "object" && img !== null) {
+            .map((img: unknown) => {
+              if (typeof img === "object" && img !== null && "id" in img) {
+                const imgObj = img as { id: string | number; url?: string; filename?: string; alt?: string };
                 return {
-                  id: img.id,
-                  url: img.url || `/api/media/${img.filename}`,
-                  alt: img.alt || doc.title,
+                  id: imgObj.id,
+                  url: imgObj.url || `/api/media/${imgObj.filename || ""}`,
+                  alt: imgObj.alt || doc.title,
                 };
               }
               return null;
@@ -96,20 +97,44 @@ export async function GET(request: NextRequest) {
       if (doc.description) {
         if (typeof doc.description === "string") {
           descriptionText = doc.description;
-        } else if (doc.description.root?.children) {
-          // Lexical editor format - extract text from nodes
-          descriptionText = doc.description.root.children
-            .map((node: any) => {
-              if (node.type === "paragraph" && node.children) {
-                return node.children
-                  .map((child: any) => child.text || "")
-                  .join("");
-              }
-              return "";
-            })
-            .join(" ");
+        } else if (
+          typeof doc.description === "object" &&
+          doc.description !== null &&
+          "root" in doc.description
+        ) {
+          const descObj = doc.description as {
+            root?: { children?: unknown[] };
+          };
+          if (descObj.root?.children) {
+            // Lexical editor format - extract text from nodes
+            descriptionText = descObj.root.children
+              .map((node: unknown) => {
+                if (
+                  node &&
+                  typeof node === "object" &&
+                  "type" in node &&
+                  node.type === "paragraph" &&
+                  "children" in node
+                ) {
+                  const nodeObj = node as { children?: unknown[] };
+                  if (nodeObj.children) {
+                    return nodeObj.children
+                      .map((child: unknown) =>
+                        child && typeof child === "object" && "text" in child
+                          ? (child as { text?: string }).text || ""
+                          : "",
+                      )
+                      .join("");
+                  }
+                }
+                return "";
+              })
+              .join(" ");
+          }
         }
       }
+
+      const dateOfBirth = doc.dateOfBirth && typeof doc.dateOfBirth === "string" ? doc.dateOfBirth : null;
 
       return {
         id: doc.id,
@@ -119,8 +144,8 @@ export async function GET(request: NextRequest) {
         price: doc.price || null,
         status: doc.status,
         sex: doc.sex || null,
-        dateOfBirth: doc.dateOfBirth || null,
-        ageCategory: getAgeCategory(doc.dateOfBirth),
+        dateOfBirth,
+        ageCategory: getAgeCategory(dateOfBirth),
         images,
         sireLink: doc.sireLink || null,
         damLink: doc.damLink || null,
@@ -132,21 +157,21 @@ export async function GET(request: NextRequest) {
     let filteredListings = listings;
     if (category !== "all") {
       filteredListings = listings.filter(
-        (listing: any) => listing.ageCategory === category,
+        (listing: Record<string, unknown>) => listing.ageCategory === category,
       );
     }
 
     // Categorize listings by age
     const categorized = {
       all: filteredListings,
-      puppies: listings.filter((l: any) => l.ageCategory === "puppy"),
-      young: listings.filter((l: any) => l.ageCategory === "young"),
-      adults: listings.filter((l: any) => l.ageCategory === "adult"),
+      puppies: listings.filter((l: Record<string, unknown>) => l.ageCategory === "puppy"),
+      young: listings.filter((l: Record<string, unknown>) => l.ageCategory === "young"),
+      adults: listings.filter((l: Record<string, unknown>) => l.ageCategory === "adult"),
       counts: {
         all: filteredListings.length,
-        puppies: listings.filter((l: any) => l.ageCategory === "puppy").length,
-        young: listings.filter((l: any) => l.ageCategory === "young").length,
-        adults: listings.filter((l: any) => l.ageCategory === "adult").length,
+        puppies: listings.filter((l: Record<string, unknown>) => l.ageCategory === "puppy").length,
+        young: listings.filter((l: Record<string, unknown>) => l.ageCategory === "young").length,
+        adults: listings.filter((l: Record<string, unknown>) => l.ageCategory === "adult").length,
       },
     };
 

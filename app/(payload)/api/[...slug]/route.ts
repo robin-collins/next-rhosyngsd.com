@@ -1,6 +1,4 @@
 /* THIS FILE WAS GENERATED AUTOMATICALLY BY PAYLOAD. */
-import type { NextRequest } from "next/server";
-
 import config from "@payload-config";
 import {
   REST_DELETE,
@@ -9,16 +7,10 @@ import {
   REST_POST,
 } from "@payloadcms/next/routes";
 
-export const GET = (req: NextRequest, args: { params: { slug: string[] } }) =>
-  REST_GET(req, { config, ...args });
+export const GET = REST_GET(config);
 
-export const POST = (req: NextRequest, args: { params: { slug: string[] } }) =>
-  REST_POST(req, { config, ...args });
+export const POST = REST_POST(config);
 
-export const DELETE = (
-  req: NextRequest,
-  args: { params: { slug: string[] } },
-) => REST_DELETE(req, { config, ...args });
+export const DELETE = REST_DELETE(config);
 
-export const PATCH = (req: NextRequest, args: { params: { slug: string[] } }) =>
-  REST_PATCH(req, { config, ...args });
+export const PATCH = REST_PATCH(config);

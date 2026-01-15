@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
-import { cache, featuredDogsKey, CACHE_TTL } from "@/lib/cache";
+import { cache, CACHE_KEYS, CACHE_TTL } from "@/lib/cache";
 import { DogSchema } from "@/lib/schemas/dog";
 import type { Dog } from "@/lib/schemas/dog";
 import { z } from "zod";
@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
     const limit = Math.min(parseInt(searchParams.get("limit") || "3", 10), 10);
 
     // Generate cache key
-    const cacheKey = `${featuredDogsKey("landing")}:limit:${limit}`;
+    const cacheKey = `${CACHE_KEYS.FEATURED_DOGS}landing:limit:${limit}`;
 
     // Check cache first
     const cached = await cache.get<{ studDogs: Dog[]; females: Dog[] }>(
@@ -108,6 +108,7 @@ export async function GET(request: NextRequest) {
     const females: Dog[] = [];
 
     for (const row of dogs) {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { primary_photo_id, ...dogData } = row;
       const validatedDog = DogSchema.parse(dogData);
 

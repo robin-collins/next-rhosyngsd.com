@@ -13,7 +13,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Dog, ProgenyResponse } from "@/lib/schemas/dog";
 import { DogCard } from "./DogCard";
 import { DogCardGrid } from "./DogCardGrid";
@@ -27,18 +27,6 @@ interface ProgenyListProps {
 }
 
 type SexFilter = "M" | "F" | "all";
-
-/**
- * Generate slug from dog name for URL
- */
-const generateSlug = (name: string): string => {
-  return name
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .trim();
-};
 
 export const ProgenyList: React.FC<ProgenyListProps> = ({
   dogSlug,
@@ -56,7 +44,7 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
 
   // Fetch progeny data
-  const fetchProgeny = async (
+  const fetchProgeny = useCallback(async (
     pageNum: number,
     sex: SexFilter,
     append = false,
@@ -92,20 +80,20 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
       setTotal(data.total);
       setPage(data.page);
       setTotalPages(data.totalPages);
-    } catch (err) {
+    } catch (err: unknown) {
       console.error("[ProgenyList] Error fetching progeny:", err);
       setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
       setLoading(false);
       setLoadingMore(false);
     }
-  };
+  }, [dogSlug]);
 
   // Initial load and filter changes
   useEffect(() => {
     setPage(1);
     fetchProgeny(1, sexFilter, false);
-  }, [sexFilter, dogSlug]);
+  }, [sexFilter, fetchProgeny]);
 
   // Handle filter change
   const handleFilterChange = (newFilter: SexFilter) => {

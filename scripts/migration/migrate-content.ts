@@ -14,7 +14,7 @@
 
 import mysql from "mysql2/promise";
 import type { MigrationConfig, MigrationStats } from "./config";
-import { createStats, printStats } from "./config";
+import { createStats } from "./config";
 import {
   sanitizeText,
   cleanHtmlContent,

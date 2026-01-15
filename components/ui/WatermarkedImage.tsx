@@ -80,7 +80,7 @@ export default function WatermarkedImage({
   };
 
   // Watermark overlay component
-  const WatermarkOverlay = showWatermark ? (
+  const WatermarkOverlay: React.ReactNode = showWatermark ? (
     <div
       className={`pointer-events-none absolute z-10 select-none ${getWatermarkPositionClasses(config.position)} `}
       style={{
@@ -104,7 +104,7 @@ export default function WatermarkedImage({
   if (fill) {
     return (
       <div className="relative h-full w-full">
-        <Image {...imageProps} fill sizes={sizes || "100vw"} />
+        <Image {...imageProps} alt={alt} fill sizes={sizes || "100vw"} />
         {WatermarkOverlay}
       </div>
     );
@@ -120,7 +120,7 @@ export default function WatermarkedImage({
 
   return (
     <div className="relative" style={{ width, height }}>
-      <Image {...imageProps} width={width} height={height} sizes={sizes} />
+      <Image {...imageProps} alt={alt} width={width} height={height} sizes={sizes} />
       {WatermarkOverlay}
     </div>
   );

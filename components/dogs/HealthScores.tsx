@@ -44,7 +44,7 @@ function isGoodScore(score: string | null | undefined): boolean {
 
   // Check numeric values (lower is better)
   const match = score.match(/^(\d+)/);
-  if (match) {
+  if (match && match[1]) {
     const value = parseInt(match[1], 10);
     return value <= 5; // Scores 0-5 are generally good
   }

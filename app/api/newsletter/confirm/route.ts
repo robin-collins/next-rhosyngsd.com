@@ -46,6 +46,15 @@ export async function GET(request: NextRequest) {
     }
 
     const subscriber = subscribers[0];
+    if (!subscriber) {
+      return new NextResponse(
+        generateErrorPage("Invalid or expired confirmation link."),
+        {
+          status: 404,
+          headers: { "Content-Type": "text/html" },
+        },
+      );
+    }
 
     // Check if already confirmed
     if (subscriber.is_active && subscriber.confirmed_at) {

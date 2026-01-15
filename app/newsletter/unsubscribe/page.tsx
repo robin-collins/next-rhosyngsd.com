@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect, useRef, FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { Mail, CheckCircle, AlertCircle, Loader } from "lucide-react";
 import Link from "next/link";
@@ -14,44 +14,48 @@ export default function UnsubscribePage() {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [message, setMessage] = useState("");
+  const hasProcessedToken = useRef(false);
 
   useEffect(() => {
     // If token is provided in URL, automatically unsubscribe
-    if (tokenFromUrl) {
-      handleTokenUnsubscribe(tokenFromUrl);
+    // Use ref to prevent re-processing on re-renders
+    if (tokenFromUrl && !hasProcessedToken.current) {
+      hasProcessedToken.current = true;
+
+      const processToken = async () => {
+        setStatus("loading");
+
+        try {
+          const response = await fetch("/api/newsletter/unsubscribe", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ token: tokenFromUrl }),
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            setStatus("success");
+            setMessage(
+              data.message ||
+                "You have been successfully unsubscribed from our newsletter.",
+            );
+          } else {
+            setStatus("error");
+            setMessage(data.error || "Failed to unsubscribe. Please try again.");
+          }
+        } catch (error) {
+          console.error("Unsubscribe error:", error);
+          setStatus("error");
+          setMessage("An error occurred. Please try again.");
+        }
+      };
+
+      void processToken();
     }
   }, [tokenFromUrl]);
-
-  const handleTokenUnsubscribe = async (token: string) => {
-    setStatus("loading");
-
-    try {
-      const response = await fetch("/api/newsletter/unsubscribe", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ token }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setStatus("success");
-        setMessage(
-          data.message ||
-            "You have been successfully unsubscribed from our newsletter.",
-        );
-      } else {
-        setStatus("error");
-        setMessage(data.error || "Failed to unsubscribe. Please try again.");
-      }
-    } catch (error) {
-      console.error("Unsubscribe error:", error);
-      setStatus("error");
-      setMessage("An error occurred. Please try again.");
-    }
-  };
 
   const handleEmailUnsubscribe = async (e: FormEvent) => {
     e.preventDefault();
@@ -122,7 +126,7 @@ export default function UnsubscribePage() {
                 </h2>
                 <p className="text-text-secondary mb-6">{message}</p>
                 <p className="text-text-muted mb-6 text-sm">
-                  We're sorry to see you go. You can resubscribe at any time
+                  We&apos;re sorry to see you go. You can resubscribe at any time
                   from our website.
                 </p>
                 <Link
@@ -146,7 +150,7 @@ export default function UnsubscribePage() {
                     Unsubscribe from Newsletter
                   </h2>
                   <p className="text-text-secondary">
-                    We're sorry to see you go. Enter your email address below to
+                    We&apos;re sorry to see you go. Enter your email address below to
                     unsubscribe from our newsletter.
                   </p>
                 </div>
@@ -217,7 +221,7 @@ export default function UnsubscribePage() {
         {status !== "success" && (
           <div className="text-text-muted mt-6 text-center text-sm">
             <p>
-              If you're having trouble unsubscribing, please contact us
+              If you&apos;re having trouble unsubscribing, please contact us
               directly.
             </p>
           </div>

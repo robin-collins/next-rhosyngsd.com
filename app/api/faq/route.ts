@@ -77,12 +77,11 @@ export async function GET() {
 
     // Group entries by category
     const faqData: FAQData = {
-       
+
       categories: categoriesResult.docs
-        .map((category: any) => {
+        .map((category: Record<string, unknown>) => {
           const categoryEntries = entriesResult.docs
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            .filter((entry: any) => {
+            .filter((entry: Record<string, unknown>) => {
               // Handle both relationship ID and populated object
               const categoryId =
                 typeof entry.category === "object"
@@ -90,27 +89,25 @@ export async function GET() {
                   : entry.category;
               return categoryId === category.id;
             })
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            .map((entry: any) => ({
-              id: entry.id,
-              question: entry.question,
+            .map((entry: Record<string, unknown>) => ({
+              id: entry.id as string | number,
+              question: entry.question as string,
               answer: entry.answer,
-              order: entry.order,
+              order: entry.order as number,
             }))
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            .sort((a: any, b: any) => a.order - b.order);
+            .sort((a, b) => a.order - b.order);
 
           return {
-            id: category.id,
-            name: category.name,
-            slug: category.slug,
-            description: category.description,
-            order: category.order,
+            id: category.id as string | number,
+            name: category.name as string,
+            slug: category.slug as string,
+            description: category.description as string | undefined,
+            order: category.order as number,
             entries: categoryEntries,
           };
-           
+
         })
-        .sort((a: any, b: any) => a.order - b.order),
+        .sort((a, b) => a.order - b.order),
     };
 
     // Store in cache for 1 hour

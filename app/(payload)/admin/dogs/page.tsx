@@ -5,16 +5,17 @@ import Link from "next/link";
 export default async function DogsAdminPage({
   searchParams,
 }: {
-  searchParams: { q?: string; page?: string };
+  searchParams: Promise<{ q?: string; page?: string }>;
 }) {
   const payload = await getPayload({ config });
-  const query = searchParams.q || "";
-  const page = parseInt(searchParams.page || "1");
+  const params = await searchParams;
+  const query = params.q || "";
+  const page = parseInt(params.page || "1");
   const limit = 50;
   const offset = (page - 1) * limit;
 
   // Query PostgreSQL directly
-  const result = await payload.db.drizzle.execute(
+  const result = await (payload.db.drizzle.execute as (sql: string, params: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>)(
     `
     SELECT id, name, sex, date_of_birth, is_stud_dog, is_female, is_upcoming, activated
     FROM dogs
@@ -25,7 +26,7 @@ export default async function DogsAdminPage({
     [query, `%${query}%`, limit, offset],
   );
 
-  const countResult = await payload.db.drizzle.execute(
+  const countResult = await (payload.db.drizzle.execute as (sql: string, params: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>)(
     `
     SELECT COUNT(*) as total FROM dogs WHERE ($1 = '' OR name ILIKE $2)
   `,
@@ -33,7 +34,7 @@ export default async function DogsAdminPage({
   );
 
   const dogs = result.rows;
-  const total = parseInt(countResult.rows[0]?.total || "0");
+  const total = parseInt(String(countResult.rows[0]?.total || "0"));
   const totalPages = Math.ceil(total / limit);
 
   return (
@@ -220,8 +221,8 @@ export default async function DogsAdminPage({
               </tr>
             </thead>
             <tbody>
-              {dogs.map((dog: any) => (
-                <tr key={dog.id} style={{ borderBottom: "1px solid #e5e7eb" }}>
+              {dogs.map((dog: Record<string, unknown>) => (
+                <tr key={dog.id as number} style={{ borderBottom: "1px solid #e5e7eb" }}>
                   <td
                     style={{
                       padding: "12px 16px",
@@ -229,7 +230,7 @@ export default async function DogsAdminPage({
                       fontWeight: "500",
                     }}
                   >
-                    {dog.name}
+                    {dog.name as string}
                   </td>
                   <td
                     style={{
@@ -238,7 +239,7 @@ export default async function DogsAdminPage({
                       color: "#6b7280",
                     }}
                   >
-                    {dog.sex}
+                    {dog.sex as string}
                   </td>
                   <td
                     style={{
@@ -248,7 +249,7 @@ export default async function DogsAdminPage({
                     }}
                   >
                     {dog.date_of_birth
-                      ? new Date(dog.date_of_birth).toLocaleDateString("en-GB")
+                      ? new Date(dog.date_of_birth as string).toLocaleDateString("en-GB")
                       : "-"}
                   </td>
                   <td

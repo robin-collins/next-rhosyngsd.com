@@ -144,23 +144,36 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
   );
 };
 
+interface LexicalNode {
+  type: string;
+  text?: string;
+  tag?: string;
+  children?: LexicalNode[];
+}
+
+interface LexicalContent {
+  root?: {
+    children?: LexicalNode[];
+  };
+}
+
 /**
  * Extract TOC items from Lexical rich text content
  */
-export function extractTOCFromLexical(content: any): TOCItem[] {
+export function extractTOCFromLexical(content: LexicalContent): TOCItem[] {
   if (!content?.root?.children) {
     return [];
   }
 
   const items: TOCItem[] = [];
 
-  content.root.children.forEach((node: any, index: number) => {
+  content.root.children.forEach((node: LexicalNode, index: number) => {
     if (node.type === "heading" && node.tag) {
       const level = parseInt(node.tag.replace("h", ""), 10);
       const text = node.children
-        ?.map((child: any) => child.text || "")
+        ?.map((child: LexicalNode) => child.text ?? "")
         .join("")
-        .trim();
+        .trim() ?? "";
 
       if (text && level >= 2 && level <= 4) {
         // Only include h2, h3, h4

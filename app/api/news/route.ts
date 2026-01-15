@@ -152,7 +152,7 @@ async function fetchNewsFromPayload({
     const payload = await getPayload({ config: config.default });
 
     // Build where clause for filters
-    const where: any = {
+    const where: Record<string, unknown> = {
       status: { equals: "published" },
     };
 
@@ -185,7 +185,8 @@ async function fetchNewsFromPayload({
     // Query news collection
     const result = await payload.find({
       collection: "news",
-      where,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      where: where as any,
       limit,
       page: Math.floor(offset / limit) + 1,
       sort: "-publishedAt", // Newest first
@@ -193,29 +194,47 @@ async function fetchNewsFromPayload({
     });
 
     // Transform and validate results
-    const articles = result.docs.map((doc: any) => {
+    const articles = result.docs.map((doc: Record<string, unknown>) => {
+      const featuredImage =
+        doc.featuredImage &&
+        typeof doc.featuredImage === "object" &&
+        doc.featuredImage !== null
+          ? (doc.featuredImage as { url?: string; alt?: string })
+          : null;
+
+      const author =
+        doc.author && typeof doc.author === "object" && doc.author !== null
+          ? (doc.author as { name?: string })
+          : null;
+
+      const seo =
+        doc.seo && typeof doc.seo === "object" && doc.seo !== null
+          ? (doc.seo as { title?: string; description?: string })
+          : undefined;
+
       const article: NewsArticle = {
-        id: doc.id,
-        title: doc.title,
-        slug: doc.slug,
-        excerpt: doc.excerpt || undefined,
+        id: doc.id as string | number,
+        title: doc.title as string,
+        slug: doc.slug as string,
+        excerpt: (doc.excerpt as string | undefined) || undefined,
         content: doc.content,
-        featuredImage: doc.featuredImage?.url
+        featuredImage:
+          featuredImage?.url
+            ? {
+                url: featuredImage.url,
+                alt: featuredImage.alt || (doc.title as string),
+              }
+            : null,
+        author: author?.name
           ? {
-              url: doc.featuredImage.url,
-              alt: doc.featuredImage.alt || doc.title,
-            }
-          : null,
-        author: doc.author?.name
-          ? {
-              name: doc.author.name,
+              name: author.name,
             }
           : undefined,
-        seo: doc.seo,
-        publishedAt: doc.publishedAt,
-        status: doc.status,
-        createdAt: doc.createdAt,
-        updatedAt: doc.updatedAt,
+        seo,
+        publishedAt: doc.publishedAt as string,
+        status: doc.status as "draft" | "published",
+        createdAt: doc.createdAt as string | undefined,
+        updatedAt: doc.updatedAt as string | undefined,
       };
 
       return NewsArticleSchema.parse(article);
@@ -225,7 +244,7 @@ async function fetchNewsFromPayload({
       articles,
       total: result.totalDocs,
     };
-  } catch (error) {
+  } catch {
     // PayloadCMS not installed or error occurred
     console.log("[API] PayloadCMS not available, returning empty news list");
     return {
@@ -238,7 +257,7 @@ async function fetchNewsFromPayload({
 /**
  * Get archive counts (year/month breakdown)
  */
-export async function POST(request: NextRequest) {
+export async function POST() {
   try {
     // Generate cache key for archives
     const cacheKey = `${CACHE_KEYS.CONTENT}news:archives`;
@@ -304,28 +323,33 @@ async function fetchArchivesFromPayload(): Promise<
     // Group by year and month
     const archiveMap = new Map<string, number>();
 
-    result.docs.forEach((doc: any) => {
-      const date = new Date(doc.publishedAt);
-      const year = date.getFullYear();
-      const month = date.getMonth() + 1;
-      const key = `${year}-${month}`;
+    result.docs.forEach((doc: Record<string, unknown>) => {
+      if (doc.publishedAt && typeof doc.publishedAt === "string") {
+        const date = new Date(doc.publishedAt);
+        const year = date.getFullYear();
+        const month = date.getMonth() + 1;
+        const key = `${year}-${month}`;
 
-      archiveMap.set(key, (archiveMap.get(key) || 0) + 1);
+        archiveMap.set(key, (archiveMap.get(key) || 0) + 1);
+      }
     });
 
     // Convert to array and sort
     const archives = Array.from(archiveMap.entries())
       .map(([key, count]) => {
-        const [year, month] = key.split("-").map(Number);
+        const parts = key.split("-").map(Number);
+        const year = parts[0] ?? 0;
+        const month = parts[1] ?? 0;
         return { year, month, count };
       })
+      .filter((a) => a.year > 0 && a.month > 0)
       .sort((a, b) => {
         if (a.year !== b.year) return b.year - a.year;
         return b.month - a.month;
       });
 
     return archives;
-  } catch (error) {
+  } catch {
     console.log("[API] PayloadCMS not available, returning empty archives");
     return [];
   }

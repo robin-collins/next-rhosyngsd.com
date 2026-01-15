@@ -99,6 +99,13 @@ export async function generateMetadata({
     }
 
     const dog = rows[0];
+    if (!dog) {
+      return {
+        title: "Dog Not Found",
+        description: "The requested dog profile could not be found.",
+      };
+    }
+
     const fullName = dog.titles ? `${dog.titles} ${dog.name}` : dog.name;
 
     // Generate description
@@ -154,89 +161,96 @@ export default async function DogProfilePage({ params }: DogProfilePageProps) {
   // Convert slug to dog name
   const dogName = slug.replace(/-/g, " ");
 
+  // Query dog data
+  const dogQuery = `
+    SELECT
+      id,
+      name,
+      sex,
+      date_of_birth,
+      registration_number,
+      sire,
+      dam,
+      titles,
+      obedience,
+      grade,
+      classification,
+      certifications,
+      hip_score,
+      elbow_score,
+      hneg,
+      colour,
+      height,
+      eye_colour,
+      owner,
+      breeder,
+      imported,
+      microchip_tattoo,
+      survey_critique,
+      surveyor,
+      faults_virtues,
+      breeding_advice,
+      linebreeding,
+      show_results,
+      is_stud_dog,
+      is_female,
+      is_upcoming,
+      display_order,
+      activated,
+      created_at,
+      updated_at
+    FROM dogs
+    WHERE normalize_dog_name(name) = normalize_dog_name($1)
+      AND activated = TRUE
+    LIMIT 1
+  `;
+
+  let dogRows;
   try {
-    // Query dog data
-    const dogQuery = `
-      SELECT
-        id,
-        name,
-        sex,
-        date_of_birth,
-        registration_number,
-        sire,
-        dam,
-        titles,
-        obedience,
-        grade,
-        classification,
-        certifications,
-        hip_score,
-        elbow_score,
-        hneg,
-        colour,
-        height,
-        eye_colour,
-        owner,
-        breeder,
-        imported,
-        microchip_tattoo,
-        survey_critique,
-        surveyor,
-        faults_virtues,
-        breeding_advice,
-        linebreeding,
-        show_results,
-        is_stud_dog,
-        is_female,
-        is_upcoming,
-        display_order,
-        activated,
-        created_at,
-        updated_at
-      FROM dogs
-      WHERE normalize_dog_name(name) = normalize_dog_name($1)
-        AND activated = TRUE
-      LIMIT 1
-    `;
-
-    const dogRows = await query<Dog>(dogQuery, [dogName]);
-
-    if (dogRows.length === 0) {
-      notFound();
-    }
-
-    const dog = DogSchema.parse(dogRows[0]);
-
-    // Fetch photos from PayloadCMS
-    const photos = await getDogPhotos(dog.name);
-
-    // Generate slugs for sire and dam links
-    const slugify = (name: string | null | undefined): string | null => {
-      if (!name) return null;
-      return name
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g, "-")
-        .replace(/[^\w\-]+/g, "")
-        .replace(/\-\-+/g, "-")
-        .replace(/^-+/, "")
-        .replace(/-+$/, "");
-    };
-
-    const sireLink = slugify(dog.sire);
-    const damLink = slugify(dog.dam);
-
-    return (
-      <DogProfile
-        dog={dog}
-        photos={photos}
-        sireLink={sireLink}
-        damLink={damLink}
-        slug={slug}
-      />
-    );
+    dogRows = await query<Dog>(dogQuery, [dogName]);
   } catch (error) {
     console.error("[DogProfilePage] Error fetching dog:", error);
     notFound();
   }
+
+  if (dogRows.length === 0) {
+    notFound();
+  }
+
+  const dog = DogSchema.parse(dogRows[0]);
+
+  // Ensure dog has an id (should always be present from DB query)
+  if (!dog.id) {
+    console.error("[DogProfilePage] Dog missing id:", dog.name);
+    notFound();
+  }
+
+  // Fetch photos from PayloadCMS
+  const photos = await getDogPhotos(dog.name);
+
+  // Generate slugs for sire and dam links
+  const slugify = (name: string | null | undefined): string | null => {
+    if (!name) return null;
+    return name
+      .toLowerCase()
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/[^\w\-]+/g, "")
+      .replace(/\-\-+/g, "-")
+      .replace(/^-+/, "")
+      .replace(/-+$/, "");
+  };
+
+  const sireLink = slugify(dog.sire);
+  const damLink = slugify(dog.dam);
+
+  return (
+    <DogProfile
+      dog={dog}
+      photos={photos}
+      sireLink={sireLink}
+      damLink={damLink}
+      slug={slug}
+    />
+  );
 }

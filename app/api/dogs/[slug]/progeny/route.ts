@@ -18,8 +18,6 @@ const ProgenyQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
-type ProgenyQuery = z.infer<typeof ProgenyQuerySchema>;
-
 /**
  * GET /api/dogs/[slug]/progeny
  * Fetch offspring (progeny) of a dog by slug

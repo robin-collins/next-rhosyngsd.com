@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
 
     if (!validation.success) {
       return NextResponse.json(
-        { error: validation.error.errors[0].message },
+        { error: validation.error.issues[0]?.message ?? "Validation error" },
         { status: 400 },
       );
     }
@@ -90,6 +90,12 @@ export async function POST(request: NextRequest) {
 
     if (existingSubscribers.length > 0) {
       const subscriber = existingSubscribers[0];
+      if (!subscriber) {
+        return NextResponse.json(
+          { error: "Database error" },
+          { status: 500 },
+        );
+      }
 
       if (subscriber.is_active) {
         return NextResponse.json(

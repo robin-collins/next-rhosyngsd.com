@@ -118,6 +118,7 @@ export async function GET(request: NextRequest) {
 
     // Validate results with Zod
     const validatedDogs = dogs.map((row) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { primary_photo_id, ...dogData } = row;
       return DogSchema.parse(dogData);
     });

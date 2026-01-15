@@ -47,11 +47,11 @@ export const DogPhotoCarousel: React.FC<DogPhotoCarouselProps> = ({
 
   // Touch/swipe support
   const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+    touchStartX.current = e.touches[0]?.clientX ?? null;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.touches[0].clientX;
+    touchEndX.current = e.touches[0]?.clientX ?? null;
   };
 
   const handleTouchEnd = () => {
@@ -106,7 +106,7 @@ export const DogPhotoCarousel: React.FC<DogPhotoCarouselProps> = ({
 
   // Single photo - display without carousel controls
   if (photos.length === 1) {
-    const photo = photos[0];
+    const photo = photos[0]!;
     return (
       <div className={`relative ${className}`}>
         <DogPhoto
@@ -125,7 +125,7 @@ export const DogPhotoCarousel: React.FC<DogPhotoCarouselProps> = ({
   }
 
   // Multiple photos - display as carousel
-  const currentPhoto = photos[currentIndex];
+  const currentPhoto = photos[currentIndex]!;
 
   return (
     <div

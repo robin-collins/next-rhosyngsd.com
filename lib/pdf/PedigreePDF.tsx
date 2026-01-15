@@ -15,8 +15,6 @@ import {
   Text,
   View,
   StyleSheet,
-  Image,
-  Font,
 } from "@react-pdf/renderer";
 import type { PedigreeResponse } from "@/lib/schemas/dog";
 import type { LinebreedingAnalysis } from "@/lib/linebreeding";
@@ -248,7 +246,7 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
     if (!byGeneration[ancestor.gen]) {
       byGeneration[ancestor.gen] = [];
     }
-    byGeneration[ancestor.gen].push(ancestor);
+    byGeneration[ancestor.gen]!.push(ancestor);
   });
 
   // Sort within each generation by path
@@ -275,7 +273,11 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
 
         {/* Dog Information */}
         <View style={styles.infoSection}>
-          <Text style={{ fontSize: 11, fontWeight: "bold", marginBottom: 6 }}>
+          <Text
+            style={
+              { fontSize: 11, fontWeight: "bold", marginBottom: 6 } as const
+            }
+          >
             Dog Information
           </Text>
 
@@ -358,13 +360,18 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
                 <Text style={styles.genLabel}>Generation {gen}</Text>
                 {dogs.map((dog, idx) => {
                   const isCommon = commonAncestorNames.has(dog.name);
+                  const cardStyle = isCommon
+                    ? [styles.dogCard, styles.dogCardLB]
+                    : styles.dogCard;
                   return (
-                    <View
-                      key={`${dog.id}-${idx}`}
-                      style={[styles.dogCard, isCommon && styles.dogCardLB]}
-                    >
+                    <View key={`${dog.id}-${idx}`} style={cardStyle}>
                       <View
-                        style={{ flexDirection: "row", alignItems: "center" }}
+                        style={
+                          {
+                            flexDirection: "row",
+                            alignItems: "center",
+                          } as const
+                        }
                       >
                         <Text style={styles.dogName}>{dog.name}</Text>
                         {isCommon && <Text style={styles.lbBadge}>LB</Text>}
@@ -407,7 +414,13 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
           {linebreeding.common_ancestors.length > 0 ? (
             <View>
               <Text
-                style={{ fontSize: 10, fontWeight: "bold", marginBottom: 6 }}
+                style={
+                  {
+                    fontSize: 10,
+                    fontWeight: "bold",
+                    marginBottom: 6,
+                  } as const
+                }
               >
                 Common Ancestors:
               </Text>
@@ -423,13 +436,17 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
                   </View>
                 ))}
               {linebreeding.common_ancestors.length > 5 && (
-                <Text style={{ fontSize: 8, color: "#666", marginTop: 4 }}>
+                <Text
+                  style={
+                    { fontSize: 8, color: "#666", marginTop: 4 } as const
+                  }
+                >
                   ...and {linebreeding.common_ancestors.length - 5} more
                 </Text>
               )}
             </View>
           ) : (
-            <Text style={{ fontSize: 9, color: "#666" }}>
+            <Text style={{ fontSize: 9, color: "#666" } as const}>
               No common ancestors detected in 5-generation pedigree.
             </Text>
           )}
@@ -440,7 +457,7 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
           <Text>
             Rhosyn German Shepherds • www.rhosyngsd.com • Pedigree Certificate
           </Text>
-          <Text style={{ marginTop: 2 }}>
+          <Text style={{ marginTop: 2 } as const}>
             This document was generated automatically from the Rhosyn GSD
             pedigree database.
           </Text>

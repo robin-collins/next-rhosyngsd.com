@@ -74,6 +74,15 @@ export async function POST(request: NextRequest) {
     }
 
     const verification = records[0];
+    if (!verification) {
+      return NextResponse.json(
+        {
+          error:
+            "No pending verification found for this email. Please submit the form again.",
+        },
+        { status: 404 },
+      );
+    }
 
     // Generate new verification code
     const newCode = generateVerificationCode();
@@ -111,7 +120,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error: "Invalid email address",
-          details: error.errors,
+          details: error.issues,
         },
         { status: 400 },
       );

@@ -137,13 +137,13 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
             <p>
               This pedigree chart shows up to 5 generations of ancestors. Common
               ancestors appearing multiple times in the pedigree are highlighted
-              with a gold "LB" badge (indicating linebreeding).
+              with a gold &quot;LB&quot; badge (indicating linebreeding).
             </p>
             <p>
-              <strong>Path notation:</strong> 'S' represents the sire (father)
-              line, 'D' represents the dam (mother) line. For example, 'SSD'
-              means "sire's sire's dam" (paternal great-grandmother on the
-              sire's side).
+              <strong>Path notation:</strong> &apos;S&apos; represents the sire (father)
+              line, &apos;D&apos; represents the dam (mother) line. For example, &apos;SSD&apos;
+              means &quot;sire&apos;s sire&apos;s dam&quot; (paternal great-grandmother on the
+              sire&apos;s side).
             </p>
             <p>
               <strong>Health scores:</strong> HD = Hip Dysplasia, ED = Elbow

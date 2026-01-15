@@ -53,7 +53,7 @@ async function waitForPostgres(
       await client.end();
       console.log("✅ PostgreSQL is ready!");
       return;
-    } catch (error) {
+    } catch {
       console.log(
         `   Attempt ${attempt}/${maxAttempts}: PostgreSQL is unavailable - sleeping`,
       );

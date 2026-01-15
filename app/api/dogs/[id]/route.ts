@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { query } from "@/lib/db";
 
 interface DogUpdateData {
   name: string;
@@ -37,7 +37,7 @@ interface DogUpdateData {
 }
 
 export async function GET(
-  request: Request,
+  _request: Request,
   { params }: { params: { id: string } },
 ) {
   try {
@@ -47,13 +47,13 @@ export async function GET(
       return NextResponse.json({ error: "Invalid dog ID" }, { status: 400 });
     }
 
-    const result = await db.query(`SELECT * FROM dogs WHERE id = $1`, [dogId]);
+    const rows = await query(`SELECT * FROM dogs WHERE id = $1`, [dogId]);
 
-    if (result.rows.length === 0) {
+    if (rows.length === 0) {
       return NextResponse.json({ error: "Dog not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ dog: result.rows[0] });
+    return NextResponse.json({ dog: rows[0] });
   } catch (error) {
     console.error("Error fetching dog:", error);
     return NextResponse.json({ error: "Failed to fetch dog" }, { status: 500 });
@@ -78,7 +78,7 @@ export async function PUT(
       return NextResponse.json({ error: "Name is required" }, { status: 400 });
     }
 
-    const result = await db.query(
+    const rows = await query(
       `UPDATE dogs SET
         name = $1,
         sex = $2,
@@ -152,11 +152,11 @@ export async function PUT(
       ],
     );
 
-    if (result.rows.length === 0) {
+    if (rows.length === 0) {
       return NextResponse.json({ error: "Dog not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ dog: result.rows[0] });
+    return NextResponse.json({ dog: rows[0] });
   } catch (error) {
     console.error("Error updating dog:", error);
     return NextResponse.json(

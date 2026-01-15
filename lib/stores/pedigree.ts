@@ -75,7 +75,7 @@ export const usePedigreeStore = create<PedigreeStore>()(
           state.pedigreeData = pedigreeData;
           // Auto-expand first generation by default
           state.expandedNodes.clear();
-          pedigreeData.forEach((node) => {
+          pedigreeData.forEach((node: PedigreeNode) => {
             if (node.gen === 1) {
               state.expandedNodes.add(node.id.toString());
             }
@@ -128,7 +128,7 @@ export const usePedigreeStore = create<PedigreeStore>()(
        */
       expandAll: () => {
         set((state) => {
-          state.pedigreeData.forEach((node) => {
+          state.pedigreeData.forEach((node: PedigreeNode) => {
             state.expandedNodes.add(node.id.toString());
           });
         });

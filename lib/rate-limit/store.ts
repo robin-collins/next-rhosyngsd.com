@@ -4,6 +4,25 @@
  * Provides in-memory storage for development and ValKey/Redis for production.
  */
 
+/**
+ * Redis client interface for rate limiting
+ * Compatible with ioredis and node-redis
+ */
+interface RedisClient {
+  incr(key: string): Promise<number>;
+  expire(key: string, seconds: number): Promise<number>;
+  get(key: string): Promise<string | null>;
+  ttl(key: string): Promise<number>;
+  del(key: string): Promise<number>;
+  multi(): RedisMulti;
+}
+
+interface RedisMulti {
+  incr(key: string): this;
+  expire(key: string, seconds: number): this;
+  exec(): Promise<Array<[Error | null, unknown]>>;
+}
+
 export interface RateLimitStore {
   /**
    * Increment the counter for a key
@@ -102,9 +121,9 @@ class InMemoryStore implements RateLimitStore {
  * Install with: pnpm add ioredis
  */
 class RedisStore implements RateLimitStore {
-  private client: any; // Redis client type
+  private client: RedisClient;
 
-  constructor(client: any) {
+  constructor(client: RedisClient) {
     this.client = client;
   }
 
@@ -122,9 +141,16 @@ class RedisStore implements RateLimitStore {
       .incr(key)
       .expire(key, ttlSeconds)
       .exec()
-      .then((results: any) => {
+      .then((results) => {
         // Redis multi returns [[error, result], ...]
-        return results[0][1]; // Get INCR result
+        if (!results || results.length === 0) {
+          throw new Error("Redis multi exec failed");
+        }
+        const incrResult = results[0];
+        if (!incrResult) {
+          throw new Error("Redis INCR failed");
+        }
+        return incrResult[1] as number; // Get INCR result
       });
 
     return { count, resetTime };
@@ -154,7 +180,9 @@ class RedisStore implements RateLimitStore {
  * @param redisClient - Optional Redis/ValKey client for production
  * @returns Rate limit store instance
  */
-export function createRateLimitStore(redisClient?: any): RateLimitStore {
+export function createRateLimitStore(
+  redisClient?: RedisClient,
+): RateLimitStore {
   if (redisClient) {
     return new RedisStore(redisClient);
   }

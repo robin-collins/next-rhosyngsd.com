@@ -81,6 +81,14 @@ export async function POST(request: NextRequest) {
     }
 
     const verification = records[0];
+    if (!verification) {
+      return NextResponse.json(
+        {
+          error: "Invalid or expired verification code",
+        },
+        { status: 400 },
+      );
+    }
 
     // Check if code has expired
     if (new Date() > new Date(verification.expires_at)) {
@@ -150,7 +158,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           error: "Invalid verification data",
-          details: error.errors,
+          details: error.issues,
         },
         { status: 400 },
       );

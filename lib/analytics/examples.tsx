@@ -17,13 +17,22 @@ import {
   AnalyticsEvents,
 } from "./index";
 
+interface DogProfile {
+  id: string;
+  name: string;
+  is_stud_dog: boolean;
+  is_female: boolean;
+  birth_date?: string | Date;
+  country?: string;
+}
+
 /**
  * Example 1: Track Dog Profile Views
  *
  * Track when users view a dog's profile page, including metadata
  * about the dog for better analytics insights.
  */
-export function DogProfilePageExample({ dog }: { dog: any }) {
+export function DogProfilePageExample({ dog }: { dog: DogProfile }) {
   useEffect(() => {
     // Track profile view with dog metadata
     trackDogProfile(dog.id, dog.name, {
@@ -34,7 +43,7 @@ export function DogProfilePageExample({ dog }: { dog: any }) {
         : undefined,
       country: dog.country,
     });
-  }, [dog.id]);
+  }, [dog.id, dog.name, dog.is_stud_dog, dog.is_female, dog.birth_date, dog.country]);
 
   return (
     <div>
@@ -99,6 +108,13 @@ export function LinebreedingAnalysisExample({
   );
 }
 
+interface SearchFilters {
+  country?: string;
+  sex?: string;
+  isStudDog?: boolean;
+  [key: string]: string | boolean | undefined;
+}
+
 /**
  * Example 4: Track Search Queries
  *
@@ -106,7 +122,7 @@ export function LinebreedingAnalysisExample({
  * and improve search functionality.
  */
 export function SearchFormExample() {
-  const handleSearch = async (query: string, filters: any) => {
+  const handleSearch = async (query: string, filters: SearchFilters) => {
     // Perform search
     const results = await searchDogs(query, filters);
 
@@ -116,18 +132,10 @@ export function SearchFormExample() {
     return results;
   };
 
-  const handleFilterChange = (filterName: string, value: any) => {
+  const handleFilterChange = (filterName: string, value: string | boolean) => {
     trackEvent(AnalyticsEvents.SEARCH_FILTER_APPLY, {
       filter: filterName,
       value: String(value),
-    });
-  };
-
-  const handleResultClick = (dogId: string, position: number) => {
-    trackEvent(AnalyticsEvents.SEARCH_RESULT_CLICK, {
-      dogId,
-      position,
-      timestamp: Date.now(),
     });
   };
 
@@ -147,8 +155,8 @@ export function SearchFormExample() {
   );
 }
 
-// Mock search function
-async function searchDogs(query: string, filters: any) {
+// Mock search function for examples
+async function searchDogs(_query: string, _filters: SearchFilters) {
   return [];
 }
 
@@ -246,19 +254,26 @@ export function NavigationMenuExample() {
   );
 }
 
+interface Article {
+  id: string;
+  title: string;
+  category: string;
+  content: string;
+}
+
 /**
  * Example 7: Track Content Engagement
  *
  * Track article views and sharing to understand content performance.
  */
-export function ArticlePageExample({ article }: { article: any }) {
+export function ArticlePageExample({ article }: { article: Article }) {
   useEffect(() => {
     trackEvent(AnalyticsEvents.ARTICLE_VIEW, {
       articleId: article.id,
       title: article.title,
       category: article.category,
     });
-  }, [article.id]);
+  }, [article.id, article.title, article.category]);
 
   const handleShare = (platform: string) => {
     trackEvent(AnalyticsEvents.ARTICLE_SHARE, {
@@ -310,7 +325,7 @@ export function FAQItemExample({
  * Track newsletter signup conversions from different locations.
  */
 export function NewsletterFormExample({ location }: { location: string }) {
-  const handleSubscribe = async (email: string) => {
+  const handleSubscribe = async (_email: string) => {
     trackEvent(AnalyticsEvents.NEWSLETTER_SUBSCRIBE, {
       location, // 'footer', 'sidebar', 'popup', etc.
       timestamp: Date.now(),

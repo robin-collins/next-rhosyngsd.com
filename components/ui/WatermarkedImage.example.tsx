@@ -5,7 +5,7 @@
  * These examples can be copied into your components.
  */
 
-import WatermarkedImage, { WatermarkedDogPhoto } from "./WatermarkedImage";
+import WatermarkedImage from "./WatermarkedImage";
 import { DogPhoto } from "../dogs/DogPhoto";
 
 /**
