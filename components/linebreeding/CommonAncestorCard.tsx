@@ -10,7 +10,6 @@
  * - Contribution to overall COI
  */
 
-import React from "react";
 import Link from "next/link";
 import type { CommonAncestor } from "@/lib/linebreeding";
 import {

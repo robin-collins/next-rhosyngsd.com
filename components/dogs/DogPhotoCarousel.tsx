@@ -12,7 +12,7 @@
 
 "use client";
 
-import React, { useState, useCallback, useRef, useEffect } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
 import { DogPhoto } from "./DogPhoto";
 import type { DogPhotoData } from "@/lib/dog-photos";

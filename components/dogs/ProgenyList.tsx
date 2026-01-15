@@ -13,7 +13,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Dog, ProgenyResponse } from "@/lib/schemas/dog";
 import { DogCard } from "./DogCard";
 import { DogCardGrid } from "./DogCardGrid";

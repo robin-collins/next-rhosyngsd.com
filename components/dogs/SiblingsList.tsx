@@ -12,7 +12,7 @@
 
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { DogCard } from "./DogCard";
 import { DogCardGrid } from "./DogCardGrid";
 import type { Dog } from "@/lib/schemas/dog";

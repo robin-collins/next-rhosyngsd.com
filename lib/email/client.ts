@@ -1,6 +1,4 @@
-// @ts-expect-error - nodemailer will be installed when email feature is enabled
 import nodemailer from "nodemailer";
-// @ts-expect-error - nodemailer will be installed when email feature is enabled
 import type { Transporter } from "nodemailer";
 import { emailConfig } from "./config";
 

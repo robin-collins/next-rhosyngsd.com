@@ -26,8 +26,8 @@ services:
         ]
       interval: 10s
       timeout: 5s
-      retries: 5
-      start_period: 30s
+      retries: 30
+      start_period: 10s
     networks:
       - migration_network
 
@@ -58,8 +58,8 @@ services:
         ]
       interval: 10s
       timeout: 5s
-      retries: 5
-      start_period: 60s
+      retries: 30
+      start_period: 10s
     networks:
       - migration_network
 
@@ -89,8 +89,11 @@ services:
     volumes:
       # Mount project directory for migration scripts access
       - .:/app:rw
+      - ./reference/existing_rhosyngsd.com_site/old-php-site/images:/legacy_photos/:ro
+      - photo_data:/app/uploads
       # Checkpoint file persistence for resumable migrations
       - migration_checkpoints:/app/scripts/migration/checkpoints
+
     working_dir: /app
     # Keep container running for exec commands
     # Run migrations with: docker-compose -f docker-compose.migration.yml exec migration-runner pnpm migrate --all
@@ -98,7 +101,32 @@ services:
     networks:
       - migration_network
 
+  # Adminer - Web UI for database management
+  # Access at http://localhost:8080
+  # Supports both PostgreSQL and MariaDB connections
+  adminer:
+    image: adminer:latest
+    container_name: rhosyngsd_migration_adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mariadb:
+        condition: service_healthy
+    environment:
+      # Default to PostgreSQL connection
+      ADMINER_DEFAULT_SERVER: postgres
+    networks:
+      - migration_network
+
 volumes:
+  # Photo data volume for migration (shared with production)
+  photo_data:
+    name: rhosyngsd_photo_data
+    external: true
+
   # PostgreSQL data - EXTERNAL volume shared with production
   # This ensures migrated data is immediately available when running docker-compose.yml
   postgres_data:

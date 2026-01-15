@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * Dynamic Import Wrapper for LinebreedingReport
  *

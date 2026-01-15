@@ -19,7 +19,7 @@ const ProgenyQuerySchema = z.object({
 });
 
 /**
- * GET /api/dogs/[slug]/progeny
+ * GET /api/dogs/[identifier]/progeny
  * Fetch offspring (progeny) of a dog by slug
  *
  * Features:
@@ -36,13 +36,13 @@ const ProgenyQuerySchema = z.object({
  */
 export async function GET(
   request: NextRequest,
-  context: { params: Promise<{ slug: string }> },
+  context: { params: Promise<{ identifier: string }> },
 ) {
   try {
-    const { slug } = await context.params;
+    const { identifier } = await context.params;
 
     // Convert slug to dog name (replace hyphens with spaces)
-    const dogName = slug.replace(/-/g, " ");
+    const dogName = identifier.replace(/-/g, " ");
 
     // Parse and validate query parameters
     const { searchParams } = new URL(request.url);
@@ -56,7 +56,7 @@ export async function GET(
     const offset = (page - 1) * limit;
 
     // Generate cache key
-    const cacheKey = progenyKey(slug, sex, page, limit);
+    const cacheKey = progenyKey(identifier, sex, page, limit);
 
     // Try to get from cache first
     const cached = await cache.get<ProgenyResponse>(cacheKey);

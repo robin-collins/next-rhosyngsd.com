@@ -10,7 +10,7 @@
  * - Risk assessment and interpretation
  */
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import COIGauge from "./COIGauge";
 import CommonAncestorCard, { PathLegend } from "./CommonAncestorCard";
 import type { LinebreedingAnalysis } from "@/lib/linebreeding";

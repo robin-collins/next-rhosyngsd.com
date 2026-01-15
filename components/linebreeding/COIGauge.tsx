@@ -11,7 +11,6 @@
  * - Red (>25%): Very high inbreeding
  */
 
-import React from "react";
 import {
   getCOIRiskLevel,
   getCOIColor,

@@ -8,7 +8,7 @@ import {
 } from "@/lib/schemas/dog";
 
 /**
- * GET /api/dogs/[slug]/siblings
+ * GET /api/dogs/[identifier]/siblings
  * Fetch a dog's siblings grouped by relationship type
  *
  * Categories:
@@ -21,16 +21,16 @@ import {
  */
 export async function GET(
   _request: NextRequest,
-  context: { params: Promise<{ slug: string }> },
+  context: { params: Promise<{ identifier: string }> },
 ) {
   try {
-    const { slug } = await context.params;
+    const { identifier } = await context.params;
 
     // Convert slug to dog name (replace hyphens with spaces)
-    const dogName = slug.replace(/-/g, " ");
+    const dogName = identifier.replace(/-/g, " ");
 
     // Try to get from cache first
-    const cacheKey = `${CACHE_KEYS.DOG_PROFILE}${slug}:siblings`;
+    const cacheKey = `${CACHE_KEYS.DOG_PROFILE}${identifier}:siblings`;
     const cached = await cache.get<SiblingsResponse>(cacheKey);
 
     if (cached) {
