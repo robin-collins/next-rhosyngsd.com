@@ -1,5 +1,9 @@
 version: '3.9'
 
+# Migration profile for database setup and data migration
+# Used to migrate data from legacy MariaDB to PostgreSQL
+# See DB_SPEC.md for complete workflow documentation
+
 services:
   # PostgreSQL - Target database for migration
   # Uses the SAME volume as production (rhosyngsd_postgres_data) so migrated data
@@ -8,12 +12,7 @@ services:
     image: postgres:16-alpine
     container_name: rhosyngsd_migration_postgres
     restart: unless-stopped
-    env_file: .env.migration
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:-rhosyngsd}
-      POSTGRES_USER: ${POSTGRES_USER:-rhosyn}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
+    env_file: .env
     volumes:
       # Data volume - shared with production docker-compose.yml
       - postgres_data:/var/lib/postgresql/data
@@ -35,15 +34,7 @@ services:
     image: mariadb:11-jammy
     container_name: rhosyngsd_migration_mariadb
     restart: unless-stopped
-    env_file: .env.migration
-    environment:
-      MARIADB_DATABASE: ${MARIADB_DATABASE:-rhosyngs_dogdb}
-      MARIADB_USER: ${MARIADB_USER:-rhosyn}
-      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
-      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
-      # Performance optimizations for import
-      MARIADB_INNODB_BUFFER_POOL_SIZE: 512M
-      MARIADB_INNODB_LOG_FILE_SIZE: 256M
+    env_file: .env
     volumes:
       # Data volume - migration-specific, disposable after cutover
       - mariadb_data:/var/lib/mysql
@@ -66,33 +57,18 @@ services:
     image: node:20-alpine
     container_name: rhosyngsd_migration_runner
     restart: "no"
-    env_file: .env.migration
+    env_file: .env
     depends_on:
       postgres:
         condition: service_healthy
       mariadb:
         condition: service_healthy
     environment:
-      # PostgreSQL (Target) connection
+      # Override hosts to use container names (not localhost)
       POSTGRES_HOST: postgres
-      POSTGRES_PORT: 5432
-      POSTGRES_DB: ${POSTGRES_DB:-rhosyngsd}
-      POSTGRES_USER: ${POSTGRES_USER:-rhosyn}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      # MariaDB (Source) connection
       MARIADB_HOST: mariadb
-      MARIADB_PORT: 3306
-      MARIADB_DATABASE: ${MARIADB_DATABASE:-rhosyngs_dogdb}
-      MARIADB_USER: ${MARIADB_USER:-rhosyn}
-      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
-      # PayloadCMS configuration
-      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
-      PAYLOAD_ADMIN_EMAIL: ${PAYLOAD_ADMIN_EMAIL:-admin@rhosyngsd.com}
-      PAYLOAD_ADMIN_PASSWORD: ${PAYLOAD_ADMIN_PASSWORD}
+      # Computed value for Payload/Next.js
       DATABASE_URL: postgresql://${POSTGRES_USER:-rhosyn}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-rhosyngsd}
-      # Migration options
-      MIGRATION_BATCH_SIZE: ${MIGRATION_BATCH_SIZE:-500}
-      MIGRATION_CONTINUE_ON_ERROR: ${MIGRATION_CONTINUE_ON_ERROR:-false}
       NODE_ENV: development
     volumes:
       # Mount project directory for migration scripts access

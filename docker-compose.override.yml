@@ -7,11 +7,9 @@ version: '3.9'
 
 services:
   postgres:
+    env_file: .env
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
-    environment:
-      # Development logging
-      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=en_US.UTF-8"
     command:
       - postgres
       - -c
@@ -22,10 +20,12 @@ services:
       - log_min_duration_statement=100
 
   valkey:
+    env_file: .env
     ports:
       - "${VALKEY_PORT:-6379}:6379"
 
   web:
+    env_file: .env
     build:
       target: development
       args:
@@ -33,10 +33,10 @@ services:
     ports:
       - "${WEB_PORT:-3000}:3000"
     environment:
+      # Development-specific overrides
       NODE_ENV: development
-      # Enable hot reload
-      WATCHPACK_POLLING: "true"
-      CHOKIDAR_USEPOLLING: "true"
+      # Computed value
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rhosyn}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-rhosyngsd}
     volumes:
       # Mount source code for hot reload
       - .:/app:cached
