@@ -1,4 +1,5 @@
 import { getPayload } from "payload";
+import { sql } from "drizzle-orm";
 import config from "@payload-config";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,10 +18,10 @@ export default async function DogEditPage({
     notFound();
   }
 
-  // Fetch the dog from PostgreSQL
-  const result = await (payload.db.drizzle.execute as (sql: string, params: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>)(
-    `
-    SELECT
+  // Fetch the dog from PostgreSQL using Drizzle sql template
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const result = await (payload.db.drizzle.execute as any)(
+    sql`SELECT
       id, name, sex, date_of_birth, registration_number,
       sire, dam, titles, obedience, grade, classification, certifications,
       hip_score, elbow_score, hneg,
@@ -29,13 +30,12 @@ export default async function DogEditPage({
       survey_critique, surveyor, faults_virtues, breeding_advice, linebreeding, show_results,
       is_stud_dog, is_female, is_upcoming, display_order, activated,
       created_at, updated_at
-    FROM dogs
-    WHERE id = $1
-  `,
-    [dogId],
+    FROM public.dogs
+    WHERE id = ${dogId}`
   );
 
-  const dog = result.rows[0];
+  const rows = result.rows as Record<string, unknown>[];
+  const dog = rows[0];
 
   if (!dog) {
     notFound();

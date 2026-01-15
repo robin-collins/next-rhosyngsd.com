@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { sql } from "drizzle-orm";
 
 export const DogPhotos: CollectionConfig = {
   slug: "dog-photos",
@@ -42,13 +43,13 @@ export const DogPhotos: CollectionConfig = {
     beforeChange: [
       async ({ data, req }) => {
         if (data?.dogName) {
-          // Query PostgreSQL to get dog ID from name using raw query
+          // Query PostgreSQL to get dog ID from name using Drizzle sql template
           const dogName = data.dogName;
-          const result = await req.payload.db.drizzle.execute({
-            sql: "SELECT id FROM dogs WHERE name = $1 AND activated = TRUE LIMIT 1",
-            params: [dogName],
-          } as unknown as Parameters<typeof req.payload.db.drizzle.execute>[0]);
-          const rows = (result as unknown as { rows?: { id: number }[] }).rows;
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const result = await (req.payload.db.drizzle.execute as any)(
+            sql`SELECT id FROM public.dogs WHERE name = ${dogName} AND activated = TRUE LIMIT 1`
+          );
+          const rows = result.rows as { id: number }[];
           if (rows?.[0]) {
             data.dogId = rows[0].id;
           }

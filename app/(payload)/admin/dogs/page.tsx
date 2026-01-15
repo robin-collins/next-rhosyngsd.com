@@ -1,4 +1,5 @@
 import { getPayload } from "payload";
+import { sql } from "drizzle-orm";
 import config from "@payload-config";
 import Link from "next/link";
 
@@ -9,32 +10,36 @@ export default async function DogsAdminPage({
 }) {
   const payload = await getPayload({ config });
   const params = await searchParams;
-  const query = params.q || "";
+  const searchQuery = params.q || "";
   const page = parseInt(params.page || "1");
   const limit = 50;
   const offset = (page - 1) * limit;
 
-  // Query PostgreSQL directly
-  const result = await (payload.db.drizzle.execute as (sql: string, params: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>)(
-    `
-    SELECT id, name, sex, date_of_birth, is_stud_dog, is_female, is_upcoming, activated
-    FROM dogs
-    WHERE ($1 = '' OR name ILIKE $2)
-    ORDER BY name
-    LIMIT $3 OFFSET $4
-  `,
-    [query, `%${query}%`, limit, offset],
+  // Query PostgreSQL directly using Drizzle sql template
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const result = await (payload.db.drizzle.execute as any)(
+    searchQuery
+      ? sql`SELECT id, name, sex, date_of_birth, is_stud_dog, is_female, is_upcoming, activated
+            FROM public.dogs
+            WHERE name ILIKE ${`%${searchQuery}%`}
+            ORDER BY name
+            LIMIT ${limit} OFFSET ${offset}`
+      : sql`SELECT id, name, sex, date_of_birth, is_stud_dog, is_female, is_upcoming, activated
+            FROM public.dogs
+            ORDER BY name
+            LIMIT ${limit} OFFSET ${offset}`
   );
 
-  const countResult = await (payload.db.drizzle.execute as (sql: string, params: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>)(
-    `
-    SELECT COUNT(*) as total FROM dogs WHERE ($1 = '' OR name ILIKE $2)
-  `,
-    [query, `%${query}%`],
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const countResult = await (payload.db.drizzle.execute as any)(
+    searchQuery
+      ? sql`SELECT COUNT(*) as total FROM public.dogs WHERE name ILIKE ${`%${searchQuery}%`}`
+      : sql`SELECT COUNT(*) as total FROM public.dogs`
   );
 
-  const dogs = result.rows;
-  const total = parseInt(String(countResult.rows[0]?.total || "0"));
+  const dogs = result.rows as Record<string, unknown>[];
+  const countRows = countResult.rows as { total: number | string }[];
+  const total = parseInt(String(countRows[0]?.total || "0"));
   const totalPages = Math.ceil(total / limit);
 
   return (
@@ -63,7 +68,7 @@ export default async function DogsAdminPage({
             <input
               type="text"
               name="q"
-              defaultValue={query}
+              defaultValue={searchQuery}
               placeholder="Search dogs by name..."
               style={{
                 padding: "10px 15px",
@@ -88,7 +93,7 @@ export default async function DogsAdminPage({
             >
               Search
             </button>
-            {query && (
+            {searchQuery && (
               <Link
                 href="/admin/dogs"
                 style={{
@@ -322,7 +327,7 @@ export default async function DogsAdminPage({
           >
             {page > 1 && (
               <Link
-                href={`?q=${query}&page=${page - 1}`}
+                href={`?q=${searchQuery}&page=${page - 1}`}
                 style={{
                   padding: "8px 16px",
                   backgroundColor: "#f5f5f5",
@@ -340,7 +345,7 @@ export default async function DogsAdminPage({
             </span>
             {page < totalPages && (
               <Link
-                href={`?q=${query}&page=${page + 1}`}
+                href={`?q=${searchQuery}&page=${page + 1}`}
                 style={{
                   padding: "8px 16px",
                   backgroundColor: "#f5f5f5",

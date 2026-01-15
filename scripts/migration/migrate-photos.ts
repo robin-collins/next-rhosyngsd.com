@@ -29,6 +29,7 @@
 
 import mysql from "mysql2/promise";
 import { getPayload } from "payload";
+import { sql } from "drizzle-orm";
 import payloadConfig from "../../payload.config";
 import type { MigrationConfig, MigrationStats } from "./config";
 import { createStats, printStats } from "./config";
@@ -368,12 +369,12 @@ export async function verifyDogNames(config: MigrationConfig): Promise<void> {
       const dogName = image_animal_name.trim();
 
       // Query PostgreSQL directly via drizzle
-      const result = await payload.db.drizzle.execute(
-        `SELECT id FROM dogs WHERE name = $1 AND activated = TRUE LIMIT 1`,
-        [dogName],
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const result = await (payload.db.drizzle.execute as any)(
+        sql`SELECT id FROM public.dogs WHERE name = ${dogName} AND activated = TRUE LIMIT 1`
       );
 
-      if (result.rows && result.rows.length > 0) {
+      if (result.rows && (result.rows as unknown[]).length > 0) {
         foundCount++;
       } else {
         missingCount++;
