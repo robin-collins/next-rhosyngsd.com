@@ -2,27 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { query } from "@/lib/db";
 import { cache, dogProfileKey, CACHE_TTL } from "@/lib/cache";
 import { DogSchema, type Dog } from "@/lib/schemas/dog";
+import { getDogPhotos, type DogPhotoData } from "@/lib/dog-photos";
 import { z } from "zod";
-
-/**
- * Dog Photo Type
- */
-interface DogPhoto {
-  id: number;
-  dog_name: string;
-  payload_media_id: number;
-  description: string | null;
-  photo_class: "Content" | "Dogs";
-  display_order: number;
-  activated: boolean;
-}
 
 /**
  * Complete Dog Profile Response
  */
 interface DogProfileResponse {
   dog: Dog;
-  photos: DogPhoto[];
+  photos: DogPhotoData[];
   sire_link: string | null;
   dam_link: string | null;
 }
@@ -162,23 +150,8 @@ export async function GET(
 
     const dog = DogSchema.parse(dogRows[0]);
 
-    // Query to get photos
-    const photosQuery = `
-      SELECT
-        id,
-        dog_name,
-        payload_media_id,
-        description,
-        photo_class,
-        display_order,
-        activated
-      FROM dog_photos
-      WHERE normalize_dog_name(dog_name) = normalize_dog_name($1)
-        AND activated = TRUE
-      ORDER BY display_order, id
-    `;
-
-    const photosRows = await query<DogPhoto>(photosQuery, [dog.name]);
+    // Get photos from PayloadCMS dog-photos collection
+    const photos = await getDogPhotos(dog.name);
 
     // Generate slugs for sire and dam links
     const slugify = (name: string | null | undefined): string | null => {
@@ -198,7 +171,7 @@ export async function GET(
 
     const response: DogProfileResponse = {
       dog,
-      photos: photosRows,
+      photos,
       sire_link: sireLink,
       dam_link: damLink,
     };

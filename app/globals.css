@@ -3,7 +3,22 @@
 /*
  * Rhosyn German Shepherds - Global Styles
  * Based on STYLE_GUIDE.md
+ *
+ * Note: These styles are scoped to avoid affecting PayloadCMS admin panel
  */
+
+/* Reset PayloadCMS admin to use its own theme - exclude from site styles */
+html[data-theme] body,
+html[data-theme] h1,
+html[data-theme] h2,
+html[data-theme] h3,
+html[data-theme] h4,
+html[data-theme] h5,
+html[data-theme] h6 {
+  font-family: revert;
+  color: revert;
+  background: revert;
+}
 
 :root {
   /* Primary Colors - Rhosyn Red */
@@ -75,25 +90,25 @@
   --font-body: var(--font-montserrat);
 }
 
-/* Base Styles */
-html {
+/* Base Styles - scoped to exclude PayloadCMS admin */
+html:not([data-theme]) {
   scroll-behavior: smooth;
 }
 
-body {
+html:not([data-theme]) body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-montserrat), system-ui, sans-serif;
   line-height: 1.7;
 }
 
-/* Typography */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+/* Typography - scoped to exclude PayloadCMS admin */
+html:not([data-theme]) h1,
+html:not([data-theme]) h2,
+html:not([data-theme]) h3,
+html:not([data-theme]) h4,
+html:not([data-theme]) h5,
+html:not([data-theme]) h6 {
   font-family: var(--font-cormorant), Georgia, serif;
   font-weight: 600;
 }

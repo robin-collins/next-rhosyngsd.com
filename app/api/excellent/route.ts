@@ -49,7 +49,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Query for excellent dogs with photo references
+    // Query for excellent dogs
+    // Note: Photos are now managed via PayloadCMS dog-photos collection (see lib/dog-photos.ts)
     const sql = `
       SELECT
         d.id,
@@ -86,13 +87,7 @@ export async function GET(request: NextRequest) {
         d.display_order,
         d.activated,
         d.created_at,
-        d.updated_at,
-        (SELECT payload_media_id
-         FROM dog_photos dp
-         WHERE dp.dog_name = d.name
-           AND dp.activated = TRUE
-         ORDER BY dp.display_order
-         LIMIT 1) AS primary_photo_id
+        d.updated_at
       FROM dogs d
       WHERE d.activated = TRUE
         AND d.grade = 'Ex'
@@ -113,18 +108,14 @@ export async function GET(request: NextRequest) {
 
     // Execute queries
     const [dogs, countResult] = await Promise.all([
-      query<Dog & { primary_photo_id: number | null }>(sql, [limit, offset]),
+      query<Dog>(sql, [limit, offset]),
       query<{ total: string }>(countSql),
     ]);
 
     const total = parseInt(countResult[0]?.total || "0", 10);
 
     // Validate results with Zod
-    const validatedDogs = dogs.map((row) => {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { primary_photo_id, ...dogData } = row;
-      return DogSchema.parse(dogData);
-    });
+    const validatedDogs = dogs.map((row) => DogSchema.parse(row));
 
     // Cache results for 1 hour
     const cacheData = { dogs: validatedDogs, total };

@@ -42,4 +42,5 @@ services:
       - .:/app:cached
       - /app/node_modules
       - /app/.next
+      - photo_data:/app/uploads
     command: pnpm dev

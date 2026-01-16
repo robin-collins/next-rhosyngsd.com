@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPayloadHMR } from "@payloadcms/next/utilities";
+import { getPayload } from "payload";
 import config from "@payload-config";
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 import RichTextContent from "@/components/legal/RichTextContent";
@@ -18,7 +18,7 @@ interface LegalPageProps {
  */
 async function getLegalPage(slug: string) {
   try {
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs } = await payload.find({
       collection: "legal-pages",
@@ -64,7 +64,7 @@ async function getLegalPage(slug: string) {
  */
 export async function generateStaticParams() {
   try {
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs } = await payload.find({
       collection: "legal-pages",

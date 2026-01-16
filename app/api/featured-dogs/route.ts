@@ -46,7 +46,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // SQL query for featured dogs with photos
+    // SQL query for featured dogs
+    // Note: Photos are now managed via PayloadCMS dog-photos collection (see lib/dog-photos.ts)
     const dogSql = `
       SELECT
         d.id,
@@ -83,13 +84,7 @@ export async function GET(request: NextRequest) {
         d.display_order,
         d.activated,
         d.created_at,
-        d.updated_at,
-        (SELECT payload_media_id
-         FROM dog_photos dp
-         WHERE dp.dog_name = d.name
-           AND dp.activated = TRUE
-         ORDER BY dp.display_order
-         LIMIT 1) AS primary_photo_id
+        d.updated_at
       FROM dogs d
       WHERE d.activated = TRUE
         AND (d.is_stud_dog = TRUE OR d.is_female = TRUE)
@@ -98,19 +93,14 @@ export async function GET(request: NextRequest) {
     `;
 
     // Execute query
-    const dogs = await query<Dog & { primary_photo_id: number | null }>(
-      dogSql,
-      [limit * 2],
-    );
+    const dogs = await query<Dog>(dogSql, [limit * 2]);
 
     // Split into stud dogs and females
     const studDogs: Dog[] = [];
     const females: Dog[] = [];
 
     for (const row of dogs) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { primary_photo_id, ...dogData } = row;
-      const validatedDog = DogSchema.parse(dogData);
+      const validatedDog = DogSchema.parse(row);
 
       if (validatedDog.is_stud_dog && studDogs.length < limit) {
         studDogs.push(validatedDog);

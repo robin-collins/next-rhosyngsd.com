@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Search, ArrowUpDown } from "lucide-react";
 import Link from "next/link";
@@ -15,7 +15,7 @@ import type { Dog } from "@/lib/schemas/dog";
  * - Query persistence in URL
  * - Responsive layout
  */
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [results, setResults] = useState<Dog[]>([]);
@@ -374,5 +374,28 @@ export default function SearchPage() {
         )}
       </div>
     </div>
+  );
+}
+
+function SearchLoading() {
+  return (
+    <div className="min-h-screen pt-32 pb-16">
+      <div className="container">
+        <div className="mx-auto max-w-2xl text-center">
+          <div className="text-text-muted inline-flex items-center gap-3">
+            <div className="border-rhosyn-red h-6 w-6 animate-spin rounded-full border-2 border-t-transparent" />
+            <span>Loading search...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<SearchLoading />}>
+      <SearchContent />
+    </Suspense>
   );
 }

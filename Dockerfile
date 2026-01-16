@@ -68,7 +68,7 @@ FROM base AS production-deps
 COPY package.json pnpm-lock.yaml ./
 
 # Install production dependencies only
-RUN pnpm install --frozen-lockfile --prod
+RUN pnpm install --frozen-lockfile --prod --dangerously-allow-all-builds
 
 # Stage 6: Production - Final minimal image
 FROM node:22-alpine AS production

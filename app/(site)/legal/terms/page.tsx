@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPayloadHMR } from "@payloadcms/next/utilities";
+import { getPayload } from "payload";
 import config from "@payload-config";
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 import RichTextContent from "@/components/legal/RichTextContent";
@@ -8,16 +8,16 @@ import { extractTableOfContents } from "@/lib/utils/richtext";
 import type { LexicalContent } from "@/lib/utils/richtext";
 
 /**
- * Fetch Cookie Policy page from PayloadCMS
+ * Fetch Terms of Use page from PayloadCMS
  */
-async function getCookiesPage() {
+async function getTermsPage() {
   try {
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs } = await payload.find({
       collection: "legal-pages",
       where: {
-        type: { equals: "cookies" },
+        type: { equals: "terms" },
       },
       limit: 1,
     });
@@ -47,7 +47,7 @@ async function getCookiesPage() {
       },
     };
   } catch (error) {
-    console.error("[Cookies Page] Error fetching cookies page:", error);
+    console.error("[Terms Page] Error fetching terms page:", error);
     return null;
   }
 }
@@ -56,12 +56,12 @@ async function getCookiesPage() {
  * Generate metadata for SEO
  */
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getCookiesPage();
+  const page = await getTermsPage();
 
   if (!page) {
     return {
-      title: "Cookie Policy",
-      description: "Cookie Policy - Rhosyn German Shepherds",
+      title: "Terms of Use",
+      description: "Terms of Use - Rhosyn German Shepherds",
     };
   }
 
@@ -69,23 +69,23 @@ export async function generateMetadata(): Promise<Metadata> {
     title: page.seo.title || page.title,
     description:
       page.seo.description ||
-      "Cookie Policy for Rhosyn German Shepherds website.",
+      "Terms of Use for Rhosyn German Shepherds website and services.",
     openGraph: {
       title: page.seo.title || page.title,
       description:
         page.seo.description ||
-        "Cookie Policy for Rhosyn German Shepherds website.",
+        "Terms of Use for Rhosyn German Shepherds website and services.",
       type: "website",
     },
   };
 }
 
 /**
- * Cookie Policy page
+ * Terms of Use page
  * Statically generated from PayloadCMS
  */
-export default async function CookiesPage() {
-  const page = await getCookiesPage();
+export default async function TermsPage() {
+  const page = await getTermsPage();
 
   // Show 404 if page not found
   if (!page) {

@@ -1,6 +1,5 @@
 "use client";
 
-// @ts-expect-error - PayloadCMS UI is provided by the PayloadCMS admin
 import { useField } from "@payloadcms/ui";
 import { useState, useMemo, useEffect, useRef } from "react";
 

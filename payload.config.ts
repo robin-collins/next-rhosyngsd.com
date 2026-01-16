@@ -1,6 +1,7 @@
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import sharp from "sharp";
 
 // Import collections
 import { Users } from "./collections/Users";
@@ -14,6 +15,7 @@ import { Encyclopedia } from "./collections/Encyclopedia";
 import { ForSale } from "./collections/ForSale";
 import { LegalPages } from "./collections/LegalPages";
 import { DogPhotos } from "./collections/DogPhotos";
+
 
 export default buildConfig({
   // Admin panel configuration
@@ -42,6 +44,9 @@ export default buildConfig({
     LegalPages,
     DogPhotos,
   ],
+
+  // Sharp
+  sharp,
 
   // Editor configuration
   editor: lexicalEditor({}),

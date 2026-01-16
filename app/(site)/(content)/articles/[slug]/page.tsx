@@ -17,7 +17,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
-import { getPayloadHMR } from "@payloadcms/next/utilities";
+import { getPayload } from "payload";
 import config from "@payload-config";
 import {
   TableOfContents,
@@ -98,12 +98,14 @@ function renderLexicalContent(content: LexicalContent): React.ReactNode {
     // Heading nodes
     if (node.type === "heading" && node.tag) {
       const text =
-        node.children?.map((child: LexicalNode) => child.text || "").join("") || "";
+        node.children?.map((child: LexicalNode) => child.text || "").join("") ||
+        "";
 
       const headingProps = {
         key: index,
         id: `heading-${index}`,
-        className: "font-display text-text-primary mt-8 mb-4 font-bold first:mt-0",
+        className:
+          "font-display text-text-primary mt-8 mb-4 font-bold first:mt-0",
       };
 
       switch (node.tag) {
@@ -126,25 +128,27 @@ function renderLexicalContent(content: LexicalContent): React.ReactNode {
 
     // Paragraph nodes
     if (node.type === "paragraph") {
-      const content = node.children?.map((child: LexicalNode, childIndex: number) => {
-        if (!child.text) return null;
+      const content = node.children?.map(
+        (child: LexicalNode, childIndex: number) => {
+          if (!child.text) return null;
 
-        let element: React.ReactNode = child.text;
+          let element: React.ReactNode = child.text;
 
-        // Apply formatting
-        if (child.format) {
-          if (child.format & 1) {
-            // Bold
-            element = <strong key={`bold-${childIndex}`}>{element}</strong>;
+          // Apply formatting
+          if (child.format) {
+            if (child.format & 1) {
+              // Bold
+              element = <strong key={`bold-${childIndex}`}>{element}</strong>;
+            }
+            if (child.format & 2) {
+              // Italic
+              element = <em key={`italic-${childIndex}`}>{element}</em>;
+            }
           }
-          if (child.format & 2) {
-            // Italic
-            element = <em key={`italic-${childIndex}`}>{element}</em>;
-          }
-        }
 
-        return <React.Fragment key={childIndex}>{element}</React.Fragment>;
-      });
+          return <React.Fragment key={childIndex}>{element}</React.Fragment>;
+        },
+      );
 
       return (
         <p key={index} className="text-text-secondary mb-4 leading-relaxed">
@@ -156,15 +160,19 @@ function renderLexicalContent(content: LexicalContent): React.ReactNode {
     // List nodes
     if (node.type === "list") {
       const ListTag = node.listType === "number" ? "ol" : "ul";
-      const items = node.children?.map((item: LexicalNode, itemIndex: number) => {
-        const text =
-          item.children?.map((child: LexicalNode) => child.text || "").join("") || "";
-        return (
-          <li key={itemIndex} className="mb-2">
-            {text}
-          </li>
-        );
-      });
+      const items = node.children?.map(
+        (item: LexicalNode, itemIndex: number) => {
+          const text =
+            item.children
+              ?.map((child: LexicalNode) => child.text || "")
+              .join("") || "";
+          return (
+            <li key={itemIndex} className="mb-2">
+              {text}
+            </li>
+          );
+        },
+      );
 
       return (
         <ListTag
@@ -181,7 +189,7 @@ function renderLexicalContent(content: LexicalContent): React.ReactNode {
 }
 
 async function getArticleData(slug: string) {
-  const payload = await getPayloadHMR({ config });
+  const payload = await getPayload({ config });
 
   const { docs } = await payload.find({
     collection: "articles",
@@ -286,153 +294,149 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       },
     },
     datePublished: article.publishedAt || article.createdAt,
-    dateModified:
-      article.updatedAt || article.publishedAt || article.createdAt,
+    dateModified: article.updatedAt || article.publishedAt || article.createdAt,
   };
 
   return (
-      <div className="min-h-screen bg-zinc-50 py-12">
-        {/* JSON-LD Structured Data */}
-        <Script
-          id="article-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-        />
+    <div className="min-h-screen bg-zinc-50 py-12">
+      {/* JSON-LD Structured Data */}
+      <Script
+        id="article-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav className="text-text-muted mb-8 flex items-center gap-2 text-sm">
-            <Link
-              href="/"
-              className="hover:text-text-primary transition-colors"
-            >
-              Home
-            </Link>
-            <span>/</span>
-            <Link
-              href="/articles"
-              className="hover:text-text-primary transition-colors"
-            >
-              Articles
-            </Link>
-            <span>/</span>
-            <span className="text-text-secondary">{article.title}</span>
-          </nav>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Breadcrumb */}
+        <nav className="text-text-muted mb-8 flex items-center gap-2 text-sm">
+          <Link href="/" className="hover:text-text-primary transition-colors">
+            Home
+          </Link>
+          <span>/</span>
+          <Link
+            href="/articles"
+            className="hover:text-text-primary transition-colors"
+          >
+            Articles
+          </Link>
+          <span>/</span>
+          <span className="text-text-secondary">{article.title}</span>
+        </nav>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Main Content */}
-            <article className="lg:col-span-8">
-              {/* Article Header */}
-              <header className="border-soft-gray mb-6 rounded-lg border bg-white p-8">
-                {/* Category Badge */}
-                <div className="mb-4">
-                  <span
-                    className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${categoryInfo.color} `}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Main Content */}
+          <article className="lg:col-span-8">
+            {/* Article Header */}
+            <header className="border-soft-gray mb-6 rounded-lg border bg-white p-8">
+              {/* Category Badge */}
+              <div className="mb-4">
+                <span
+                  className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${categoryInfo.color} `}
+                >
+                  {categoryInfo.label}
+                </span>
+              </div>
+
+              {/* Title */}
+              <h1 className="text-text-primary font-display mb-4 text-4xl font-bold">
+                {article.title}
+              </h1>
+
+              {/* Excerpt */}
+              {article.excerpt && (
+                <p className="text-text-secondary mb-6 text-lg leading-relaxed">
+                  {article.excerpt}
+                </p>
+              )}
+
+              {/* Meta Info */}
+              <div className="text-text-muted border-soft-gray flex items-center gap-6 border-t pt-4 text-sm">
+                {/* Author */}
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
-                    {categoryInfo.label}
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                    />
+                  </svg>
+                  <span>{authorName}</span>
+                </div>
+
+                {/* Publish Date */}
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                  <span>
+                    {formatDate(article.publishedAt || article.createdAt)}
                   </span>
                 </div>
-
-                {/* Title */}
-                <h1 className="text-text-primary font-display mb-4 text-4xl font-bold">
-                  {article.title}
-                </h1>
-
-                {/* Excerpt */}
-                {article.excerpt && (
-                  <p className="text-text-secondary mb-6 text-lg leading-relaxed">
-                    {article.excerpt}
-                  </p>
-                )}
-
-                {/* Meta Info */}
-                <div className="text-text-muted border-soft-gray flex items-center gap-6 border-t pt-4 text-sm">
-                  {/* Author */}
-                  <div className="flex items-center gap-2">
-                    <svg
-                      className="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                      />
-                    </svg>
-                    <span>{authorName}</span>
-                  </div>
-
-                  {/* Publish Date */}
-                  <div className="flex items-center gap-2">
-                    <svg
-                      className="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                      />
-                    </svg>
-                    <span>
-                      {formatDate(article.publishedAt || article.createdAt)}
-                    </span>
-                  </div>
-                </div>
-              </header>
-
-              {/* Featured Image */}
-              {featuredImageUrl && (
-                <div className="border-soft-gray relative mb-6 h-96 w-full overflow-hidden rounded-lg border">
-                  <Image
-                    src={featuredImageUrl}
-                    alt={article.title}
-                    fill
-                    className="object-cover"
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                  />
-                </div>
-              )}
-
-              {/* Article Content */}
-              <div className="border-soft-gray prose prose-zinc max-w-none rounded-lg border bg-white p-8">
-                <div className="article-content">
-                  {renderLexicalContent(article.content)}
-                </div>
               </div>
-            </article>
+            </header>
 
-            {/* Sidebar */}
-            <aside className="lg:col-span-4">
-              {/* Table of Contents */}
-              {tocItems.length > 0 && (
-                <div className="sticky top-24 mb-8">
-                  <TableOfContents items={tocItems} />
-                </div>
-              )}
-            </aside>
-          </div>
-
-          {/* Related Articles */}
-          {relatedArticles.length > 0 && (
-            <section className="mt-12">
-              <h2 className="text-text-primary font-display mb-6 text-2xl font-bold">
-                Related Articles
-              </h2>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {relatedArticles.map((related) => (
-                  <ArticleCard key={related.id} article={related} />
-                ))}
+            {/* Featured Image */}
+            {featuredImageUrl && (
+              <div className="border-soft-gray relative mb-6 h-96 w-full overflow-hidden rounded-lg border">
+                <Image
+                  src={featuredImageUrl}
+                  alt={article.title}
+                  fill
+                  className="object-cover"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                />
               </div>
-            </section>
-          )}
+            )}
+
+            {/* Article Content */}
+            <div className="border-soft-gray prose prose-zinc max-w-none rounded-lg border bg-white p-8">
+              <div className="article-content">
+                {renderLexicalContent(article.content)}
+              </div>
+            </div>
+          </article>
+
+          {/* Sidebar */}
+          <aside className="lg:col-span-4">
+            {/* Table of Contents */}
+            {tocItems.length > 0 && (
+              <div className="sticky top-24 mb-8">
+                <TableOfContents items={tocItems} />
+              </div>
+            )}
+          </aside>
+        </div>
+
+        {/* Related Articles */}
+        {relatedArticles.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-text-primary font-display mb-6 text-2xl font-bold">
+              Related Articles
+            </h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {relatedArticles.map((related) => (
+                <ArticleCard key={related.id} article={related} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
@@ -446,7 +450,7 @@ export async function generateMetadata({
 }: ArticlePageProps): Promise<Metadata> {
   try {
     const { slug } = await params;
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs } = await payload.find({
       collection: "articles",

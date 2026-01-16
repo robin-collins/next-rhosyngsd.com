@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getPayloadHMR } from "@payloadcms/next/utilities";
+import { getPayload } from "payload";
 import config from "@payload-config";
 import { cache, CACHE_KEYS, CACHE_TTL } from "@/lib/cache";
 
@@ -49,7 +49,7 @@ export async function GET() {
     }
 
     // Get PayloadCMS instance
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     // Fetch all active FAQ categories
     const categoriesResult = await payload.find({

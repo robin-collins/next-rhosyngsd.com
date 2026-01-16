@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { getPayloadHMR } from "@payloadcms/next/utilities";
+import { getPayload } from "payload";
 import config from "@payload-config";
 import { FileText, Calendar } from "lucide-react";
 
@@ -33,7 +33,7 @@ function formatDate(dateString: string): string {
  */
 async function getLegalPages() {
   try {
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs } = await payload.find({
       collection: "legal-pages",
@@ -164,8 +164,8 @@ export default async function LegalIndexPage() {
           </h2>
           <p className="mb-6 text-zinc-600 dark:text-zinc-400">
             If you have any questions about our legal policies or need
-            clarification on any matter, please don&apos;t hesitate to reach out to
-            us.
+            clarification on any matter, please don&apos;t hesitate to reach out
+            to us.
           </p>
           <Link
             href="/contact"

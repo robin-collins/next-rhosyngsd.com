@@ -86,6 +86,8 @@ services:
         condition: service_healthy
       valkey:
         condition: service_healthy
+    volumes:
+      - photo_data:/app/uploads
     environment:
       # Production-specific overrides
       NODE_ENV: production
@@ -102,8 +104,13 @@ services:
       - rhosyngsd_network
 
 volumes:
+  # Photo data volume for migration (shared with production)
+  photo_data:
+    name: rhosyngsd_photo_data
+    external: true
   postgres_data:
     name: rhosyngsd_postgres_data
+    external: true    
   valkey_data:
     name: rhosyngsd_valkey_data
 

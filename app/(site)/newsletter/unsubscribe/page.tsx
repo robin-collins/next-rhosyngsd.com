@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useEffect, useRef, FormEvent } from "react";
+import { useState, useEffect, useRef, FormEvent, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Mail, CheckCircle, AlertCircle, Loader } from "lucide-react";
 import Link from "next/link";
 
-export default function UnsubscribePage() {
+function UnsubscribeContent() {
   const searchParams = useSearchParams();
   const tokenFromUrl = searchParams.get("token");
 
@@ -228,5 +228,39 @@ export default function UnsubscribePage() {
         )}
       </div>
     </div>
+  );
+}
+
+function UnsubscribeLoading() {
+  return (
+    <div className="bg-cream-light flex min-h-screen items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+      <div className="w-full max-w-md">
+        <div className="overflow-hidden rounded-sm bg-white shadow-lg">
+          <div className="from-rhosyn-red to-rhosyn-crimson bg-gradient-to-br px-8 py-10 text-center text-white">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-white/20">
+              <Mail className="h-8 w-8" />
+            </div>
+            <h1 className="font-display mb-2 text-3xl font-semibold">
+              Newsletter Unsubscribe
+            </h1>
+            <p className="text-sm tracking-wider uppercase opacity-90">
+              Rhosyn German Shepherds
+            </p>
+          </div>
+          <div className="px-8 py-10 text-center">
+            <Loader className="text-rhosyn-red mx-auto mb-4 h-12 w-12 animate-spin" />
+            <p className="text-text-secondary">Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function UnsubscribePage() {
+  return (
+    <Suspense fallback={<UnsubscribeLoading />}>
+      <UnsubscribeContent />
+    </Suspense>
   );
 }

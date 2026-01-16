@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPayloadHMR } from "@payloadcms/next/utilities";
+import { getPayload } from "payload";
 import config from "@payload-config";
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 import RichTextContent from "@/components/legal/RichTextContent";
@@ -12,7 +12,7 @@ import type { LexicalContent } from "@/lib/utils/richtext";
  */
 async function getPrivacyPage() {
   try {
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs } = await payload.find({
       collection: "legal-pages",

@@ -7,6 +7,9 @@ import { DogCard } from "@/components/dogs/DogCard";
 import Link from "next/link";
 import type { Dog } from "@/lib/schemas/dog";
 
+// Force dynamic rendering - fetches from API routes don't work during static build
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Rhosyn German Shepherds - German Shepherd Breeders Australia",
   description:

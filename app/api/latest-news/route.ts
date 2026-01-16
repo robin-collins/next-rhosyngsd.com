@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cache, CACHE_TTL, CACHE_KEYS } from "@/lib/cache";
-import { getPayloadHMR } from "@payloadcms/next/utilities";
+import { getPayload } from "payload";
 import config from "@payload-config";
 
 /**
@@ -86,7 +86,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Get PayloadCMS instance
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     // Fetch latest published news from PayloadCMS
     const { docs, totalDocs } = await payload.find({

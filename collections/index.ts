@@ -1,0 +1,12 @@
+// Barrel export for all collections
+export { Users } from "./Users";
+export { Media } from "./Media";
+export { Articles } from "./Articles";
+export { AboutPages } from "./AboutPages";
+export { News } from "./News";
+export { FAQCategories } from "./FAQCategories";
+export { FAQEntries } from "./FAQEntries";
+export { Encyclopedia } from "./Encyclopedia";
+export { ForSale } from "./ForSale";
+export { LegalPages } from "./LegalPages";
+export { DogPhotos } from "./DogPhotos";

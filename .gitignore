@@ -53,3 +53,5 @@ payload-types.ts
 # Migration checkpoints
 scripts/migration/checkpoint.json
 migration-output/
+logs/
+*.log

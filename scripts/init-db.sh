@@ -11,9 +11,9 @@ echo "🐕 Initializing rhosyngsd.com database..."
 echo ""
 
 # Load environment variables
-if [ -f .env ]; then
-    export $(grep -v '^#' .env | xargs)
-fi
+# if [ -f .env ]; then
+#     export $(grep -v '^#' .env | xargs)
+# fi
 
 # Default values
 DB_HOST="${POSTGRES_HOST:-localhost}"

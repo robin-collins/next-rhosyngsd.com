@@ -104,4 +104,4 @@ if (process.env.ANALYZE === "true") {
   config = withBundleAnalyzer(config);
 }
 
-export default withPayload(config);
+export default withPayload(config, { devBundleServerPackages: false });

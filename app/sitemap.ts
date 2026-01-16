@@ -22,7 +22,7 @@
 
 import { MetadataRoute } from "next";
 import { query } from "@/lib/db";
-import { getPayloadHMR } from "@payloadcms/next/utilities";
+import { getPayload } from "payload";
 import config from "@payload-config";
 import { slugify } from "@/lib/slugify";
 
@@ -190,7 +190,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ============================================================================
 
   try {
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs: articles } = await payload.find({
       collection: "articles",
@@ -223,7 +223,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ============================================================================
 
   try {
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs: newsArticles } = await payload.find({
       collection: "news",
@@ -256,7 +256,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ============================================================================
 
   try {
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs: encyclopediaTerms } = await payload.find({
       collection: "encyclopedia",
@@ -290,7 +290,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ============================================================================
 
   try {
-    const payload = await getPayloadHMR({ config });
+    const payload = await getPayload({ config });
 
     const { docs: legalPages } = await payload.find({
       collection: "legal-pages",

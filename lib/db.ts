@@ -11,12 +11,13 @@
 import { Pool, PoolClient } from "pg";
 
 // Environment variables for database connection
+// Uses POSTGRES_* variables (set in .env) with DB_* fallbacks for compatibility
 const DB_CONFIG = {
-  host: process.env.DB_HOST ?? "localhost",
-  port: parseInt(process.env.DB_PORT ?? "5432", 10),
-  database: process.env.DB_NAME ?? "rhosyn_gsd",
-  user: process.env.DB_USER ?? "postgres",
-  password: process.env.DB_PASSWORD ?? "",
+  host: process.env.POSTGRES_HOST ?? process.env.DB_HOST ?? "localhost",
+  port: parseInt(process.env.POSTGRES_PORT ?? process.env.DB_PORT ?? "5432", 10),
+  database: process.env.POSTGRES_DB ?? process.env.DB_NAME ?? "rhosyn_gsd",
+  user: process.env.POSTGRES_USER ?? process.env.DB_USER ?? "postgres",
+  password: process.env.POSTGRES_PASSWORD ?? process.env.DB_PASSWORD ?? "",
   // Connection pool settings optimized for 53k dog database
   max: parseInt(process.env.DB_POOL_MAX ?? "20", 10), // Increased from 10
   min: parseInt(process.env.DB_POOL_MIN ?? "5", 10), // Minimum idle connections
