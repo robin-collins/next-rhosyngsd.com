@@ -493,7 +493,7 @@ export async function generateMetadata({
         title: metaTitle,
         description: metaDescription,
         type: "article",
-        publishedTime: article.publishedAt,
+        publishedTime: article.publishedAt ?? undefined,
         authors: [authorName],
         images: featuredImageUrl
           ? [{ url: featuredImageUrl, alt: article.title }]

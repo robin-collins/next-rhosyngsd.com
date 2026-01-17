@@ -33,8 +33,7 @@ export const metadata: Metadata = {
 const heroSlides = [
   {
     id: "slide-1",
-    imageUrl:
-      "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=1920&q=80",
+    imageUrl: "/public/images/photo-1589941013453-ec89f33b5e95.jpeg",
     alt: "Majestic German Shepherd in show stance",
     title: "Breeding Excellence Since 1973",
     subtitle: "One of Australia's most respected German Shepherd kennels",
@@ -45,8 +44,7 @@ const heroSlides = [
   },
   {
     id: "slide-2",
-    imageUrl:
-      "https://images.unsplash.com/photo-1568393691622-c7ba131d63b4?w=1920&q=80",
+    imageUrl: "/public/images/photo-1568393691622-c7ba131d63b4.jpeg",
     alt: "German Shepherd with championship rosette",
     title: "Championship Bloodlines",
     subtitle: "Over 50 years of breeding exceptional quality",
@@ -57,8 +55,7 @@ const heroSlides = [
   },
   {
     id: "slide-3",
-    imageUrl:
-      "https://images.unsplash.com/photo-1545203986-9e7f76888d6f?w=1920&q=80",
+    imageUrl: "/public/images/photo-1545203986-9e7f76888d6f.jpeg",
     alt: "German Shepherd family with puppies",
     title: "Family Companions",
     subtitle: "Renowned for soundness of character and temperament",
@@ -238,7 +235,7 @@ export default async function Home() {
 
             <div className="relative h-96 min-h-96 overflow-hidden rounded-xl shadow-lg md:h-full">
               <Image
-                src="https://images.unsplash.com/photo-1568393691622-c7ba131d63b4?w=800&q=80"
+                src="/public/images/photo-1568393691622-c7ba131d63b4.jpeg"
                 alt="Rhosyn German Shepherds heritage"
                 fill
                 className="object-cover"
@@ -295,59 +292,61 @@ export default async function Home() {
             </div>
 
             <div className="grid gap-8 md:grid-cols-3">
-              {latestNews.map((newsItem: {
-                id: number | string;
-                slug: string;
-                featuredImage?: { url: string; alt: string };
-                publishedAt: string;
-                title: string;
-                excerpt?: string;
-              }) => (
-                <Link
-                  key={newsItem.id}
-                  href={`/news/${newsItem.slug}`}
-                  className="group bg-warm-white border-soft-gray overflow-hidden rounded-lg border transition-all duration-300 hover:shadow-lg"
-                >
-                  {newsItem.featuredImage && (
-                    <div className="relative h-48 overflow-hidden">
-                      <Image
-                        src={newsItem.featuredImage.url}
-                        alt={newsItem.featuredImage.alt}
-                        width={800}
-                        height={192}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                  )}
-
-                  <div className="p-6">
-                    <div className="text-text-muted mb-2 text-sm">
-                      {new Date(newsItem.publishedAt).toLocaleDateString(
-                        "en-US",
-                        {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        },
-                      )}
-                    </div>
-
-                    <h3 className="font-display text-text-primary group-hover:text-rhosyn-red mb-3 text-xl font-semibold transition-colors">
-                      {newsItem.title}
-                    </h3>
-
-                    {newsItem.excerpt && (
-                      <p className="text-text-secondary line-clamp-3">
-                        {newsItem.excerpt}
-                      </p>
+              {latestNews.map(
+                (newsItem: {
+                  id: number | string;
+                  slug: string;
+                  featuredImage?: { url: string; alt: string };
+                  publishedAt: string;
+                  title: string;
+                  excerpt?: string;
+                }) => (
+                  <Link
+                    key={newsItem.id}
+                    href={`/news/${newsItem.slug}`}
+                    className="group bg-warm-white border-soft-gray overflow-hidden rounded-lg border transition-all duration-300 hover:shadow-lg"
+                  >
+                    {newsItem.featuredImage && (
+                      <div className="relative h-48 overflow-hidden">
+                        <Image
+                          src={newsItem.featuredImage.url}
+                          alt={newsItem.featuredImage.alt}
+                          width={800}
+                          height={192}
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
                     )}
 
-                    <div className="text-rhosyn-red mt-4 font-medium group-hover:underline">
-                      Read More →
+                    <div className="p-6">
+                      <div className="text-text-muted mb-2 text-sm">
+                        {new Date(newsItem.publishedAt).toLocaleDateString(
+                          "en-US",
+                          {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                          },
+                        )}
+                      </div>
+
+                      <h3 className="font-display text-text-primary group-hover:text-rhosyn-red mb-3 text-xl font-semibold transition-colors">
+                        {newsItem.title}
+                      </h3>
+
+                      {newsItem.excerpt && (
+                        <p className="text-text-secondary line-clamp-3">
+                          {newsItem.excerpt}
+                        </p>
+                      )}
+
+                      <div className="text-rhosyn-red mt-4 font-medium group-hover:underline">
+                        Read More →
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              ))}
+                  </Link>
+                ),
+              )}
             </div>
 
             <div className="mt-xl text-center">
@@ -367,8 +366,8 @@ export default async function Home() {
         <div className="max-w-narrow container mx-auto px-4 text-center">
           <h2 className="font-display text-h2 mb-md">Ready to Learn More?</h2>
           <p className="text-text-on-dark mb-xl text-lg">
-            Whether you&apos;re looking for a family companion, show prospect, or
-            breeding partner, we&apos;d love to hear from you.
+            Whether you&apos;re looking for a family companion, show prospect,
+            or breeding partner, we&apos;d love to hear from you.
           </p>
 
           <div className="flex flex-col justify-center gap-4 sm:flex-row">

@@ -55,3 +55,5 @@ scripts/migration/checkpoint.json
 migration-output/
 logs/
 *.log
+NextJS_Console_Errors.md
+bash_Console_Errors.md

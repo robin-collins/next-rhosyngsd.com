@@ -11,8 +11,7 @@ import { Slideshow } from "@/components/slideshow";
 const heroSlides = [
   {
     id: "slide-1",
-    imageUrl:
-      "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=1920&q=80",
+    imageUrl: "/public/images/photo-1589941013453-ec89f33b5e95.jpeg",
     alt: "Majestic German Shepherd in show stance",
     title: "Breeding Excellence",
     subtitle: "One of Australia's most decorated German Shepherd kennels",
@@ -23,8 +22,7 @@ const heroSlides = [
   },
   {
     id: "slide-2",
-    imageUrl:
-      "https://images.unsplash.com/photo-1568393691622-c7ba131d63b4?w=1920&q=80",
+    imageUrl: "/public/images/photo-1568393691622-c7ba131d63b4.jpeg",
     alt: "German Shepherd with championship rosette",
     title: "Championship Bloodlines",
     subtitle: "Over 50 years of breeding exceptional quality",
@@ -35,8 +33,7 @@ const heroSlides = [
   },
   {
     id: "slide-3",
-    imageUrl:
-      "https://images.unsplash.com/photo-1545203986-9e7f76888d6f?w=1920&q=80",
+    imageUrl: "/public/images/photo-1545203986-9e7f76888d6f.jpeg",
     alt: "German Shepherd family with puppies",
     title: "Family Companions",
     subtitle: "Renowned for soundness of character and temperament",

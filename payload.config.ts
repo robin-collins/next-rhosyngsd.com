@@ -4,17 +4,17 @@ import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import sharp from "sharp";
 
 // Import collections
-import { Users } from "./collections/Users";
-import { Media } from "./collections/Media";
-import { Articles } from "./collections/Articles";
-import { AboutPages } from "./collections/AboutPages";
-import { News } from "./collections/News";
-import { FAQCategories } from "./collections/FAQCategories";
-import { FAQEntries } from "./collections/FAQEntries";
-import { Encyclopedia } from "./collections/Encyclopedia";
-import { ForSale } from "./collections/ForSale";
-import { LegalPages } from "./collections/LegalPages";
-import { DogPhotos } from "./collections/DogPhotos";
+import { Users } from "./collections/Users.ts";
+import { Media } from "./collections/Media.ts";
+import { Articles } from "./collections/Articles.ts";
+import { AboutPages } from "./collections/AboutPages.ts";
+import { News } from "./collections/News.ts";
+import { FAQCategories } from "./collections/FAQCategories.ts";
+import { FAQEntries } from "./collections/FAQEntries.ts";
+import { Encyclopedia } from "./collections/Encyclopedia.ts";
+import { ForSale } from "./collections/ForSale.ts";
+import { LegalPages } from "./collections/LegalPages.ts";
+import { DogPhotos } from "./collections/DogPhotos.ts";
 
 
 export default buildConfig({

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { slugify } from "../lib/slugify";
+import { slugify } from "../lib/slugify.ts";
 
 export const FAQCategories: CollectionConfig = {
   slug: "faq-categories",

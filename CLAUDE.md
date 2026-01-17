@@ -45,7 +45,7 @@ pnpm start      # Start production server
 - **Dog photos**: PayloadCMS `dog-photos` collection (admin UX and media management)
 - **Custom admin**: `/admin/dogs` routes bridge PostgreSQL and PayloadCMS
 - **Integration**: DogTypeaheadField component connects PayloadCMS photo uploads to PostgreSQL dogs
-- **Full details**: See `DOGS_PAYLOAD_INTEGRATION.md` for architecture decision rationale
+- **Full details**: See `docs/DOGS_PAYLOAD_INTEGRATION.md` for architecture decision rationale
 
 **Key API Endpoints:**
 
@@ -61,7 +61,7 @@ pnpm start      # Start production server
 
 ## Key Files
 
-- `SPEC.md` — Complete feature specification with requirements and decisions
+- `docs/SPEC.md` — Complete feature specification with requirements and decisions
 - `reference/schema.sql` — PostgreSQL schema with indexes, views, and functions
 - `reference/pedigree-with-lb.sql` — Recursive CTE for pedigree with linebreeding analysis
 - `reference/rhosyngs_dogdb.sql` — Legacy MariaDB schema for migration reference
