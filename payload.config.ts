@@ -17,6 +17,7 @@ import { LegalPages } from "./collections/LegalPages.ts";
 import { DogPhotos } from "./collections/DogPhotos.ts";
 import { HeritageTimeline } from "./collections/HeritageTimeline.ts";
 import { AchievementStats } from "./collections/AchievementStats.ts";
+import { Testimonials } from "./collections/Testimonials.ts";
 
 // Import globals
 import { SiteSettings } from "./globals/SiteSettings.ts";
@@ -49,6 +50,7 @@ export default buildConfig({
     DogPhotos,
     HeritageTimeline,
     AchievementStats,
+    Testimonials,
   ],
 
   // Globals

@@ -12,3 +12,4 @@ export { LegalPages } from "./LegalPages";
 export { DogPhotos } from "./DogPhotos";
 export { HeritageTimeline } from "./HeritageTimeline";
 export { AchievementStats } from "./AchievementStats";
+export { Testimonials } from "./Testimonials";
