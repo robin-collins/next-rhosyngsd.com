@@ -15,6 +15,7 @@ import { Encyclopedia } from "./collections/Encyclopedia.ts";
 import { ForSale } from "./collections/ForSale.ts";
 import { LegalPages } from "./collections/LegalPages.ts";
 import { DogPhotos } from "./collections/DogPhotos.ts";
+import { HeritageTimeline } from "./collections/HeritageTimeline.ts";
 
 // Import globals
 import { SiteSettings } from "./globals/SiteSettings.ts";
@@ -45,6 +46,7 @@ export default buildConfig({
     ForSale,
     LegalPages,
     DogPhotos,
+    HeritageTimeline,
   ],
 
   // Globals
