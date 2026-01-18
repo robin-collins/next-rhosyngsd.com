@@ -16,6 +16,8 @@ import { ForSale } from "./collections/ForSale.ts";
 import { LegalPages } from "./collections/LegalPages.ts";
 import { DogPhotos } from "./collections/DogPhotos.ts";
 
+// Import globals
+import { SiteSettings } from "./globals/SiteSettings.ts";
 
 export default buildConfig({
   // Admin panel configuration
@@ -44,6 +46,9 @@ export default buildConfig({
     LegalPages,
     DogPhotos,
   ],
+
+  // Globals
+  globals: [SiteSettings],
 
   // Sharp
   sharp,
