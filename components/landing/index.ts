@@ -9,3 +9,4 @@ export { default as TestimonialsSection } from "./TestimonialsSection";
 export { default as PuppiesSection } from "./PuppiesSection";
 export { default as ContactSection } from "./ContactSection";
 export { default as FooterSection } from "./FooterSection";
+export { default as HealthSection } from "./HealthSection";
