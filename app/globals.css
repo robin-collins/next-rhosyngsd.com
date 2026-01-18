@@ -306,6 +306,17 @@ html:not([data-theme]) h6 {
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
+/* Timeline Body Text Styling */
+.timeline-body strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.timeline-body em {
+  font-style: italic;
+  color: var(--rhosyn-light);
+}
+
 /* Tag Styles */
 .tag {
   font-size: 0.7rem;

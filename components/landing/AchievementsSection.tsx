@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Calendar, Award, Trophy, Medal, FileCheck } from "lucide-react";
 
 // Icon mapping - using Lucide icons as placeholders
