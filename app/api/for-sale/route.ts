@@ -68,20 +68,25 @@ export async function GET(request: NextRequest) {
     // Fetch all matching listings from PayloadCMS
     const { docs } = await payload.find({
       collection: "for-sale",
-       
+
       where: where as Parameters<typeof payload.find>[0]["where"],
       sort: "-publishedAt",
       limit: 100,
     });
 
     // Transform and categorize listings
-    const listings = docs.map((doc: Record<string, unknown>) => {
+    const listings = docs.map((doc) => {
       // Extract image URLs from media relations
       const images = Array.isArray(doc.images)
         ? doc.images
             .map((img: unknown) => {
               if (typeof img === "object" && img !== null && "id" in img) {
-                const imgObj = img as { id: string | number; url?: string; filename?: string; alt?: string };
+                const imgObj = img as {
+                  id: string | number;
+                  url?: string;
+                  filename?: string;
+                  alt?: string;
+                };
                 return {
                   id: imgObj.id,
                   url: imgObj.url || `/api/media/${imgObj.filename || ""}`,
@@ -135,7 +140,10 @@ export async function GET(request: NextRequest) {
         }
       }
 
-      const dateOfBirth = doc.dateOfBirth && typeof doc.dateOfBirth === "string" ? doc.dateOfBirth : null;
+      const dateOfBirth =
+        doc.dateOfBirth && typeof doc.dateOfBirth === "string"
+          ? doc.dateOfBirth
+          : null;
 
       return {
         id: doc.id,
@@ -158,21 +166,21 @@ export async function GET(request: NextRequest) {
     let filteredListings = listings;
     if (category !== "all") {
       filteredListings = listings.filter(
-        (listing: Record<string, unknown>) => listing.ageCategory === category,
+        (listing) => listing.ageCategory === category,
       );
     }
 
     // Categorize listings by age
     const categorized = {
       all: filteredListings,
-      puppies: listings.filter((l: Record<string, unknown>) => l.ageCategory === "puppy"),
-      young: listings.filter((l: Record<string, unknown>) => l.ageCategory === "young"),
-      adults: listings.filter((l: Record<string, unknown>) => l.ageCategory === "adult"),
+      puppies: listings.filter((l) => l.ageCategory === "puppy"),
+      young: listings.filter((l) => l.ageCategory === "young"),
+      adults: listings.filter((l) => l.ageCategory === "adult"),
       counts: {
         all: filteredListings.length,
-        puppies: listings.filter((l: Record<string, unknown>) => l.ageCategory === "puppy").length,
-        young: listings.filter((l: Record<string, unknown>) => l.ageCategory === "young").length,
-        adults: listings.filter((l: Record<string, unknown>) => l.ageCategory === "adult").length,
+        puppies: listings.filter((l) => l.ageCategory === "puppy").length,
+        young: listings.filter((l) => l.ageCategory === "young").length,
+        adults: listings.filter((l) => l.ageCategory === "adult").length,
       },
     };
 

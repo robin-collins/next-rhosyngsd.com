@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
     // Fetch legal pages from PayloadCMS
     const { docs } = await payload.find({
       collection: "legal-pages",
-       
+
       where: where as Parameters<typeof payload.find>[0]["where"],
       sort: "-updatedAt",
       limit: slug ? 1 : 100,
@@ -67,7 +67,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Transform the documents
-    const pages = docs.map((doc: Record<string, unknown>) => {
+    const pages = docs.map((doc) => {
       const seo =
         doc.seo && typeof doc.seo === "object" && doc.seo !== null
           ? (doc.seo as { title?: string; description?: string })

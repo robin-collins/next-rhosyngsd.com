@@ -13,7 +13,8 @@ function latestNewsKey(limit: number): string {
 /**
  * Format news item for API response
  */
-function formatNewsItem(doc: Record<string, unknown>) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function formatNewsItem(doc: any) {
   // Type guard for featured image
   const featuredImage =
     doc.featuredImage &&
@@ -44,7 +45,8 @@ function formatNewsItem(doc: Record<string, unknown>) {
     featuredImage: featuredImage
       ? {
           id: featuredImage.id,
-          url: featuredImage.url || `/api/media/${featuredImage.filename || ""}`,
+          url:
+            featuredImage.url || `/api/media/${featuredImage.filename || ""}`,
           alt: featuredImage.alt || doc.title,
           width: featuredImage.width,
           height: featuredImage.height,

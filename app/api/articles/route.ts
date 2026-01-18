@@ -20,7 +20,11 @@ function extractTextFromLexical(content: Record<string, unknown>): string {
     return content;
   }
 
-  if (content.root && typeof content.root === "object" && content.root !== null) {
+  if (
+    content.root &&
+    typeof content.root === "object" &&
+    content.root !== null
+  ) {
     const root = content.root as { children?: unknown[] };
     if (Array.isArray(root.children)) {
       return root.children
@@ -86,14 +90,14 @@ export async function GET(request: NextRequest) {
     // Fetch published articles from PayloadCMS
     const { docs, totalDocs } = await payload.find({
       collection: "articles",
-       
+
       where: where as Parameters<typeof payload.find>[0]["where"],
       sort: "-publishedAt",
       limit,
     });
 
     // Transform articles
-    const articles = docs.map((doc: Record<string, unknown>) => {
+    const articles = docs.map((doc) => {
       // Extract featured image URL
       let featuredImageUrl = null;
       if (doc.featuredImage) {
@@ -101,7 +105,10 @@ export async function GET(request: NextRequest) {
           typeof doc.featuredImage === "object" &&
           doc.featuredImage !== null
         ) {
-          const imgObj = doc.featuredImage as { url?: string; filename?: string };
+          const imgObj = doc.featuredImage as {
+            url?: string;
+            filename?: string;
+          };
           featuredImageUrl =
             imgObj.url || `/api/media/${imgObj.filename || ""}`;
         }
@@ -119,7 +126,9 @@ export async function GET(request: NextRequest) {
       // Extract excerpt or generate from content
       let excerpt = doc.excerpt || "";
       if (!excerpt && doc.content && typeof doc.content === "object") {
-        excerpt = extractTextFromLexical(doc.content as Record<string, unknown>);
+        excerpt = extractTextFromLexical(
+          doc.content as Record<string, unknown>,
+        );
       }
 
       return {
@@ -142,10 +151,10 @@ export async function GET(request: NextRequest) {
 
     // Group articles by category
     const byCategory = {
-      health: articles.filter((a: Record<string, unknown>) => a.category === "health"),
-      standards: articles.filter((a: Record<string, unknown>) => a.category === "standards"),
-      dentition: articles.filter((a: Record<string, unknown>) => a.category === "dentition"),
-      general: articles.filter((a: Record<string, unknown>) => a.category === "general"),
+      health: articles.filter((a) => a.category === "health"),
+      standards: articles.filter((a) => a.category === "standards"),
+      dentition: articles.filter((a) => a.category === "dentition"),
+      general: articles.filter((a) => a.category === "general"),
     };
 
     const response = {

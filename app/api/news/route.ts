@@ -194,7 +194,7 @@ async function fetchNewsFromPayload({
     });
 
     // Transform and validate results
-    const articles = result.docs.map((doc: Record<string, unknown>) => {
+    const articles = result.docs.map((doc) => {
       const featuredImage =
         doc.featuredImage &&
         typeof doc.featuredImage === "object" &&
@@ -218,13 +218,12 @@ async function fetchNewsFromPayload({
         slug: doc.slug as string,
         excerpt: (doc.excerpt as string | undefined) || undefined,
         content: doc.content,
-        featuredImage:
-          featuredImage?.url
-            ? {
-                url: featuredImage.url,
-                alt: featuredImage.alt || (doc.title as string),
-              }
-            : null,
+        featuredImage: featuredImage?.url
+          ? {
+              url: featuredImage.url,
+              alt: featuredImage.alt || (doc.title as string),
+            }
+          : null,
         author: author?.name
           ? {
               name: author.name,
@@ -323,7 +322,7 @@ async function fetchArchivesFromPayload(): Promise<
     // Group by year and month
     const archiveMap = new Map<string, number>();
 
-    result.docs.forEach((doc: Record<string, unknown>) => {
+    result.docs.forEach((doc) => {
       if (doc.publishedAt && typeof doc.publishedAt === "string") {
         const date = new Date(doc.publishedAt);
         const year = date.getFullYear();

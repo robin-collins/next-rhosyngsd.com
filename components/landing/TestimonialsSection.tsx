@@ -63,11 +63,17 @@ export default function TestimonialsSection({
 
   const onTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
+    const touch = e.targetTouches[0];
+    if (touch) {
+      setTouchStart(touch.clientX);
+    }
   };
 
   const onTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX);
+    const touch = e.targetTouches[0];
+    if (touch) {
+      setTouchEnd(touch.clientX);
+    }
   };
 
   const onTouchEnd = () => {
@@ -82,7 +88,7 @@ export default function TestimonialsSection({
     }
     if (isRightSwipe) {
       setActiveIndex((current) =>
-        current === 0 ? testimonials.length - 1 : current - 1
+        current === 0 ? testimonials.length - 1 : current - 1,
       );
     }
   };
@@ -97,16 +103,16 @@ export default function TestimonialsSection({
       id="testimonials"
       aria-label="Client testimonials"
     >
-      <div className="container mx-auto px-lg">
+      <div className="px-lg container mx-auto">
         {/* Header */}
-        <div className="testimonials__header text-center mb-2xl">
+        <div className="testimonials__header mb-2xl text-center">
           <span className="section-label">Testimonials</span>
           <h2>What Our Families Say</h2>
         </div>
 
         {/* Carousel Container */}
         <div
-          className="testimonials__carousel max-w-[900px] mx-auto"
+          className="testimonials__carousel mx-auto max-w-[900px]"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -130,40 +136,40 @@ export default function TestimonialsSection({
               {testimonials.map((testimonial, index) => (
                 <div
                   key={index}
-                  className="testimonials__slide flex-shrink-0 w-full px-md"
+                  className="testimonials__slide px-md w-full flex-shrink-0"
                   role="tabpanel"
                   id={`testimonial-${index}`}
                   aria-hidden={index !== activeIndex}
                 >
-                  <article className="testimonial-card bg-white rounded-2xl shadow-lg p-2xl relative">
+                  <article className="testimonial-card p-2xl relative rounded-2xl bg-white shadow-lg">
                     {/* Quote Icon */}
-                    <QuoteIcon className="testimonial-card__quote-icon absolute top-lg right-lg w-16 h-16 text-gsd-tan opacity-10" />
+                    <QuoteIcon className="testimonial-card__quote-icon top-lg right-lg text-gsd-tan absolute h-16 w-16 opacity-10" />
 
                     {/* Quote Text */}
-                    <p className="testimonial-card__text font-display text-[1.35rem] italic text-text-primary mb-xl leading-relaxed relative z-10">
+                    <p className="testimonial-card__text font-display text-text-primary mb-xl relative z-10 text-[1.35rem] leading-relaxed italic">
                       &ldquo;{testimonial.quote}&rdquo;
                     </p>
 
                     {/* Footer */}
-                    <div className="testimonial-card__footer flex items-center gap-md flex-wrap">
+                    <div className="testimonial-card__footer gap-md flex flex-wrap items-center">
                       {/* Avatar */}
-                      <div className="testimonial-card__avatar w-14 h-14 rounded-full bg-soft-gray flex items-center justify-center flex-shrink-0">
-                        <UserIcon className="w-8 h-8 text-gsd-tan" />
+                      <div className="testimonial-card__avatar bg-soft-gray flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full">
+                        <UserIcon className="text-gsd-tan h-8 w-8" />
                       </div>
 
                       {/* Author Info */}
-                      <div className="testimonial-card__author flex-1 min-w-0">
-                        <p className="testimonial-card__name font-semibold text-text-primary text-[1rem] mb-0.5">
+                      <div className="testimonial-card__author min-w-0 flex-1">
+                        <p className="testimonial-card__name text-text-primary mb-0.5 text-[1rem] font-semibold">
                           {testimonial.authorName}
                         </p>
-                        <p className="testimonial-card__location text-[0.875rem] text-text-muted">
+                        <p className="testimonial-card__location text-text-muted text-[0.875rem]">
                           {testimonial.location}
                         </p>
                       </div>
 
                       {/* Badge */}
                       <span
-                        className={`testimonial-card__badge px-4 py-1.5 rounded-full text-[0.75rem] font-semibold uppercase tracking-wide ${
+                        className={`testimonial-card__badge rounded-full px-4 py-1.5 text-[0.75rem] font-semibold tracking-wide uppercase ${
                           testimonial.type === "show"
                             ? "bg-gold text-gsd-black"
                             : "bg-rhosyn-red text-white"
@@ -181,14 +187,14 @@ export default function TestimonialsSection({
           {/* Dot Navigation */}
           {testimonials.length > 1 && (
             <nav
-              className="testimonials__nav flex justify-center gap-2 mt-xl"
+              className="testimonials__nav mt-xl flex justify-center gap-2"
               role="tablist"
               aria-label="Testimonial navigation"
             >
               {testimonials.map((_, index) => (
                 <button
                   key={index}
-                  className={`testimonials__dot w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                  className={`testimonials__dot h-2.5 w-2.5 rounded-full transition-all duration-300 ${
                     index === activeIndex
                       ? "bg-rhosyn-red w-8"
                       : "bg-gsd-tan/30 hover:bg-gsd-tan/50"

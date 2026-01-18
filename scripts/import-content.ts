@@ -4,7 +4,7 @@
  * Usage: pnpm tsx scripts/import-content.ts [--dry-run]
  */
 
-import { getPayload } from "payload";
+import { getPayload, Payload } from "payload";
 import config from "../payload.config";
 import fs from "fs";
 import path from "path";
@@ -96,7 +96,7 @@ function stripHtml(html: string): string {
 // Convert plain text to Lexical richText format
 function textToLexical(text: string): object {
   const plainText = stripHtml(text);
-  const paragraphs = plainText.split(/\n\n+/).filter(p => p.trim());
+  const paragraphs = plainText.split(/\n\n+/).filter((p) => p.trim());
 
   return {
     root: {
@@ -104,7 +104,7 @@ function textToLexical(text: string): object {
       format: "",
       indent: 0,
       version: 1,
-      children: paragraphs.map(para => ({
+      children: paragraphs.map((para) => ({
         type: "paragraph",
         format: "",
         indent: 0,
@@ -130,30 +130,34 @@ function textToLexical(text: string): object {
 // Map legacy category to new schema values
 function mapArticleCategory(legacyCategory?: string): string {
   const mapping: Record<string, string> = {
-    "default": "general",
-    "health": "health",
-    "standards": "standards",
-    "dentition": "dentition",
+    default: "general",
+    health: "health",
+    standards: "standards",
+    dentition: "dentition",
   };
   return mapping[legacyCategory || "default"] || "general";
 }
 
 function mapEncyclopediaCategory(legacyCategory?: string): string {
   const mapping: Record<string, string> = {
-    "german": "german",
-    "anatomy": "anatomy",
-    "breeding": "breeding",
-    "show": "show",
+    german: "german",
+    anatomy: "anatomy",
+    breeding: "breeding",
+    show: "show",
   };
   return mapping[legacyCategory || ""] || "general";
 }
 
-async function getFirstUserId(payload: any): Promise<string | null> {
+async function getFirstUserId(payload: Payload): Promise<string | null> {
   const users = await payload.find({ collection: "users", limit: 1 });
-  return users.docs[0]?.id || null;
+  return users.docs[0]?.id?.toString() || null;
 }
 
-async function importArticles(payload: any, dryRun: boolean, authorId: string) {
+async function importArticles(
+  payload: Payload,
+  dryRun: boolean,
+  authorId: string,
+) {
   console.log("\n📄 Importing Articles...");
   const articles = await loadJson<Article>("articles.json");
 
@@ -200,15 +204,20 @@ async function importArticles(payload: any, dryRun: boolean, authorId: string) {
 
       console.log(`  ✅ Imported: ${article.title}`);
       imported++;
-    } catch (error: any) {
-      console.error(`  ❌ Error "${article.title}": ${error.message}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`  ❌ Error "${article.title}": ${message}`);
     }
   }
 
   console.log(`  Articles: ${imported} imported, ${skipped} skipped`);
 }
 
-async function importAboutPages(payload: any, dryRun: boolean, authorId: string) {
+async function importAboutPages(
+  payload: Payload,
+  dryRun: boolean,
+  authorId: string,
+) {
   console.log("\n📑 Importing About Pages...");
   const pages = await loadJson<AboutPage>("about-pages.json");
 
@@ -249,15 +258,16 @@ async function importAboutPages(payload: any, dryRun: boolean, authorId: string)
 
       console.log(`  ✅ Imported: ${page.title}`);
       imported++;
-    } catch (error: any) {
-      console.error(`  ❌ Error "${page.title}": ${error.message}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`  ❌ Error "${page.title}": ${message}`);
     }
   }
 
   console.log(`  About Pages: ${imported} imported, ${skipped} skipped`);
 }
 
-async function importFAQ(payload: any, dryRun: boolean) {
+async function importFAQ(payload: Payload, dryRun: boolean) {
   console.log("\n❓ Importing FAQ...");
   const categories = await loadJson<FAQCategory>("faq.json");
 
@@ -266,7 +276,7 @@ async function importFAQ(payload: any, dryRun: boolean) {
 
   for (const category of categories) {
     try {
-      let existingCategory = await payload.find({
+      const existingCategory = await payload.find({
         collection: "faq-categories",
         where: { slug: { equals: category.slug } },
         limit: 1,
@@ -299,7 +309,9 @@ async function importFAQ(payload: any, dryRun: boolean) {
 
       for (const entry of category.entries) {
         if (dryRun) {
-          console.log(`    [DRY RUN] Would import: ${entry.question.substring(0, 40)}...`);
+          console.log(
+            `    [DRY RUN] Would import: ${entry.question.substring(0, 40)}...`,
+          );
           entriesImported++;
           continue;
         }
@@ -315,15 +327,18 @@ async function importFAQ(payload: any, dryRun: boolean) {
         });
         entriesImported++;
       }
-    } catch (error: any) {
-      console.error(`  ❌ Error FAQ "${category.name}": ${error.message}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`  ❌ Error FAQ "${category.name}": ${message}`);
     }
   }
 
-  console.log(`  FAQ: ${categoriesImported} categories, ${entriesImported} entries`);
+  console.log(
+    `  FAQ: ${categoriesImported} categories, ${entriesImported} entries`,
+  );
 }
 
-async function importEncyclopedia(payload: any, dryRun: boolean) {
+async function importEncyclopedia(payload: Payload, dryRun: boolean) {
   console.log("\n📚 Importing Encyclopedia...");
   const entries = await loadJson<EncyclopediaEntry>("encyclopedia.json");
 
@@ -348,7 +363,7 @@ async function importEncyclopedia(payload: any, dryRun: boolean) {
       let fullDefinition = entry.description || entry.definition || "";
       if (entry.sections?.length) {
         const sectionsText = entry.sections
-          .map(s => `${s.title}\n${s.content}`)
+          .map((s) => `${s.title}\n${s.content}`)
           .join("\n\n");
         fullDefinition = fullDefinition + "\n\n" + sectionsText;
       }
@@ -376,8 +391,9 @@ async function importEncyclopedia(payload: any, dryRun: boolean) {
 
       console.log(`  ✅ Imported: ${entry.term}`);
       imported++;
-    } catch (error: any) {
-      console.error(`  ❌ Error "${entry.term}": ${error.message}`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(`  ❌ Error "${entry.term}": ${message}`);
     }
   }
 
@@ -402,7 +418,9 @@ async function main() {
   // Get first user as author for imported content
   const authorId = await getFirstUserId(payload);
   if (!authorId && !dryRun) {
-    console.error("\n❌ No users found! Create a user in PayloadCMS admin first.");
+    console.error(
+      "\n❌ No users found! Create a user in PayloadCMS admin first.",
+    );
     console.log("   Visit: http://localhost:3000/admin/create-first-user");
     process.exit(1);
   }

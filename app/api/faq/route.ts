@@ -77,19 +77,19 @@ export async function GET() {
 
     // Group entries by category
     const faqData: FAQData = {
-
       categories: categoriesResult.docs
-        .map((category: Record<string, unknown>) => {
+        .map((category) => {
           const categoryEntries = entriesResult.docs
-            .filter((entry: Record<string, unknown>) => {
+            .filter((entry) => {
               // Handle both relationship ID and populated object
+              const entryCategory = entry.category;
               const categoryId =
-                typeof entry.category === "object"
-                  ? (entry.category as FAQCategory).id
-                  : entry.category;
+                typeof entryCategory === "object" && entryCategory !== null
+                  ? (entryCategory as FAQCategory).id
+                  : entryCategory;
               return categoryId === category.id;
             })
-            .map((entry: Record<string, unknown>) => ({
+            .map((entry) => ({
               id: entry.id as string | number,
               question: entry.question as string,
               answer: entry.answer,
@@ -105,7 +105,6 @@ export async function GET() {
             order: category.order as number,
             entries: categoryEntries,
           };
-
         })
         .sort((a, b) => a.order - b.order),
     };
