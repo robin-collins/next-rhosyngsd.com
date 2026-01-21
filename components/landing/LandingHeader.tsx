@@ -8,7 +8,6 @@ import LandingMobileNav from "./LandingMobileNav";
 const navLinks = [
   { href: "#heritage", label: "Our Story" },
   { href: "#achievements", label: "Achievements" },
-  { href: "#our-dogs", label: "Our Dogs" },
   { href: "#puppies", label: "Puppies" },
   { href: "#health", label: "Health" },
   { href: "#gallery", label: "Gallery" },
