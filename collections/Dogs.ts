@@ -32,6 +32,13 @@ export const Dogs: CollectionConfig = {
       defaultLimit: 50,
       limits: [25, 50, 100],
     },
+    components: {
+      views: {
+        list: {
+          Component: "@/components/admin/DogsListView",
+        },
+      },
+    },
   },
   access: {
     read: () => true, // Public read for pedigree lookup
