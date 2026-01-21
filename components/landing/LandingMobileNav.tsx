@@ -31,7 +31,7 @@ export default function LandingMobileNav({
       {/* Overlay */}
       <div
         className={`mobile-nav__overlay fixed inset-0 z-40 bg-black/50 transition-all duration-400 lg:hidden ${
-          isOpen ? "active opacity-100 visible" : "opacity-0 invisible"
+          isOpen ? "active visible opacity-100" : "invisible opacity-0"
         }`}
         onClick={onClose}
         aria-hidden="true"
@@ -39,7 +39,7 @@ export default function LandingMobileNav({
 
       {/* Slide-in Panel */}
       <nav
-        className={`mobile-nav fixed top-0 z-50 h-screen w-full max-w-[400px] bg-cream p-3xl px-lg transition-all duration-400 lg:hidden ${
+        className={`mobile-nav bg-cream p-3xl px-lg fixed top-0 z-50 h-screen w-full max-w-[400px] transition-all duration-400 lg:hidden ${
           isOpen ? "active right-0" : "-right-full"
         }`}
         style={{
@@ -47,13 +47,13 @@ export default function LandingMobileNav({
         }}
         aria-label="Mobile navigation"
       >
-        <ul className="mobile-nav__list flex flex-col gap-lg list-none">
+        <ul className="mobile-nav__list gap-lg flex list-none flex-col">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={onClose}
-                className="mobile-nav__link font-display text-2xl text-text-primary block py-sm border-b border-black/10 transition-colors hover:text-rhosyn-red"
+                className="mobile-nav__link font-display text-text-primary py-sm hover:text-rhosyn-red block border-b border-black/10 text-2xl transition-colors"
               >
                 {link.label}
               </a>
@@ -64,7 +64,7 @@ export default function LandingMobileNav({
         {/* CTA Button */}
         <a
           href="mailto:stephen@rhosyngsd.com?subject=Puppy%20Inquiry%20-%20Rhosyn%20German%20Shepherds"
-          className="btn btn-primary w-full mt-xl"
+          className="btn btn-primary mt-xl w-full"
         >
           Inquire About Puppies
         </a>

@@ -170,10 +170,11 @@ export function extractTOCFromLexical(content: LexicalContent): TOCItem[] {
   content.root.children.forEach((node: LexicalNode, index: number) => {
     if (node.type === "heading" && node.tag) {
       const level = parseInt(node.tag.replace("h", ""), 10);
-      const text = node.children
-        ?.map((child: LexicalNode) => child.text ?? "")
-        .join("")
-        .trim() ?? "";
+      const text =
+        node.children
+          ?.map((child: LexicalNode) => child.text ?? "")
+          .join("")
+          .trim() ?? "";
 
       if (text && level >= 2 && level <= 4) {
         // Only include h2, h3, h4

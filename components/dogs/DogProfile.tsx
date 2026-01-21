@@ -204,8 +204,16 @@ export const DogProfile: React.FC<DogProfileProps> = ({
               {/* Parents */}
               <div className="bg-warm-white border-soft-gray rounded-lg border">
                 <div className="divide-soft-gray grid grid-cols-2 divide-x">
-                  <ParentLink name={dog.sire ?? null} slug={sireLink} label="Sire" />
-                  <ParentLink name={dog.dam ?? null} slug={damLink} label="Dam" />
+                  <ParentLink
+                    name={dog.sire ?? null}
+                    slug={sireLink}
+                    label="Sire"
+                  />
+                  <ParentLink
+                    name={dog.dam ?? null}
+                    slug={damLink}
+                    label="Dam"
+                  />
                 </div>
               </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 
 interface GalleryImage {
   src: string;
@@ -14,43 +15,45 @@ interface GallerySectionProps {
 
 const defaultImages: GalleryImage[] = [
   {
-    src: "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=600&q=80",
+    src: "/images/photo-1589941013453-ec89f33b5e95?w=600&q=80",
     alt: "German Shepherd champion",
     caption: "Show Champions",
   },
   {
-    src: "https://images.unsplash.com/photo-1612536057832-2ff7ead58194?w=400&q=80",
+    src: "/images/photo-1612536057832-2ff7ead58194?w=400&q=80",
     alt: "German Shepherd puppies",
     caption: "Our Puppies",
   },
   {
-    src: "https://images.unsplash.com/photo-1553882809-a4f57e59501d?w=400&q=80",
+    src: "/images/photo-1553882809-a4f57e59501d?w=400&q=80",
     alt: "German Shepherd at dog show",
     caption: "At the Shows",
   },
   {
-    src: "https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&q=80",
+    src: "/images/photo-1568572933382-74d440642117?w=400&q=80",
     alt: "German Shepherd portrait",
     caption: "Noble Portraits",
   },
   {
-    src: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80",
+    src: "/images/photo-1587300003388-59208cc962cb?w=400&q=80",
     alt: "German Shepherd outdoors",
     caption: "In the Field",
   },
   {
-    src: "https://images.unsplash.com/photo-1629740067905-bd3f515aa739?w=400&q=80",
+    src: "/images/photo-1629740067905-bd3f515aa739?w=400&q=80",
     alt: "German Shepherd in motion",
     caption: "Movement & Gait",
   },
   {
-    src: "https://images.unsplash.com/photo-1558929996-da64ba858215?w=400&q=80",
+    src: "/images/photo-1558929996-da64ba858215?w=400&q=80",
     alt: "German Shepherd family dog",
     caption: "Family Companions",
   },
 ];
 
-export default function GallerySection({ images = defaultImages }: GallerySectionProps) {
+export default function GallerySection({
+  images = defaultImages,
+}: GallerySectionProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeImage, setActiveImage] = useState<number | null>(null);
 
@@ -89,32 +92,28 @@ export default function GallerySection({ images = defaultImages }: GallerySectio
 
   return (
     <>
-      <section id="gallery" className="py-24 bg-[#2a2a2a]">
+      <section id="gallery" className="bg-[#2a2a2a] py-24">
         <div className="container mx-auto px-4">
           {/* Header */}
-          <div className="text-center mb-16 animate-fade-in">
-            <div className="inline-flex items-center gap-3 mb-4">
-              <div className="w-12 h-[2px] bg-[#d4af37]" />
-              <span className="text-[#d4af37] text-sm font-medium uppercase tracking-wider">
+          <div className="animate-fade-in mb-16 text-center">
+            <div className="mb-4 inline-flex items-center gap-3">
+              <div className="h-[2px] w-12 bg-[#d4af37]" />
+              <span className="text-sm font-medium tracking-wider text-[#d4af37] uppercase">
                 Gallery
               </span>
-              <div className="w-12 h-[2px] bg-[#d4af37]" />
+              <div className="h-[2px] w-12 bg-[#d4af37]" />
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            <h2 className="mb-4 text-4xl font-bold text-white md:text-5xl">
               50 Years of Champions
             </h2>
           </div>
 
           {/* Masonry Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
             {images.map((image, index) => (
               <div
                 key={index}
-                className={`
-                  relative overflow-hidden rounded cursor-pointer
-                  aspect-square group
-                  ${index === 0 ? "col-span-2 row-span-2" : ""}
-                `}
+                className={`group relative aspect-square cursor-pointer overflow-hidden rounded ${index === 0 ? "col-span-2 row-span-2" : ""} `}
                 onClick={() => openLightbox(index)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -127,24 +126,22 @@ export default function GallerySection({ images = defaultImages }: GallerySectio
                 aria-label={`View larger image: ${image.alt}`}
               >
                 {/* Image */}
-                <img
+                <Image
                   src={image.src}
                   alt={image.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-110"
+                  fill
+                  sizes={
+                    index === 0
+                      ? "(max-width: 768px) 100vw, (max-width: 1280px) 66vw, 50vw"
+                      : "(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                  }
+                  className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-110"
+                  unoptimized
                 />
 
                 {/* Overlay with Caption */}
-                <div
-                  className="
-                    absolute inset-0
-                    bg-gradient-to-t from-black/70 via-transparent to-transparent
-                    opacity-0 group-hover:opacity-100
-                    transition-opacity duration-300
-                    flex items-end justify-center pb-6
-                  "
-                >
-                  <span className="text-white text-sm font-medium">
+                <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/70 via-transparent to-transparent pb-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="text-sm font-medium text-white">
                     {image.caption}
                   </span>
                 </div>
@@ -157,12 +154,7 @@ export default function GallerySection({ images = defaultImages }: GallerySectio
       {/* Lightbox Modal */}
       {lightboxOpen && activeImage !== null && (
         <div
-          className="
-            fixed inset-0 z-[2000]
-            bg-black/95
-            flex items-center justify-center
-            animate-fade-in
-          "
+          className="animate-fade-in fixed inset-0 z-[2000] flex items-center justify-center bg-black/95"
           onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
@@ -171,15 +163,7 @@ export default function GallerySection({ images = defaultImages }: GallerySectio
           {/* Close Button */}
           <button
             onClick={closeLightbox}
-            className="
-              absolute top-8 right-8
-              w-12 h-12
-              bg-white/10 hover:bg-white/20
-              rounded-full
-              flex items-center justify-center
-              transition-colors duration-300
-              z-10
-            "
+            className="absolute top-8 right-8 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 transition-colors duration-300 hover:bg-white/20"
             aria-label="Close lightbox"
           >
             <svg
@@ -188,7 +172,7 @@ export default function GallerySection({ images = defaultImages }: GallerySectio
               viewBox="0 0 24 24"
               strokeWidth={2}
               stroke="currentColor"
-              className="w-6 h-6 text-white"
+              className="h-6 w-6 text-white"
             >
               <path
                 strokeLinecap="round"
@@ -199,11 +183,14 @@ export default function GallerySection({ images = defaultImages }: GallerySectio
           </button>
 
           {/* Large Image */}
-          <img
-            src={getLargeImageSrc(images[activeImage].src)}
-            alt={images[activeImage].alt}
-            className="max-w-[90vw] max-h-[90vh] object-contain rounded"
+          <Image
+            src={getLargeImageSrc(images[activeImage]!.src)}
+            alt={images[activeImage]!.alt}
+            width={1200}
+            height={800}
+            className="max-h-[90vh] max-w-[90vw] rounded object-contain"
             onClick={(e) => e.stopPropagation()}
+            unoptimized
           />
         </div>
       )}

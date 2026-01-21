@@ -82,7 +82,9 @@ export async function clearCheckpoint(config: CheckpointConfig): Promise<void> {
   try {
     await fs.unlink(config.checkpointPath);
   } catch (error: unknown) {
-    if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) {
+    if (
+      !(error instanceof Error && "code" in error && error.code === "ENOENT")
+    ) {
       console.error("Failed to clear checkpoint:", error);
     }
   }

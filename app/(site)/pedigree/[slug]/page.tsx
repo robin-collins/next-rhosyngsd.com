@@ -140,10 +140,10 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
               with a gold &quot;LB&quot; badge (indicating linebreeding).
             </p>
             <p>
-              <strong>Path notation:</strong> &apos;S&apos; represents the sire (father)
-              line, &apos;D&apos; represents the dam (mother) line. For example, &apos;SSD&apos;
-              means &quot;sire&apos;s sire&apos;s dam&quot; (paternal great-grandmother on the
-              sire&apos;s side).
+              <strong>Path notation:</strong> &apos;S&apos; represents the sire
+              (father) line, &apos;D&apos; represents the dam (mother) line. For
+              example, &apos;SSD&apos; means &quot;sire&apos;s sire&apos;s
+              dam&quot; (paternal great-grandmother on the sire&apos;s side).
             </p>
             <p>
               <strong>Health scores:</strong> HD = Hip Dysplasia, ED = Elbow

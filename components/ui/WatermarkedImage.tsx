@@ -120,7 +120,13 @@ export default function WatermarkedImage({
 
   return (
     <div className="relative" style={{ width, height }}>
-      <Image {...imageProps} alt={alt} width={width} height={height} sizes={sizes} />
+      <Image
+        {...imageProps}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes={sizes}
+      />
       {WatermarkOverlay}
     </div>
   );

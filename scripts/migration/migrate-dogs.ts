@@ -320,7 +320,10 @@ export async function migrateDogs(
       if (!config.options.dryRun && targetDogs.length > 0) {
         // Deduplicate by name within the batch (keep last occurrence)
         // PostgreSQL's ON CONFLICT DO UPDATE cannot affect the same row twice in one statement
-        const uniqueDogs = new Map<string, { data: TargetDog; sourceDogID: number }>();
+        const uniqueDogs = new Map<
+          string,
+          { data: TargetDog; sourceDogID: number }
+        >();
         const seenNames = new Map<string, number>(); // Track first occurrence index for duplicates
 
         for (let idx = 0; idx < targetDogs.length; idx++) {
@@ -343,7 +346,9 @@ export async function migrateDogs(
           seenNames.set(nameKey, idx);
           uniqueDogs.set(nameKey, entry);
         }
-        const deduplicatedDogs = Array.from(uniqueDogs.values()).map((e) => e.data);
+        const deduplicatedDogs = Array.from(uniqueDogs.values()).map(
+          (e) => e.data,
+        );
 
         if (
           config.options.verbose &&
@@ -517,9 +522,8 @@ export async function migrateDogs(
         generatedAt: new Date().toISOString(),
         totalSkipped: skippedRecords.length,
         summary: {
-          noName: skippedRecords.filter((r) =>
-            r.reason.includes("No name"),
-          ).length,
+          noName: skippedRecords.filter((r) => r.reason.includes("No name"))
+            .length,
           duplicates: skippedRecords.filter((r) =>
             r.reason.includes("Duplicate"),
           ).length,
@@ -528,9 +532,7 @@ export async function migrateDogs(
       };
       await fs.writeFile(skippedPath, JSON.stringify(skippedOutput, null, 2));
       console.log(`📝 Skipped records written to: ${skippedPath}`);
-      console.log(
-        `   - No name: ${skippedOutput.summary.noName} records`,
-      );
+      console.log(`   - No name: ${skippedOutput.summary.noName} records`);
       console.log(
         `   - Duplicates: ${skippedOutput.summary.duplicates} records\n`,
       );

@@ -60,10 +60,12 @@ const getCategoryInfo = (
     },
   };
 
-  return categoryMap[category] ?? {
-    label: "General Information",
-    color: "bg-zinc-100 text-zinc-700 border-zinc-300",
-  };
+  return (
+    categoryMap[category] ?? {
+      label: "General Information",
+      color: "bg-zinc-100 text-zinc-700 border-zinc-300",
+    }
+  );
 };
 
 /**

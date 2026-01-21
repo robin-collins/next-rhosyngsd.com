@@ -34,30 +34,33 @@ export default function SearchBar({
   const debounceTimer = useRef<NodeJS.Timeout | null>(null);
 
   // Fetch search results from API
-  const fetchSearchResults = useCallback(async (query: string) => {
-    try {
-      setLoading(true);
-      const response = await fetch(
-        `/api/search?q=${encodeURIComponent(query)}`,
-      );
+  const fetchSearchResults = useCallback(
+    async (query: string) => {
+      try {
+        setLoading(true);
+        const response = await fetch(
+          `/api/search?q=${encodeURIComponent(query)}`,
+        );
 
-      if (!response.ok) {
-        throw new Error("Search request failed");
+        if (!response.ok) {
+          throw new Error("Search request failed");
+        }
+
+        const data = await response.json();
+        useSearchStore.getState().setResults(data.results || []);
+
+        if (onResultsOpen && data.results.length > 0) {
+          onResultsOpen();
+        }
+      } catch (error: unknown) {
+        console.error("Search error:", error);
+        useSearchStore.getState().setResults([]);
+      } finally {
+        setLoading(false);
       }
-
-      const data = await response.json();
-      useSearchStore.getState().setResults(data.results || []);
-
-      if (onResultsOpen && data.results.length > 0) {
-        onResultsOpen();
-      }
-    } catch (error: unknown) {
-      console.error("Search error:", error);
-      useSearchStore.getState().setResults([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [setLoading, onResultsOpen]);
+    },
+    [setLoading, onResultsOpen],
+  );
 
   // Handle input change with debouncing
   const handleInputChange = useCallback(

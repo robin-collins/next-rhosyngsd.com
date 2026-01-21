@@ -110,7 +110,7 @@ volumes:
     external: true
   postgres_data:
     name: rhosyngsd_postgres_data
-    external: true    
+    external: true
   valkey_data:
     name: rhosyngsd_valkey_data
 

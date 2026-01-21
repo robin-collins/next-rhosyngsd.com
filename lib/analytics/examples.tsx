@@ -43,7 +43,14 @@ export function DogProfilePageExample({ dog }: { dog: DogProfile }) {
         : undefined,
       country: dog.country,
     });
-  }, [dog.id, dog.name, dog.is_stud_dog, dog.is_female, dog.birth_date, dog.country]);
+  }, [
+    dog.id,
+    dog.name,
+    dog.is_stud_dog,
+    dog.is_female,
+    dog.birth_date,
+    dog.country,
+  ]);
 
   return (
     <div>

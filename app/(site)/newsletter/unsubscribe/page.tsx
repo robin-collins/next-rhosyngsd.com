@@ -44,7 +44,9 @@ function UnsubscribeContent() {
             );
           } else {
             setStatus("error");
-            setMessage(data.error || "Failed to unsubscribe. Please try again.");
+            setMessage(
+              data.error || "Failed to unsubscribe. Please try again.",
+            );
           }
         } catch (error) {
           console.error("Unsubscribe error:", error);
@@ -126,8 +128,8 @@ function UnsubscribeContent() {
                 </h2>
                 <p className="text-text-secondary mb-6">{message}</p>
                 <p className="text-text-muted mb-6 text-sm">
-                  We&apos;re sorry to see you go. You can resubscribe at any time
-                  from our website.
+                  We&apos;re sorry to see you go. You can resubscribe at any
+                  time from our website.
                 </p>
                 <Link
                   href="/"
@@ -150,8 +152,8 @@ function UnsubscribeContent() {
                     Unsubscribe from Newsletter
                   </h2>
                   <p className="text-text-secondary">
-                    We&apos;re sorry to see you go. Enter your email address below to
-                    unsubscribe from our newsletter.
+                    We&apos;re sorry to see you go. Enter your email address
+                    below to unsubscribe from our newsletter.
                   </p>
                 </div>
 

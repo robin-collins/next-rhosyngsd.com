@@ -299,9 +299,9 @@ export default async function AboutPage() {
               Get in Touch
             </h2>
             <p className="text-rose-tint mb-8 text-lg leading-relaxed">
-              Whether you&apos;re interested in a puppy, have questions about our
-              breeding program, or want to learn more about the German Shepherd
-              breed, we&apos;d love to hear from you.
+              Whether you&apos;re interested in a puppy, have questions about
+              our breeding program, or want to learn more about the German
+              Shepherd breed, we&apos;d love to hear from you.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link

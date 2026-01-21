@@ -91,10 +91,7 @@ export async function POST(request: NextRequest) {
     if (existingSubscribers.length > 0) {
       const subscriber = existingSubscribers[0];
       if (!subscriber) {
-        return NextResponse.json(
-          { error: "Database error" },
-          { status: 500 },
-        );
+        return NextResponse.json({ error: "Database error" }, { status: 500 });
       }
 
       if (subscriber.is_active) {

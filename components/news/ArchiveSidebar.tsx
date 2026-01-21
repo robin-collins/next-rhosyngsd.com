@@ -116,9 +116,8 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
       {/* Years List */}
       <div className="space-y-2">
         {years.map((year) => {
-          const yearArchives = archivesByYear[year]?.sort(
-            (a, b) => b.month - a.month,
-          ) ?? [];
+          const yearArchives =
+            archivesByYear[year]?.sort((a, b) => b.month - a.month) ?? [];
           const isExpanded = expandedYears.has(year);
           const totalCount = yearArchives.reduce(
             (sum, archive) => sum + archive.count,

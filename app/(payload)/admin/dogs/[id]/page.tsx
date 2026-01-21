@@ -31,7 +31,7 @@ export default async function DogEditPage({
       is_stud_dog, is_female, is_upcoming, display_order, activated,
       created_at, updated_at
     FROM public.dogs
-    WHERE id = ${dogId}`
+    WHERE id = ${dogId}`,
   );
 
   const rows = result.rows as Record<string, unknown>[];
@@ -109,7 +109,9 @@ export default async function DogEditPage({
             >
               Edit Dog: {dog.name as string}
             </h1>
-            <p style={{ color: "#666", fontSize: "14px" }}>ID: {dog.id as number}</p>
+            <p style={{ color: "#666", fontSize: "14px" }}>
+              ID: {dog.id as number}
+            </p>
           </div>
           <Link
             href="/admin/dogs"

@@ -17,12 +17,7 @@ export {
 } from "./AwardIcons";
 
 // Health Icons - Medical and certification
-export {
-  HipIcon,
-  DnaIcon,
-  ShieldCheckIcon,
-  HeartPawIcon,
-} from "./HealthIcons";
+export { HipIcon, DnaIcon, ShieldCheckIcon, HeartPawIcon } from "./HealthIcons";
 
 // UI Icons - General interface elements
 export {

@@ -84,7 +84,8 @@ export const SiteSettings: GlobalConfig = {
           required: true,
           defaultValue: 50,
           admin: {
-            description: "Number displayed in '50+ Years' badge (update annually)",
+            description:
+              "Number displayed in '50+ Years' badge (update annually)",
           },
         },
         {
@@ -109,7 +110,8 @@ export const SiteSettings: GlobalConfig = {
           defaultValue:
             "Rhosyn German Shepherds - Over 50 years of breeding excellence in South Australia. Health-tested, family-focused German Shepherd puppies.",
           admin: {
-            description: "Default meta description for pages without custom SEO",
+            description:
+              "Default meta description for pages without custom SEO",
           },
         },
         {

@@ -61,7 +61,8 @@ async function validateDogs(
 
   results.push({
     category: "Active Dogs",
-    passed: Number(sourceActive[0].count) === parseInt(targetActive.rows[0].count),
+    passed:
+      Number(sourceActive[0].count) === parseInt(targetActive.rows[0].count),
     details: `Source: ${formatNumber(Number(sourceActive[0].count))}, Target: ${formatNumber(targetActive.rows[0].count)}`,
   });
 
@@ -75,7 +76,9 @@ async function validateDogs(
 
   results.push({
     category: "Stud Dogs",
-    passed: Number(sourceStudDogs[0].count) === parseInt(targetStudDogs.rows[0].count),
+    passed:
+      Number(sourceStudDogs[0].count) ===
+      parseInt(targetStudDogs.rows[0].count),
     details: `Source: ${sourceStudDogs[0].count}, Target: ${targetStudDogs.rows[0].count}`,
   });
 
@@ -88,7 +91,8 @@ async function validateDogs(
 
   results.push({
     category: "Breeding Females",
-    passed: Number(sourceFemales[0].count) === parseInt(targetFemales.rows[0].count),
+    passed:
+      Number(sourceFemales[0].count) === parseInt(targetFemales.rows[0].count),
     details: `Source: ${sourceFemales[0].count}, Target: ${targetFemales.rows[0].count}`,
   });
 
@@ -101,7 +105,9 @@ async function validateDogs(
 
   results.push({
     category: "Upcoming Dogs",
-    passed: Number(sourceUpcoming[0].count) === parseInt(targetUpcoming.rows[0].count),
+    passed:
+      Number(sourceUpcoming[0].count) ===
+      parseInt(targetUpcoming.rows[0].count),
     details: `Source: ${sourceUpcoming[0].count}, Target: ${targetUpcoming.rows[0].count}`,
   });
 
@@ -203,7 +209,8 @@ async function validatePhotos(
 
   results.push({
     category: "Photos Count",
-    passed: Number(sourceCount[0].count) === parseInt(targetCount.rows[0].count),
+    passed:
+      Number(sourceCount[0].count) === parseInt(targetCount.rows[0].count),
     details: `Source: ${formatNumber(Number(sourceCount[0].count))}, Target: ${formatNumber(targetCount.rows[0].count)}`,
   });
 
@@ -217,7 +224,8 @@ async function validatePhotos(
 
   results.push({
     category: "Active Photos",
-    passed: Number(sourceActive[0].count) === parseInt(targetActive.rows[0].count),
+    passed:
+      Number(sourceActive[0].count) === parseInt(targetActive.rows[0].count),
     details: `Source: ${formatNumber(Number(sourceActive[0].count))}, Target: ${formatNumber(targetActive.rows[0].count)}`,
   });
 

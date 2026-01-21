@@ -14,7 +14,10 @@ import { Pool, PoolClient } from "pg";
 // Uses POSTGRES_* variables (set in .env) with DB_* fallbacks for compatibility
 const DB_CONFIG = {
   host: process.env.POSTGRES_HOST ?? process.env.DB_HOST ?? "localhost",
-  port: parseInt(process.env.POSTGRES_PORT ?? process.env.DB_PORT ?? "5432", 10),
+  port: parseInt(
+    process.env.POSTGRES_PORT ?? process.env.DB_PORT ?? "5432",
+    10,
+  ),
   database: process.env.POSTGRES_DB ?? process.env.DB_NAME ?? "rhosyn_gsd",
   user: process.env.POSTGRES_USER ?? process.env.DB_USER ?? "postgres",
   password: process.env.POSTGRES_PASSWORD ?? process.env.DB_PASSWORD ?? "",

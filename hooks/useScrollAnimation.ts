@@ -27,7 +27,7 @@ interface ScrollAnimationOptions {
  * The hook adds .visible class when element enters viewport.
  */
 export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(
-  options: ScrollAnimationOptions = {}
+  options: ScrollAnimationOptions = {},
 ) {
   const {
     rootMargin = "0px 0px -100px 0px",
@@ -60,7 +60,7 @@ export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(
           }
         });
       },
-      { rootMargin, threshold }
+      { rootMargin, threshold },
     );
 
     observer.observe(element);
@@ -87,7 +87,7 @@ export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(
  */
 export function useScrollAnimationObserver(
   containerRef: React.RefObject<HTMLElement | null>,
-  options: ScrollAnimationOptions = {}
+  options: ScrollAnimationOptions = {},
 ) {
   const {
     rootMargin = "0px 0px -100px 0px",
@@ -120,7 +120,7 @@ export function useScrollAnimationObserver(
           }
         });
       },
-      { rootMargin, threshold }
+      { rootMargin, threshold },
     );
 
     // Observe all animated elements within the container

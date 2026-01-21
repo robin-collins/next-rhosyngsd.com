@@ -47,7 +47,7 @@ export const DogPhotos: CollectionConfig = {
           const dogName = data.dogName;
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const result = await (req.payload.db.drizzle.execute as any)(
-            sql`SELECT id FROM public.dogs WHERE name = ${dogName} AND activated = TRUE LIMIT 1`
+            sql`SELECT id FROM public.dogs WHERE name = ${dogName} AND activated = TRUE LIMIT 1`,
           );
           const rows = result.rows as { id: number }[];
           if (rows?.[0]) {

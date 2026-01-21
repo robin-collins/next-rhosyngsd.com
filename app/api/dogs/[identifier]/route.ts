@@ -190,10 +190,7 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(
-      { error: "Failed to fetch dog" },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: "Failed to fetch dog" }, { status: 500 });
   }
 }
 

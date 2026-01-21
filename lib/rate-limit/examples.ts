@@ -38,7 +38,7 @@ export async function exampleContactFormHandler(request: NextRequest) {
   }
 
   // Process request (validation, verification, etc.)
-  void await request.json();
+  void (await request.json());
 
   // Your contact form logic here...
   const success = true; // placeholder

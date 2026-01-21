@@ -27,14 +27,14 @@ export default async function DogsAdminPage({
       : sql`SELECT id, name, sex, date_of_birth, is_stud_dog, is_female, is_upcoming, activated
             FROM public.dogs
             ORDER BY name
-            LIMIT ${limit} OFFSET ${offset}`
+            LIMIT ${limit} OFFSET ${offset}`,
   );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const countResult = await (payload.db.drizzle.execute as any)(
     searchQuery
       ? sql`SELECT COUNT(*) as total FROM public.dogs WHERE name ILIKE ${`%${searchQuery}%`}`
-      : sql`SELECT COUNT(*) as total FROM public.dogs`
+      : sql`SELECT COUNT(*) as total FROM public.dogs`,
   );
 
   const dogs = result.rows as Record<string, unknown>[];
@@ -227,7 +227,10 @@ export default async function DogsAdminPage({
             </thead>
             <tbody>
               {dogs.map((dog: Record<string, unknown>) => (
-                <tr key={dog.id as number} style={{ borderBottom: "1px solid #e5e7eb" }}>
+                <tr
+                  key={dog.id as number}
+                  style={{ borderBottom: "1px solid #e5e7eb" }}
+                >
                   <td
                     style={{
                       padding: "12px 16px",
@@ -254,7 +257,9 @@ export default async function DogsAdminPage({
                     }}
                   >
                     {dog.date_of_birth
-                      ? new Date(dog.date_of_birth as string).toLocaleDateString("en-GB")
+                      ? new Date(
+                          dog.date_of_birth as string,
+                        ).toLocaleDateString("en-GB")
                       : "-"}
                   </td>
                   <td

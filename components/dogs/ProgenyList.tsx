@@ -44,50 +44,49 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
 
   // Fetch progeny data
-  const fetchProgeny = useCallback(async (
-    pageNum: number,
-    sex: SexFilter,
-    append = false,
-  ) => {
-    try {
-      if (append) {
-        setLoadingMore(true);
-      } else {
-        setLoading(true);
+  const fetchProgeny = useCallback(
+    async (pageNum: number, sex: SexFilter, append = false) => {
+      try {
+        if (append) {
+          setLoadingMore(true);
+        } else {
+          setLoading(true);
+        }
+        setError(null);
+
+        const params = new URLSearchParams({
+          sex,
+          page: pageNum.toString(),
+          limit: "20",
+        });
+
+        const response = await fetch(`/api/dogs/${dogSlug}/progeny?${params}`);
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch progeny");
+        }
+
+        const data: ProgenyResponse = await response.json();
+
+        if (append) {
+          setProgeny((prev) => [...prev, ...data.progeny]);
+        } else {
+          setProgeny(data.progeny);
+        }
+
+        setTotal(data.total);
+        setPage(data.page);
+        setTotalPages(data.totalPages);
+      } catch (err: unknown) {
+        console.error("[ProgenyList] Error fetching progeny:", err);
+        setError(err instanceof Error ? err.message : "An error occurred");
+      } finally {
+        setLoading(false);
+        setLoadingMore(false);
       }
-      setError(null);
-
-      const params = new URLSearchParams({
-        sex,
-        page: pageNum.toString(),
-        limit: "20",
-      });
-
-      const response = await fetch(`/api/dogs/${dogSlug}/progeny?${params}`);
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch progeny");
-      }
-
-      const data: ProgenyResponse = await response.json();
-
-      if (append) {
-        setProgeny((prev) => [...prev, ...data.progeny]);
-      } else {
-        setProgeny(data.progeny);
-      }
-
-      setTotal(data.total);
-      setPage(data.page);
-      setTotalPages(data.totalPages);
-    } catch (err: unknown) {
-      console.error("[ProgenyList] Error fetching progeny:", err);
-      setError(err instanceof Error ? err.message : "An error occurred");
-    } finally {
-      setLoading(false);
-      setLoadingMore(false);
-    }
-  }, [dogSlug]);
+    },
+    [dogSlug],
+  );
 
   // Initial load and filter changes
   useEffect(() => {

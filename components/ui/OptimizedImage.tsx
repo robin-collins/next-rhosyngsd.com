@@ -134,7 +134,13 @@ export default function OptimizedImage({
           style={{ width, height }}
         />
       )}
-      <Image {...baseProps} alt={alt} width={width} height={height} sizes={sizes} />
+      <Image
+        {...baseProps}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes={sizes}
+      />
       {hasError && imgSrc === fallbackSrc && (
         <div
           className="absolute inset-0 flex items-center justify-center bg-gray-100 text-sm text-gray-400"

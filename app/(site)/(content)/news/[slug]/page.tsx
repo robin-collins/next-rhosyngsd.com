@@ -3,7 +3,11 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
-import { NewsCard, type NewsArticle, type LexicalContent } from "@/components/news/NewsCard";
+import {
+  NewsCard,
+  type NewsArticle,
+  type LexicalContent,
+} from "@/components/news/NewsCard";
 
 interface NewsArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -265,18 +269,20 @@ async function fetchArticle(slug: string): Promise<NewsArticle | null> {
       depth: 2,
     });
 
-    const doc = result.docs[0] as {
-      id: string | number;
-      title: string;
-      slug: string;
-      excerpt?: string;
-      content: unknown;
-      featuredImage?: { url?: string; alt?: string };
-      author?: { name?: string };
-      seo?: { title?: string; description?: string };
-      publishedAt: string;
-      status: string;
-    } | undefined;
+    const doc = result.docs[0] as
+      | {
+          id: string | number;
+          title: string;
+          slug: string;
+          excerpt?: string;
+          content: unknown;
+          featuredImage?: { url?: string; alt?: string };
+          author?: { name?: string };
+          seo?: { title?: string; description?: string };
+          publishedAt: string;
+          status: string;
+        }
+      | undefined;
 
     if (!doc) {
       return null;

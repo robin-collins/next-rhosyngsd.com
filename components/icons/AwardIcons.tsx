@@ -5,10 +5,30 @@ type IconProps = SVGProps<SVGSVGElement>;
 export function RosetteIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 60 80" aria-hidden="true" {...props}>
-      <polygon fill="currentColor" points="20,45 10,80 25,65 30,80 35,65 40,80 50,45" opacity="0.8" />
+      <polygon
+        fill="currentColor"
+        points="20,45 10,80 25,65 30,80 35,65 40,80 50,45"
+        opacity="0.8"
+      />
       <circle fill="currentColor" cx="30" cy="25" r="23" />
-      <circle fill="none" stroke="currentColor" strokeWidth="2" cx="30" cy="25" r="18" />
-      <text x="30" y="30" textAnchor="middle" fill="currentColor" fontSize="12" fontWeight="bold">1</text>
+      <circle
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        cx="30"
+        cy="25"
+        r="18"
+      />
+      <text
+        x="30"
+        y="30"
+        textAnchor="middle"
+        fill="currentColor"
+        fontSize="12"
+        fontWeight="bold"
+      >
+        1
+      </text>
     </svg>
   );
 }
@@ -39,7 +59,10 @@ export function TrophyIcon(props: IconProps) {
 export function StarIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 50 50" aria-hidden="true" {...props}>
-      <polygon fill="currentColor" points="25,2 32,18 50,20 37,33 40,50 25,42 10,50 13,33 0,20 18,18" />
+      <polygon
+        fill="currentColor"
+        points="25,2 32,18 50,20 37,33 40,50 25,42 10,50 13,33 0,20 18,18"
+      />
     </svg>
   );
 }
@@ -48,9 +71,21 @@ export function CertificateIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 60 50" aria-hidden="true" {...props}>
       <rect fill="currentColor" x="0" y="0" width="60" height="40" rx="2" />
-      <rect fill="currentColor" x="5" y="5" width="50" height="30" rx="1" opacity="0.3" />
+      <rect
+        fill="currentColor"
+        x="5"
+        y="5"
+        width="50"
+        height="30"
+        rx="1"
+        opacity="0.3"
+      />
       <circle fill="currentColor" cx="50" cy="40" r="10" />
-      <path fill="currentColor" d="M46,40L48,44L52,44L49,47L50,51L46,48L42,51L43,47L40,44L44,44Z" opacity="0.7" />
+      <path
+        fill="currentColor"
+        d="M46,40L48,44L52,44L49,47L50,51L46,48L42,51L43,47L40,44L44,44Z"
+        opacity="0.7"
+      />
     </svg>
   );
 }

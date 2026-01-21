@@ -49,7 +49,6 @@ interface LegacyPhoto {
   admin_name: string;
 }
 
-
 /**
  * Migrate photos to PayloadCMS dog-photos collection
  *
@@ -166,16 +165,26 @@ export async function migratePhotos(
               const categoryFolder = photo.image_category || "default";
 
               // Try the main image file first
-              const potentialPath = join(legacyPhotosDir, categoryFolder, photo.image_file);
+              const potentialPath = join(
+                legacyPhotosDir,
+                categoryFolder,
+                photo.image_file,
+              );
               if (existsSync(potentialPath)) {
                 filePath = potentialPath;
               } else {
                 // Fall back to small/thumbnail version
-                const smallPath = join(legacyPhotosDir, categoryFolder, photo.image_file_small);
+                const smallPath = join(
+                  legacyPhotosDir,
+                  categoryFolder,
+                  photo.image_file_small,
+                );
                 if (existsSync(smallPath)) {
                   filePath = smallPath;
                 } else if (config.options.verbose) {
-                  console.warn(`⚠ File not found: ${categoryFolder}/${photo.image_file} or ${categoryFolder}/${photo.image_file_small}`);
+                  console.warn(
+                    `⚠ File not found: ${categoryFolder}/${photo.image_file} or ${categoryFolder}/${photo.image_file_small}`,
+                  );
                 }
               }
             }
@@ -352,7 +361,9 @@ export async function verifyDogNames(config: MigrationConfig): Promise<void> {
 
   try {
     // Get all unique dog names from photos
-    const [photoNames] = await sourceConn.query<{ image_animal_name: string }[]>(`
+    const [photoNames] = await sourceConn.query<
+      { image_animal_name: string }[]
+    >(`
       SELECT DISTINCT image_animal_name
       FROM images
       WHERE image_animal_name IS NOT NULL AND image_animal_name != ''
@@ -371,7 +382,7 @@ export async function verifyDogNames(config: MigrationConfig): Promise<void> {
       // Query PostgreSQL directly via drizzle
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const result = await (payload.db.drizzle.execute as any)(
-        sql`SELECT id FROM public.dogs WHERE name = ${dogName} AND activated = TRUE LIMIT 1`
+        sql`SELECT id FROM public.dogs WHERE name = ${dogName} AND activated = TRUE LIMIT 1`,
       );
 
       if (result.rows && (result.rows as unknown[]).length > 0) {

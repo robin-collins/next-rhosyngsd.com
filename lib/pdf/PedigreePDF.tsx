@@ -9,13 +9,7 @@
  */
 
 import React from "react";
-import {
-  Document,
-  Page,
-  Text,
-  View,
-  StyleSheet,
-} from "@react-pdf/renderer";
+import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
 import type { PedigreeResponse } from "@/lib/schemas/dog";
 import type { LinebreedingAnalysis } from "@/lib/linebreeding";
 
@@ -437,9 +431,7 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
                 ))}
               {linebreeding.common_ancestors.length > 5 && (
                 <Text
-                  style={
-                    { fontSize: 8, color: "#666", marginTop: 4 } as const
-                  }
+                  style={{ fontSize: 8, color: "#666", marginTop: 4 } as const}
                 >
                   ...and {linebreeding.common_ancestors.length - 5} more
                 </Text>

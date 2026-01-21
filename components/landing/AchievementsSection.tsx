@@ -38,7 +38,7 @@ interface AchievementsSectionProps {
 function useCounterAnimation(
   target: number,
   isVisible: boolean,
-  duration: number = 2000
+  duration: number = 2000,
 ): number {
   const [count, setCount] = useState(0);
   const hasAnimated = useRef(false);
@@ -86,19 +86,21 @@ function CounterCard({
 
   return (
     <div
-      className="achievement-card text-center p-xl px-lg bg-white/[0.03] border border-white/[0.08] rounded transition-all duration-400 hover:bg-white/[0.06] hover:border-gold/30 hover:-translate-y-[5px]"
+      className="achievement-card p-xl px-lg hover:border-gold/30 rounded border border-white/[0.08] bg-white/[0.03] text-center transition-all duration-400 hover:-translate-y-[5px] hover:bg-white/[0.06]"
       style={{
         animationDelay: `${(index + 1) * 0.1}s`,
       }}
     >
-      <Icon className="achievement-card__icon w-[50px] h-[50px] mx-auto mb-md text-gold opacity-80" />
-      <div className="achievement-card__number font-display text-[clamp(2.5rem,4vw,3.5rem)] font-bold text-white leading-none mb-xs">
+      <Icon className="achievement-card__icon mb-md text-gold mx-auto h-[50px] w-[50px] opacity-80" />
+      <div className="achievement-card__number font-display mb-xs text-[clamp(2.5rem,4vw,3.5rem)] leading-none font-bold text-white">
         <span>{count}</span>
         {stat.suffix && (
-          <span className="counter-suffix text-rhosyn-light">{stat.suffix}</span>
+          <span className="counter-suffix text-rhosyn-light">
+            {stat.suffix}
+          </span>
         )}
       </div>
-      <div className="achievement-card__label text-[0.75rem] font-medium tracking-[0.1em] uppercase text-white/60">
+      <div className="achievement-card__label text-[0.75rem] font-medium tracking-[0.1em] text-white/60 uppercase">
         {stat.label}
       </div>
     </div>
@@ -122,7 +124,7 @@ export default function AchievementsSection({
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
 
     if (sectionRef.current) {
@@ -149,27 +151,27 @@ export default function AchievementsSection({
         }}
       />
 
-      <div className="container mx-auto px-lg relative z-[2]">
+      <div className="px-lg relative z-[2] container mx-auto">
         {/* Header */}
-        <div className="achievements__header text-center mb-2xl">
+        <div className="achievements__header mb-2xl text-center">
           <span
             className="section-label text-gold justify-center"
             style={{ color: "var(--gold)" }}
           >
             Our Record
           </span>
-          <h2 className="text-white mb-md">
+          <h2 className="mb-md text-white">
             A Legacy of <span className="gold-shimmer">Championship</span>{" "}
             Excellence
           </h2>
-          <p className="text-white/70 max-w-[600px] mx-auto">
+          <p className="mx-auto max-w-[600px] text-white/70">
             Over five decades, Rhosyn has established an unparalleled record of
             breeding and showing success in Australian German Shepherd circles.
           </p>
         </div>
 
         {/* Achievement Grid */}
-        <div className="achievements__grid grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-lg">
+        <div className="achievements__grid gap-lg grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
           {stats.map((stat, index) => (
             <CounterCard
               key={stat.label}

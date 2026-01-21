@@ -64,33 +64,47 @@ export function AboutSection({
     if (lexicalContent.root && lexicalContent.root.children) {
       return (
         <div className="space-y-4">
-          {lexicalContent.root.children.map((node: LexicalNode, index: number) => {
-            if (node.type === "paragraph") {
-              return (
-                <p key={index} className="text-text-secondary leading-relaxed">
-                  {node.children?.map((child: LexicalNode, childIndex: number) => {
-                    if (child.type === "text") {
-                      return <React.Fragment key={childIndex}>{child.text}</React.Fragment>;
-                    }
-                    return null;
-                  })}
-                </p>
-              );
-            }
-            if (node.type === "heading") {
-              const HeadingTag = `h${node.tag}` as React.ElementType;
-              const headingText = node.children?.map((child: LexicalNode) => child.text ?? "").join("") ?? "";
-              return (
-                <HeadingTag
-                  key={index}
-                  className="font-display text-text-primary mt-6 mb-3 font-semibold"
-                >
-                  {headingText}
-                </HeadingTag>
-              );
-            }
-            return null;
-          })}
+          {lexicalContent.root.children.map(
+            (node: LexicalNode, index: number) => {
+              if (node.type === "paragraph") {
+                return (
+                  <p
+                    key={index}
+                    className="text-text-secondary leading-relaxed"
+                  >
+                    {node.children?.map(
+                      (child: LexicalNode, childIndex: number) => {
+                        if (child.type === "text") {
+                          return (
+                            <React.Fragment key={childIndex}>
+                              {child.text}
+                            </React.Fragment>
+                          );
+                        }
+                        return null;
+                      },
+                    )}
+                  </p>
+                );
+              }
+              if (node.type === "heading") {
+                const HeadingTag = `h${node.tag}` as React.ElementType;
+                const headingText =
+                  node.children
+                    ?.map((child: LexicalNode) => child.text ?? "")
+                    .join("") ?? "";
+                return (
+                  <HeadingTag
+                    key={index}
+                    className="font-display text-text-primary mt-6 mb-3 font-semibold"
+                  >
+                    {headingText}
+                  </HeadingTag>
+                );
+              }
+              return null;
+            },
+          )}
         </div>
       );
     }

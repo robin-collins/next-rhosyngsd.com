@@ -5,13 +5,13 @@
  * Generates and downloads a PDF pedigree certificate
  */
 
-import { NextRequest, NextResponse } from 'next/server';
-import { renderToStream } from '@react-pdf/renderer';
-import { query, pool } from '@/lib/db';
-import { cache, pedigreeKey, CACHE_TTL } from '@/lib/cache';
-import type { PedigreeResponse } from '@/lib/schemas/dog';
-import type { LinebreedingAnalysis } from '@/lib/linebreeding';
-import { PedigreePDF } from '@/lib/pdf/PedigreePDF';
+import { NextRequest, NextResponse } from "next/server";
+import { renderToStream } from "@react-pdf/renderer";
+import { query, pool } from "@/lib/db";
+import { cache, pedigreeKey, CACHE_TTL } from "@/lib/cache";
+import type { PedigreeResponse } from "@/lib/schemas/dog";
+import type { LinebreedingAnalysis } from "@/lib/linebreeding";
+import { PedigreePDF } from "@/lib/pdf/PedigreePDF";
 
 /**
  * SQL row result from pedigree query
@@ -47,11 +47,11 @@ interface PedigreeRow {
  */
 export async function GET(
   _request: NextRequest,
-  context: { params: Promise<{ slug: string }> }
+  context: { params: Promise<{ slug: string }> },
 ) {
   try {
     const { slug } = await context.params;
-    const dogName = slug.replace(/-/g, ' ');
+    const dogName = slug.replace(/-/g, " ");
 
     // Try to get pedigree from cache first
     const cacheKey = pedigreeKey(slug);
@@ -142,17 +142,14 @@ export async function GET(
       const rows = await query<PedigreeRow>(pedigreeQuery, [dogName]);
 
       if (rows.length === 0) {
-        return NextResponse.json(
-          { error: 'Dog not found' },
-          { status: 404 }
-        );
+        return NextResponse.json({ error: "Dog not found" }, { status: 404 });
       }
 
       const targetRow = rows.find((r) => r.gen === 0);
       if (!targetRow) {
         return NextResponse.json(
-          { error: 'Invalid pedigree data' },
-          { status: 500 }
+          { error: "Invalid pedigree data" },
+          { status: 500 },
         );
       }
 
@@ -162,7 +159,10 @@ export async function GET(
           id: r.id,
           name: r.name,
           sex: r.sex as "M" | "F" | null,
-          date_of_birth: r.date_of_birth && typeof r.date_of_birth === "string" ? new Date(r.date_of_birth) : null,
+          date_of_birth:
+            r.date_of_birth && typeof r.date_of_birth === "string"
+              ? new Date(r.date_of_birth)
+              : null,
           registration_number: r.registration_number,
           titles: r.titles,
           obedience: r.obedience,
@@ -181,23 +181,33 @@ export async function GET(
 
       const linebreeding = rows
         .filter((r) => r.is_common_ancestor && r.gen > 0)
-        .reduce((acc: Array<{ name: string; lb_gens: string; min_gen: number }>, r) => {
-          if (!acc.find((a) => a.name === r.name)) {
-            acc.push({
-              name: r.name,
-              lb_gens: r.appears_in_generations || '',
-              min_gen: r.gen,
-            });
-          }
-          return acc;
-        }, []);
+        .reduce(
+          (
+            acc: Array<{ name: string; lb_gens: string; min_gen: number }>,
+            r,
+          ) => {
+            if (!acc.find((a) => a.name === r.name)) {
+              acc.push({
+                name: r.name,
+                lb_gens: r.appears_in_generations || "",
+                min_gen: r.gen,
+              });
+            }
+            return acc;
+          },
+          [],
+        );
 
       pedigreeData = {
         target: {
           id: targetRow.id,
           name: targetRow.name,
           sex: targetRow.sex as "M" | "F" | null,
-          date_of_birth: targetRow.date_of_birth && typeof targetRow.date_of_birth === "string" ? new Date(targetRow.date_of_birth) : null,
+          date_of_birth:
+            targetRow.date_of_birth &&
+            typeof targetRow.date_of_birth === "string"
+              ? new Date(targetRow.date_of_birth)
+              : null,
           registration_number: targetRow.registration_number,
           titles: targetRow.titles,
           obedience: targetRow.obedience,
@@ -215,7 +225,7 @@ export async function GET(
         },
         ancestors,
         linebreeding,
-        linebreeding_summary: targetRow.linebreeding_summary || 'None detected',
+        linebreeding_summary: targetRow.linebreeding_summary || "None detected",
       };
 
       await cache.set(cacheKey, pedigreeData, CACHE_TTL.LONG);
@@ -305,7 +315,7 @@ export async function GET(
       LEFT JOIN common_ancestors ca ON true
       GROUP BY ls.total_coi, ls.summary;
       `,
-      [dogName]
+      [dogName],
     );
 
     const lbRow = lbResult.rows[0];
@@ -315,12 +325,15 @@ export async function GET(
       coi_percentage: coiPercentage,
       coi_classification: classifyCOI(coiPercentage),
       common_ancestors: lbRow?.common_ancestors || [],
-      summary: lbRow?.summary || 'No common ancestors detected',
+      summary: lbRow?.summary || "No common ancestors detected",
     };
 
     // Generate PDF
     const pdfStream = await renderToStream(
-      <PedigreePDF pedigree={pedigreeData} linebreeding={linebreedingAnalysis} />
+      <PedigreePDF
+        pedigree={pedigreeData}
+        linebreeding={linebreedingAnalysis}
+      />,
     );
 
     // Convert stream to buffer
@@ -334,25 +347,25 @@ export async function GET(
     const filename = `${slug}-pedigree.pdf`;
     return new NextResponse(pdfBuffer, {
       headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="${filename}"`,
-        'Cache-Control': 'public, max-age=3600',
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="${filename}"`,
+        "Cache-Control": "public, max-age=3600",
       },
     });
   } catch (error) {
-    console.error('[API] Error generating PDF:', error);
+    console.error("[API] Error generating PDF:", error);
     return NextResponse.json(
-      { error: 'Failed to generate PDF' },
-      { status: 500 }
+      { error: "Failed to generate PDF" },
+      { status: 500 },
     );
   }
 }
 
 // Helper function to classify COI
 function classifyCOI(coiPercentage: number): string {
-  if (coiPercentage === 0) return 'No inbreeding detected';
-  if (coiPercentage < 6.25) return 'Low inbreeding (<6.25%)';
-  if (coiPercentage < 12.5) return 'Moderate inbreeding (6.25-12.5%)';
-  if (coiPercentage < 25) return 'High inbreeding (12.5-25%)';
-  return 'Very high inbreeding (>25%)';
+  if (coiPercentage === 0) return "No inbreeding detected";
+  if (coiPercentage < 6.25) return "Low inbreeding (<6.25%)";
+  if (coiPercentage < 12.5) return "Moderate inbreeding (6.25-12.5%)";
+  if (coiPercentage < 25) return "High inbreeding (12.5-25%)";
+  return "Very high inbreeding (>25%)";
 }

@@ -129,7 +129,10 @@ function renderLexicalContent(content: RenderLexicalContent): React.ReactNode {
     );
   }
 
-  const renderNode = (node: RenderLexicalNode, index: number): React.ReactNode => {
+  const renderNode = (
+    node: RenderLexicalNode,
+    index: number,
+  ): React.ReactNode => {
     if (node.type === "text") {
       let text: React.ReactNode = node.text || "";
 

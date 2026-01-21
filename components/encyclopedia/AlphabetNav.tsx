@@ -17,7 +17,7 @@ export function AlphabetNav({
 }: AlphabetNavProps) {
   const activeLetters = useMemo(
     () => new Set(availableLetters.map((l) => l.toUpperCase())),
-    [availableLetters]
+    [availableLetters],
   );
 
   const handleLetterClick = (letter: string) => {
