@@ -12,6 +12,16 @@ interface Dog {
   is_female: boolean;
   is_upcoming: boolean;
   activated: boolean;
+  grade: string | null;
+}
+
+interface Filters {
+  sex: string;
+  grade: string;
+  is_stud_dog: boolean;
+  is_female: boolean;
+  is_upcoming: boolean;
+  activated: string;
 }
 
 interface DogsListViewProps {
@@ -36,19 +46,32 @@ export function DogsListView({
   const [page, setPage] = useState(initialPage);
   const [search, setSearch] = useState(initialSearch);
   const [isLoading, setIsLoading] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  const [filters, setFilters] = useState<Filters>({
+    sex: "",
+    grade: "",
+    is_stud_dog: false,
+    is_female: false,
+    is_upcoming: false,
+    activated: "",
+  });
   const limit = 50;
   const totalPages = Math.ceil(total / limit);
 
-  const fetchDogs = useCallback(async (pageNum: number, searchQuery: string) => {
+  const fetchDogs = useCallback(async (pageNum: number, searchQuery: string, currentFilters: Filters) => {
     setIsLoading(true);
     try {
       const params = new URLSearchParams({
         page: pageNum.toString(),
         limit: limit.toString(),
       });
-      if (searchQuery) {
-        params.append("q", searchQuery);
-      }
+      if (searchQuery) params.append("q", searchQuery);
+      if (currentFilters.sex) params.append("sex", currentFilters.sex);
+      if (currentFilters.grade) params.append("grade", currentFilters.grade);
+      if (currentFilters.is_stud_dog) params.append("is_stud_dog", "true");
+      if (currentFilters.is_female) params.append("is_female", "true");
+      if (currentFilters.is_upcoming) params.append("is_upcoming", "true");
+      if (currentFilters.activated) params.append("activated", currentFilters.activated);
 
       const res = await fetch(`/api/admin/dogs?${params.toString()}`);
       if (res.ok) {
@@ -65,20 +88,44 @@ export function DogsListView({
 
   useEffect(() => {
     if (initialDogs.length === 0) {
-      fetchDogs(page, search);
+      fetchDogs(page, search, filters);
     }
-  }, [initialDogs.length, fetchDogs, page, search]);
+  }, [initialDogs.length, fetchDogs, page, search, filters]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setPage(1);
-    fetchDogs(1, search);
+    fetchDogs(1, search, filters);
   };
 
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
-    fetchDogs(newPage, search);
+    fetchDogs(newPage, search, filters);
   };
+
+  const handleFilterChange = (key: keyof Filters, value: string | boolean) => {
+    const newFilters = { ...filters, [key]: value };
+    setFilters(newFilters);
+    setPage(1);
+    fetchDogs(1, search, newFilters);
+  };
+
+  const clearFilters = () => {
+    const emptyFilters: Filters = {
+      sex: "",
+      grade: "",
+      is_stud_dog: false,
+      is_female: false,
+      is_upcoming: false,
+      activated: "",
+    };
+    setFilters(emptyFilters);
+    setSearch("");
+    setPage(1);
+    fetchDogs(1, "", emptyFilters);
+  };
+
+  const hasActiveFilters = filters.sex || filters.grade || filters.is_stud_dog || filters.is_female || filters.is_upcoming || filters.activated;
 
   const formatDate = (dateString: string | null) => {
     if (!dateString) return "-";
@@ -113,57 +160,71 @@ export function DogsListView({
         </div>
 
         <form onSubmit={handleSearch} style={{ marginBottom: "20px" }}>
-          <div style={{ display: "flex", gap: "10px" }}>
+          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name..."
-              style={{
-                padding: "10px 15px",
-                width: "400px",
-                border: "1px solid #ddd",
-                borderRadius: "4px",
-                fontSize: "14px",
-              }}
+              style={{ padding: "10px 15px", width: "300px", border: "1px solid #ddd", borderRadius: "4px", fontSize: "14px" }}
             />
-            <button
-              type="submit"
-              disabled={isLoading}
-              style={{
-                padding: "10px 20px",
-                backgroundColor: "#0070f3",
-                color: "white",
-                border: "none",
-                borderRadius: "4px",
-                cursor: "pointer",
-                fontSize: "14px",
-              }}
-            >
+            <button type="submit" disabled={isLoading} style={{ padding: "10px 20px", backgroundColor: "#0070f3", color: "white", border: "none", borderRadius: "4px", cursor: "pointer", fontSize: "14px" }}>
               {isLoading ? "..." : "Search"}
             </button>
-            {search && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearch("");
-                  setPage(1);
-                  fetchDogs(1, "");
-                }}
-                style={{
-                  padding: "10px 20px",
-                  backgroundColor: "#f5f5f5",
-                  color: "#333",
-                  border: "1px solid #ddd",
-                  borderRadius: "4px",
-                  cursor: "pointer",
-                  fontSize: "14px",
-                }}
-              >
-                Clear
+            <button type="button" onClick={() => setShowFilters(!showFilters)} style={{ padding: "10px 20px", backgroundColor: showFilters ? "#e5e7eb" : "#f5f5f5", color: "#333", border: "1px solid #ddd", borderRadius: "4px", cursor: "pointer", fontSize: "14px" }}>
+              Filters {hasActiveFilters && "*"}
+            </button>
+            {(search || hasActiveFilters) && (
+              <button type="button" onClick={clearFilters} style={{ padding: "10px 20px", backgroundColor: "#fee2e2", color: "#991b1b", border: "1px solid #fecaca", borderRadius: "4px", cursor: "pointer", fontSize: "14px" }}>
+                Clear All
               </button>
             )}
           </div>
+
+          {showFilters && (
+            <div style={{ marginTop: "15px", padding: "15px", backgroundColor: "#f9fafb", borderRadius: "8px", display: "flex", gap: "20px", flexWrap: "wrap" }}>
+              <div>
+                <label style={{ display: "block", fontSize: "12px", fontWeight: "600", color: "#6b7280", marginBottom: "4px" }}>Sex</label>
+                <select value={filters.sex} onChange={(e) => handleFilterChange("sex", e.target.value)} style={{ padding: "8px 12px", border: "1px solid #ddd", borderRadius: "4px", fontSize: "14px" }}>
+                  <option value="">All</option>
+                  <option value="M">Male</option>
+                  <option value="F">Female</option>
+                </select>
+              </div>
+              <div>
+                <label style={{ display: "block", fontSize: "12px", fontWeight: "600", color: "#6b7280", marginBottom: "4px" }}>Grade</label>
+                <select value={filters.grade} onChange={(e) => handleFilterChange("grade", e.target.value)} style={{ padding: "8px 12px", border: "1px solid #ddd", borderRadius: "4px", fontSize: "14px" }}>
+                  <option value="">All</option>
+                  <option value="Ex">Excellent</option>
+                  <option value="VG">Very Good</option>
+                  <option value="G">Good</option>
+                  <option value="Suff">Sufficient</option>
+                </select>
+              </div>
+              <div>
+                <label style={{ display: "block", fontSize: "12px", fontWeight: "600", color: "#6b7280", marginBottom: "4px" }}>Status</label>
+                <select value={filters.activated} onChange={(e) => handleFilterChange("activated", e.target.value)} style={{ padding: "8px 12px", border: "1px solid #ddd", borderRadius: "4px", fontSize: "14px" }}>
+                  <option value="">All</option>
+                  <option value="true">Active</option>
+                  <option value="false">Inactive</option>
+                </select>
+              </div>
+              <div style={{ display: "flex", gap: "15px", alignItems: "end" }}>
+                <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", cursor: "pointer" }}>
+                  <input type="checkbox" checked={filters.is_stud_dog} onChange={(e) => handleFilterChange("is_stud_dog", e.target.checked)} />
+                  Stud Dogs
+                </label>
+                <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", cursor: "pointer" }}>
+                  <input type="checkbox" checked={filters.is_female} onChange={(e) => handleFilterChange("is_female", e.target.checked)} />
+                  Breeding Females
+                </label>
+                <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "14px", cursor: "pointer" }}>
+                  <input type="checkbox" checked={filters.is_upcoming} onChange={(e) => handleFilterChange("is_upcoming", e.target.checked)} />
+                  Upcoming
+                </label>
+              </div>
+            </div>
+          )}
         </form>
 
         <div style={{ backgroundColor: "white", borderRadius: "8px", boxShadow: "0 1px 3px rgba(0,0,0,0.1)", overflow: "hidden" }}>
