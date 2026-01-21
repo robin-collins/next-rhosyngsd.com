@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import Script from "next/script";
 import { getAnalyticsConfig } from "@/lib/analytics";
 import { WebVitals } from "@/components/analytics/WebVitals";
+import { LandingHeader, FooterSection } from "@/components/landing";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -82,7 +83,9 @@ export default function SiteLayout({
       <body
         className={`${cormorant.variable} ${montserrat.variable} antialiased`}
       >
-        {children}
+        <LandingHeader />
+        <main>{children}</main>
+        <FooterSection />
 
         {/* Web Vitals Performance Monitoring */}
         <WebVitals
