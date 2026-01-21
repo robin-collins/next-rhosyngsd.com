@@ -250,16 +250,11 @@ export const Dogs: CollectionConfig = {
               fields: [
                 {
                   name: "grade",
-                  type: "select",
-                  options: [
-                    { label: "Excellent (Ex)", value: "Ex" },
-                    { label: "Very Good (VG)", value: "VG" },
-                    { label: "Good (G)", value: "G" },
-                    { label: "Sufficient (Suff)", value: "Suff" },
-                  ],
+                  type: "text",
+                  maxLength: 50,
                   admin: {
                     width: "50%",
-                    description: "Breed survey grade",
+                    description: "Breed survey grade (e.g., Ex, VG, G, VA, V)",
                   },
                 },
                 {
