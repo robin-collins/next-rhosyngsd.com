@@ -32,7 +32,7 @@ export default function ContactSection() {
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    >,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -61,7 +61,7 @@ ${formData.message}
 
     // Create mailto link with subject and body
     const subject = encodeURIComponent(
-      `Rhosyn Inquiry: ${inquiryLabel} - ${formData.name}`
+      `Rhosyn Inquiry: ${inquiryLabel} - ${formData.name}`,
     );
     const body = encodeURIComponent(emailBody);
     const mailtoLink = `mailto:stephen@rhosyngsd.com?subject=${subject}&body=${body}`;
@@ -90,18 +90,18 @@ ${formData.message}
         aria-hidden="true"
       />
 
-      <div className="container mx-auto px-lg relative z-[2]">
-        <div className="contact__grid grid grid-cols-1 lg:grid-cols-2 gap-2xl items-start">
+      <div className="px-lg relative z-[2] container mx-auto">
+        <div className="contact__grid gap-2xl grid grid-cols-1 items-start lg:grid-cols-2">
           {/* Contact Info Column */}
-          <div className="contact__content fade-in-left">
+          <div className="contact__content">
             <span
-              className="section-label text-gold justify-start mb-md"
+              className="section-label text-gold mb-md justify-start"
               style={{ color: "var(--gold)" }}
             >
               Get In Touch
             </span>
-            <h2 className="text-white mb-lg">Begin Your Rhosyn Journey</h2>
-            <p className="text-white/80 mb-xl">
+            <h2 className="mb-lg text-white">Begin Your Rhosyn Journey</h2>
+            <p className="mb-xl text-white/80">
               We welcome inquiries from those seeking an exceptional German
               Shepherd companion or show prospect. Contact Stephen to discuss
               current availability or to join our waiting list.
@@ -110,18 +110,18 @@ ${formData.message}
             {/* Contact Methods */}
             <div className="contact__methods space-y-lg mb-xl">
               {/* Phone */}
-              <div className="contact__method flex items-start gap-md">
-                <div className="contact__method-icon w-[50px] h-[50px] bg-gold/10 border border-gold/30 rounded flex items-center justify-center flex-shrink-0">
-                  <PhoneIcon className="w-[24px] h-[24px] text-gold" />
+              <div className="contact__method gap-md flex items-start">
+                <div className="contact__method-icon bg-gold/10 border-gold/30 flex h-[50px] w-[50px] flex-shrink-0 items-center justify-center rounded border">
+                  <PhoneIcon className="text-gold h-[24px] w-[24px]" />
                 </div>
                 <div className="contact__method-info">
-                  <h4 className="text-white font-semibold text-[1.1rem] mb-xs">
+                  <h4 className="mb-xs text-[1.1rem] font-semibold text-white">
                     Phone (Preferred)
                   </h4>
                   <p>
                     <a
                       href="tel:+61419212749"
-                      className="text-white/80 hover:text-gold transition-colors"
+                      className="hover:text-gold text-white/80 transition-colors"
                     >
                       0419 212 749
                     </a>
@@ -130,18 +130,18 @@ ${formData.message}
               </div>
 
               {/* Email */}
-              <div className="contact__method flex items-start gap-md">
-                <div className="contact__method-icon w-[50px] h-[50px] bg-gold/10 border border-gold/30 rounded flex items-center justify-center flex-shrink-0">
-                  <EmailIcon className="w-[24px] h-[24px] text-gold" />
+              <div className="contact__method gap-md flex items-start">
+                <div className="contact__method-icon bg-gold/10 border-gold/30 flex h-[50px] w-[50px] flex-shrink-0 items-center justify-center rounded border">
+                  <EmailIcon className="text-gold h-[24px] w-[24px]" />
                 </div>
                 <div className="contact__method-info">
-                  <h4 className="text-white font-semibold text-[1.1rem] mb-xs">
+                  <h4 className="mb-xs text-[1.1rem] font-semibold text-white">
                     Email
                   </h4>
                   <p>
                     <a
                       href="mailto:stephen@rhosyngsd.com"
-                      className="text-white/80 hover:text-gold transition-colors"
+                      className="hover:text-gold text-white/80 transition-colors"
                     >
                       stephen@rhosyngsd.com
                     </a>
@@ -150,12 +150,12 @@ ${formData.message}
               </div>
 
               {/* Location */}
-              <div className="contact__method flex items-start gap-md">
-                <div className="contact__method-icon w-[50px] h-[50px] bg-gold/10 border border-gold/30 rounded flex items-center justify-center flex-shrink-0">
-                  <LocationIcon className="w-[24px] h-[24px] text-gold" />
+              <div className="contact__method gap-md flex items-start">
+                <div className="contact__method-icon bg-gold/10 border-gold/30 flex h-[50px] w-[50px] flex-shrink-0 items-center justify-center rounded border">
+                  <LocationIcon className="text-gold h-[24px] w-[24px]" />
                 </div>
                 <div className="contact__method-info">
-                  <h4 className="text-white font-semibold text-[1.1rem] mb-xs">
+                  <h4 className="mb-xs text-[1.1rem] font-semibold text-white">
                     Location
                   </h4>
                   <p className="text-white/80">
@@ -167,10 +167,10 @@ ${formData.message}
 
             {/* Contact Note */}
             <div
-              className="contact__note bg-white/[0.03] border-l-4 border-gold/60 p-md rounded"
+              className="contact__note border-gold/60 p-md rounded border-l-4 bg-white/[0.03]"
               style={{ borderLeftColor: "var(--gold)" }}
             >
-              <p className="text-white/80 text-[0.9rem]">
+              <p className="text-[0.9rem] text-white/80">
                 <strong className="text-white">Please note:</strong> No text
                 messages please — phone calls preferred. Kennel visits are by
                 appointment only.
@@ -179,27 +179,30 @@ ${formData.message}
           </div>
 
           {/* Contact Form Column */}
-          <div className="contact__form-wrapper fade-in-right">
+          <div className="contact__form-wrapper">
             <div
-              className="rounded-xl p-xl"
+              className="p-xl rounded-xl"
               style={{
                 background: "rgba(26, 26, 26, 0.6)",
                 backdropFilter: "blur(10px)",
                 border: "1px solid rgba(255, 255, 255, 0.1)",
               }}
             >
-              <h3 className="contact__form-title text-white font-display text-[1.75rem] font-bold mb-xl">
+              <h3 className="contact__form-title font-display mb-xl text-[1.75rem] font-bold text-white">
                 Send an Inquiry
               </h3>
 
-              <form className="contact__form space-y-lg" onSubmit={handleSubmit}>
+              <form
+                className="contact__form space-y-lg"
+                onSubmit={handleSubmit}
+              >
                 {/* Name and Phone Row */}
-                <div className="form-row grid grid-cols-1 md:grid-cols-2 gap-lg">
+                <div className="form-row gap-lg grid grid-cols-1 md:grid-cols-2">
                   {/* Name Field */}
                   <div className="form-group">
                     <label
                       htmlFor="name"
-                      className="block text-white/90 text-[0.9rem] font-medium mb-xs"
+                      className="mb-xs block text-[0.9rem] font-medium text-white/90"
                     >
                       Your Name
                     </label>
@@ -211,7 +214,7 @@ ${formData.message}
                       onChange={handleChange}
                       placeholder="John Smith"
                       required
-                      className="w-full px-md py-sm bg-white/[0.05] border border-white/20 rounded text-white placeholder:text-white/40 focus:outline-none focus:border-gold/60 focus:bg-white/[0.08] transition-all"
+                      className="px-md py-sm focus:border-gold/60 w-full rounded border border-white/20 bg-white/[0.05] text-white transition-all placeholder:text-white/40 focus:bg-white/[0.08] focus:outline-none"
                     />
                   </div>
 
@@ -219,7 +222,7 @@ ${formData.message}
                   <div className="form-group">
                     <label
                       htmlFor="phone"
-                      className="block text-white/90 text-[0.9rem] font-medium mb-xs"
+                      className="mb-xs block text-[0.9rem] font-medium text-white/90"
                     >
                       Phone Number
                     </label>
@@ -231,7 +234,7 @@ ${formData.message}
                       onChange={handleChange}
                       placeholder="0400 000 000"
                       required
-                      className="w-full px-md py-sm bg-white/[0.05] border border-white/20 rounded text-white placeholder:text-white/40 focus:outline-none focus:border-gold/60 focus:bg-white/[0.08] transition-all"
+                      className="px-md py-sm focus:border-gold/60 w-full rounded border border-white/20 bg-white/[0.05] text-white transition-all placeholder:text-white/40 focus:bg-white/[0.08] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -240,7 +243,7 @@ ${formData.message}
                 <div className="form-group">
                   <label
                     htmlFor="email"
-                    className="block text-white/90 text-[0.9rem] font-medium mb-xs"
+                    className="mb-xs block text-[0.9rem] font-medium text-white/90"
                   >
                     Email Address
                   </label>
@@ -252,7 +255,7 @@ ${formData.message}
                     onChange={handleChange}
                     placeholder="john@example.com"
                     required
-                    className="w-full px-md py-sm bg-white/[0.05] border border-white/20 rounded text-white placeholder:text-white/40 focus:outline-none focus:border-gold/60 focus:bg-white/[0.08] transition-all"
+                    className="px-md py-sm focus:border-gold/60 w-full rounded border border-white/20 bg-white/[0.05] text-white transition-all placeholder:text-white/40 focus:bg-white/[0.08] focus:outline-none"
                   />
                 </div>
 
@@ -260,7 +263,7 @@ ${formData.message}
                 <div className="form-group">
                   <label
                     htmlFor="inquiryType"
-                    className="block text-white/90 text-[0.9rem] font-medium mb-xs"
+                    className="mb-xs block text-[0.9rem] font-medium text-white/90"
                   >
                     Inquiry Type
                   </label>
@@ -270,7 +273,7 @@ ${formData.message}
                     value={formData.inquiryType}
                     onChange={handleChange}
                     required
-                    className="w-full px-md py-sm bg-white/[0.05] border border-white/20 rounded text-white focus:outline-none focus:border-gold/60 focus:bg-white/[0.08] transition-all appearance-none cursor-pointer"
+                    className="px-md py-sm focus:border-gold/60 w-full cursor-pointer appearance-none rounded border border-white/20 bg-white/[0.05] text-white transition-all focus:bg-white/[0.08] focus:outline-none"
                     style={{
                       backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='rgba(255,255,255,0.6)' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E")`,
                       backgroundPosition: "right 0.5rem center",
@@ -298,7 +301,7 @@ ${formData.message}
                 <div className="form-group">
                   <label
                     htmlFor="message"
-                    className="block text-white/90 text-[0.9rem] font-medium mb-xs"
+                    className="mb-xs block text-[0.9rem] font-medium text-white/90"
                   >
                     Your Message
                   </label>
@@ -310,20 +313,20 @@ ${formData.message}
                     placeholder="Tell us about yourself and what you're looking for..."
                     required
                     rows={5}
-                    className="w-full px-md py-sm bg-white/[0.05] border border-white/20 rounded text-white placeholder:text-white/40 focus:outline-none focus:border-gold/60 focus:bg-white/[0.08] transition-all resize-vertical"
+                    className="px-md py-sm focus:border-gold/60 resize-vertical w-full rounded border border-white/20 bg-white/[0.05] text-white transition-all placeholder:text-white/40 focus:bg-white/[0.08] focus:outline-none"
                   />
                 </div>
 
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className="btn btn--gold w-full py-md px-xl rounded font-semibold text-gsd-black transition-all duration-300 hover:shadow-gold hover:-translate-y-[2px] flex items-center justify-center gap-sm"
+                  className="btn btn--gold py-md px-xl text-gsd-black hover:shadow-gold gap-sm flex w-full items-center justify-center rounded font-semibold transition-all duration-300 hover:-translate-y-[2px]"
                   style={{
                     background:
                       "linear-gradient(135deg, var(--gold), var(--gold-bright))",
                   }}
                 >
-                  <EmailIcon className="w-[18px] h-[18px]" />
+                  <EmailIcon className="h-[18px] w-[18px]" />
                   <span>Send Inquiry</span>
                 </button>
               </form>

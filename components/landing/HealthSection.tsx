@@ -62,14 +62,14 @@ export default function HealthSection({
 }: HealthSectionProps) {
   return (
     <section className="health py-3xl bg-white" id="health">
-      <div className="container mx-auto px-lg">
+      <div className="px-lg container mx-auto">
         {/* Header */}
-        <div className="health__header text-center mb-2xl fade-in">
+        <div className="health__header mb-2xl text-center">
           <span className="section-label justify-center">
             Health &amp; Standards
           </span>
           <h2 className="mb-md">Our Commitment to Health Excellence</h2>
-          <p className="text-text-secondary max-w-[700px] mx-auto">
+          <p className="text-text-secondary mx-auto max-w-[700px]">
             Every breeding dog at Rhosyn undergoes comprehensive health testing.
             We are proud recipients of the GSDC of Australia Gold Medal for our
             participation in the X-ray scheme, and all our dogs are Breed
@@ -78,22 +78,21 @@ export default function HealthSection({
         </div>
 
         {/* Health Badges Grid */}
-        <div className="health__grid grid grid-cols-2 lg:grid-cols-4 gap-lg">
-          {badges.map((badge, index) => {
+        <div className="health__grid gap-lg grid grid-cols-2 lg:grid-cols-4">
+          {badges.map((badge) => {
             const Icon = badge.icon;
             return (
               <div
                 key={badge.title}
-                className="health-badge text-center p-xl bg-soft-gray rounded transition-all duration-300 hover:bg-cream hover:-translate-y-[5px] hover:shadow-md fade-in"
-                style={{ animationDelay: `${(index + 1) * 0.1}s` }}
+                className="health-badge p-xl bg-soft-gray hover:bg-cream rounded text-center transition-all duration-300 hover:-translate-y-[5px] hover:shadow-md"
               >
-                <div className="health-badge__icon w-[60px] h-[60px] mx-auto mb-md bg-white rounded-full flex items-center justify-center shadow-sm">
-                  <Icon className="w-[30px] h-[30px] text-green-health" />
+                <div className="health-badge__icon mb-md mx-auto flex h-[60px] w-[60px] items-center justify-center rounded-full bg-white shadow-sm">
+                  <Icon className="text-green-health h-[30px] w-[30px]" />
                 </div>
-                <h4 className="health-badge__title font-display text-[1.1rem] font-semibold text-text-primary mb-xs">
+                <h4 className="health-badge__title font-display text-text-primary mb-xs text-[1.1rem] font-semibold">
                   {badge.title}
                 </h4>
-                <p className="health-badge__subtitle text-[0.8rem] text-text-muted">
+                <p className="health-badge__subtitle text-text-muted text-[0.8rem]">
                   {badge.subtitle}
                 </p>
               </div>
@@ -102,15 +101,15 @@ export default function HealthSection({
         </div>
 
         {/* Certifications Bar */}
-        <div className="health__certifications mt-2xl flex flex-wrap justify-center gap-lg fade-in">
+        <div className="health__certifications mt-2xl gap-lg flex flex-wrap justify-center">
           {certifications.map((cert) => {
             const Icon = cert.icon;
             return (
               <div
                 key={cert.label}
-                className="health__certification flex items-center gap-sm px-lg py-sm bg-soft-gray rounded-full text-[0.85rem] font-medium text-text-secondary"
+                className="health__certification gap-sm px-lg py-sm bg-soft-gray text-text-secondary flex items-center rounded-full text-[0.85rem] font-medium"
               >
-                <Icon className="w-5 h-5 text-gold" />
+                <Icon className="text-gold h-5 w-5" />
                 {cert.label}
               </div>
             );

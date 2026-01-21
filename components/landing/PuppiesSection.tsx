@@ -1,7 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { CertificateIcon, HeartPawIcon, ShieldCheckIcon } from "@/components/icons";
+import {
+  CertificateIcon,
+  HeartPawIcon,
+  ShieldCheckIcon,
+} from "@/components/icons";
 
 interface PuppiesSectionProps {
   priceRange?: string;
@@ -21,50 +25,52 @@ export default function PuppiesSection({
         }}
       />
 
-      <div className="container mx-auto px-lg">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3xl items-center">
+      <div className="px-lg container mx-auto">
+        <div className="gap-3xl grid grid-cols-1 items-center lg:grid-cols-2">
           {/* Content Column */}
-          <div className="fade-in-left">
-            <span className="section-label text-rhosyn-red">Available Puppies</span>
+          <div>
+            <span className="section-label text-rhosyn-red">
+              Available Puppies
+            </span>
             <h2 className="mb-lg">Your Journey to a Rhosyn Companion</h2>
             <p className="text-text-secondary mb-xl">
               Each Rhosyn puppy is bred with over 50 years of expertise,
-              health-tested parents, and our unwavering commitment to temperament
-              and type. We take immense pride in matching the right puppy to each
-              family.
+              health-tested parents, and our unwavering commitment to
+              temperament and type. We take immense pride in matching the right
+              puppy to each family.
             </p>
 
             {/* Info Cards */}
             <div className="space-y-md mb-xl">
               {/* Registration Options */}
-              <div className="flex gap-md items-start p-md bg-white/60 rounded shadow-sm border border-black/5">
-                <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center">
-                  <CertificateIcon className="w-10 h-10 text-rhosyn-red" />
+              <div className="gap-md p-md flex items-start rounded border border-black/5 bg-white/60 shadow-sm">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center">
+                  <CertificateIcon className="text-rhosyn-red h-10 w-10" />
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-semibold text-text-primary mb-1">
+                  <h4 className="text-text-primary mb-1 font-semibold">
                     Registration Options
                   </h4>
-                  <p className="text-sm text-text-secondary leading-relaxed">
-                    <strong>Main Register (Blue Pedigree):</strong> Show, breeding,
-                    and trials.
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    <strong>Main Register (Blue Pedigree):</strong> Show,
+                    breeding, and trials.
                     <br />
-                    <strong>Limited Register (Orange):</strong> Companion and trials
-                    only.
+                    <strong>Limited Register (Orange):</strong> Companion and
+                    trials only.
                   </p>
                 </div>
               </div>
 
               {/* What's Included */}
-              <div className="flex gap-md items-start p-md bg-white/60 rounded shadow-sm border border-black/5">
-                <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center">
-                  <HeartPawIcon className="w-10 h-10 text-rhosyn-red" />
+              <div className="gap-md p-md flex items-start rounded border border-black/5 bg-white/60 shadow-sm">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center">
+                  <HeartPawIcon className="text-rhosyn-red h-10 w-10" />
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-semibold text-text-primary mb-1">
+                  <h4 className="text-text-primary mb-1 font-semibold">
                     What&apos;s Included
                   </h4>
-                  <p className="text-sm text-text-secondary leading-relaxed">
+                  <p className="text-text-secondary text-sm leading-relaxed">
                     ANKC Pedigree papers, microchipping, first vaccinations,
                     extensive puppy pack, and ongoing breeder support for life.
                   </p>
@@ -72,15 +78,15 @@ export default function PuppiesSection({
               </div>
 
               {/* Health Guarantees */}
-              <div className="flex gap-md items-start p-md bg-white/60 rounded shadow-sm border border-black/5">
-                <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center">
-                  <ShieldCheckIcon className="w-10 h-10 text-rhosyn-red" />
+              <div className="gap-md p-md flex items-start rounded border border-black/5 bg-white/60 shadow-sm">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center">
+                  <ShieldCheckIcon className="text-rhosyn-red h-10 w-10" />
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-semibold text-text-primary mb-1">
+                  <h4 className="text-text-primary mb-1 font-semibold">
                     Health Guarantees
                   </h4>
-                  <p className="text-sm text-text-secondary leading-relaxed">
+                  <p className="text-text-secondary text-sm leading-relaxed">
                     Both parents Breed Surveyed, HD &apos;A&apos; rated, Elbow
                     &apos;Z&apos; cleared, and DM (Degenerative Myelopathy) DNA
                     tested.
@@ -101,23 +107,23 @@ export default function PuppiesSection({
           </div>
 
           {/* Image Column */}
-          <div className="fade-in-right relative">
+          <div className="relative">
             <div className="relative">
               <Image
-                src="https://images.unsplash.com/photo-1612536057832-2ff7ead58194?w=800&q=80"
+                src="/images/photo-1612536057832-2ff7ead58194?w=800&q=80"
                 alt="German Shepherd puppy with mother"
                 width={800}
                 height={600}
-                className="w-full h-[500px] lg:h-[600px] object-cover rounded shadow-xl"
+                className="h-[500px] w-full rounded object-cover shadow-xl lg:h-[600px]"
                 loading="lazy"
               />
 
               {/* Price Badge Overlay */}
-              <div className="absolute bottom-lg left-lg bg-white/95 backdrop-blur-sm rounded-lg px-6 py-4 shadow-xl border border-rhosyn-red/20">
-                <p className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-1">
+              <div className="bottom-lg left-lg border-rhosyn-red/20 absolute rounded-lg border bg-white/95 px-6 py-4 shadow-xl backdrop-blur-sm">
+                <p className="text-text-muted mb-1 text-xs font-semibold tracking-wider uppercase">
                   Starting From
                 </p>
-                <p className="text-2xl font-display font-bold text-rhosyn-red">
+                <p className="font-display text-rhosyn-red text-2xl font-bold">
                   {priceRange}
                 </p>
               </div>
