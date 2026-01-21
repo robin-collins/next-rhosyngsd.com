@@ -158,8 +158,10 @@ export const Dogs: CollectionConfig = {
               type: "textarea",
               admin: {
                 description:
-                  "Pre-calculated linebreeding information (auto-generated)",
-                readOnly: true,
+                  "Linebreeding info - manually enter or click Calculate",
+                components: {
+                  Field: "@/components/admin/LinebreedingField",
+                },
               },
             },
           ],

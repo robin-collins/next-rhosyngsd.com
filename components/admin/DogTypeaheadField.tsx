@@ -43,16 +43,25 @@ export const DogTypeaheadField: React.FC<DogTypeaheadFieldProps> = ({
   const { value, setValue } = useField<string>({ path });
   const [suggestions, setSuggestions] = useState<DogSuggestion[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [inputValue, setInputValue] = useState(value || "");
+  const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [initialized, setInitialized] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Update input value when field value changes externally
+  // Initialize input value from field value on mount
   useEffect(() => {
-    if (value !== inputValue) {
+    if (!initialized && value !== undefined) {
+      setInputValue(value || "");
+      setInitialized(true);
+    }
+  }, [value, initialized]);
+
+  // Update input value when field value changes externally (after init)
+  useEffect(() => {
+    if (initialized && value !== undefined && value !== inputValue) {
       setInputValue(value || "");
     }
-  }, [value, inputValue]);
+  }, [value, initialized, inputValue]);
 
   // Debounced search function - using useMemo to create the debounced function once
   const searchDogs = useMemo(
@@ -91,6 +100,7 @@ export const DogTypeaheadField: React.FC<DogTypeaheadFieldProps> = ({
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
     setInputValue(newValue);
+    setValue(newValue); // Always update field value as user types
 
     if (newValue.length >= 2) {
       setIsLoading(true);

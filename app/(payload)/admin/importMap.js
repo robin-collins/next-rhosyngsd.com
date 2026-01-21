@@ -24,6 +24,7 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { default as default_743c59909db5fcc7dd145f0d594da11f } from '@/components/admin/PedigreePreview'
 import { default as default_40135b87413f6bdc52a3ea61eb44f61b } from '@/components/admin/DogTypeaheadField'
 import { default as default_06133a996f4cb1387e4612385db8e62a } from '@/components/admin/DogsListView'
+import { default as default_8b3c7d2e4a9f1c6e5d8b3a7f2c4e9d1a } from '@/components/admin/LinebreedingField'
 import { CollectionCards as CollectionCards_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 
 export const importMap = {
@@ -53,5 +54,6 @@ export const importMap = {
   "@/components/admin/PedigreePreview#default": default_743c59909db5fcc7dd145f0d594da11f,
   "@/components/admin/DogTypeaheadField#default": default_40135b87413f6bdc52a3ea61eb44f61b,
   "@/components/admin/DogsListView#default": default_06133a996f4cb1387e4612385db8e62a,
+  "@/components/admin/LinebreedingField#default": default_8b3c7d2e4a9f1c6e5d8b3a7f2c4e9d1a,
   "@payloadcms/ui/rsc#CollectionCards": CollectionCards_ab83ff7e88da8d3530831f296ec4756a
 }
