@@ -123,6 +123,15 @@ export const Dogs: CollectionConfig = {
           description: "Parent information for pedigree",
           fields: [
             {
+              name: "pedigreePreview",
+              type: "ui",
+              admin: {
+                components: {
+                  Field: "@/components/admin/PedigreePreview",
+                },
+              },
+            },
+            {
               name: "sire",
               type: "text",
               maxLength: 200,
