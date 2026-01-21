@@ -76,44 +76,48 @@ export default function HeritageSection({
   yearsOfExcellence = 50,
 }: HeritageSectionProps) {
   return (
-    <section className="heritage py-3xl bg-cream relative overflow-hidden" id="heritage">
+    <section
+      className="heritage py-3xl bg-cream relative overflow-hidden"
+      id="heritage"
+    >
       {/* Background Rose Watermark */}
       <div
-        className="heritage__bg-rose absolute -right-[100px] top-1/2 -translate-y-1/2 w-[400px] h-[400px] opacity-[0.03]"
+        className="heritage__bg-rose absolute top-1/2 -right-[100px] h-[400px] w-[400px] -translate-y-1/2 opacity-[0.03]"
         aria-hidden="true"
       >
         {/* Rose SVG placeholder */}
-        <svg viewBox="0 0 100 100" className="w-full h-full text-rhosyn-red">
+        <svg viewBox="0 0 100 100" className="text-rhosyn-red h-full w-full">
           <circle cx="50" cy="50" r="45" fill="currentColor" />
         </svg>
       </div>
 
-      <div className="container mx-auto px-lg">
-        <div className="heritage__grid grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1fr_1.2fr_0.8fr] gap-2xl items-center">
+      <div className="px-lg container mx-auto">
+        <div className="heritage__grid gap-2xl grid grid-cols-1 items-start lg:grid-cols-2 xl:grid-cols-[0.5fr_1fr_1fr]">
           {/* Image Column */}
           <div className="heritage__image-wrapper relative">
             <div className="relative">
               <Image
-                src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=800&q=80"
+                src="/images/photo-1568572933382-74d440642117?w=400&q=80"
                 alt="German Shepherd in natural Australian landscape"
-                width={800}
-                height={600}
-                className="heritage__image w-full h-[500px] object-cover rounded shadow-xl"
+                width={400}
+                height={300}
+                className="heritage__image h-[280px] w-full rounded object-cover shadow-xl"
                 loading="lazy"
               />
               {/* Red Accent Box */}
               <div
-                className="heritage__image-accent absolute -bottom-5 -right-5 w-[200px] h-[200px] rounded -z-10"
+                className="heritage__image-accent absolute -right-3 -bottom-3 -z-10 h-[120px] w-[120px] rounded"
                 style={{
-                  background: "linear-gradient(135deg, var(--rhosyn-red), var(--rhosyn-crimson))",
+                  background:
+                    "linear-gradient(135deg, var(--rhosyn-red), var(--rhosyn-crimson))",
                 }}
               />
               {/* Years Badge */}
-              <div className="heritage__years-badge absolute top-lg right-lg w-[100px] h-[100px] bg-gold rounded-full flex flex-col items-center justify-center shadow-gold">
-                <span className="font-display text-[2.5rem] font-bold text-gsd-black leading-none">
+              <div className="heritage__years-badge top-md right-md bg-gold shadow-gold absolute flex h-[70px] w-[70px] flex-col items-center justify-center rounded-full">
+                <span className="font-display text-gsd-black text-[1.75rem] leading-none font-bold">
                   {yearsOfExcellence}+
                 </span>
-                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-gsd-black">
+                <span className="text-gsd-black text-[0.5rem] font-semibold tracking-[0.1em] uppercase">
                   Years
                 </span>
               </div>
@@ -134,8 +138,8 @@ export default function HeritageSection({
             </p>
 
             <p className="text-text-secondary mb-md">
-              Our journey began with a valuable lesson: our first German Shepherd
-              was nervous in temperament. From that experience,{" "}
+              Our journey began with a valuable lesson: our first German
+              Shepherd was nervous in temperament. From that experience,{" "}
               <strong>soundness of character</strong> became our paramount
               breeding principle — a philosophy that has guided us through five
               decades of breeding excellence.
@@ -149,15 +153,15 @@ export default function HeritageSection({
             </p>
 
             {/* Founder Info */}
-            <div className="heritage__founder flex items-center gap-md pt-lg border-t border-black/10">
-              <div className="w-[60px] h-[60px] rounded-full bg-soft-gray border-3 border-gold flex items-center justify-center overflow-hidden">
-                <GSDHeadIcon className="w-full h-full text-gsd-tan" />
+            <div className="heritage__founder gap-md pt-lg flex items-center border-t border-black/10">
+              <div className="bg-soft-gray border-gold flex h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-full border-3">
+                <GSDHeadIcon className="text-gsd-tan h-full w-full" />
               </div>
               <div className="heritage__founder-info flex-1">
-                <p className="font-display text-[1.1rem] font-semibold text-text-primary">
+                <p className="font-display text-text-primary text-[1.1rem] font-semibold">
                   Stephen & Christine Collins
                 </p>
-                <p className="text-[0.8rem] text-text-muted">
+                <p className="text-text-muted text-[0.8rem]">
                   Founders, Rhosyn German Shepherds
                 </p>
               </div>
@@ -166,7 +170,7 @@ export default function HeritageSection({
 
           {/* Timeline */}
           <aside
-            className="timeline rounded-2xl p-6 relative overflow-hidden h-fit"
+            className="timeline relative max-h-[500px] overflow-y-auto rounded-2xl p-6"
             style={{
               background: "rgba(26, 26, 26, 0.95)",
               boxShadow: "0 22px 55px rgba(0, 0, 0, 0.5)",
@@ -176,7 +180,7 @@ export default function HeritageSection({
           >
             {/* Background R */}
             <span
-              className="absolute right-2 -bottom-8 font-display text-[8rem] font-bold pointer-events-none"
+              className="font-display pointer-events-none absolute right-2 -bottom-8 text-[8rem] font-bold"
               style={{ color: "rgba(255, 255, 255, 0.02)" }}
               aria-hidden="true"
             >
@@ -184,21 +188,21 @@ export default function HeritageSection({
             </span>
 
             {/* Header */}
-            <div className="timeline__header flex items-center justify-between gap-4 mb-5">
+            <div className="timeline__header mb-5 flex items-center justify-between gap-4">
               <div>
-                <div className="text-[0.7rem] tracking-[0.2em] uppercase text-cream/70">
+                <div className="text-cream/70 text-[0.7rem] tracking-[0.2em] uppercase">
                   Legacy Timeline
                 </div>
-                <div className="font-display text-[1.1rem] font-semibold text-white mt-1">
+                <div className="font-display mt-1 text-[1.1rem] font-semibold text-white">
                   From Welsh Rose to Rhosyn Red
                 </div>
               </div>
-              <TimelineIcon className="w-7 h-7 text-gold" />
+              <TimelineIcon className="text-gold h-7 w-7" />
             </div>
 
             {/* Timeline Items */}
             <div
-              className="timeline__items relative pl-3 ml-2"
+              className="timeline__items relative ml-2 pl-3"
               style={{ borderLeft: "1px solid rgba(212, 175, 55, 0.35)" }}
             >
               {timelineItems.map((item, index) => (
@@ -210,18 +214,18 @@ export default function HeritageSection({
                 >
                   {/* Marker dot */}
                   <div
-                    className="timeline__item-marker absolute -left-[0.85rem] top-[0.2rem] w-3 h-3 rounded-full bg-gold"
+                    className="timeline__item-marker bg-gold absolute top-[0.2rem] -left-[0.85rem] h-3 w-3 rounded-full"
                     style={{ boxShadow: "0 0 0 4px rgba(212, 175, 55, 0.2)" }}
                     aria-hidden="true"
                   />
-                  <div className="text-[0.65rem] uppercase tracking-[0.18em] text-cream/65 mb-[0.15rem]">
+                  <div className="text-cream/65 mb-[0.15rem] text-[0.65rem] tracking-[0.18em] uppercase">
                     {item.year}
                   </div>
-                  <div className="text-[0.95rem] font-semibold text-white mb-1">
+                  <div className="mb-1 text-[0.95rem] font-semibold text-white">
                     {item.title}
                   </div>
                   <div
-                    className="text-[0.8rem] text-[rgba(250,240,230,0.85)] leading-[1.5] timeline-body"
+                    className="timeline-body text-[0.8rem] leading-[1.5] text-[rgba(250,240,230,0.85)]"
                     dangerouslySetInnerHTML={{ __html: item.description }}
                   />
                 </article>
