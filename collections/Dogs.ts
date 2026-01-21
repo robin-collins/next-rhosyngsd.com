@@ -1,4 +1,4 @@
-import type { CollectionConfig, CollectionSlug } from "payload";
+import type { CollectionConfig } from "payload";
 
 /**
  * Dogs Collection
@@ -117,32 +117,24 @@ export const Dogs: CollectionConfig = {
           fields: [
             {
               name: "sire",
-              type: "relationship",
-              // Self-referencing relationship - cast required until types are regenerated
-              relationTo: "dogs" as CollectionSlug,
-              hasMany: false,
+              type: "text",
+              maxLength: 200,
               admin: {
-                description: "Father (male parent)",
-                allowCreate: false,
-              },
-              filterOptions: {
-                sex: { equals: "M" },
-                activated: { equals: true },
+                description: "Father (male parent) - enter exact name",
+                components: {
+                  Field: "@/components/admin/DogTypeaheadField",
+                },
               },
             },
             {
               name: "dam",
-              type: "relationship",
-              // Self-referencing relationship - cast required until types are regenerated
-              relationTo: "dogs" as CollectionSlug,
-              hasMany: false,
+              type: "text",
+              maxLength: 200,
               admin: {
-                description: "Mother (female parent)",
-                allowCreate: false,
-              },
-              filterOptions: {
-                sex: { equals: "F" },
-                activated: { equals: true },
+                description: "Mother (female parent) - enter exact name",
+                components: {
+                  Field: "@/components/admin/DogTypeaheadField",
+                },
               },
             },
             {

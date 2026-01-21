@@ -40,6 +40,7 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const q = searchParams.get("q");
+    const sexFilter = searchParams.get("sex"); // Optional: 'M' or 'F'
 
     // Return empty array if query is missing or too short
     if (!q || q.trim().length < 2) {
@@ -56,28 +57,55 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    // Validate sex filter if provided
+    if (sexFilter && sexFilter !== "M" && sexFilter !== "F") {
+      return NextResponse.json(
+        { error: "Invalid sex filter (must be 'M' or 'F')" },
+        { status: 400 },
+      );
+    }
+
     // Build SQL query with pg_trgm fuzzy matching
     // Uses similarity() function and % operator for trigram matching
     // Orders by similarity score (best matches first)
-    const sql = `
-      SELECT
-        id,
-        name,
-        sex,
-        date_of_birth
-      FROM dogs
-      WHERE activated = TRUE
-        AND (name ILIKE $1 OR name % $2)
-      ORDER BY similarity(name, $2) DESC, name
-      LIMIT 20
-    `;
+    const likePattern = `%${searchQuery}%`;
+
+    let sql: string;
+    let params: (string | null)[];
+
+    if (sexFilter) {
+      sql = `
+        SELECT
+          id,
+          name,
+          sex,
+          date_of_birth
+        FROM dogs
+        WHERE activated = TRUE
+          AND sex = $3
+          AND (name ILIKE $1 OR name % $2)
+        ORDER BY similarity(name, $2) DESC, name
+        LIMIT 20
+      `;
+      params = [likePattern, searchQuery, sexFilter];
+    } else {
+      sql = `
+        SELECT
+          id,
+          name,
+          sex,
+          date_of_birth
+        FROM dogs
+        WHERE activated = TRUE
+          AND (name ILIKE $1 OR name % $2)
+        ORDER BY similarity(name, $2) DESC, name
+        LIMIT 20
+      `;
+      params = [likePattern, searchQuery];
+    }
 
     // Execute query with ILIKE pattern and trigram similarity
-    const likePattern = `%${searchQuery}%`;
-    const results = await query<DogTypeaheadResult>(sql, [
-      likePattern,
-      searchQuery,
-    ]);
+    const results = await query<DogTypeaheadResult>(sql, params);
 
     return NextResponse.json({ dogs: results }, { status: 200 });
   } catch (error) {
