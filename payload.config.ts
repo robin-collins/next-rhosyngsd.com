@@ -14,6 +14,7 @@ import { FAQEntries } from "./collections/FAQEntries.ts";
 import { Encyclopedia } from "./collections/Encyclopedia.ts";
 import { ForSale } from "./collections/ForSale.ts";
 import { LegalPages } from "./collections/LegalPages.ts";
+import { Dogs } from "./collections/Dogs.ts";
 import { DogPhotos } from "./collections/DogPhotos.ts";
 import { HeritageTimeline } from "./collections/HeritageTimeline.ts";
 import { AchievementStats } from "./collections/AchievementStats.ts";
@@ -47,6 +48,7 @@ export default buildConfig({
     Encyclopedia,
     ForSale,
     LegalPages,
+    Dogs,
     DogPhotos,
     HeritageTimeline,
     AchievementStats,
@@ -67,6 +69,7 @@ export default buildConfig({
   // This prevents Drizzle from trying to manage/delete the dogs table during schema push
   db: postgresAdapter({
     pool: {
+      max: 10,
       connectionString: process.env.DATABASE_URL,
     },
     schemaName: "payload",

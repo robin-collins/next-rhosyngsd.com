@@ -9,6 +9,7 @@ export { FAQEntries } from "./FAQEntries";
 export { Encyclopedia } from "./Encyclopedia";
 export { ForSale } from "./ForSale";
 export { LegalPages } from "./LegalPages";
+export { Dogs } from "./Dogs";
 export { DogPhotos } from "./DogPhotos";
 export { HeritageTimeline } from "./HeritageTimeline";
 export { AchievementStats } from "./AchievementStats";
