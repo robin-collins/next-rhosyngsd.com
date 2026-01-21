@@ -38,6 +38,14 @@ interface PedigreeRow {
  * GET /api/pedigree/[slug]
  * Fetch 5-generation pedigree with linebreeding analysis
  * Uses recursive CTE from reference/pedigree-with-lb.sql
+ *
+ * Note: This query works with both:
+ * - Legacy PostgreSQL public.dogs table (current)
+ * - PayloadCMS payload.dogs collection (after migration)
+ *
+ * The query uses name-based JOINs for sire/dam, which works with
+ * text fields in both schemas. After migration, update table
+ * references from 'dogs' to 'payload.dogs'.
  */
 export async function GET(
   _request: NextRequest,
@@ -254,17 +262,20 @@ export async function GET(
     // Extract linebreeding information
     const linebreeding = rows
       .filter((r) => r.is_common_ancestor && r.gen > 0)
-      .reduce((acc: Array<{ name: string; lb_gens: string; min_gen: number }>, r) => {
-        // Only add each unique ancestor once
-        if (!acc.find((a) => a.name === r.name)) {
-          acc.push({
-            name: r.name,
-            lb_gens: r.appears_in_generations || "",
-            min_gen: r.gen,
-          });
-        }
-        return acc;
-      }, []);
+      .reduce(
+        (acc: Array<{ name: string; lb_gens: string; min_gen: number }>, r) => {
+          // Only add each unique ancestor once
+          if (!acc.find((a) => a.name === r.name)) {
+            acc.push({
+              name: r.name,
+              lb_gens: r.appears_in_generations || "",
+              min_gen: r.gen,
+            });
+          }
+          return acc;
+        },
+        [],
+      );
 
     const response: PedigreeResponse = {
       target: {
