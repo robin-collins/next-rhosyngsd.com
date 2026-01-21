@@ -1,6 +1,7 @@
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { nodemailerAdapter } from "@payloadcms/email-nodemailer";
 import sharp from "sharp";
 
 // Import collections
@@ -73,6 +74,25 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL,
     },
     schemaName: "payload",
+  }),
+
+  // Email adapter for auth emails (password reset, verification) and custom emails
+  // Uses SMTP transport via nodemailer - configure via SMTP_* environment variables
+  // In development without SMTP config, uses ethereal.email test service
+  email: nodemailerAdapter({
+    defaultFromAddress: process.env.SMTP_FROM || "noreply@rhosyngsd.com",
+    defaultFromName: "Rhosyn German Shepherds",
+    transportOptions: process.env.SMTP_HOST
+      ? {
+          host: process.env.SMTP_HOST,
+          port: parseInt(process.env.SMTP_PORT || "587", 10),
+          secure: process.env.SMTP_PORT === "465",
+          auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS || process.env.SMTP_PASSWORD,
+          },
+        }
+      : undefined,
   }),
 
   // Secret for JWT tokens
