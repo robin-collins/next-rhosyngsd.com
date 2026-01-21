@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import Link from "next/link";
 import {
   HeroSection,
   HeritageSection,
   AchievementsSection,
   PuppiesSection,
   HealthSection,
-  GallerySection,
   TestimonialsSection,
   ContactSection,
 } from "@/components/landing";
+import { DogCardGrid } from "@/components/dogs/DogCardGrid";
+import { DogCard } from "@/components/dogs/DogCard";
+import type { Dog } from "@/lib/schemas/dog";
+
+// Force dynamic rendering - fetches from API routes don't work during static build
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Rhosyn German Shepherds - German Shepherd Breeders Australia",
@@ -30,7 +36,30 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+// Fetch featured dogs
+async function getFeaturedDogs() {
+  try {
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    const response = await fetch(`${baseUrl}/api/featured-dogs?limit=3`, {
+      next: { revalidate: 3600 }, // Revalidate every hour
+    });
+
+    if (!response.ok) {
+      console.error("Failed to fetch featured dogs:", response.statusText);
+      return { studDogs: [], females: [] };
+    }
+
+    const data = await response.json();
+    return { studDogs: data.studDogs || [], females: data.females || [] };
+  } catch (error) {
+    console.error("Error fetching featured dogs:", error);
+    return { studDogs: [], females: [] };
+  }
+}
+
+export default async function Home() {
+  const { studDogs, females } = await getFeaturedDogs();
+
   // Organization structured data
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -66,14 +95,79 @@ export default function Home() {
       {/* Achievements - #achievements */}
       <AchievementsSection />
 
+      {/* Featured Stud Dogs Section - #stud-dogs */}
+      <section className="py-2xl bg-warm-white" id="stud-dogs">
+        <div className="px-lg container mx-auto">
+          <div className="mb-xl text-center">
+            <span className="section-label justify-center">Our Studs</span>
+            <h2 className="font-display text-text-primary mb-md">
+              Featured Stud Dogs
+            </h2>
+            <p className="text-text-secondary mx-auto max-w-[700px]">
+              Outstanding males available for stud service, selected for their
+              exceptional conformation, temperament, and champion bloodlines.
+            </p>
+          </div>
+
+          {studDogs.length > 0 ? (
+            <DogCardGrid columns={3}>
+              {studDogs.map((dog: Dog) => (
+                <DogCard key={dog.id} dog={dog} priority={true} />
+              ))}
+            </DogCardGrid>
+          ) : (
+            <p className="text-text-muted text-center">
+              Featured stud dogs coming soon.
+            </p>
+          )}
+
+          <div className="mt-xl text-center">
+            <Link href="/stud-dogs" className="btn btn-primary">
+              View All Stud Dogs
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Breeding Females Section - #females */}
+      <section className="py-2xl bg-cream" id="females">
+        <div className="px-lg container mx-auto">
+          <div className="mb-xl text-center">
+            <span className="section-label justify-center">Our Females</span>
+            <h2 className="font-display text-text-primary mb-md">
+              Featured Breeding Females
+            </h2>
+            <p className="text-text-secondary mx-auto max-w-[700px]">
+              Exceptional females from our breeding program, carefully selected
+              for their outstanding qualities and pedigrees.
+            </p>
+          </div>
+
+          {females.length > 0 ? (
+            <DogCardGrid columns={3}>
+              {females.map((dog: Dog) => (
+                <DogCard key={dog.id} dog={dog} />
+              ))}
+            </DogCardGrid>
+          ) : (
+            <p className="text-text-muted text-center">
+              Featured breeding females coming soon.
+            </p>
+          )}
+
+          <div className="mt-xl text-center">
+            <Link href="/females" className="btn btn-secondary">
+              View All Breeding Females
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Puppies - #puppies */}
       <PuppiesSection />
 
       {/* Health Standards - #health */}
       <HealthSection />
-
-      {/* Gallery - #gallery */}
-      <GallerySection />
 
       {/* Testimonials */}
       <TestimonialsSection />
