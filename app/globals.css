@@ -88,6 +88,42 @@ html[data-theme] h6 {
   --color-foreground: var(--foreground);
   --font-display: var(--font-cormorant);
   --font-body: var(--font-montserrat);
+
+  /* Primary Colors - Rhosyn Red */
+  --color-rhosyn-red: var(--rhosyn-red);
+  --color-rhosyn-crimson: var(--rhosyn-crimson);
+  --color-rhosyn-rose: var(--rhosyn-rose);
+  --color-rhosyn-light: var(--rhosyn-light);
+
+  /* Secondary Colors - GSD Black & Tan */
+  --color-gsd-black: var(--gsd-black);
+  --color-gsd-charcoal: var(--gsd-charcoal);
+  --color-gsd-tan: var(--gsd-tan);
+  --color-gsd-mahogany: var(--gsd-mahogany);
+  --color-gsd-copper: var(--gsd-copper);
+
+  /* Accent Colors - Championship Gold */
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+
+  /* Functional Colors */
+  --color-health-green: var(--green-health);
+  --color-health-green-light: var(--green-light);
+
+  /* Neutral Colors */
+  --color-cream: var(--cream);
+  --color-cream-light: var(--cream-light);
+  --color-rose-tint: var(--rose-tint);
+  --color-warm-white: var(--warm-white);
+  --color-soft-gray: var(--soft-gray);
+
+  /* Text Colors */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-light: var(--text-light);
+  --color-text-on-dark: var(--text-on-dark);
 }
 
 /* Base Styles - scoped to exclude PayloadCMS admin */
