@@ -2,25 +2,26 @@
 
 import { useField } from "@payloadcms/ui";
 import { useState, useMemo, useEffect, useRef } from "react";
+import type { TextFieldClientComponent, StaticLabel, StaticDescription } from "payload";
+
+// Helper to extract string from i18n label/description
+function getLabelText(label: StaticLabel | undefined, fallback: string): string {
+  if (!label) return fallback;
+  if (typeof label === "string") return label;
+  return label.en || Object.values(label)[0] || fallback;
+}
+
+function getDescriptionText(desc: StaticDescription | undefined): string | null {
+  if (!desc) return null;
+  if (typeof desc === "string") return desc;
+  return desc.en || Object.values(desc)[0] || null;
+}
 
 interface DogSuggestion {
   id: number;
   name: string;
   sex: "M" | "F" | null;
   date_of_birth: string | null;
-}
-
-interface FieldConfig {
-  label?: string;
-  required?: boolean;
-  admin?: {
-    description?: string;
-  };
-}
-
-interface DogTypeaheadFieldProps {
-  path: string;
-  field: FieldConfig;
 }
 
 // Custom debounce function (no lodash dependency)
@@ -36,7 +37,7 @@ function debounce<T extends (...args: string[]) => void | Promise<void>>(
   };
 }
 
-export const DogTypeaheadField: React.FC<DogTypeaheadFieldProps> = ({
+export const DogTypeaheadField: TextFieldClientComponent = ({
   path,
   field,
 }) => {
@@ -159,15 +160,18 @@ export const DogTypeaheadField: React.FC<DogTypeaheadFieldProps> = ({
     return "Unknown";
   };
 
+  const labelText = getLabelText(field.label, "Dog Name");
+  const descriptionText = getDescriptionText(field.admin?.description);
+
   return (
     <div className="field-type text" ref={dropdownRef}>
       <label className="field-label">
-        {field.label || "Dog Name"}
+        {labelText}
         {field.required && <span className="required">*</span>}
       </label>
 
-      {field.admin?.description && (
-        <div className="field-description">{field.admin.description}</div>
+      {descriptionText && (
+        <div className="field-description">{descriptionText}</div>
       )}
 
       <div style={{ position: "relative" }}>

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useField, useDocumentInfo } from "@payloadcms/ui";
+import type { UIFieldClientComponent } from "payload";
 
 interface Ancestor {
   name: string;
@@ -20,7 +21,7 @@ interface PedigreeData {
  * PedigreePreview Component
  * Shows a 3-generation pedigree tree in the admin edit view
  */
-export function PedigreePreview() {
+export const PedigreePreview: UIFieldClientComponent = () => {
   const { id } = useDocumentInfo();
   const { value: dogName } = useField<string>({ path: "name" });
   const [pedigree, setPedigree] = useState<PedigreeData | null>(null);

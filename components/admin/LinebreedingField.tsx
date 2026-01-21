@@ -2,24 +2,26 @@
 
 import React, { useState } from "react";
 import { useField, useDocumentInfo } from "@payloadcms/ui";
+import type { TextareaFieldClientComponent, StaticLabel, StaticDescription } from "payload";
 
-interface FieldConfig {
-  label?: string;
-  admin?: {
-    description?: string;
-  };
+// Helper to extract string from i18n label/description
+function getLabelText(label: StaticLabel | undefined, fallback: string): string {
+  if (!label) return fallback;
+  if (typeof label === "string") return label;
+  return label.en || Object.values(label)[0] || fallback;
 }
 
-interface LinebreedingFieldProps {
-  path: string;
-  field: FieldConfig;
+function getDescriptionText(desc: StaticDescription | undefined): string | null {
+  if (!desc) return null;
+  if (typeof desc === "string") return desc;
+  return desc.en || Object.values(desc)[0] || null;
 }
 
 /**
  * LinebreedingField Component
  * Text area for linebreeding info with a button to calculate from pedigree
  */
-export const LinebreedingField: React.FC<LinebreedingFieldProps> = ({
+export const LinebreedingField: TextareaFieldClientComponent = ({
   path,
   field,
 }) => {
@@ -61,11 +63,14 @@ export const LinebreedingField: React.FC<LinebreedingFieldProps> = ({
     }
   };
 
+  const labelText = getLabelText(field.label, "Linebreeding");
+  const descriptionText = getDescriptionText(field.admin?.description);
+
   return (
     <div className="field-type textarea">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
         <label className="field-label">
-          {field.label || "Linebreeding"}
+          {labelText}
         </label>
         <button
           type="button"
@@ -85,9 +90,9 @@ export const LinebreedingField: React.FC<LinebreedingFieldProps> = ({
         </button>
       </div>
 
-      {field.admin?.description && (
+      {descriptionText && (
         <div className="field-description" style={{ marginBottom: "8px" }}>
-          {field.admin.description}
+          {descriptionText}
         </div>
       )}
 
