@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import LandingMobileNav from "./LandingMobileNav";
+import { useRouter } from "next/navigation";
+import { Search, Loader2, X } from "lucide-react";
 
 // Landing page navigation - hash anchors for single-page experience
 const navLinks = [
@@ -14,6 +15,13 @@ const navLinks = [
   { href: "/#health", label: "Health" },
   { href: "/#contact", label: "Contact" },
 ];
+
+interface TypeaheadResult {
+  id: number;
+  name: string;
+  sex: "M" | "F" | null;
+  date_of_birth: string | null;
+}
 
 // Rose-paw logo SVG component
 function RosePawLogo({ className }: { className?: string }) {
@@ -83,7 +91,81 @@ function RosePawLogo({ className }: { className?: string }) {
 
 export default function LandingHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isNavDropdownOpen, setIsNavDropdownOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<TypeaheadResult[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [showResults, setShowResults] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setIsNavDropdownOpen(false);
+      }
+      if (
+        resultsRef.current &&
+        !resultsRef.current.contains(e.target as Node) &&
+        e.target !== searchInputRef.current
+      ) {
+        setShowResults(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Debounced typeahead search
+  const handleSearchInput = useCallback((value: string) => {
+    setSearchQuery(value);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    if (value.trim().length < 2) {
+      setSearchResults([]);
+      setShowResults(false);
+      setIsSearching(false);
+      return;
+    }
+    setIsSearching(true);
+    debounceRef.current = setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `/api/dogs/search?q=${encodeURIComponent(value.trim())}`,
+        );
+        if (res.ok) {
+          const data = await res.json();
+          setSearchResults((data.dogs || []).slice(0, 10));
+          setShowResults(true);
+        }
+      } catch {
+        setSearchResults([]);
+      } finally {
+        setIsSearching(false);
+      }
+    }, 300);
+  }, []);
+
+  const handleResultClick = (dog: TypeaheadResult) => {
+    const slug = dog.name.toLowerCase().replace(/\s+/g, "-");
+    router.push(`/dogs/${slug}`);
+    setShowResults(false);
+    setSearchQuery("");
+    setSearchResults([]);
+  };
+
+  const handleClearSearch = () => {
+    setSearchQuery("");
+    setSearchResults([]);
+    setShowResults(false);
+    searchInputRef.current?.focus();
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -93,18 +175,6 @@ export default function LandingHeader() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isMobileMenuOpen]);
 
   return (
     <>
@@ -152,72 +222,179 @@ export default function LandingHeader() {
               </div>
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav
-              className="nav gap-xl hidden items-center lg:flex"
-              aria-label="Main navigation"
-            >
-              <ul className="gap-lg flex list-none items-center">
-                {navLinks.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className={`nav__link py-xs relative text-[0.8rem] font-medium tracking-[0.05em] uppercase transition-colors ${
+            {/* Hamburger + Search */}
+            <div className="flex flex-1 items-center gap-3 pl-4 sm:gap-4 sm:pl-6">
+              {/* Hamburger Menu Button */}
+              <div className="relative" ref={dropdownRef}>
+                <button
+                  onClick={() => setIsNavDropdownOpen(!isNavDropdownOpen)}
+                  className={`flex h-10 w-10 flex-shrink-0 flex-col items-center justify-center gap-[5px] rounded-md transition-colors ${
+                    isScrolled
+                      ? "hover:bg-black/5"
+                      : "hover:bg-white/10"
+                  }`}
+                  aria-label="Toggle navigation menu"
+                  aria-expanded={isNavDropdownOpen}
+                >
+                  <span
+                    className={`block h-[2px] w-5 transition-all duration-300 ${
+                      isNavDropdownOpen ? "translate-y-[7px] rotate-45" : ""
+                    } ${isScrolled ? "bg-text-primary" : "bg-white"}`}
+                  />
+                  <span
+                    className={`block h-[2px] w-5 transition-all duration-300 ${
+                      isNavDropdownOpen ? "opacity-0" : ""
+                    } ${isScrolled ? "bg-text-primary" : "bg-white"}`}
+                  />
+                  <span
+                    className={`block h-[2px] w-5 transition-all duration-300 ${
+                      isNavDropdownOpen ? "-translate-y-[7px] -rotate-45" : ""
+                    } ${isScrolled ? "bg-text-primary" : "bg-white"}`}
+                  />
+                </button>
+
+                {/* Nav Dropdown */}
+                {isNavDropdownOpen && (
+                  <nav
+                    className="absolute top-full left-0 z-50 mt-2 w-56 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl"
+                    aria-label="Main navigation"
+                  >
+                    <ul className="flex list-none flex-col py-2">
+                      {navLinks.map((link) => (
+                        <li key={link.href}>
+                          <a
+                            href={link.href}
+                            onClick={() => setIsNavDropdownOpen(false)}
+                            className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-rose-50 hover:text-red-700"
+                          >
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="border-t border-gray-100 p-2">
+                      <a
+                        href="mailto:stephen@rhosyngsd.com?subject=Puppy%20Inquiry%20-%20Rhosyn%20German%20Shepherds"
+                        onClick={() => setIsNavDropdownOpen(false)}
+                        className="bg-rhosyn-red hover:bg-rhosyn-red-dark block rounded-md px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors"
+                      >
+                        Inquire Now
+                      </a>
+                    </div>
+                  </nav>
+                )}
+              </div>
+
+              {/* Search Input */}
+              <div className="relative flex-1">
+                <div className="relative">
+                  <div className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 sm:left-4">
+                    {isSearching ? (
+                      <Loader2
+                        className={`h-5 w-5 animate-spin ${isScrolled ? "text-gray-400" : "text-white/50"}`}
+                      />
+                    ) : (
+                      <Search
+                        className={`h-5 w-5 ${isScrolled ? "text-gray-400" : "text-white/50"}`}
+                      />
+                    )}
+                  </div>
+                  <input
+                    ref={searchInputRef}
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => handleSearchInput(e.target.value)}
+                    onFocus={() => {
+                      if (searchResults.length > 0) setShowResults(true);
+                    }}
+                    placeholder="Search dogs by name..."
+                    className={`w-full rounded-lg py-2.5 pr-10 pl-10 text-sm transition-all duration-300 sm:py-3 sm:pl-11 sm:text-base ${
+                      isScrolled
+                        ? "border border-gray-300 bg-white text-gray-900 placeholder:text-gray-400 focus:border-transparent focus:ring-2 focus:ring-red-500"
+                        : "border border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:border-transparent focus:bg-white/15 focus:ring-2 focus:ring-gold"
+                    } focus:outline-none`}
+                    aria-label="Search dogs by name"
+                    autoComplete="off"
+                  />
+                  {searchQuery && (
+                    <button
+                      onClick={handleClearSearch}
+                      className={`absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-0.5 transition-colors ${
                         isScrolled
-                          ? "text-text-secondary hover:text-rhosyn-red"
-                          : "text-white/80 hover:text-gold"
+                          ? "text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+                          : "text-white/50 hover:bg-white/10 hover:text-white"
                       }`}
+                      aria-label="Clear search"
                     >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
 
-            {/* Inquire CTA - Desktop */}
-            <a
-              href="mailto:stephen@rhosyngsd.com?subject=Puppy%20Inquiry%20-%20Rhosyn%20German%20Shepherds"
-              className="btn btn-primary hidden lg:inline-flex"
-            >
-              Inquire Now
-            </a>
+                {/* Typeahead Results Dropdown */}
+                {showResults && searchResults.length > 0 && (
+                  <div
+                    ref={resultsRef}
+                    className="absolute top-full right-0 left-0 z-50 mt-2 max-h-[420px] overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-xl"
+                  >
+                    <div className="divide-y divide-gray-100">
+                      {searchResults.map((dog) => (
+                        <button
+                          key={dog.id}
+                          onClick={() => handleResultClick(dog)}
+                          className="w-full px-4 py-3 text-left transition-colors hover:bg-rose-50 focus:bg-rose-50 focus:outline-none"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="truncate font-medium text-gray-900">
+                              {dog.name}
+                            </span>
+                            {dog.sex && (
+                              <span
+                                className={`flex-shrink-0 rounded px-1.5 py-0.5 text-xs font-medium ${
+                                  dog.sex === "M"
+                                    ? "bg-blue-100 text-blue-700"
+                                    : "bg-pink-100 text-pink-700"
+                                }`}
+                              >
+                                {dog.sex === "M" ? "Male" : "Female"}
+                              </span>
+                            )}
+                          </div>
+                          {dog.date_of_birth && (
+                            <p className="mt-0.5 text-xs text-gray-500">
+                              Born:{" "}
+                              {new Date(dog.date_of_birth).toLocaleDateString(
+                                "en-GB",
+                                { year: "numeric", month: "short", day: "numeric" },
+                              )}
+                            </p>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
-            {/* Mobile Menu Toggle */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`mobile-menu-toggle p-sm flex w-[30px] cursor-pointer flex-col gap-[5px] lg:hidden ${
-                isMobileMenuOpen ? "active" : ""
-              }`}
-              aria-label="Toggle mobile menu"
-              aria-expanded={isMobileMenuOpen}
-            >
-              <span
-                className={`block h-[2px] w-full transition-all duration-300 ${
-                  isScrolled ? "bg-text-primary" : "bg-white"
-                }`}
-              />
-              <span
-                className={`block h-[2px] w-full transition-all duration-300 ${
-                  isScrolled ? "bg-text-primary" : "bg-white"
-                }`}
-              />
-              <span
-                className={`block h-[2px] w-full transition-all duration-300 ${
-                  isScrolled ? "bg-text-primary" : "bg-white"
-                }`}
-              />
-            </button>
+                {/* No results message */}
+                {showResults &&
+                  searchResults.length === 0 &&
+                  searchQuery.trim().length >= 2 &&
+                  !isSearching && (
+                    <div className="absolute top-full right-0 left-0 z-50 mt-2 rounded-lg border border-gray-200 bg-white p-4 text-center shadow-xl">
+                      <p className="text-sm text-gray-500">
+                        No dogs found matching &ldquo;{searchQuery}&rdquo;
+                      </p>
+                      <p className="mt-1 text-xs text-gray-400">
+                        Try a different name or spelling
+                      </p>
+                    </div>
+                  )}
+              </div>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Navigation */}
-      <LandingMobileNav
-        isOpen={isMobileMenuOpen}
-        onClose={() => setIsMobileMenuOpen(false)}
-        navLinks={navLinks}
-      />
     </>
   );
 }
