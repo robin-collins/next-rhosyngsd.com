@@ -67,17 +67,20 @@ pnpm start       # Start production server
 - `reference/pedigree-with-lb.sql` — Recursive CTE for pedigree with linebreeding analysis
 - `reference/rhosyngs_dogdb.sql` — Legacy MariaDB schema for migration reference
 
-## Issue Tracking (Beads)
+## Task & Issue Tracking (Beads)
 
-This project uses `bd` (beads) for issue tracking:
+**Always use `bd` (beads) for task tracking** — do NOT use TodoWrite/TaskCreate. Beads persists across sessions and integrates with git.
 
 ```bash
 bd ready              # Find available work
 bd show <id>          # View issue details
+bd create --title="..." --type=task  # Create a task
 bd update <id> --status in_progress  # Claim work
 bd close <id>         # Complete work
 bd sync               # Sync with git
 ```
+
+For multi-step work, create beads issues to track subtasks instead of using the built-in todo list.
 
 ## Session Completion
 
