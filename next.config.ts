@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     silenceDeprecations: ["legacy-js-api", "import"],
   },
   images: {
+    qualities: [25, 50, 75, 85, 90],
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
