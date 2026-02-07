@@ -2,7 +2,7 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Search, ArrowUpDown } from "lucide-react";
+import { Search, ArrowUpDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { Dog } from "@/lib/schemas/dog";
 
@@ -299,19 +299,7 @@ function SearchContent() {
 
                   <div className="text-rhosyn-red hover:text-rhosyn-crimson flex items-center gap-1 text-sm">
                     <span>View details</span>
-                    <svg
-                      className="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
+                    <ChevronRight className="h-4 w-4" />
                   </div>
                 </Link>
               ))}

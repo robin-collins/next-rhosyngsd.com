@@ -4,6 +4,9 @@ export {
   RosePawIcon,
   GsdSilhouetteIcon,
   GsdHeadIcon,
+  GsdHeadSoftIcon,
+  RosePawLogoIcon,
+  RoseWatermarkIcon,
   PawIcon,
 } from "./BrandIcons";
 

@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { GsdHeadSoftIcon, RoseWatermarkIcon } from "@/components/icons";
+import { Trophy } from "lucide-react";
 
 // Default timeline items - can be replaced with PayloadCMS data
 const defaultTimelineItems = [
@@ -41,35 +43,7 @@ interface HeritageSectionProps {
   yearsOfExcellence?: number;
 }
 
-// Timeline Icon SVG
-function TimelineIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M5 21h14M6 18 7 5.5A3.5 3.5 0 0 1 10.5 2h3A3.5 3.5 0 0 1 17 5.5L18 18"
-      />
-    </svg>
-  );
-}
-
-// GSD Head placeholder icon
-function GSDHeadIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 60 60" aria-hidden="true">
-      {/* Simplified GSD head silhouette */}
-      <path
-        fill="currentColor"
-        d="M30 5 C20 5 12 15 12 25 C12 30 15 35 15 40 L15 50 C15 52 17 55 20 55 L40 55 C43 55 45 52 45 50 L45 40 C45 35 48 30 48 25 C48 15 40 5 30 5 M22 20 C24 20 25 22 25 24 C25 26 24 28 22 28 C20 28 19 26 19 24 C19 22 20 20 22 20 M38 20 C40 20 41 22 41 24 C41 26 40 28 38 28 C36 28 35 26 35 24 C35 22 36 20 38 20 M30 32 C26 32 23 35 23 38 L37 38 C37 35 34 32 30 32"
-        opacity="0.4"
-      />
-    </svg>
-  );
-}
+// TimelineIcon uses Lucide Trophy, GSDHeadIcon now imported from @/components/icons
 
 export default function HeritageSection({
   timelineItems = defaultTimelineItems,
@@ -86,9 +60,7 @@ export default function HeritageSection({
         aria-hidden="true"
       >
         {/* Rose SVG placeholder */}
-        <svg viewBox="0 0 100 100" className="text-rhosyn-red h-full w-full">
-          <circle cx="50" cy="50" r="45" fill="currentColor" />
-        </svg>
+        <RoseWatermarkIcon className="text-rhosyn-red h-full w-full" />
       </div>
 
       <div className="px-lg container mx-auto">
@@ -155,7 +127,7 @@ export default function HeritageSection({
             {/* Founder Info */}
             <div className="heritage__founder gap-md pt-lg flex items-center border-t border-black/10">
               <div className="bg-soft-gray border-gold flex h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-full border-3">
-                <GSDHeadIcon className="text-gsd-tan h-full w-full" />
+                <GsdHeadSoftIcon className="text-gsd-tan h-full w-full" />
               </div>
               <div className="heritage__founder-info flex-1">
                 <p className="font-display text-text-primary text-[1.1rem] font-semibold">
@@ -197,7 +169,7 @@ export default function HeritageSection({
                   From Welsh Rose to Rhosyn Red
                 </div>
               </div>
-              <TimelineIcon className="text-gold h-7 w-7" />
+              <Trophy className="text-gold h-7 w-7" />
             </div>
 
             {/* Timeline Items */}

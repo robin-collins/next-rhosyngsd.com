@@ -17,6 +17,7 @@ import {
   Send,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { RosePawLogoIcon } from "@/components/icons";
 
 // Landing page navigation - hash anchors for single-page experience
 const navLinks: { href: string; label: string; icon: LucideIcon }[] = [
@@ -36,71 +37,7 @@ interface TypeaheadResult {
   date_of_birth: string | null;
 }
 
-// Rose-paw logo SVG component
-function RosePawLogo({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 50 50" className={className} aria-hidden="true">
-      {/* Rose petals */}
-      <ellipse
-        cx="25"
-        cy="18"
-        rx="8"
-        ry="10"
-        fill="currentColor"
-        opacity="0.9"
-      />
-      <ellipse
-        cx="17"
-        cy="22"
-        rx="7"
-        ry="9"
-        fill="currentColor"
-        opacity="0.85"
-        transform="rotate(-30 17 22)"
-      />
-      <ellipse
-        cx="33"
-        cy="22"
-        rx="7"
-        ry="9"
-        fill="currentColor"
-        opacity="0.85"
-        transform="rotate(30 33 22)"
-      />
-      <ellipse
-        cx="15"
-        cy="30"
-        rx="6"
-        ry="8"
-        fill="currentColor"
-        opacity="0.8"
-        transform="rotate(-50 15 30)"
-      />
-      <ellipse
-        cx="35"
-        cy="30"
-        rx="6"
-        ry="8"
-        fill="currentColor"
-        opacity="0.8"
-        transform="rotate(50 35 30)"
-      />
-      {/* Center */}
-      <circle cx="25" cy="26" r="5" fill="currentColor" />
-      {/* Paw pad hint at bottom */}
-      <ellipse
-        cx="25"
-        cy="42"
-        rx="4"
-        ry="3"
-        fill="currentColor"
-        opacity="0.7"
-      />
-      <circle cx="18" cy="38" r="2.5" fill="currentColor" opacity="0.6" />
-      <circle cx="32" cy="38" r="2.5" fill="currentColor" opacity="0.6" />
-    </svg>
-  );
-}
+// RosePawLogo now imported as RosePawLogoIcon from @/components/icons
 
 export default function LandingHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -212,7 +149,7 @@ export default function LandingHeader() {
               className="group gap-md flex items-center"
               aria-label="Rhosyn German Shepherds - Home"
             >
-              <RosePawLogo
+              <RosePawLogoIcon
                 className={`h-[50px] w-[50px] transition-all duration-400 group-hover:scale-105 group-hover:rotate-[10deg] ${
                   isScrolled ? "text-rhosyn-red" : "text-gold"
                 }`}

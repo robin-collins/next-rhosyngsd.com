@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
+import { CheckCircle, Heart, Star, Info } from "lucide-react";
 import { query } from "@/lib/db";
 import { DogSchema } from "@/lib/schemas/dog";
 import type { Dog } from "@/lib/schemas/dog";
@@ -109,19 +110,7 @@ export default async function FemalesPage() {
           <div className="grid gap-8 md:grid-cols-3">
             <div className="bg-warm-white border-soft-gray rounded-lg border p-8 shadow-sm">
               <div className="from-rhosyn-red to-rhosyn-rose mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br">
-                <svg
-                  className="h-6 w-6 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
+                <CheckCircle className="h-6 w-6 text-white" />
               </div>
               <h3 className="font-display text-text-primary mb-3 text-xl font-semibold">
                 Health Tested
@@ -135,19 +124,7 @@ export default async function FemalesPage() {
 
             <div className="bg-warm-white border-soft-gray rounded-lg border p-8 shadow-sm">
               <div className="from-rhosyn-red to-rhosyn-rose mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br">
-                <svg
-                  className="h-6 w-6 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                  />
-                </svg>
+                <Heart className="h-6 w-6 text-white" />
               </div>
               <h3 className="font-display text-text-primary mb-3 text-xl font-semibold">
                 Exceptional Temperament
@@ -161,13 +138,7 @@ export default async function FemalesPage() {
 
             <div className="bg-warm-white border-soft-gray rounded-lg border p-8 shadow-sm">
               <div className="from-rhosyn-red to-rhosyn-rose mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br">
-                <svg
-                  className="h-6 w-6 text-white"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-                </svg>
+                <Star className="h-6 w-6 text-white fill-current" />
               </div>
               <h3 className="font-display text-text-primary mb-3 text-xl font-semibold">
                 Champion Bloodlines
@@ -204,19 +175,7 @@ export default async function FemalesPage() {
         ) : (
           <div className="mx-auto max-w-2xl py-16 text-center">
             <div className="bg-soft-gray mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full">
-              <svg
-                className="text-text-muted h-8 w-8"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
+              <Info className="text-text-muted h-8 w-8" />
             </div>
             <h2 className="font-display text-text-primary mb-3 text-2xl font-semibold">
               No Breeding Females Currently Listed

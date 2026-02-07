@@ -12,6 +12,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { AlertCircle, FileText, Info } from "lucide-react";
 import { ArticleCard, Article } from "@/components/articles/ArticleCard";
 import {
   CategoryFilter,
@@ -105,19 +106,7 @@ export default function ArticlesPage() {
         {error && (
           <div className="mb-8 rounded-lg border border-red-200 bg-red-50 p-6">
             <div className="flex items-start gap-3">
-              <svg
-                className="mt-0.5 h-6 w-6 flex-shrink-0 text-red-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
+              <AlertCircle className="mt-0.5 h-6 w-6 flex-shrink-0 text-red-600" />
               <div>
                 <h3 className="mb-1 font-semibold text-red-900">
                   Error Loading Articles
@@ -170,19 +159,7 @@ export default function ArticlesPage() {
         {/* Empty State */}
         {!isLoading && !error && displayedArticles.length === 0 && (
           <div className="border-soft-gray rounded-lg border bg-white p-12 text-center">
-            <svg
-              className="mx-auto mb-4 h-16 w-16 text-zinc-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              />
-            </svg>
+            <FileText className="mx-auto mb-4 h-16 w-16 text-zinc-400" />
             <h3 className="text-text-primary mb-2 text-xl font-semibold">
               No Articles Found
             </h3>
@@ -198,19 +175,7 @@ export default function ArticlesPage() {
         {!isLoading && !error && displayedArticles.length > 0 && (
           <div className="mt-12 rounded-lg border border-blue-200 bg-blue-50 p-6">
             <div className="flex items-start gap-3">
-              <svg
-                className="mt-0.5 h-6 w-6 flex-shrink-0 text-blue-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
+              <Info className="mt-0.5 h-6 w-6 flex-shrink-0 text-blue-600" />
               <div>
                 <h3 className="mb-1 font-semibold text-blue-900">
                   Educational Resources

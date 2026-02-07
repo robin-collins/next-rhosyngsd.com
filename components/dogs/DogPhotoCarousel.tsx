@@ -14,6 +14,7 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DogPhoto } from "./DogPhoto";
 import type { DogPhotoData } from "@/lib/dog-photos";
 
@@ -160,19 +161,7 @@ export const DogPhotoCarousel: React.FC<DogPhotoCarouselProps> = ({
           className="focus:ring-rhosyn-red group absolute top-1/2 left-2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 shadow-lg transition-all duration-300 hover:scale-110 hover:bg-white focus:ring-2 focus:ring-offset-2 focus:outline-none md:left-4 md:h-12 md:w-12"
           aria-label="Previous photo"
         >
-          <svg
-            className="text-text-primary h-5 w-5 transition-transform group-hover:-translate-x-0.5 md:h-6 md:w-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
+          <ChevronLeft className="text-text-primary h-5 w-5 transition-transform group-hover:-translate-x-0.5 md:h-6 md:w-6" />
         </button>
 
         {/* Next Arrow */}
@@ -181,19 +170,7 @@ export const DogPhotoCarousel: React.FC<DogPhotoCarouselProps> = ({
           className="focus:ring-rhosyn-red group absolute top-1/2 right-2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 shadow-lg transition-all duration-300 hover:scale-110 hover:bg-white focus:ring-2 focus:ring-offset-2 focus:outline-none md:right-4 md:h-12 md:w-12"
           aria-label="Next photo"
         >
-          <svg
-            className="text-text-primary h-5 w-5 transition-transform group-hover:translate-x-0.5 md:h-6 md:w-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
+          <ChevronRight className="text-text-primary h-5 w-5 transition-transform group-hover:translate-x-0.5 md:h-6 md:w-6" />
         </button>
 
         {/* Photo Counter */}

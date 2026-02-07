@@ -70,3 +70,42 @@ export function PawIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** Softer rounded GSD head silhouette — used in heritage section as decorative placeholder. */
+export function GsdHeadSoftIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 60 60" aria-hidden="true" {...props}>
+      <path
+        fill="currentColor"
+        d="M30 5 C20 5 12 15 12 25 C12 30 15 35 15 40 L15 50 C15 52 17 55 20 55 L40 55 C43 55 45 52 45 50 L45 40 C45 35 48 30 48 25 C48 15 40 5 30 5 M22 20 C24 20 25 22 25 24 C25 26 24 28 22 28 C20 28 19 26 19 24 C19 22 20 20 22 20 M38 20 C40 20 41 22 41 24 C41 26 40 28 38 28 C36 28 35 26 35 24 C35 22 36 20 38 20 M30 32 C26 32 23 35 23 38 L37 38 C37 35 34 32 30 32"
+        opacity="0.4"
+      />
+    </svg>
+  );
+}
+
+/** Ellipse-petaled rose with paw hint — used as animated header logo. */
+export function RosePawLogoIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 50 50" aria-hidden="true" {...props}>
+      <ellipse cx="25" cy="18" rx="8" ry="10" fill="currentColor" opacity="0.9" />
+      <ellipse cx="17" cy="22" rx="7" ry="9" fill="currentColor" opacity="0.85" transform="rotate(-30 17 22)" />
+      <ellipse cx="33" cy="22" rx="7" ry="9" fill="currentColor" opacity="0.85" transform="rotate(30 33 22)" />
+      <ellipse cx="15" cy="30" rx="6" ry="8" fill="currentColor" opacity="0.8" transform="rotate(-50 15 30)" />
+      <ellipse cx="35" cy="30" rx="6" ry="8" fill="currentColor" opacity="0.8" transform="rotate(50 35 30)" />
+      <circle cx="25" cy="26" r="5" fill="currentColor" />
+      <ellipse cx="25" cy="42" rx="4" ry="3" fill="currentColor" opacity="0.7" />
+      <circle cx="18" cy="38" r="2.5" fill="currentColor" opacity="0.6" />
+      <circle cx="32" cy="38" r="2.5" fill="currentColor" opacity="0.6" />
+    </svg>
+  );
+}
+
+/** Simple filled circle — used as large background watermark at very low opacity. */
+export function RoseWatermarkIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true" {...props}>
+      <circle cx="50" cy="50" r="45" fill="currentColor" />
+    </svg>
+  );
+}

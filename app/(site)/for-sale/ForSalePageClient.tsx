@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AlertCircle, FileText } from "lucide-react";
 import {
   ForSaleCard,
   type ForSaleListing,
@@ -169,19 +170,7 @@ export function ForSalePageClient() {
         {error && (
           <div className="rounded-lg border border-red-200 bg-red-50 p-6 dark:border-red-800 dark:bg-red-900/20">
             <div className="flex items-start gap-3">
-              <svg
-                className="mt-0.5 h-6 w-6 flex-shrink-0 text-red-600 dark:text-red-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
+              <AlertCircle className="mt-0.5 h-6 w-6 flex-shrink-0 text-red-600 dark:text-red-400" />
               <div>
                 <h3 className="font-semibold text-red-900 dark:text-red-200">
                   Error Loading Listings
@@ -205,19 +194,7 @@ export function ForSalePageClient() {
           <>
             {data.listings.length === 0 ? (
               <div className="rounded-lg border border-zinc-200 bg-white py-16 text-center dark:border-zinc-700 dark:bg-zinc-800">
-                <svg
-                  className="mx-auto mb-4 h-16 w-16 text-zinc-400 dark:text-zinc-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
-                  />
-                </svg>
+                <FileText className="mx-auto mb-4 h-16 w-16 text-zinc-400 dark:text-zinc-600" />
                 <h3 className="mb-2 text-xl font-semibold text-zinc-900 dark:text-zinc-50">
                   No Dogs Available
                 </h3>

@@ -14,6 +14,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { Calendar, Star } from "lucide-react";
 import { Dog } from "@/lib/schemas/dog";
 import { DogPhoto } from "./DogPhoto";
 import { FeaturedBadge, BadgeVariant } from "./FeaturedBadge";
@@ -142,32 +143,14 @@ export const DogCard: React.FC<DogCardProps> = ({
         <div className="text-text-secondary mt-3 flex flex-wrap gap-2 text-xs">
           {dog.date_of_birth && (
             <span className="flex items-center gap-1">
-              <svg
-                className="h-3.5 w-3.5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
+              <Calendar className="h-3.5 w-3.5" />
               {new Date(dog.date_of_birth).getFullYear()}
             </span>
           )}
 
           {dog.titles && (
             <span className="flex items-center gap-1">
-              <svg
-                className="h-3.5 w-3.5"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-              </svg>
+              <Star className="h-3.5 w-3.5 fill-current" />
               {dog.titles.substring(0, 20)}
               {dog.titles.length > 20 && "..."}
             </span>
