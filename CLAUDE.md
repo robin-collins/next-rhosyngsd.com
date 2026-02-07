@@ -92,3 +92,9 @@ Before ending any session where code was changed, you MUST complete every step:
 7. Verify `git status` shows "up to date with origin"
 
 Do NOT skip steps or wait to be told. Work is NOT complete until `git push` succeeds.
+
+## Editing Rules
+
+- **Use Edit tool with small, targeted changes** — never rewrite entire files with Write tool
+- Break large file modifications into multiple small Edit calls
+- This avoids hitting API output token limits on large files

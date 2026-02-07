@@ -3,17 +3,30 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search, Loader2, X } from "lucide-react";
+import {
+  Search,
+  Loader2,
+  X,
+  BookOpen,
+  Trophy,
+  Crown,
+  Heart,
+  Baby,
+  ShieldCheck,
+  Mail,
+  Send,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 // Landing page navigation - hash anchors for single-page experience
-const navLinks = [
-  { href: "/#heritage", label: "Our Story" },
-  { href: "/#achievements", label: "Achievements" },
-  { href: "/#stud-dogs", label: "Stud Dogs" },
-  { href: "/#females", label: "Females" },
-  { href: "/#puppies", label: "Puppies" },
-  { href: "/#health", label: "Health" },
-  { href: "/#contact", label: "Contact" },
+const navLinks: { href: string; label: string; icon: LucideIcon }[] = [
+  { href: "/#heritage", label: "Our Story", icon: BookOpen },
+  { href: "/#achievements", label: "Achievements", icon: Trophy },
+  { href: "/#stud-dogs", label: "Stud Dogs", icon: Crown },
+  { href: "/#females", label: "Females", icon: Heart },
+  { href: "/#puppies", label: "Puppies", icon: Baby },
+  { href: "/#health", label: "Health", icon: ShieldCheck },
+  { href: "/#contact", label: "Contact", icon: Mail },
 ];
 
 interface TypeaheadResult {
@@ -253,36 +266,83 @@ export default function LandingHeader() {
                   />
                 </button>
 
-                {/* Nav Dropdown */}
-                {isNavDropdownOpen && (
-                  <nav
-                    className="absolute top-full left-0 z-50 mt-2 w-56 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl"
-                    aria-label="Main navigation"
-                  >
-                    <ul className="flex list-none flex-col py-2">
-                      {navLinks.map((link) => (
+                {/* Nav Dropdown — always rendered, animated via CSS */}
+                <nav
+                  className={`absolute top-full left-0 z-50 mt-2 w-64 origin-top rounded-xl border bg-white transition-all duration-300 ${
+                    isNavDropdownOpen
+                      ? "pointer-events-auto scale-y-100 opacity-100"
+                      : "pointer-events-none scale-y-0 opacity-0"
+                  }`}
+                  style={{
+                    borderColor: isNavDropdownOpen
+                      ? "rgba(212, 175, 55, 0.3)"
+                      : "rgba(0,0,0,0.08)",
+                    boxShadow: isNavDropdownOpen
+                      ? "0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(212,175,55,0.1)"
+                      : "none",
+                  }}
+                  aria-label="Main navigation"
+                  aria-hidden={!isNavDropdownOpen}
+                >
+                  {/* Gold accent bar */}
+                  <div
+                    className="h-[2px] rounded-t-xl transition-all duration-500"
+                    style={{
+                      background: isNavDropdownOpen
+                        ? "linear-gradient(90deg, var(--rhosyn-red), var(--gold), var(--rhosyn-red))"
+                        : "transparent",
+                    }}
+                  />
+
+                  <ul className="flex list-none flex-col p-2">
+                    {navLinks.map((link, i) => {
+                      const Icon = link.icon;
+                      return (
                         <li key={link.href}>
                           <a
                             href={link.href}
                             onClick={() => setIsNavDropdownOpen(false)}
-                            className="block px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-rose-50 hover:text-red-700"
+                            className="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 text-[var(--text-secondary)] hover:bg-[var(--rose-tint)] hover:text-[var(--rhosyn-red)]"
+                            style={{
+                              transitionDelay: isNavDropdownOpen
+                                ? `${i * 30}ms`
+                                : "0ms",
+                              opacity: isNavDropdownOpen ? 1 : 0,
+                              transform: isNavDropdownOpen
+                                ? "translateY(0)"
+                                : "translateY(-8px)",
+                              transition:
+                                "opacity 0.25s ease, transform 0.25s ease, background-color 0.2s, color 0.2s",
+                            }}
                           >
+                            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-[var(--soft-gray)] transition-all duration-200 group-hover:bg-[var(--rhosyn-red)] group-hover:text-white">
+                              <Icon className="h-4 w-4" />
+                            </span>
                             {link.label}
                           </a>
                         </li>
-                      ))}
-                    </ul>
-                    <div className="border-t border-gray-100 p-2">
-                      <a
-                        href="mailto:stephen@rhosyngsd.com?subject=Puppy%20Inquiry%20-%20Rhosyn%20German%20Shepherds"
-                        onClick={() => setIsNavDropdownOpen(false)}
-                        className="bg-rhosyn-red hover:bg-rhosyn-red-dark block rounded-md px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors"
-                      >
-                        Inquire Now
-                      </a>
-                    </div>
-                  </nav>
-                )}
+                      );
+                    })}
+                  </ul>
+
+                  {/* Inquire Now CTA */}
+                  <div className="border-t border-[rgba(0,0,0,0.06)] p-2">
+                    <a
+                      href="mailto:stephen@rhosyngsd.com?subject=Puppy%20Inquiry%20-%20Rhosyn%20German%20Shepherds"
+                      onClick={() => setIsNavDropdownOpen(false)}
+                      className="group flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-white transition-all duration-300 hover:translate-y-[-1px]"
+                      style={{
+                        background:
+                          "linear-gradient(135deg, var(--rhosyn-red), var(--rhosyn-crimson))",
+                        boxShadow:
+                          "0 2px 8px rgba(178, 34, 52, 0.3)",
+                      }}
+                    >
+                      <Send className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      Inquire Now
+                    </a>
+                  </div>
+                </nav>
               </div>
 
               {/* Search Input */}
