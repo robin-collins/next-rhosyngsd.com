@@ -12,6 +12,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { List, ArrowUp } from "lucide-react";
 
 export interface TOCItem {
   id: string;
@@ -79,19 +80,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
     >
       {/* Header */}
       <div className="mb-4 flex items-center gap-2">
-        <svg
-          className="text-rhosyn-red h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M4 6h16M4 12h16M4 18h16"
-          />
-        </svg>
+        <List className="text-rhosyn-red h-5 w-5" />
         <h2 className="font-display text-text-primary text-lg font-semibold">
           Table of Contents
         </h2>
@@ -125,19 +114,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className="text-text-secondary border-soft-gray hover:text-text-primary mt-6 flex w-full items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-zinc-50"
       >
-        <svg
-          className="h-4 w-4"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M5 10l7-7m0 0l7 7m-7-7v18"
-          />
-        </svg>
+        <ArrowUp className="h-4 w-4" />
         Back to Top
       </button>
     </nav>

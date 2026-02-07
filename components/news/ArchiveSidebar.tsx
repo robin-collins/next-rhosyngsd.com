@@ -14,6 +14,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { ChevronRight } from "lucide-react";
 
 export interface ArchiveMonth {
   year: number;
@@ -138,19 +139,9 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
                 <span className="font-semibold">{year}</span>
                 <div className="flex items-center gap-2">
                   <span className="text-sm opacity-75">({totalCount})</span>
-                  <svg
+                  <ChevronRight
                     className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-90" : ""} `}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
+                  />
                 </div>
               </button>
 
