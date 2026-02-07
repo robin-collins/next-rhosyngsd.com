@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 
 /**
  * AboutSection Component
@@ -140,21 +141,11 @@ export function AboutSection({
         >
           {title}
         </h2>
-        <svg
+        <ChevronDown
           className={`h-6 w-6 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""} ${
             variant === "dark" ? "text-white" : "text-text-primary"
           }`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
+        />
       </button>
 
       {/* Section Content */}

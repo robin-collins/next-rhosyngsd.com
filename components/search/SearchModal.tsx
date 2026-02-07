@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { X, Search, Clock, Filter } from "lucide-react";
+import { X, Search, Clock, Filter, ChevronRight } from "lucide-react";
 import { useSearchStore } from "@/lib/stores/search";
 import { useRouter } from "next/navigation";
 import type { Dog } from "@/lib/schemas/dog";
@@ -330,19 +330,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                               </p>
                             )}
                           </div>
-                          <svg
-                            className="text-text-light h-5 w-5 flex-shrink-0"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M9 5l7 7-7 7"
-                            />
-                          </svg>
+                          <ChevronRight className="text-text-light h-5 w-5 flex-shrink-0" />
                         </div>
                       </button>
                     ))}

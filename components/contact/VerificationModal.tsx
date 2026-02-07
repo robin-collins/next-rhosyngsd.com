@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { Check } from "lucide-react";
 
 interface VerificationModalProps {
   email: string;
@@ -227,19 +228,7 @@ export default function VerificationModal({
         {success ? (
           <div className="text-center">
             <div className="bg-green-health/20 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
-              <svg
-                className="text-green-health h-8 w-8"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
+              <Check className="text-green-health h-8 w-8" strokeWidth={2} />
             </div>
             <h2 className="font-display text-text-on-dark mb-2 text-2xl font-semibold">
               Verified!

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Home, Star, CheckCircle, Zap } from "lucide-react";
 
 /**
  * Timeline Component
@@ -28,46 +29,10 @@ const categoryColors = {
 };
 
 const categoryIcons = {
-  founding: (
-    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
-    </svg>
-  ),
-  achievement: (
-    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
-    </svg>
-  ),
-  milestone: (
-    <svg
-      className="h-5 w-5"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-      />
-    </svg>
-  ),
-  expansion: (
-    <svg
-      className="h-5 w-5"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M13 10V3L4 14h7v7l9-11h-7z"
-      />
-    </svg>
-  ),
+  founding: <Home className="h-5 w-5 fill-current" />,
+  achievement: <Star className="h-5 w-5 fill-current" />,
+  milestone: <CheckCircle className="h-5 w-5" />,
+  expansion: <Zap className="h-5 w-5" />,
 };
 
 export function Timeline({ events }: TimelineProps) {

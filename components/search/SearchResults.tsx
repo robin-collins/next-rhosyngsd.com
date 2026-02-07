@@ -3,6 +3,7 @@
 import { useSearchStore } from "@/lib/stores/search";
 import { useRouter } from "next/navigation";
 import type { Dog } from "@/lib/schemas/dog";
+import { ChevronRight } from "lucide-react";
 
 interface SearchResultsProps {
   isOpen: boolean;
@@ -100,19 +101,7 @@ export default function SearchResults({ isOpen, onClose }: SearchResultsProps) {
                       </p>
                     )}
                   </div>
-                  <svg
-                    className="text-text-light h-4 w-4 flex-shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
+                  <ChevronRight className="text-text-light h-4 w-4 flex-shrink-0" />
                 </div>
               </button>
             ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 
 interface SlideContentProps {
   title?: string;
@@ -80,19 +81,7 @@ export default function SlideContent({
               className="btn btn-primary gap-sm font-body bg-rhosyn-red ease-smooth hover:bg-rhosyn-crimson focus:ring-rhosyn-light inline-flex items-center rounded-sm px-8 py-4 text-sm font-semibold tracking-wider text-white uppercase shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus:ring-2 focus:ring-offset-2 focus:outline-none"
             >
               {cta.label}
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
+              <ChevronRight className="h-4 w-4" />
             </Link>
           </div>
         )}
