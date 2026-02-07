@@ -97,8 +97,9 @@ async function getDogPhotoUrls(dogId: number): Promise<string[]> {
  */
 async function fetchDogPhotos(dogs: Dog[]): Promise<Map<number, string[]>> {
   const photoMap = new Map<number, string[]>();
+  const dogsWithIds = dogs.filter((dog): dog is Dog & { id: number } => dog.id != null);
   const results = await Promise.all(
-    dogs.map(async (dog) => {
+    dogsWithIds.map(async (dog) => {
       const urls = await getDogPhotoUrls(dog.id);
       return { id: dog.id, urls };
     })
@@ -123,7 +124,7 @@ async function getLandingContent() {
       timelineItems: timelineResult.docs.map((d) => ({
         year: d.year,
         title: d.title,
-        description: d.description || "",
+        description: typeof d.description === 'string' ? d.description : '',
       })),
       stats: statsResult.docs.map((d) => ({
         icon: d.icon,
@@ -214,7 +215,7 @@ export default async function Home() {
           {studDogs.length > 0 ? (
             <DogCardGrid columns={3}>
               {studDogs.map((dog: Dog) => (
-                <DogCard key={dog.id} dog={dog} photoUrls={photoMap.get(dog.id)} priority={true} />
+                <DogCard key={dog.id} dog={dog} photoUrls={dog.id != null ? photoMap.get(dog.id) : undefined} priority={true} />
               ))}
             </DogCardGrid>
           ) : (
@@ -248,7 +249,7 @@ export default async function Home() {
           {females.length > 0 ? (
             <DogCardGrid columns={3}>
               {females.map((dog: Dog) => (
-                <DogCard key={dog.id} dog={dog} photoUrls={photoMap.get(dog.id)} />
+                <DogCard key={dog.id} dog={dog} photoUrls={dog.id != null ? photoMap.get(dog.id) : undefined} />
               ))}
             </DogCardGrid>
           ) : (
