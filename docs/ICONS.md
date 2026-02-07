@@ -73,17 +73,21 @@ Located in `components/icons/BrandIcons.tsx`
 | -------------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------- | -------- |
 | Rose           | `RoseIcon`          | 0 0 100 100 | Stylized rose flower — layered oval petals with a centre ellipse at 30% opacity. Represents "Rhosyn" (Welsh for rose). | Unused   |
 | Rose + Paw     | `RosePawIcon`       | 0 0 100 100 | Rose bloom on top with five paw-print shapes below (two large toe pads, two small toe pads, one main pad ellipse). Primary brand logo. | **Used** |
+| Rose Paw Logo  | `RosePawLogoIcon`   | 0 0 50 50   | Ellipse-petaled rose with paw hint — softer variant used as animated header logo. Uses overlapping rotated ellipses for petals. | **Used** |
 | GSD Silhouette | `GsdSilhouetteIcon` | 0 0 100 80  | Full-body German Shepherd in show stack stance. Filled single-path silhouette with eye circle detail. | Unused   |
 | GSD Head       | `GsdHeadIcon`       | 0 0 80 80   | German Shepherd head portrait — angular skull with erect ears, two eye circles, and triangular nose/muzzle area. | Unused   |
+| GSD Head Soft  | `GsdHeadSoftIcon`   | 0 0 60 60   | Softer rounded GSD head silhouette with oval shape, two eyes, snout area. Rendered at 40% opacity. | **Used** |
+| Rose Watermark | `RoseWatermarkIcon` | 0 0 100 100 | Simple filled circle — used as large background watermark at very low opacity. | **Used** |
 | Paw Print      | `PawIcon`           | 0 0 50 50   | Classic dog paw print — one large oval main pad with four circular toe pads above.                | Unused   |
 
 **Actual usage:**
 
-| Component     | Used In                           | Visual Cue                         |
-| ------------- | --------------------------------- | ---------------------------------- |
-| `RosePawIcon` | `FooterSection.tsx` (landing page) | Brand logo in footer, `w-12 h-12` |
-
-> **Note:** `LandingHeader.tsx` contains a separate inline `RosePawLogo` function (viewBox 0 0 50 50) that is visually similar but uses ellipses for petals instead of paths. This is _not_ the same component as `RosePawIcon`.
+| Component           | Used In                           | Visual Cue                              |
+| ------------------- | --------------------------------- | --------------------------------------- |
+| `RosePawIcon`       | `FooterSection.tsx`               | Brand logo in footer, `w-12 h-12`      |
+| `RosePawLogoIcon`   | `LandingHeader.tsx`               | Animated header logo with hover effects |
+| `GsdHeadSoftIcon`   | `HeritageSection.tsx`             | Decorative GSD head placeholder         |
+| `RoseWatermarkIcon` | `HeritageSection.tsx`             | Background watermark at 3% opacity      |
 
 ---
 
@@ -166,16 +170,16 @@ Located in `components/icons/UIIcons.tsx`
 
 ### Unused Custom Icons
 
-The following 9 icons are exported from `components/icons/index.ts` but not imported anywhere in the codebase:
+The following 7 icons are exported from `components/icons/index.ts` but not imported anywhere in the codebase:
 
 - `RoseIcon` — Intended for decorative accents and watermarks
 - `GsdSilhouetteIcon` — Intended for dog profile placeholders
-- `GsdHeadIcon` — Intended for avatar placeholders (note: a _different_ inline `GSDHeadIcon` exists in `HeritageSection.tsx`)
+- `GsdHeadIcon` — Intended for avatar placeholders (the softer `GsdHeadSoftIcon` variant is used instead)
 - `PawIcon` — Intended for decorative bullets and paw trail effects
-- `StarIcon` — Intended for ratings and excellence indicators
-- `CalendarIcon` — Intended for date displays (inline SVG calendars are used instead)
+- `StarIcon` — Intended for ratings and excellence indicators (Lucide `Star` is used instead)
+- `CalendarIcon` — Intended for date displays (Lucide `Calendar` is used instead)
 - `CloseIcon` — Intended for modal dismiss (Lucide `X` is used instead)
-- `ArrowRightIcon` — Intended for "learn more" links (inline chevrons are used instead)
+- `ArrowRightIcon` — Intended for "learn more" links (Lucide `ChevronRight` is used instead)
 - `ExternalLinkIcon` — Intended for external links
 
 ---
@@ -254,65 +258,17 @@ The project uses [Lucide React](https://lucide.dev/) (`lucide-react`) as its thi
 
 ---
 
-## Inline SVGs (One-Off)
+## Remaining Inline SVGs
 
-These are SVGs embedded directly in component JSX rather than using the icon library or Lucide. Grouped by area of use.
+After consolidation, only 3 inline SVGs remain in component files (outside `components/icons/`). All are data visualizations or highly specialized shapes that don't belong in an icon library.
 
-### Navigation & UI Chrome
+| Shape              | File                          | viewBox       | Visual Cue                                    | Why Inline |
+| ------------------ | ----------------------------- | ------------- | --------------------------------------------- | ---------- |
+| COI Gauge          | `COIGauge.tsx`                | 0 0 120 120   | Circular progress arc showing inbreeding coefficient percentage. Two concentric `<circle>` elements with animated `strokeDashoffset`. | Dynamic data visualization |
+| Pedigree Lines     | `PedigreeChart.tsx`           | Dynamic       | Cubic Bezier `<path>` elements connecting ancestor nodes in the pedigree tree. Coordinates calculated from layout. | Dynamic data visualization |
+| Dog Silhouette     | `WatermarkedImage.tsx`        | 0 0 24 24     | Custom dog silhouette used as image placeholder fallback. | Highly specialized shape |
 
-| Shape             | File(s)                        | viewBox     | Visual Cue                                          |
-| ----------------- | ------------------------------ | ----------- | --------------------------------------------------- |
-| Rose-Paw Logo     | `LandingHeader.tsx:29`         | 0 0 50 50   | Animated header logo — ellipse petals + paw circles. Distinct from `RosePawIcon`. |
-| Chevron Right     | `ArticleCard.tsx`, `NewsCard.tsx`, `ForSaleCard.tsx`, `SearchResults.tsx`, `about/page.tsx` + others | 0 0 24 24 | "Read more" / "View" link arrows (8 occurrences across site) |
-| Chevron Left      | `Slideshow.tsx`, `DogPhotoCarousel.tsx`, `ArticleCard.tsx` | 0 0 24 24 | Previous / back navigation arrows (3 occurrences) |
-| Chevron Down      | `TableOfContents.tsx`, `ArchiveSidebar.tsx` | 0 0 24 24 | Expand/collapse section toggles |
-
-### Dog Pages
-
-| Shape              | File(s)                       | viewBox     | Visual Cue                                      |
-| ------------------ | ----------------------------- | ----------- | ----------------------------------------------- |
-| Calendar           | `DogCard.tsx:145`             | 0 0 24 24   | Date of birth metadata on dog cards             |
-| Male/Female Symbol | `DogCard.tsx:164`, `SiblingsList.tsx:164,188` | 0 0 24 24 | Sex indicator on dog cards and sibling lists |
-| Star (5-point)     | `ExcellenceBadge.tsx:89`, `females/page.tsx:112,138` | 0 0 24 24 | Excellence/rating badges (4 occurrences) |
-| User Silhouette    | `SiblingsList.tsx:64,142`, `about/page.tsx:321,337` | 0 0 24 24 | Person icons for sire/dam sections and about page |
-| Info Circle        | `RelatedDogs.tsx:101`, `ProgenyList.tsx:158` | 0 0 24 24 | Empty-state info indicators |
-| Inbox / Empty Box  | `ProgenyList.tsx:255`, `SiblingsList.tsx:215` | 0 0 24 24 | "No results" empty-state illustration |
-
-### Content & Articles
-
-| Shape               | File(s)                                      | viewBox   | Visual Cue                           |
-| ------------------- | -------------------------------------------- | --------- | ------------------------------------ |
-| Calendar            | `articles/page.tsx:108`, `news/page.tsx:128`, `news/[slug]/page.tsx:119` | 0 0 24 24 | Publish date metadata |
-| User Silhouette     | `articles/page.tsx:173`, `news/[slug]/page.tsx:157` | 0 0 24 24 | Author attribution |
-| Document/File       | `articles/page.tsx:201`, `ForSalePageClient.tsx:172` | 0 0 24 24 | Empty-state placeholder |
-| Heart               | `CategoryFilter.tsx:83`, `for-sale/ForSalePageClient.tsx:208` | 0 0 24 24 | Health/temperament category filter |
-| Book Open           | `CategoryFilter.tsx:45`                      | 0 0 24 24 | Breed category filter icon           |
-| Award / Ribbon      | `CategoryFilter.tsx:64`                      | 0 0 24 24 | Show results category filter icon    |
-| Stethoscope         | `CategoryFilter.tsx:102`                     | 0 0 24 24 | Veterinary category filter icon      |
-| Lightbulb           | `CategoryFilter.tsx:121`                     | 0 0 24 24 | Tips category filter icon            |
-| Check in Circle     | `news/[slug]/page.tsx:174`, `about/page.tsx`, `VerificationModal.tsx:230` | 0 0 24 24 | Success / milestone indicators |
-| Exclamation Circle  | `SlideContent.tsx:83`, `ForSalePageClient.tsx`, `females/page.tsx` | 0 0 24 24 | Warning / info banners |
-| Social: Facebook    | `news/[slug]/page.tsx:415`                   | 0 0 24 24 | Share-to-Facebook button             |
-| Social: X (Twitter) | `news/[slug]/page.tsx:420`                   | 0 0 24 24 | Share-to-X button                    |
-| Social: Email Share | `news/[slug]/page.tsx:425`                   | 0 0 24 24 | Share-via-email button               |
-| Timeline icons      | `Timeline.tsx:32,37,42,57`                   | 0 0 24 24 | Trophy, award, map-pin, star for about page timeline |
-
-### Data Visualizations
-
-| Shape              | File                          | viewBox       | Visual Cue                                    |
-| ------------------ | ----------------------------- | ------------- | --------------------------------------------- |
-| COI Gauge          | `COIGauge.tsx:75`             | 0 0 120 120   | Circular progress arc showing inbreeding coefficient percentage. Two concentric circles with animated strokeDashoffset. |
-| Pedigree Lines     | `PedigreeChart.tsx:135`       | Dynamic       | Cubic Bezier `<path>` elements connecting ancestor nodes in the pedigree tree. Dynamically sized. |
-
-### Decorative & Watermark
-
-| Shape                | File                          | viewBox       | Visual Cue                                        |
-| -------------------- | ----------------------------- | ------------- | ------------------------------------------------- |
-| Trophy Silhouette    | `HeritageSection.tsx:47`      | 0 0 24 24     | Small decorative icon in heritage timeline         |
-| GSD Head (inline)    | `HeritageSection.tsx:63`      | 0 0 60 60     | German Shepherd head portrait — different paths from `GsdHeadIcon` in BrandIcons |
-| Rose Circle          | `HeritageSection.tsx:89`      | 0 0 100 100   | Large background watermark at 3% opacity           |
-| Gallery Expand       | `GallerySection.tsx:169`      | 0 0 24 24     | Expand/fullscreen icon on gallery image hover      |
-| Select Dropdown Arrow| `ContactSection.tsx` (CSS)    | 20x20 inline  | White downward chevron in `backgroundImage` for custom `<select>` |
+Additionally, `ContactSection.tsx` contains a CSS `backgroundImage` data-URI chevron (20x20, white, 60% opacity) for custom `<select>` dropdown styling. This is CSS-level and not a candidate for component extraction.
 
 ---
 
@@ -412,4 +368,9 @@ No registration needed — just import and use.
 
 ### Avoid Inline SVGs
 
-Before adding a new inline `<svg>` to a component, check whether the shape already exists as a custom icon, a Lucide icon, or is duplicated elsewhere (see [Inline SVGs](#inline-svgs-one-off) for current inventory). The most duplicated inline shapes are chevron-right (8x), calendar (5x), star (4x), and user silhouette (4x).
+All generic inline SVGs have been consolidated into Lucide imports. The only remaining inline SVGs are data visualizations (`COIGauge`, `PedigreeChart`) and one specialized placeholder (`WatermarkedImage`).
+
+Before adding a new inline `<svg>` to a component, check:
+1. Does Lucide have this icon? ([lucide.dev/icons](https://lucide.dev/icons))
+2. Does `components/icons/` already have a custom version?
+3. If neither, add to the appropriate file in `components/icons/` for reuse.
