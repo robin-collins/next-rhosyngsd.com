@@ -14,7 +14,7 @@ const heroSlides = [
     imageUrl: "/images/photo-1589941013453-ec89f33b5e95.jpeg",
     alt: "Majestic German Shepherd in show stance",
     title: "Breeding Excellence",
-    subtitle: "One of Australia's most decorated German Shepherd kennels",
+    subtitle: "Australia's most decorated German Shepherd kennels",
     cta: {
       label: "Inquire About Puppies",
       href: "/contact",

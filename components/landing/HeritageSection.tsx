@@ -97,7 +97,7 @@ export default function HeritageSection({
           <div className="heritage__image-wrapper relative">
             <div className="relative">
               <Image
-                src="/images/photo-1568572933382-74d440642117?w=400&q=80"
+                src="/images/photo-1568572933382-74d440642117.jpeg"
                 alt="German Shepherd in natural Australian landscape"
                 width={400}
                 height={300}
@@ -146,10 +146,10 @@ export default function HeritageSection({
             </p>
 
             <p className="text-text-secondary mb-xl">
-              Today, Rhosyn stands as one of Australia&apos;s most successful
-              kennels, with an unmatched record of achievements including 90+
-              Excellent graded animals, 7 National Class Winners, and 20+
-              Australian Champions.
+              Today, Rhosyn stands as Australia&apos;s most successful kennels,
+              with an unmatched record of achievements including 90+ Excellent
+              graded animals, 7 National Class Winners, and 20+ Australian
+              Champions.
             </p>
 
             {/* Founder Info */}

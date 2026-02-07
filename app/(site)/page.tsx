@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import Link from "next/link";
+import { getPayload } from "payload";
+import config from "@payload-config";
 import {
   HeroSection,
   HeritageSection,
@@ -13,6 +15,7 @@ import {
 import { DogCardGrid } from "@/components/dogs/DogCardGrid";
 import { DogCard } from "@/components/dogs/DogCard";
 import type { Dog } from "@/lib/schemas/dog";
+import { getDogPhotosByDogId } from "@/lib/dog-photos";
 
 // Force dynamic rendering - fetches from API routes don't work during static build
 export const dynamic = "force-dynamic";
@@ -57,8 +60,99 @@ async function getFeaturedDogs() {
   }
 }
 
+/**
+ * Convert an absolute PayloadCMS URL to a relative path.
+ * PayloadCMS prefixes URLs with PAYLOAD_PUBLIC_SERVER_URL (e.g. https://rhosyngsd.com),
+ * but we need relative paths so next/image works in both dev and production.
+ */
+function toRelativeUrl(url: string): string {
+  try {
+    const parsed = new URL(url);
+    return parsed.pathname;
+  } catch {
+    // Already a relative path
+    return url;
+  }
+}
+
+/**
+ * Fetch all photo URLs for a dog from PayloadCMS
+ */
+async function getDogPhotoUrls(dogId: number): Promise<string[]> {
+  try {
+    const photos = await getDogPhotosByDogId(dogId);
+    return photos
+      .map((p) => {
+        const raw = p.thumbnailUrl || p.url || null;
+        return raw ? toRelativeUrl(raw) : null;
+      })
+      .filter((url): url is string => url !== null);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Fetch photo URLs for an array of dogs in parallel
+ */
+async function fetchDogPhotos(dogs: Dog[]): Promise<Map<number, string[]>> {
+  const photoMap = new Map<number, string[]>();
+  const results = await Promise.all(
+    dogs.map(async (dog) => {
+      const urls = await getDogPhotoUrls(dog.id);
+      return { id: dog.id, urls };
+    })
+  );
+  for (const { id, urls } of results) {
+    if (urls.length > 0) photoMap.set(id, urls);
+  }
+  return photoMap;
+}
+
+async function getLandingContent() {
+  try {
+    const payload = await getPayload({ config });
+
+    const [timelineResult, statsResult, testimonialsResult] = await Promise.all([
+      payload.find({ collection: "heritage-timeline", sort: "sortOrder", limit: 20 }),
+      payload.find({ collection: "achievement-stats", sort: "sortOrder", limit: 20 }),
+      payload.find({ collection: "testimonials", where: { featured: { equals: true } }, sort: "sortOrder", limit: 20 }),
+    ]);
+
+    return {
+      timelineItems: timelineResult.docs.map((d) => ({
+        year: d.year,
+        title: d.title,
+        description: d.description || "",
+      })),
+      stats: statsResult.docs.map((d) => ({
+        icon: d.icon,
+        number: d.number,
+        suffix: d.suffix || null,
+        label: d.label,
+      })),
+      testimonials: testimonialsResult.docs.map((d) => ({
+        quote: d.quote,
+        authorName: d.authorName,
+        location: d.location || "",
+        type: d.type as "companion" | "show",
+      })),
+    };
+  } catch (error) {
+    console.error("Error fetching landing content:", error);
+    return { timelineItems: [], stats: [], testimonials: [] };
+  }
+}
+
 export default async function Home() {
-  const { studDogs, females } = await getFeaturedDogs();
+  const [{ studDogs, females }, landingContent] = await Promise.all([
+    getFeaturedDogs(),
+    getLandingContent(),
+  ]);
+
+  // Fetch photos from PayloadCMS for all featured dogs in parallel
+  const allFeatured = [...studDogs, ...females];
+  const photoMap = await fetchDogPhotos(allFeatured);
 
   // Organization structured data
   const organizationSchema = {
@@ -90,10 +184,18 @@ export default async function Home() {
       <HeroSection />
 
       {/* Our Story / Heritage - #heritage */}
-      <HeritageSection />
+      <HeritageSection
+        {...(landingContent.timelineItems.length > 0
+          ? { timelineItems: landingContent.timelineItems }
+          : {})}
+      />
 
       {/* Achievements - #achievements */}
-      <AchievementsSection />
+      <AchievementsSection
+        {...(landingContent.stats.length > 0
+          ? { stats: landingContent.stats }
+          : {})}
+      />
 
       {/* Featured Stud Dogs Section - #stud-dogs */}
       <section className="py-2xl bg-warm-white" id="stud-dogs">
@@ -112,7 +214,7 @@ export default async function Home() {
           {studDogs.length > 0 ? (
             <DogCardGrid columns={3}>
               {studDogs.map((dog: Dog) => (
-                <DogCard key={dog.id} dog={dog} priority={true} />
+                <DogCard key={dog.id} dog={dog} photoUrls={photoMap.get(dog.id)} priority={true} />
               ))}
             </DogCardGrid>
           ) : (
@@ -146,7 +248,7 @@ export default async function Home() {
           {females.length > 0 ? (
             <DogCardGrid columns={3}>
               {females.map((dog: Dog) => (
-                <DogCard key={dog.id} dog={dog} />
+                <DogCard key={dog.id} dog={dog} photoUrls={photoMap.get(dog.id)} />
               ))}
             </DogCardGrid>
           ) : (
@@ -170,7 +272,11 @@ export default async function Home() {
       <HealthSection />
 
       {/* Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection
+        {...(landingContent.testimonials.length > 0
+          ? { testimonials: landingContent.testimonials }
+          : {})}
+      />
 
       {/* Contact - #contact */}
       <ContactSection />

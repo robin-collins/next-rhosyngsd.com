@@ -22,6 +22,7 @@ import { ExcellenceBadge } from "./ExcellenceBadge";
 interface DogCardProps {
   dog: Dog;
   photoUrl?: string | null;
+  photoUrls?: string[];
   priority?: boolean;
   className?: string;
 }
@@ -62,6 +63,7 @@ const getFeaturedBadges = (dog: Dog): BadgeVariant[] => {
 export const DogCard: React.FC<DogCardProps> = ({
   dog,
   photoUrl,
+  photoUrls,
   priority = false,
   className = "",
 }) => {
@@ -76,7 +78,7 @@ export const DogCard: React.FC<DogCardProps> = ({
     >
       {/* Photo */}
       <div className="relative">
-        <DogPhoto src={photoUrl} alt={dog.name} priority={priority} />
+        <DogPhoto src={photoUrl} srcs={photoUrls} alt={dog.name} priority={priority} />
 
         {/* Featured Badges Overlay */}
         {(featuredBadges.length > 0 || dog.grade) && (

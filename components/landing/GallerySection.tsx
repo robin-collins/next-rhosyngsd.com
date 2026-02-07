@@ -15,37 +15,37 @@ interface GallerySectionProps {
 
 const defaultImages: GalleryImage[] = [
   {
-    src: "/images/photo-1589941013453-ec89f33b5e95?w=600&q=80",
+    src: "/images/photo-1589941013453-ec89f33b5e95.jpeg",
     alt: "German Shepherd champion",
     caption: "Show Champions",
   },
   {
-    src: "/images/photo-1612536057832-2ff7ead58194?w=400&q=80",
+    src: "/images/photo-1612536057832-2ff7ead58194.jpeg",
     alt: "German Shepherd puppies",
     caption: "Our Puppies",
   },
   {
-    src: "/images/photo-1553882809-a4f57e59501d?w=400&q=80",
+    src: "/images/photo-1553882809-a4f57e59501d.jpeg",
     alt: "German Shepherd at dog show",
     caption: "At the Shows",
   },
   {
-    src: "/images/photo-1568572933382-74d440642117?w=400&q=80",
+    src: "/images/photo-1568572933382-74d440642117.jpeg",
     alt: "German Shepherd portrait",
     caption: "Noble Portraits",
   },
   {
-    src: "/images/photo-1587300003388-59208cc962cb?w=400&q=80",
+    src: "/images/photo-1587300003388-59208cc962cb.jpeg",
     alt: "German Shepherd outdoors",
     caption: "In the Field",
   },
   {
-    src: "/images/photo-1629740067905-bd3f515aa739?w=400&q=80",
+    src: "/images/photo-1629740067905-bd3f515aa739.jpeg",
     alt: "German Shepherd in motion",
     caption: "Movement & Gait",
   },
   {
-    src: "/images/photo-1558929996-da64ba858215?w=400&q=80",
+    src: "/images/photo-1558929996-da64ba858215.jpeg",
     alt: "German Shepherd family dog",
     caption: "Family Companions",
   },
@@ -68,7 +68,7 @@ export default function GallerySection({
   }, []);
 
   const getLargeImageSrc = (src: string) => {
-    return src.replace("w=400", "w=1200").replace("w=600", "w=1200");
+    return src;
   };
 
   // Handle keyboard events

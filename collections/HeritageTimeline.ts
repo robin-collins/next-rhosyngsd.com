@@ -33,9 +33,10 @@ export const HeritageTimeline: CollectionConfig = {
     },
     {
       name: "description",
-      type: "richText",
+      type: "textarea",
       admin: {
-        description: "Extended description (supports bold, italic, links)",
+        description:
+          "Extended description (HTML allowed: <strong>, <em> tags)",
       },
     },
     {

@@ -6,13 +6,13 @@ import LandingMobileNav from "./LandingMobileNav";
 
 // Landing page navigation - hash anchors for single-page experience
 const navLinks = [
-  { href: "#heritage", label: "Our Story" },
-  { href: "#achievements", label: "Achievements" },
-  { href: "#stud-dogs", label: "Stud Dogs" },
-  { href: "#females", label: "Females" },
-  { href: "#puppies", label: "Puppies" },
-  { href: "#health", label: "Health" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#heritage", label: "Our Story" },
+  { href: "/#achievements", label: "Achievements" },
+  { href: "/#stud-dogs", label: "Stud Dogs" },
+  { href: "/#females", label: "Females" },
+  { href: "/#puppies", label: "Puppies" },
+  { href: "/#health", label: "Health" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 // Rose-paw logo SVG component

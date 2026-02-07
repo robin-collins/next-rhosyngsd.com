@@ -9,16 +9,21 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 90, 100],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "rhosyngsd.com",
+      },
+    ],
   },
   typescript: {
     ignoreBuildErrors: true,
   },
   experimental: {
     optimizePackageImports: ["zod", "zustand", "lucide-react"],
-    // Reduce build concurrency to prevent PostgreSQL connection exhaustion
+    // Limit build concurrency to prevent PostgreSQL connection exhaustion
     workerThreads: false,
-    cpus: 1,
+    cpus: 4,
   },
   poweredByHeader: false,
 };

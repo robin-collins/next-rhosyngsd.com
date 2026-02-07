@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   RosePawIcon,
   PhoneIcon,
@@ -23,9 +24,9 @@ export default function FooterSection() {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-white/70">
-              One of Australia&apos;s most successful German Shepherd kennels,
-              breeding excellence since 1973. Located in the beautiful hills of
-              Willunga, South Australia.
+              Australia&apos;s most successful German Shepherd kennels, breeding
+              excellence since 1973. Located in the beautiful hills of Willunga,
+              South Australia.
             </p>
           </div>
 
@@ -36,52 +37,52 @@ export default function FooterSection() {
             </h4>
             <ul className="space-y-sm">
               <li>
-                <a
-                  href="#heritage"
+                <Link
+                  href="/#heritage"
                   className="hover:text-rhosyn-light text-sm text-white/70 transition-colors"
                 >
                   Our Story
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#achievements"
+                <Link
+                  href="/#achievements"
                   className="hover:text-rhosyn-light text-sm text-white/70 transition-colors"
                 >
                   Achievements
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#dogs"
+                <Link
+                  href="/#dogs"
                   className="hover:text-rhosyn-light text-sm text-white/70 transition-colors"
                 >
                   Our Dogs
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#puppies"
+                <Link
+                  href="/#puppies"
                   className="hover:text-rhosyn-light text-sm text-white/70 transition-colors"
                 >
                   Puppies
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#health"
+                <Link
+                  href="/#health"
                   className="hover:text-rhosyn-light text-sm text-white/70 transition-colors"
                 >
                   Health Standards
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#contact"
+                <Link
+                  href="/#contact"
                   className="hover:text-rhosyn-light text-sm text-white/70 transition-colors"
                 >
                   Contact
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

@@ -23,7 +23,7 @@ export default function HeroSection({
       <div className="hero__background absolute inset-0 z-[1]">
         {/* Hero Image */}
         <Image
-          src="/images/photo-1589941013453-ec89f33b5e95?w=1920&q=80"
+          src="/images/photo-1589941013453-ec89f33b5e95.jpeg"
           alt="Majestic German Shepherd in show stance"
           fill
           className="hero__image object-cover object-center"
@@ -61,7 +61,7 @@ export default function HeroSection({
       <div className="hero__content px-lg relative z-10 container mx-auto pt-[120px]">
         {/* Heritage Badge */}
         <div
-          className="hero__heritage-badge gap-sm px-md py-sm mb-lg inline-flex items-center rounded-full"
+          className="hero__heritage-badge gap-sm px-md py-sm mb-lg mt-[2.5em] inline-flex items-center rounded-full"
           style={{
             background: "rgba(212, 175, 55, 0.15)",
             border: "1px solid var(--gold)",
@@ -99,8 +99,8 @@ export default function HeroSection({
             animation: "fadeUp 1s ease-out 1.2s forwards",
           }}
         >
-          One of Australia&apos;s most decorated German Shepherd kennels,
-          renowned for soundness of character and exceptional quality.
+          Australia&apos;s most decorated German Shepherd kennels, renowned for
+          soundness of character and exceptional quality.
         </p>
 
         {/* CTAs */}

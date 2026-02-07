@@ -110,7 +110,7 @@ export default function PuppiesSection({
           <div className="relative">
             <div className="relative">
               <Image
-                src="/images/photo-1612536057832-2ff7ead58194?w=800&q=80"
+                src="/images/photo-1612536057832-2ff7ead58194.jpeg"
                 alt="German Shepherd puppy with mother"
                 width={800}
                 height={600}
