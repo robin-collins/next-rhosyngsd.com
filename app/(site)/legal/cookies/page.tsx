@@ -107,8 +107,4 @@ export default async function CookiesPage() {
   );
 }
 
-/**
- * Enable static generation with revalidation
- * Revalidate every 24 hours to pick up content changes
- */
-export const revalidate = 86400; // 24 hours
+export const dynamic = "force-dynamic";

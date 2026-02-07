@@ -179,8 +179,4 @@ export default async function LegalIndexPage() {
   );
 }
 
-/**
- * Enable static generation with revalidation
- * Revalidate every 24 hours to pick up new legal pages
- */
-export const revalidate = 86400; // 24 hours
+export const dynamic = "force-dynamic";

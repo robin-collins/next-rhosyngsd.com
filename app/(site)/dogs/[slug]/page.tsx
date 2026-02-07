@@ -3,7 +3,7 @@
  * Dynamic route for individual dog profiles
  *
  * Features:
- * - SSG with generateStaticParams for all active dogs
+ * - Dynamic server-rendered on each request
  * - Dynamic SEO metadata
  * - Complete dog profile with photos, pedigree, health scores
  * - Links to sire and dam
@@ -24,39 +24,7 @@ interface DogProfilePageProps {
   }>;
 }
 
-/**
- * Generate static params for all active dogs
- * This enables Static Site Generation (SSG)
- */
-export async function generateStaticParams() {
-  try {
-    const sql = `
-      SELECT
-        LOWER(
-          REGEXP_REPLACE(
-            REGEXP_REPLACE(
-              REGEXP_REPLACE(name, '[^a-zA-Z0-9\\s]', '', 'g'),
-              '\\s+', '-', 'g'
-            ),
-            '-+', '-', 'g'
-          )
-        ) AS slug
-      FROM dogs
-      WHERE activated = TRUE
-      ORDER BY name
-      LIMIT 1000
-    `;
-
-    const rows = await query<{ slug: string }>(sql);
-
-    return rows.map((row) => ({
-      slug: row.slug,
-    }));
-  } catch (error) {
-    console.error("[generateStaticParams] Error fetching dogs:", error);
-    return [];
-  }
-}
+export const dynamic = "force-dynamic";
 
 /**
  * Generate metadata for SEO

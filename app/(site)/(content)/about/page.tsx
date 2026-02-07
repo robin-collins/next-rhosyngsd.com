@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = "force-dynamic";
+
 interface AboutPage {
   id: string;
   title: string;
@@ -52,10 +54,7 @@ async function getAboutPages(): Promise<AboutPage[]> {
       headers: {
         "Content-Type": "application/json",
       },
-      // Revalidate every 24 hours (static content)
-      next: {
-        revalidate: 86400, // 24 hours
-      },
+      cache: "no-store",
     });
 
     if (!response.ok) {

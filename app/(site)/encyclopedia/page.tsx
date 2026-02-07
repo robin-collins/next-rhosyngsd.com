@@ -20,7 +20,8 @@ export const metadata: Metadata = {
   ],
 };
 
-// Fetch encyclopedia terms at build time (SSG)
+export const dynamic = "force-dynamic";
+
 async function getEncyclopediaTerms(): Promise<{
   terms: EncyclopediaTerm[];
   availableLetters: string[];
@@ -28,7 +29,7 @@ async function getEncyclopediaTerms(): Promise<{
   try {
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
     const response = await fetch(`${baseUrl}/api/encyclopedia?limit=500`, {
-      next: { revalidate: 86400 }, // Revalidate every 24 hours
+      cache: "no-store",
     });
 
     if (!response.ok) {

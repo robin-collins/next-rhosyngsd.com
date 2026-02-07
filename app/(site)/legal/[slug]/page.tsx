@@ -58,28 +58,7 @@ async function getLegalPage(slug: string) {
   }
 }
 
-/**
- * Generate static paths for all legal pages
- * This enables Static Site Generation (SSG)
- */
-export async function generateStaticParams() {
-  try {
-    const payload = await getPayload({ config });
-
-    const { docs } = await payload.find({
-      collection: "legal-pages",
-      limit: 100,
-    });
-
-    return docs.map((doc) => ({
-      slug: doc.slug as string,
-    }));
-  } catch (error) {
-    console.error("[Legal Page] Error generating static params:", error);
-    // Return empty array if PayloadCMS isn't set up yet
-    return [];
-  }
-}
+export const dynamic = "force-dynamic";
 
 /**
  * Generate metadata for SEO
@@ -137,9 +116,3 @@ export default async function LegalPage({ params }: LegalPageProps) {
     </LegalPageLayout>
   );
 }
-
-/**
- * Enable static generation with revalidation
- * Revalidate every 24 hours to pick up content changes
- */
-export const revalidate = 86400; // 24 hours

@@ -29,14 +29,15 @@ const CATEGORY_COLORS = {
   general: "bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-300",
 } as const;
 
-// Fetch a single encyclopedia term
+export const dynamic = "force-dynamic";
+
 async function getEncyclopediaTerm(
   slug: string,
 ): Promise<EncyclopediaTerm | null> {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
     const response = await fetch(`${baseUrl}/api/encyclopedia?limit=500`, {
-      next: { revalidate: 86400 }, // Revalidate every 24 hours
+      cache: "no-store",
     });
 
     if (!response.ok) {

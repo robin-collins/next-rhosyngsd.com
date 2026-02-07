@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+export const dynamic = "force-dynamic";
+
 import { ForSalePageClient } from "./ForSalePageClient";
 
 export const metadata: Metadata = {

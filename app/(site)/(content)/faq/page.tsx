@@ -7,8 +7,7 @@ export const metadata: Metadata = {
     "Find answers to common questions about German Shepherds, breeding, health, training, and our kennel practices at Rhosyn German Shepherds.",
 };
 
-// Revalidate every hour (3600 seconds)
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 interface FAQEntry {
   id: string | number;
@@ -39,7 +38,7 @@ async function getFAQData(): Promise<FAQData | null> {
       "http://localhost:3000";
 
     const response = await fetch(`${baseUrl}/api/faq`, {
-      next: { revalidate: 3600 }, // Cache for 1 hour
+      cache: "no-store",
     });
 
     if (!response.ok) {

@@ -44,7 +44,7 @@ async function getFeaturedDogs() {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
     const response = await fetch(`${baseUrl}/api/featured-dogs?limit=3`, {
-      next: { revalidate: 3600 }, // Revalidate every hour
+      cache: "no-store",
     });
 
     if (!response.ok) {

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+export const dynamic = "force-dynamic";
+
 import { query } from "@/lib/db";
 import { DogSchema } from "@/lib/schemas/dog";
 import type { Dog } from "@/lib/schemas/dog";
