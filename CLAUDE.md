@@ -10,9 +10,10 @@ Rhosyn German Shepherds kennel website — a migration from legacy PHP/MariaDB t
 
 ```bash
 pnpm dev        # Start development server at localhost:3000
-pnpm build      # Production build
-pnpm lint       # Run ESLint
-pnpm start      # Start production server
+pnpm build       # Production build
+pnpm lint        # Run ESLint
+pnpm type-check  # Run TypeScript type checking
+pnpm start       # Start production server
 ```
 
 ## Architecture
@@ -83,7 +84,7 @@ bd sync               # Sync with git
 Before ending any session where code was changed, you MUST complete every step:
 
 1. `pnpm lint` — fix any errors before proceeding
-2. `npx tsc --noEmit` — fix any type errors before proceeding
+2. `pnpm type-check` — fix any type errors before proceeding
 3. `pnpm build` — fix any build errors before proceeding
 4. `git add` + `git commit` — commit all code changes
 5. `git push` — push to remote
