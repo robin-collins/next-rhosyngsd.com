@@ -80,11 +80,14 @@ bd sync               # Sync with git
 
 ## Session Completion
 
-Before ending any session, complete this checklist:
+Before ending any session where code was changed, you MUST complete every step:
 
-1. Run quality gates if code changed (build, lint)
-2. Update issue status (`bd close` for finished work)
-3. Push all changes: `git pull --rebase && bd sync && git push`
-4. Verify `git status` shows "up to date with origin"
+1. `pnpm lint` — fix any errors before proceeding
+2. `npx tsc --noEmit` — fix any type errors before proceeding
+3. `pnpm build` — fix any build errors before proceeding
+4. `git add` + `git commit` — commit all code changes
+5. `git push` — push to remote
+6. Update issue status (`bd close` for finished work)
+7. Verify `git status` shows "up to date with origin"
 
-Work is NOT complete until `git push` succeeds.
+Do NOT skip steps or wait to be told. Work is NOT complete until `git push` succeeds.
