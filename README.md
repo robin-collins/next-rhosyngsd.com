@@ -253,6 +253,55 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp"; -- UUID generation
 - **Linebreeding** — Computed via recursive CTE (see `reference/pedigree-with-lb.sql`)
 - **Name normalization** — PostgreSQL function handles German prefixes: von/v/vom/vd variants
 
+### Restoring the Database Snapshot (Docker)
+
+A full database snapshot (schema + all data) is stored at `scripts/db-snapshot/`. This is
+the canonical way to populate a fresh Docker PostgreSQL container with the complete dataset.
+
+**Snapshot contents (as of 2026-03-31):**
+
+| Schema | Key tables | Records |
+| ------ | ---------- | ------- |
+| `public` | dogs, slideshows, email_verifications, newsletter_subscribers | 52,448 dogs |
+| `payload` | articles, dog_photos, users, encyclopedia, FAQ, news, etc. | 29 tables |
+| Extensions | `pg_trgm` (fuzzy search), `plpgsql` | |
+
+**To restore into a running Docker PostgreSQL container:**
+
+```bash
+# 1. Start the PostgreSQL container per the "Running via Docker" section above
+# 2. Run the restore script:
+./scripts/db-snapshot/restore-to-docker.sh
+
+# Or with custom options:
+./scripts/db-snapshot/restore-to-docker.sh \
+  --container rhosyngsd_postgres \
+  --dump scripts/db-snapshot/rhosyngsd-full-2026-03-31.sql.gz
+```
+
+The script will:
+- Detect the latest `.sql.gz` dump in `scripts/db-snapshot/`
+- Ensure required extensions (`pg_trgm`) and schemas (`payload`) exist
+- Restore all tables, views, indexes, functions, and data
+- Print a verification summary with row counts
+
+**To create a new snapshot** (from a running local PostgreSQL):
+
+```bash
+./scripts/db-snapshot/create-snapshot.sh
+# Reads POSTGRES_* vars from .env.local
+# Outputs: scripts/db-snapshot/rhosyngsd-full-YYYY-MM-DD.sql.gz
+```
+
+**Files in `scripts/db-snapshot/`:**
+
+| File | Purpose |
+| ---- | ------- |
+| `rhosyngsd-full-YYYY-MM-DD.sql.gz` | Complete dump (schema + data), ~4 MB compressed |
+| `rhosyngsd-schema-only.sql` | Schema reference (no data) |
+| `restore-to-docker.sh` | Automated restore into Docker container |
+| `create-snapshot.sh` | Create a fresh snapshot from localhost |
+
 ---
 
 ## PayloadCMS Collections
