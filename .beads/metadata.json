@@ -1,4 +1,7 @@
 {
-  "database": "beads.db",
-  "jsonl_export": "issues.jsonl"
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "rhosyngsd",
+  "project_id": "b1a8ffcc-af91-4ed0-89f9-afc1440cce2b"
 }
