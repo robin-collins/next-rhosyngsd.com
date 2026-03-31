@@ -67,34 +67,44 @@ export async function GET(
             hip_score, elbow_score, classification, certifications, hneg,
             ''::TEXT AS path, 0 AS gen, name AS ancestor_name,
             NULL::INTEGER AS primary_photo_id
-          FROM dogs
-          WHERE normalize_dog_name(name) = normalize_dog_name($1)
-            AND activated = TRUE
-          LIMIT 1
+          FROM (
+            SELECT * FROM dogs
+            WHERE normalize_dog_name(name) = normalize_dog_name($1)
+              AND activated = TRUE
+            LIMIT 1
+          ) AS base_dog
 
           UNION ALL
 
           SELECT
-            s.id, s.name, s.sex, s.date_of_birth, s.sire, s.dam,
-            s.registration_number, s.titles, s.obedience, s.grade,
-            s.hip_score, s.elbow_score, s.classification, s.certifications, s.hneg,
-            p.path || 'S' AS path, p.gen + 1 AS gen, s.name AS ancestor_name,
-            NULL::INTEGER AS primary_photo_id
+            combined.id, combined.name, combined.sex, combined.date_of_birth,
+            combined.sire, combined.dam,
+            combined.registration_number, combined.titles, combined.obedience, combined.grade,
+            combined.hip_score, combined.elbow_score, combined.classification, combined.certifications, combined.hneg,
+            combined.path, combined.gen, combined.ancestor_name, combined.primary_photo_id
           FROM pedigree p
-          INNER JOIN dogs s ON normalize_dog_name(p.sire) = normalize_dog_name(s.name)
-          WHERE p.gen < 5 AND p.sire IS NOT NULL AND p.sire != '' AND s.activated = TRUE
-
-          UNION ALL
-
-          SELECT
-            d.id, d.name, d.sex, d.date_of_birth, d.sire, d.dam,
-            d.registration_number, d.titles, d.obedience, d.grade,
-            d.hip_score, d.elbow_score, d.classification, d.certifications, d.hneg,
-            p.path || 'D' AS path, p.gen + 1 AS gen, d.name AS ancestor_name,
-            NULL::INTEGER AS primary_photo_id
-          FROM pedigree p
-          INNER JOIN dogs d ON normalize_dog_name(p.dam) = normalize_dog_name(d.name)
-          WHERE p.gen < 5 AND p.dam IS NOT NULL AND p.dam != '' AND d.activated = TRUE
+          CROSS JOIN LATERAL (
+            SELECT
+              s.id, s.name, s.sex, s.date_of_birth, s.sire, s.dam,
+              s.registration_number, s.titles, s.obedience, s.grade,
+              s.hip_score, s.elbow_score, s.classification, s.certifications, s.hneg,
+              p.path || 'S' AS path, p.gen + 1 AS gen, s.name AS ancestor_name,
+              NULL::INTEGER AS primary_photo_id
+            FROM dogs s
+            WHERE normalize_dog_name(p.sire) = normalize_dog_name(s.name)
+              AND p.sire IS NOT NULL AND p.sire != '' AND s.activated = TRUE
+            UNION ALL
+            SELECT
+              d.id, d.name, d.sex, d.date_of_birth, d.sire, d.dam,
+              d.registration_number, d.titles, d.obedience, d.grade,
+              d.hip_score, d.elbow_score, d.classification, d.certifications, d.hneg,
+              p.path || 'D' AS path, p.gen + 1 AS gen, d.name AS ancestor_name,
+              NULL::INTEGER AS primary_photo_id
+            FROM dogs d
+            WHERE normalize_dog_name(p.dam) = normalize_dog_name(d.name)
+              AND p.dam IS NOT NULL AND p.dam != '' AND d.activated = TRUE
+          ) combined
+          WHERE p.gen < 5
         ),
         common_ancestors AS (
           SELECT
@@ -240,31 +250,41 @@ export async function GET(
           registration_number, titles, obedience, grade,
           hip_score, elbow_score, classification, certifications, hneg, colour,
           ''::TEXT AS path, 0 AS gen, name AS ancestor_name
-        FROM dogs
-        WHERE normalize_dog_name(name) = normalize_dog_name($1) AND activated = TRUE
-        LIMIT 1
+        FROM (
+          SELECT * FROM dogs
+          WHERE normalize_dog_name(name) = normalize_dog_name($1) AND activated = TRUE
+          LIMIT 1
+        ) AS base_dog
 
         UNION ALL
 
         SELECT
-          s.id, s.name, s.sex, s.date_of_birth, s.sire, s.dam,
-          s.registration_number, s.titles, s.obedience, s.grade,
-          s.hip_score, s.elbow_score, s.classification, s.certifications, s.hneg, s.colour,
-          p.path || 'S' AS path, p.gen + 1 AS gen, s.name AS ancestor_name
+          combined.id, combined.name, combined.sex, combined.date_of_birth,
+          combined.sire, combined.dam,
+          combined.registration_number, combined.titles, combined.obedience, combined.grade,
+          combined.hip_score, combined.elbow_score, combined.classification, combined.certifications,
+          combined.hneg, combined.colour, combined.path, combined.gen, combined.ancestor_name
         FROM pedigree p
-        INNER JOIN dogs s ON normalize_dog_name(p.sire) = normalize_dog_name(s.name)
-        WHERE p.gen < 5 AND p.sire IS NOT NULL AND p.sire != '' AND s.activated = TRUE
-
-        UNION ALL
-
-        SELECT
-          d.id, d.name, d.sex, d.date_of_birth, d.sire, d.dam,
-          d.registration_number, d.titles, d.obedience, d.grade,
-          d.hip_score, d.elbow_score, d.classification, d.certifications, d.hneg, d.colour,
-          p.path || 'D' AS path, p.gen + 1 AS gen, d.name AS ancestor_name
-        FROM pedigree p
-        INNER JOIN dogs d ON normalize_dog_name(p.dam) = normalize_dog_name(d.name)
-        WHERE p.gen < 5 AND p.dam IS NOT NULL AND p.dam != '' AND d.activated = TRUE
+        CROSS JOIN LATERAL (
+          SELECT
+            s.id, s.name, s.sex, s.date_of_birth, s.sire, s.dam,
+            s.registration_number, s.titles, s.obedience, s.grade,
+            s.hip_score, s.elbow_score, s.classification, s.certifications, s.hneg, s.colour,
+            p.path || 'S' AS path, p.gen + 1 AS gen, s.name AS ancestor_name
+          FROM dogs s
+          WHERE normalize_dog_name(p.sire) = normalize_dog_name(s.name)
+            AND p.sire IS NOT NULL AND p.sire != '' AND s.activated = TRUE
+          UNION ALL
+          SELECT
+            d.id, d.name, d.sex, d.date_of_birth, d.sire, d.dam,
+            d.registration_number, d.titles, d.obedience, d.grade,
+            d.hip_score, d.elbow_score, d.classification, d.certifications, d.hneg, d.colour,
+            p.path || 'D' AS path, p.gen + 1 AS gen, d.name AS ancestor_name
+          FROM dogs d
+          WHERE normalize_dog_name(p.dam) = normalize_dog_name(d.name)
+            AND p.dam IS NOT NULL AND p.dam != '' AND d.activated = TRUE
+        ) combined
+        WHERE p.gen < 5
       ),
       common_ancestors AS (
         SELECT

@@ -40,13 +40,14 @@ pnpm start       # Start production server
 - PayloadCMS collections: users, media, articles, news, FAQ, encyclopedia, legal pages
 - Name normalization function handles German variants (von/v/vom/vd)
 
-**Hybrid Dog Management Architecture:**
+**Dog Management Architecture:**
 
-- **Dog records**: PostgreSQL `dogs` table (performance for 53k records and complex pedigree queries)
+- **Dog records**: `payload.dogs` table — all 53k records live here, managed via PayloadCMS admin
 - **Dog photos**: PayloadCMS `dog-photos` collection (admin UX and media management)
-- **Custom admin**: `/admin/dogs` routes bridge PostgreSQL and PayloadCMS
-- **Integration**: DogTypeaheadField component connects PayloadCMS photo uploads to PostgreSQL dogs
-- **Full details**: See `docs/DOGS_PAYLOAD_INTEGRATION.md` for architecture decision rationale
+- **Custom admin**: `/admin/dogs` routes for PostgreSQL + PayloadCMS integration
+- **Integration**: DogTypeaheadField component connects PayloadCMS photo uploads to dog records
+- **search_path**: `lib/db.ts` sets `search_path=payload,public` so all unqualified `dogs` references resolve to `payload.dogs`
+- **Note**: `public.dogs` was dropped — it was a legacy leftover. `payload.dogs` is the single source of truth.
 
 **Key API Endpoints:**
 

@@ -37,6 +37,9 @@ const DB_CONFIG = {
   keepAliveInitialDelayMillis: 10000,
   // Application name for monitoring
   application_name: "rhosyn_web",
+  // Route unqualified 'dogs' queries to payload.dogs (PayloadCMS-managed).
+  // public schema remains accessible for normalize_dog_name(), email_verifications, etc.
+  options: "-c search_path=payload,public",
 } as const;
 
 /**
