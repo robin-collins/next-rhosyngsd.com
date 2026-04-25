@@ -12,6 +12,19 @@ bd close <id>         # Complete work
 bd sync               # Sync with git
 ```
 
+## Design Fidelity (read before any UI work)
+
+The canonical visual design system for this project is **`Rhosyn_Design_System.html`** in the repository root. Open it before starting any UI, layout, styling, or component work. The companion source mockup is `reference/landing_page.html`.
+
+**Hard rules:**
+
+1. No hard-coded hex codes, rem values, font families, or shadows in components — always reference the tokens defined per `Rhosyn_Design_System.html → Token Export` (mirrored in `app/globals.css` and `tailwind.config.ts`).
+2. Use the SVG icon symbol set (`Rhosyn_Design_System.html → Iconography`) — inline the `<defs>` once in `app/layout.tsx` and reference via `<use href="#icon-…"/>`. Do not import per-icon SVGs.
+3. `--rhosyn-red` fails AA on `--gsd-charcoal` and `--gsd-black` — use `--rhosyn-light` for red text/icons on dark surfaces. Gold is recognition-only; never an interactive primary.
+4. Every entry animation must default to its final state under `prefers-reduced-motion: reduce`.
+5. Each Section Anatomy in the design system names its CMS surface fields — map to the existing PayloadCMS collections (`heritage-timeline`, `achievement-stats`, `testimonials`, `dogs`, `dog-photos`, `media`, `SiteSettings`). Do not invent new collections without checking the schema first.
+6. If markdown documentation contradicts `Rhosyn_Design_System.html`, the HTML wins — flag the conflict in your PR.
+
 ## Landing the Plane (Session Completion)
 
 **When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.

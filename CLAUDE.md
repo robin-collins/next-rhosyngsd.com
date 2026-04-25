@@ -60,8 +60,43 @@ pnpm start       # Start production server
 - SSG for stable pages (legal, FAQ)
 - SSR/ISR for dogs and dynamic content
 
+## Design System (CRITICAL — read before any UI work)
+
+**Canonical reference:** `Rhosyn_Design_System.html` (project root). Open it in a browser and read it end-to-end before writing or modifying any component, page, layout, or stylesheet. It is the visual contract for the site.
+
+**What's in it:**
+
+- **Color tokens** (Welsh Rose, Black & Tan, Championship Gold, neutrals) — exported in two formats: CSS variables for `app/globals.css` and a Tailwind theme extension for `tailwind.config.ts`
+- **Typography** — Cormorant Garamond (display) + Montserrat (body) with full specimens, sizes, line-heights, and pairing rules
+- **Spacing scale** (`--space-xs` through `--space-3xl`), radii, shadows
+- **Component library** — logo lockup, four button variants, full 22-icon SVG symbol set
+- **Motion catalog** — three named easings, every transition/animation in the system, reduced-motion behaviour
+- **Section anatomy** — every one of the 10 landing-page sections (Hero → Footer): composition, layer order, type stack, and CMS surface notes
+- **Accessibility** — WCAG AA contrast matrix (with documented failures to avoid), focus patterns, ARIA requirements, form patterns
+- **Imagery rules** — aspect ratios, alt-text patterns, loading priorities, Payload Media collection mapping
+
+**Source mockup** (visual ground truth): `reference/landing_page.html` — the static HTML the design system was extracted from. When in doubt about a layout detail not covered in the design system, read the mockup.
+
+### Design fidelity rules
+
+1. **Tokens are the single source of truth.** Never hard-code hex values, rem spacings, font-families, or shadows in components. Always reference CSS vars or Tailwind theme tokens defined per the design system.
+2. **Both token formats stay in sync.** If you add or change a token in `app/globals.css`, mirror it into `tailwind.config.ts` in the same commit. Pick one direction (CSS-vars own values, Tailwind references via `rgb(var(--…) / <alpha-value>)`) — don't have both define raw hex independently.
+3. **Use the icon symbol set.** Inline the SVG `<defs>` block (from the design system, "Iconography" section) once in the root layout. Reference per-icon as `<svg aria-hidden="true"><use href="#icon-rose-paw"/></svg>`. Don't import per-icon SVG files.
+4. **Respect color-on-surface rules.** `--rhosyn-red` fails AA on `--gsd-charcoal` — use `--rhosyn-light` for red text/icons on dark surfaces. Gold is recognition-only (badges, medals); never an interactive primary.
+5. **Section CMS surfaces.** Each section in the design system lists its CMS-surface fields. Map these to existing PayloadCMS collections (`heritage-timeline`, `achievement-stats`, `testimonials`, `dogs`, `dog-photos`, `media`, `SiteSettings`) — do not invent new collections without checking the existing schema.
+6. **Reduced motion.** Every entry animation must default to its final state under `prefers-reduced-motion: reduce`. Never gate visibility on a triggered animation.
+7. **Stale doc warning.** `DESIGN.md` is now a pointer to `Rhosyn_Design_System.html`. If you find any other markdown that contradicts the HTML design system, the HTML wins — flag the conflict in your PR.
+
+When implementing a new section/component, follow this order:
+1. Open the relevant Section Anatomy block in `Rhosyn_Design_System.html`
+2. Open the same section in `reference/landing_page.html` to see the live mockup
+3. Identify the CMS collection that owns the data
+4. Build the component with tokens only; no magic numbers
+
 ## Key Files
 
+- `Rhosyn_Design_System.html` — **canonical visual design system (read before any UI work)**
+- `reference/landing_page.html` — source HTML mockup the design system was extracted from
 - `docs/SPEC.md` — Complete feature specification with requirements and decisions
 - `reference/schema.sql` — PostgreSQL schema with indexes, views, and functions
 - `reference/pedigree-with-lb.sql` — Recursive CTE for pedigree with linebreeding analysis
