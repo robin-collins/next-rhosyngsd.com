@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="icon-rose-paw" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Classic Dog Paw Print With Rose Blossom Icon</title>
+  <desc id="desc">A classic dog paw print with four oval toe pads, a rounded heart-shaped central pad, and a small rose blossom nested inside the central pad.</desc>
+
+  <g stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Upper toe pads -->
+    <ellipse cx="208" cy="118" rx="42" ry="58" fill="currentColor" fill-opacity="0.85" transform="rotate(-8 208 118)" />
+    <ellipse cx="304" cy="118" rx="42" ry="58" fill="currentColor" fill-opacity="0.85" transform="rotate(8 304 118)" />
+
+    <!-- Outer-lower toe pads -->
+    <ellipse cx="128" cy="198" rx="40" ry="56" fill="currentColor" fill-opacity="0.7" transform="rotate(-28 128 198)" />
+    <ellipse cx="384" cy="198" rx="40" ry="56" fill="currentColor" fill-opacity="0.7" transform="rotate(28 384 198)" />
+
+    <!-- Rounded heart-shaped main pad -->
+    <path
+      fill="currentColor"
+      fill-opacity="0.55"
+      d="M256 230
+         C298 230 325 260 334 296
+         C370 304 396 333 396 372
+         C396 423 350 454 302 430
+         C282 462 230 462 210 430
+         C162 454 116 423 116 372
+         C116 333 142 304 178 296
+         C187 260 214 230 256 230Z"
+    />
+
+    <!-- Inner pad highlight -->
+    <path
+      fill="currentColor"
+      fill-opacity="0.22"
+      d="M256 264
+         C287 264 307 286 314 314
+         C341 320 360 341 360 370
+         C360 407 326 430 291 412
+         C276 436 236 436 221 412
+         C186 430 152 407 152 370
+         C152 341 171 320 198 314
+         C205 286 225 264 256 264Z"
+    />
+
+    <!-- Small rose blossom nested inside central pad -->
+    <g stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path
+        fill="currentColor"
+        fill-opacity="0.75"
+        d="M256 292
+           C272 276 297 284 302 306
+           C325 300 344 320 334 342
+           C356 355 354 383 332 395
+           C340 418 319 438 296 430
+           C286 452 256 453 244 432
+           C222 441 200 422 206 398
+           C183 388 179 359 199 346
+           C189 324 209 301 232 308
+           C237 298 245 292 256 292Z"
+      />
+
+      <path
+        fill="#fff"
+        fill-opacity="0.3"
+        stroke="none"
+        d="M256 316
+           C266 306 281 311 284 324
+           C298 320 309 332 303 345
+           C316 353 314 370 301 377
+           C306 391 293 403 280 398
+           C274 411 256 411 250 399
+           C237 404 224 393 228 379
+           C214 373 212 355 225 347
+           C219 334 231 320 245 324
+           C248 319 252 316 256 316Z"
+      />
+
+      <path
+        fill="none"
+        stroke="#fff"
+        stroke-opacity="0.85"
+        d="M263 338
+           C273 340 276 352 268 357
+           C260 362 248 356 248 346
+           C248 334 262 326 276 333
+           C291 340 294 360 281 371
+           C267 383 244 377 237 360"
+      />
+    </g>
+  </g>
+</svg>

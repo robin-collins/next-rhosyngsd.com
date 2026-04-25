@@ -314,164 +314,13 @@
 </head>
 <body>
 
-<!-- ============== SPRITE (inlined for portability) ============== -->
-<svg style="display:none" aria-hidden="true">
-  <defs>
-    <symbol id="icon-rose" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M16 6.5c2.4 0 4.4 1.6 4.4 4 0 1.4-.7 2.6-1.8 3.4 2.4.5 4.2 2.4 4.2 4.8 0 1.7-.9 3.1-2.3 4 1.4.6 2.4 2 2.4 3.6 0 2.2-2 4-4.4 4h-5c-2.4 0-4.4-1.8-4.4-4 0-1.6 1-3 2.4-3.6-1.4-.9-2.3-2.3-2.3-4 0-2.4 1.8-4.3 4.2-4.8-1.1-.8-1.8-2-1.8-3.4 0-2.4 2-4 4.4-4z" fill="currentColor" fill-opacity=".12"/>
-      <path d="M13.5 17.5c.8-1.4 2-2.2 3.5-2 1.5.2 2.5 1.2 3 2.5.4 1.4 0 2.8-1 3.6-1 .8-2.5 1-3.7.4"/>
-      <path d="M14.8 19.5c.4-.8 1.2-1.2 2-1.1.9.1 1.5.7 1.7 1.5.2.8-.2 1.6-.9 1.9"/>
-      <path d="M16 26v2.5"/>
-    </symbol>
-    <symbol id="icon-rose-paw" viewBox="0 0 32 32">
-      <path d="M16 14c-3.6 0-6.5 2.6-6.5 6 0 2.5 2 4.5 4.5 4.5h4c2.5 0 4.5-2 4.5-4.5 0-3.4-2.9-6-6.5-6z" fill="currentColor"/>
-      <ellipse cx="11" cy="10" rx="2.1" ry="2.6" fill="currentColor"/>
-      <ellipse cx="16" cy="8" rx="2.2" ry="2.7" fill="currentColor"/>
-      <ellipse cx="21" cy="10" rx="2.1" ry="2.6" fill="currentColor"/>
-      <g transform="translate(16 19)">
-        <circle r="3.2" fill="#fff" fill-opacity=".22"/>
-        <path d="M-2.2 0c0-1.4 1-2.4 2.2-2.4S2.2-1.4 2.2 0c0 1.3-1 2.3-2.2 2.3S-2.2 1.3-2.2 0z" fill="#fff" fill-opacity=".35"/>
-        <path d="M-1.2 0c0-.8.5-1.4 1.2-1.4S1.2-.8 1.2 0c0 .7-.5 1.3-1.2 1.3S-1.2.7-1.2 0z" fill="#fff" fill-opacity=".5"/>
-        <circle r=".5" fill="#fff" fill-opacity=".7"/>
-      </g>
-    </symbol>
-    <symbol id="icon-paw" viewBox="0 0 24 24">
-      <path d="M12 13.2c-2.8 0-5 2-5 4.4 0 1.7 1.4 3 3.2 3 .8 0 1.2-.3 1.8-.3s1 .3 1.8.3c1.8 0 3.2-1.3 3.2-3 0-2.4-2.2-4.4-5-4.4z" fill="currentColor"/>
-      <ellipse cx="7.2" cy="10.5" rx="1.7" ry="2.2" fill="currentColor"/>
-      <ellipse cx="16.8" cy="10.5" rx="1.7" ry="2.2" fill="currentColor"/>
-      <ellipse cx="3.8" cy="13.5" rx="1.5" ry="2" fill="currentColor"/>
-      <ellipse cx="20.2" cy="13.5" rx="1.5" ry="2" fill="currentColor"/>
-    </symbol>
-    <symbol id="icon-rosette" viewBox="0 0 32 32">
-      <path d="M11 18.5L7.5 30l4-2.5 1.5 2.5 2-9z" fill="currentColor" fill-opacity=".75"/>
-      <path d="M21 18.5L24.5 30l-4-2.5L19 30l-2-9z" fill="currentColor" fill-opacity=".75"/>
-      <g transform="translate(16 14)">
-        <g fill="currentColor" fill-opacity=".55">
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(30)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(60)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(90)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(120)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(150)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(180)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(210)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(240)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(270)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(300)"/>
-          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(330)"/>
-        </g>
-        <circle r="6" fill="currentColor"/>
-        <circle r="4.2" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".6"/>
-        <circle r="3.4" fill="currentColor" fill-opacity=".6"/>
-        <path d="M0 -2.6L.7-.8 2.6-.8 1.1.4l.6 1.9L0 1.2-1.7 2.3l.6-1.9-1.5-1.2L-.7-.8z" fill="#fff" fill-opacity=".95"/>
-      </g>
-    </symbol>
-    <symbol id="icon-medal" viewBox="0 0 32 32">
-      <path d="M9 2L13.5 14l3.5-2-4-10z" fill="currentColor" fill-opacity=".7"/>
-      <path d="M23 2L18.5 14 15 12l4-10z" fill="currentColor" fill-opacity=".55"/>
-      <rect x="13.5" y="11" width="5" height="3" rx="1" fill="currentColor"/>
-      <circle cx="16" cy="22" r="7" fill="currentColor"/>
-      <circle cx="16" cy="22" r="5.2" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".6"/>
-      <path d="M16 18.5l1 2.1 2.3.2-1.7 1.5.5 2.3-2.1-1.2-2.1 1.2.5-2.3-1.7-1.5 2.3-.2z" fill="#fff" fill-opacity=".95"/>
-    </symbol>
-    <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 4h8v5a4 4 0 0 1-8 0V4z" fill="currentColor" fill-opacity=".15"/>
-      <path d="M8 5.5H5.5A2.5 2.5 0 0 0 5.5 10.5H8"/>
-      <path d="M16 5.5h2.5a2.5 2.5 0 0 1 0 5H16"/>
-      <path d="M12 13v3.5"/>
-      <path d="M9 16.5h6"/>
-      <path d="M8 20h8" stroke-width="1.8"/>
-      <path d="M9 18l-.5 2M15 18l.5 2"/>
-    </symbol>
-    <symbol id="icon-star" viewBox="0 0 24 24">
-      <path d="M12 2.5l2.94 6.13 6.56.86-4.83 4.6 1.21 6.56L12 17.4l-5.88 3.25 1.21-6.56-4.83-4.6 6.56-.86z" fill="currentColor"/>
-    </symbol>
-    <symbol id="icon-certificate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="18" height="14" rx="1.5" fill="currentColor" fill-opacity=".08"/>
-      <rect x="5" y="5" width="14" height="10" rx="0.5" stroke-width="0.7" stroke-opacity=".6"/>
-      <path d="M8 8.5h8" stroke-width="1"/>
-      <path d="M9.5 11h5" stroke-width="1"/>
-      <circle cx="12" cy="18.5" r="2.3" fill="currentColor" fill-opacity=".25"/>
-      <path d="M10.4 20.2l-.8 2.3 1.6-.7M13.6 20.2l.8 2.3-1.6-.7"/>
-      <path d="M11 18.5l.8.8L13 18" stroke-width="1.2"/>
-    </symbol>
-    <symbol id="icon-hip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 8c-1.5 0-2.5 1.2-2.5 3v3c0 1.8 1 3 2.5 3l2-1v-7z" fill="currentColor" fill-opacity=".15"/>
-      <path d="M19 8c1.5 0 2.5 1.2 2.5 3v3c0 1.8-1 3-2.5 3l-2-1v-7z" fill="currentColor" fill-opacity=".15"/>
-      <circle cx="5" cy="12.5" r="1.5" fill="currentColor"/>
-      <circle cx="19" cy="12.5" r="1.5" fill="currentColor"/>
-      <path d="M7 9c1.5-1 3-1.5 5-1.5s3.5.5 5 1.5"/>
-      <path d="M7 16c1.5 1 3 1.5 5 1.5s3.5-.5 5-1.5"/>
-      <path d="M12 9.5v6" stroke-dasharray="1 1.5" stroke-width="1"/>
-    </symbol>
-    <symbol id="icon-shield-check" viewBox="0 0 24 24">
-      <path d="M12 2L3.5 5v6.5c0 5.2 3.6 9.4 8.5 10.5 4.9-1.1 8.5-5.3 8.5-10.5V5z" fill="currentColor"/>
-      <path d="M7.5 12l3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="icon-dna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 3c0 3 8 5 8 8s-8 2-8 5"/>
-      <path d="M16 3c0 3-8 5-8 8s8 2 8 5"/>
-      <path d="M9.5 5h5M8.3 8h7.4M8.3 14h7.4M9.5 17h5" stroke-width="1.2"/>
-      <path d="M7 3h10M7 21h10" stroke-width="1.2"/>
-    </symbol>
-    <symbol id="icon-heart-paw" viewBox="0 0 32 32">
-      <path d="M16 28.5l-1.6-1.5C8 21.5 3.5 17.4 3.5 12.5 3.5 8.4 6.7 5 11 5c2.4 0 4 1.1 5 2.6 1-1.5 2.6-2.6 5-2.6 4.3 0 7.5 3.4 7.5 7.5 0 4.9-4.5 9-10.9 14.5z" fill="currentColor"/>
-      <g fill="#fff" fill-opacity=".88">
-        <path d="M16 17c-2 0-3.5 1.5-3.5 3.2 0 1.2 1 2 2.2 2 .5 0 .9-.2 1.3-.2s.8.2 1.3.2c1.2 0 2.2-.8 2.2-2 0-1.7-1.5-3.2-3.5-3.2z"/>
-        <ellipse cx="12.7" cy="14.8" rx="1.1" ry="1.4"/>
-        <ellipse cx="19.3" cy="14.8" rx="1.1" ry="1.4"/>
-        <ellipse cx="10.5" cy="17.2" rx=".95" ry="1.25"/>
-        <ellipse cx="21.5" cy="17.2" rx=".95" ry="1.25"/>
-      </g>
-    </symbol>
-    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5.5 4.5c0-.8.7-1.5 1.5-1.5h2.2c.7 0 1.3.5 1.5 1.2l.9 3.4c.2.8-.1 1.5-.7 1.9l-1.5 1c1 2.4 3 4.4 5.4 5.4l1-1.5c.4-.6 1.1-.9 1.9-.7l3.4.9c.7.2 1.2.8 1.2 1.5V18c0 .8-.7 1.5-1.5 1.5h-1.5C10.5 19.5 4.5 13.5 4.5 6V5z" fill="currentColor" fill-opacity=".12"/>
-    </symbol>
-    <symbol id="icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="2.5" y="5" width="19" height="14" rx="1.5" fill="currentColor" fill-opacity=".08"/>
-      <path d="M3 6.5l9 6.5 9-6.5"/>
-      <path d="M3 18.5l6.5-6M21 18.5l-6.5-6" stroke-opacity=".5" stroke-width="1.2"/>
-    </symbol>
-    <symbol id="icon-location" viewBox="0 0 24 24">
-      <path d="M12 2.5c-4.4 0-8 3.4-8 7.6 0 5.7 8 11.4 8 11.4s8-5.7 8-11.4c0-4.2-3.6-7.6-8-7.6z" fill="currentColor"/>
-      <circle cx="12" cy="10" r="2.8" fill="#fff"/>
-    </symbol>
-    <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" fill="currentColor" fill-opacity=".08"/>
-      <path d="M3.5 9h17" stroke-width="1.2"/>
-      <path d="M8 3v3.5M16 3v3.5"/>
-      <circle cx="8" cy="13" r=".7" fill="currentColor" stroke="none"/>
-      <circle cx="12" cy="13" r=".7" fill="currentColor" stroke="none"/>
-      <circle cx="16" cy="13" r=".7" fill="currentColor" stroke="none"/>
-      <circle cx="8" cy="16.5" r=".7" fill="currentColor" stroke="none"/>
-      <circle cx="12" cy="16.5" r=".7" fill="currentColor" stroke="none"/>
-      <circle cx="16" cy="16.5" r=".7" fill="currentColor" stroke="none"/>
-    </symbol>
-    <symbol id="icon-quote" viewBox="0 0 24 24">
-      <path d="M4.5 5.5h4.8c.4 0 .7.3.7.7v4.5c0 3-1.7 5-4.5 6-.5.2-1-.2-1-.7v-.6c0-.4.2-.7.6-.8 1.4-.5 2.2-1.4 2.4-2.8H4.5c-.4 0-.7-.3-.7-.7V6.2c0-.4.3-.7.7-.7z" fill="currentColor"/>
-      <path d="M14 5.5h4.8c.4 0 .7.3.7.7v4.5c0 3-1.7 5-4.5 6-.5.2-1-.2-1-.7v-.6c0-.4.2-.7.6-.8 1.4-.5 2.2-1.4 2.4-2.8H14c-.4 0-.7-.3-.7-.7V6.2c0-.4.3-.7.7-.7z" fill="currentColor"/>
-    </symbol>
-    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity=".15"/>
-      <path d="M4.5 20.5c0-3.6 3.4-6.5 7.5-6.5s7.5 2.9 7.5 6.5"/>
-    </symbol>
-    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4.5 12h15"/>
-      <path d="M13.5 6l6 6-6 6"/>
-    </symbol>
-    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M6 6l12 12"/>
-      <path d="M18 6L6 18"/>
-    </symbol>
-  </defs>
-</svg>
 
 <div class="layout">
 
   <!-- ============== SIDEBAR ============== -->
   <aside class="sidebar">
     <div class="sidebar__brand">
-      <div class="sidebar__brand-mark"><svg><use href="#icon-rose-paw"/></svg></div>
+      <div class="sidebar__brand-mark"><svg><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg></div>
       <div>
         <div class="sidebar__brand-name">Rhosyn</div>
         <div class="sidebar__brand-tagline">Iconography</div>
@@ -480,23 +329,23 @@
 
     <div class="sidebar__section-title">On this page</div>
     <ul class="sidebar__nav">
-      <li><a href="#hero"><svg><use href="#icon-rose-paw"/></svg> Overview</a></li>
-      <li><a href="#system"><svg><use href="#icon-shield-check"/></svg> System rules</a></li>
-      <li><a href="#brand"><svg><use href="#icon-rose"/></svg> Brand emblems</a></li>
-      <li><a href="#recognition"><svg><use href="#icon-rosette"/></svg> Recognition</a></li>
-      <li><a href="#health"><svg><use href="#icon-dna"/></svg> Health &amp; standards</a></li>
-      <li><a href="#contact"><svg><use href="#icon-phone"/></svg> Contact &amp; nav</a></li>
-      <li><a href="#construction"><svg><use href="#icon-certificate"/></svg> Construction</a></li>
-      <li><a href="#color"><svg><use href="#icon-star"/></svg> Color matrix</a></li>
-      <li><a href="#context"><svg><use href="#icon-quote"/></svg> In context</a></li>
-      <li><a href="#descriptions"><svg><use href="#icon-certificate"/></svg> Descriptions</a></li>
-      <li><a href="#usage"><svg><use href="#icon-arrow-right"/></svg> Usage &amp; code</a></li>
+      <li><a href="#hero"><svg><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg> Overview</a></li>
+      <li><a href="#system"><svg><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg> System rules</a></li>
+      <li><a href="#brand"><svg><use href="assets/inline/icon-rose.svg#icon-rose"/></svg> Brand emblems</a></li>
+      <li><a href="#recognition"><svg><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg> Recognition</a></li>
+      <li><a href="#health"><svg><use href="assets/inline/icon-dna.svg#icon-dna"/></svg> Health &amp; standards</a></li>
+      <li><a href="#contact"><svg><use href="assets/inline/icon-phone.svg#icon-phone"/></svg> Contact &amp; nav</a></li>
+      <li><a href="#construction"><svg><use href="assets/inline/icon-certificate.svg#icon-certificate"/></svg> Construction</a></li>
+      <li><a href="#color"><svg><use href="assets/inline/icon-star.svg#icon-star"/></svg> Color matrix</a></li>
+      <li><a href="#context"><svg><use href="assets/inline/icon-quote.svg#icon-quote"/></svg> In context</a></li>
+      <li><a href="#descriptions"><svg><use href="assets/inline/icon-certificate.svg#icon-certificate"/></svg> Descriptions</a></li>
+      <li><a href="#usage"><svg><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg> Usage &amp; code</a></li>
     </ul>
 
     <div class="sidebar__section-title">Companion docs</div>
     <ul class="sidebar__nav">
-      <li><a href="Rhosyn Design System.html"><svg><use href="#icon-arrow-right"/></svg> Design system</a></li>
-      <li><a href="reference/landing_page.html"><svg><use href="#icon-arrow-right"/></svg> Landing page mockup</a></li>
+      <li><a href="Rhosyn Design System.html"><svg><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg> Design system</a></li>
+      <li><a href="reference/landing_page.html"><svg><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg> Landing page mockup</a></li>
     </ul>
 
     <div class="sidebar__meta">
@@ -518,17 +367,17 @@
 
       <div class="hero-strip" style="margin-top:var(--space-xl)">
         <div class="hero-cell">
-          <svg><use href="#icon-rose-paw"/></svg>
+          <svg><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg>
           <div class="hero-cell__name">icon-rose-paw</div>
           <div class="hero-cell__caption">The primary brand emblem — a rose blooming inside a paw print.</div>
         </div>
         <div class="hero-cell">
-          <svg><use href="#icon-rosette"/></svg>
+          <svg><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg>
           <div class="hero-cell__name">icon-rosette</div>
           <div class="hero-cell__caption">Pleated 12-petal show ribbon with cut tails.</div>
         </div>
         <div class="hero-cell">
-          <svg><use href="#icon-shield-check"/></svg>
+          <svg><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg>
           <div class="hero-cell__name">icon-shield-check</div>
           <div class="hero-cell__caption">Heraldic shield with knockout check — health verification.</div>
         </div>
@@ -570,47 +419,47 @@
 
       <div class="specimen-grid">
         <div class="specimen" data-color="red">
-          <div class="specimen__hero"><svg><use href="#icon-rose"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-rose.svg#icon-rose"/></svg></div>
           <div>
             <div class="specimen__name">icon-rose</div>
             <div class="specimen__use">Heritage section watermark; section dividers; CMS empty-state placeholder.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-rose"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-rose"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-rose"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-rose"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-rose"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-rose.svg#icon-rose"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-rose.svg#icon-rose"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-rose.svg#icon-rose"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-rose.svg#icon-rose"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-rose.svg#icon-rose"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="red">
-          <div class="specimen__hero"><svg><use href="#icon-rose-paw"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg></div>
           <div>
             <div class="specimen__name">icon-rose-paw</div>
             <div class="specimen__use">Primary lockup mark — header logo, footer, favicon, app icon. The signature emblem.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="red">
-          <div class="specimen__hero"><svg><use href="#icon-paw"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-paw.svg#icon-paw"/></svg></div>
           <div>
             <div class="specimen__name">icon-paw</div>
             <div class="specimen__use">Decorative accent — list bullets, pup-card markers, scroll indicators. Used sparingly.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-paw"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-paw"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-paw"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-paw"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-paw"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-paw.svg#icon-paw"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-paw.svg#icon-paw"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-paw.svg#icon-paw"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-paw.svg#icon-paw"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-paw.svg#icon-paw"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
       </div>
@@ -626,72 +475,72 @@
 
       <div class="specimen-grid">
         <div class="specimen" data-color="gold">
-          <div class="specimen__hero"><svg><use href="#icon-rosette"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg></div>
           <div>
             <div class="specimen__name">icon-rosette</div>
             <div class="specimen__use">National wins; hero badge; achievement-stats card. The richest of the gold marks — 12-pleat ribbon with star center.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-rosette"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-rosette"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-rosette"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-rosette"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="gold">
-          <div class="specimen__hero"><svg><use href="#icon-medal"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-medal.svg#icon-medal"/></svg></div>
           <div>
             <div class="specimen__name">icon-medal</div>
             <div class="specimen__use">Champions count stat; individual title badges. Crossed-ribbon hanging medal with star.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-medal"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-medal"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-medal"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-medal"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-medal.svg#icon-medal"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-medal.svg#icon-medal"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-medal.svg#icon-medal"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-medal.svg#icon-medal"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="gold">
-          <div class="specimen__hero"><svg><use href="#icon-trophy"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-trophy.svg#icon-trophy"/></svg></div>
           <div>
             <div class="specimen__name">icon-trophy</div>
             <div class="specimen__use">National class wins; "Best of Breed" callouts. Two-handled cup on plinth.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-trophy"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-trophy"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-trophy"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-trophy"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-trophy.svg#icon-trophy"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-trophy.svg#icon-trophy"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-trophy.svg#icon-trophy"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-trophy.svg#icon-trophy"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="gold">
-          <div class="specimen__hero"><svg><use href="#icon-star"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-star.svg#icon-star"/></svg></div>
           <div>
             <div class="specimen__name">icon-star</div>
             <div class="specimen__use">Reserved — rating systems, featured pup flag. Golden-ratio 5-point star.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-star"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-star"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-star"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-star"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-star.svg#icon-star"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-star.svg#icon-star"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-star.svg#icon-star"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-star.svg#icon-star"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="gold">
-          <div class="specimen__hero"><svg><use href="#icon-certificate"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-certificate.svg#icon-certificate"/></svg></div>
           <div>
             <div class="specimen__name">icon-certificate</div>
             <div class="specimen__use">GSDC registration; breed survey results; DNA profile attached. Document with embossed seal.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-certificate"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-certificate"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-certificate"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-certificate"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-certificate.svg#icon-certificate"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-certificate.svg#icon-certificate"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-certificate.svg#icon-certificate"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-certificate.svg#icon-certificate"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
       </div>
@@ -707,58 +556,58 @@
 
       <div class="specimen-grid">
         <div class="specimen" data-color="green">
-          <div class="specimen__hero"><svg><use href="#icon-hip"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-hip.svg#icon-hip"/></svg></div>
           <div>
             <div class="specimen__name">icon-hip</div>
             <div class="specimen__use">OFA hip rating; dysplasia clearance line. Anatomically-suggestive dual hip socket diagram.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-hip"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-hip"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-hip"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-hip"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-hip.svg#icon-hip"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-hip.svg#icon-hip"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-hip.svg#icon-hip"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-hip.svg#icon-hip"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="green">
-          <div class="specimen__hero"><svg><use href="#icon-shield-check"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg></div>
           <div>
             <div class="specimen__name">icon-shield-check</div>
             <div class="specimen__use">"Excellent" grade; elbow clearance; verification badges. Heraldic shield with knockout check.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-shield-check"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-shield-check"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-shield-check"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-shield-check"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="green">
-          <div class="specimen__hero"><svg><use href="#icon-dna"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-dna.svg#icon-dna"/></svg></div>
           <div>
             <div class="specimen__name">icon-dna</div>
             <div class="specimen__use">Degenerative myelopathy genetic test; pedigree DNA verification. Double helix with crossbars.</div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-dna"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-dna"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-dna"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-dna"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-dna.svg#icon-dna"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-dna.svg#icon-dna"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-dna.svg#icon-dna"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-dna.svg#icon-dna"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="red">
-          <div class="specimen__hero"><svg><use href="#icon-heart-paw"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-heart-paw.svg#icon-heart-paw"/></svg></div>
           <div>
             <div class="specimen__name">icon-heart-paw</div>
             <div class="specimen__use">Puppy-pack inclusions; "we care" messaging. Filled heart with knockout paw print. <em style="font-style:italic">Always red, never green.</em></div>
           </div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-heart-paw"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-heart-paw"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-heart-paw"/></svg><span class="specimen__size-label">32</span></div>
-            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-heart-paw"/></svg><span class="specimen__size-label">48</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-heart-paw.svg#icon-heart-paw"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-heart-paw.svg#icon-heart-paw"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-heart-paw.svg#icon-heart-paw"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="assets/inline/icon-heart-paw.svg#icon-heart-paw"/></svg><span class="specimen__size-label">48</span></div>
           </div>
         </div>
       </div>
@@ -774,90 +623,90 @@
 
       <div class="specimen-grid">
         <div class="specimen" data-color="charcoal">
-          <div class="specimen__hero"><svg><use href="#icon-phone"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-phone.svg#icon-phone"/></svg></div>
           <div><div class="specimen__name">icon-phone</div><div class="specimen__use">"Call" CTA; phone number row in footer / contact block.</div></div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-phone"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-phone"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-phone"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-phone"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-phone.svg#icon-phone"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-phone.svg#icon-phone"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-phone.svg#icon-phone"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-phone.svg#icon-phone"/></svg><span class="specimen__size-label">32</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="charcoal">
-          <div class="specimen__hero"><svg><use href="#icon-email"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-email.svg#icon-email"/></svg></div>
           <div><div class="specimen__name">icon-email</div><div class="specimen__use">"Email" CTA; contact form heading; newsletter signup.</div></div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-email"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-email"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-email"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-email"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-email.svg#icon-email"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-email.svg#icon-email"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-email.svg#icon-email"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-email.svg#icon-email"/></svg><span class="specimen__size-label">32</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="charcoal">
-          <div class="specimen__hero"><svg><use href="#icon-location"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-location.svg#icon-location"/></svg></div>
           <div><div class="specimen__name">icon-location</div><div class="specimen__use">Address row; "find us" CTA; map pin in directions block.</div></div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-location"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-location"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-location"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-location"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-location.svg#icon-location"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-location.svg#icon-location"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-location.svg#icon-location"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-location.svg#icon-location"/></svg><span class="specimen__size-label">32</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="charcoal">
-          <div class="specimen__hero"><svg><use href="#icon-calendar"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-calendar.svg#icon-calendar"/></svg></div>
           <div><div class="specimen__name">icon-calendar</div><div class="specimen__use">Years stat; "by appointment" line; available litter dates.</div></div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-calendar"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-calendar"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-calendar"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-calendar"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-calendar.svg#icon-calendar"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-calendar.svg#icon-calendar"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-calendar.svg#icon-calendar"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-calendar.svg#icon-calendar"/></svg><span class="specimen__size-label">32</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="red">
-          <div class="specimen__hero"><svg><use href="#icon-quote"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-quote.svg#icon-quote"/></svg></div>
           <div><div class="specimen__name">icon-quote</div><div class="specimen__use">Testimonial card watermark — sized large at low opacity.</div></div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-quote"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-quote"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-quote"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-quote"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-quote.svg#icon-quote"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-quote.svg#icon-quote"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-quote.svg#icon-quote"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-quote.svg#icon-quote"/></svg><span class="specimen__size-label">32</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="charcoal">
-          <div class="specimen__hero"><svg><use href="#icon-user"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-user.svg#icon-user"/></svg></div>
           <div><div class="specimen__name">icon-user</div><div class="specimen__use">Testimonial avatar fallback; account / profile placeholder.</div></div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-user"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-user"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-user"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-user"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-user.svg#icon-user"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-user.svg#icon-user"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-user.svg#icon-user"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-user.svg#icon-user"/></svg><span class="specimen__size-label">32</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="red">
-          <div class="specimen__hero"><svg><use href="#icon-arrow-right"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg></div>
           <div><div class="specimen__name">icon-arrow-right</div><div class="specimen__use">Inline links; carousel controls; CTA buttons; "read more" affordance.</div></div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-arrow-right"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-arrow-right"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-arrow-right"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-arrow-right"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg><span class="specimen__size-label">32</span></div>
           </div>
         </div>
 
         <div class="specimen" data-color="charcoal">
-          <div class="specimen__hero"><svg><use href="#icon-close"/></svg></div>
+          <div class="specimen__hero"><svg><use href="assets/inline/icon-close.svg#icon-close"/></svg></div>
           <div><div class="specimen__name">icon-close</div><div class="specimen__use">Lightbox dismiss; drawer close; modal cancel; tag remove.</div></div>
           <div class="specimen__sizes">
-            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-close"/></svg><span class="specimen__size-label">16</span></div>
-            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-close"/></svg><span class="specimen__size-label">20</span></div>
-            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-close"/></svg><span class="specimen__size-label">24</span></div>
-            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-close"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="16" height="16"><use href="assets/inline/icon-close.svg#icon-close"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="assets/inline/icon-close.svg#icon-close"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="assets/inline/icon-close.svg#icon-close"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="assets/inline/icon-close.svg#icon-close"/></svg><span class="specimen__size-label">32</span></div>
           </div>
         </div>
       </div>
@@ -873,19 +722,19 @@
 
       <div class="construction-row">
         <div class="construction-cell">
-          <div class="construction-frame"><svg><use href="#icon-rose-paw"/></svg></div>
+          <div class="construction-frame"><svg><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg></div>
           <div class="construction-cell__caption"><strong>Emblem (32×32)</strong>3 toe pads + main pad + nested rose. Uses opacity 0.22→0.7 for inner depth.</div>
         </div>
         <div class="construction-cell">
-          <div class="construction-frame"><svg><use href="#icon-rosette"/></svg></div>
+          <div class="construction-frame"><svg><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg></div>
           <div class="construction-cell__caption"><strong>Rosette (32×32)</strong>12 ellipses rotated 30° around center, then disc, ring, medallion, star.</div>
         </div>
         <div class="construction-cell">
-          <div class="construction-frame"><svg><use href="#icon-shield-check"/></svg></div>
+          <div class="construction-frame"><svg><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg></div>
           <div class="construction-cell__caption"><strong>Filled w/ knockout (24×24)</strong>Single filled path; check stroked in <code>#fff</code> at 2px for max readability.</div>
         </div>
         <div class="construction-cell">
-          <div class="construction-frame"><svg><use href="#icon-arrow-right"/></svg></div>
+          <div class="construction-frame"><svg><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg></div>
           <div class="construction-cell__caption"><strong>Pure stroke (24×24)</strong>Two paths only: shaft + chevron. 1.75px stroke, round caps.</div>
         </div>
       </div>
@@ -901,31 +750,31 @@
 
       <div class="color-matrix">
         <div class="color-cell color-cell--red">
-          <svg><use href="#icon-rose-paw"/></svg>
+          <svg><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg>
           <div class="color-cell__name">Rhosyn red</div>
           <div class="color-cell__token">--rhosyn-red · #B22234</div>
           <div class="color-cell__role">Brand emblems, primary CTAs, hover-only links over light surfaces.</div>
         </div>
         <div class="color-cell color-cell--gold">
-          <svg><use href="#icon-rosette"/></svg>
+          <svg><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg>
           <div class="color-cell__name">Championship gold</div>
           <div class="color-cell__token">--gold · #D4AF37</div>
           <div class="color-cell__role">Recognition family <em>only</em> — rosette, medal, trophy, star, certificate. Reserved color.</div>
         </div>
         <div class="color-cell color-cell--green">
-          <svg><use href="#icon-shield-check"/></svg>
+          <svg><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg>
           <div class="color-cell__name">Health green</div>
           <div class="color-cell__token">--green-health · #228B22</div>
           <div class="color-cell__role">Health-clearance family — hip, shield-check, dna. Heart-paw is the exception (red).</div>
         </div>
         <div class="color-cell color-cell--charcoal">
-          <svg><use href="#icon-phone"/></svg>
+          <svg><use href="assets/inline/icon-phone.svg#icon-phone"/></svg>
           <div class="color-cell__name">Charcoal</div>
           <div class="color-cell__token">--gsd-charcoal · #1A1A1A</div>
           <div class="color-cell__role">Default for utility icons on light surfaces — phone, email, location, calendar, user, close.</div>
         </div>
         <div class="color-cell color-cell--inverse">
-          <svg><use href="#icon-rose-paw"/></svg>
+          <svg><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg>
           <div class="color-cell__name">Cream / gold on dark</div>
           <div class="color-cell__token">#F5F0EB · D4AF37</div>
           <div class="color-cell__role">On <code style="color:var(--gold-light)">--gsd-charcoal</code> backgrounds — header, footer. Use cream for utility, gold for accent.</div>
@@ -945,37 +794,37 @@
 
         <div class="context-card">
           <div class="context-card__label">Primary CTA</div>
-          <button class="ctx-button"><svg><use href="#icon-phone"/></svg> Call to inquire</button>
-          <div style="margin-top:14px"><button class="ctx-button" style="background:transparent;color:var(--rhosyn-red);border:1.5px solid var(--rhosyn-red)">View available pups <svg><use href="#icon-arrow-right"/></svg></button></div>
+          <button class="ctx-button"><svg><use href="assets/inline/icon-phone.svg#icon-phone"/></svg> Call to inquire</button>
+          <div style="margin-top:14px"><button class="ctx-button" style="background:transparent;color:var(--rhosyn-red);border:1.5px solid var(--rhosyn-red)">View available pups <svg><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg></button></div>
         </div>
 
         <div class="context-card">
           <div class="context-card__label">Achievement stats</div>
-          <div class="ctx-stat"><svg><use href="#icon-rosette"/></svg><div><div class="ctx-stat__value">14</div><div class="ctx-stat__label">National wins</div></div></div>
-          <div class="ctx-stat" style="margin-top:8px"><svg><use href="#icon-medal"/></svg><div><div class="ctx-stat__value">38</div><div class="ctx-stat__label">Champions produced</div></div></div>
+          <div class="ctx-stat"><svg><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg><div><div class="ctx-stat__value">14</div><div class="ctx-stat__label">National wins</div></div></div>
+          <div class="ctx-stat" style="margin-top:8px"><svg><use href="assets/inline/icon-medal.svg#icon-medal"/></svg><div><div class="ctx-stat__value">38</div><div class="ctx-stat__label">Champions produced</div></div></div>
         </div>
 
         <div class="context-card">
           <div class="context-card__label">Contact block</div>
-          <div class="ctx-contact"><svg><use href="#icon-phone"/></svg><div class="ctx-contact__text">+44 1234 567 890</div></div>
-          <div class="ctx-contact"><svg><use href="#icon-email"/></svg><div class="ctx-contact__text"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4129242d2d2e0133292e32382f6f2439202c312d24">[email&#160;protected]</a></div></div>
-          <div class="ctx-contact"><svg><use href="#icon-location"/></svg><div class="ctx-contact__text">Pen-y-Bryn Farm · Powys, Wales</div></div>
-          <div class="ctx-contact"><svg><use href="#icon-calendar"/></svg><div class="ctx-contact__text">Visits by appointment</div></div>
+          <div class="ctx-contact"><svg><use href="assets/inline/icon-phone.svg#icon-phone"/></svg><div class="ctx-contact__text">+44 1234 567 890</div></div>
+          <div class="ctx-contact"><svg><use href="assets/inline/icon-email.svg#icon-email"/></svg><div class="ctx-contact__text"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4129242d2d2e0133292e32382f6f2439202c312d24">[email&#160;protected]</a></div></div>
+          <div class="ctx-contact"><svg><use href="assets/inline/icon-location.svg#icon-location"/></svg><div class="ctx-contact__text">Pen-y-Bryn Farm · Powys, Wales</div></div>
+          <div class="ctx-contact"><svg><use href="assets/inline/icon-calendar.svg#icon-calendar"/></svg><div class="ctx-contact__text">Visits by appointment</div></div>
         </div>
 
         <div class="context-card">
           <div class="context-card__label">Health certifications</div>
           <div class="ctx-health">
-            <div class="ctx-health__row"><svg><use href="#icon-hip"/></svg><span><strong>OFA Hip:</strong> Excellent</span></div>
-            <div class="ctx-health__row"><svg><use href="#icon-shield-check"/></svg><span><strong>OFA Elbow:</strong> Normal</span></div>
-            <div class="ctx-health__row"><svg><use href="#icon-dna"/></svg><span><strong>DM:</strong> Clear / Clear</span></div>
+            <div class="ctx-health__row"><svg><use href="assets/inline/icon-hip.svg#icon-hip"/></svg><span><strong>OFA Hip:</strong> Excellent</span></div>
+            <div class="ctx-health__row"><svg><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg><span><strong>OFA Elbow:</strong> Normal</span></div>
+            <div class="ctx-health__row"><svg><use href="assets/inline/icon-dna.svg#icon-dna"/></svg><span><strong>DM:</strong> Clear / Clear</span></div>
           </div>
         </div>
 
         <div class="context-card" style="grid-column:span 2">
           <div class="context-card__label">Testimonial</div>
           <div class="ctx-quote">
-            <svg><use href="#icon-quote"/></svg>
+            <svg><use href="assets/inline/icon-quote.svg#icon-quote"/></svg>
             <p>From the moment we collected our pup, the depth of care, structure, and pedigree behind every Rhosyn shepherd was evident. He carries himself like the champions in his line.</p>
             <cite>— A. Llewellyn · Cardiff</cite>
           </div>
@@ -1000,108 +849,108 @@
 
           <tr class="desc-family-row"><td colspan="3">Brand emblems</td></tr>
           <tr data-color="red">
-            <td class="desc-icon"><svg><use href="#icon-rose"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-rose.svg#icon-rose"/></svg></td>
             <td class="desc-name">icon-rose</td>
             <td>A stylised rose blossom seen face-on with layered petals and a tight spiral bud at center; short stem stub at the base, no leaves.</td>
           </tr>
           <tr data-color="red">
-            <td class="desc-icon"><svg><use href="#icon-rose-paw"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-rose-paw.svg#icon-rose-paw"/></svg></td>
             <td class="desc-name">icon-rose-paw</td>
             <td>A composite mark: a four-toed dog paw print (three top toes + main pad) with a small rose blossom nested inside the central pad.</td>
           </tr>
           <tr data-color="red">
-            <td class="desc-icon"><svg><use href="#icon-paw"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-paw.svg#icon-paw"/></svg></td>
             <td class="desc-name">icon-paw</td>
             <td>A classic dog paw print: one rounded heart-shaped main pad with four oval toe pads above it (two upper, two outer-lower).</td>
           </tr>
 
           <tr class="desc-family-row"><td colspan="3">Recognition &amp; achievement</td></tr>
           <tr data-color="gold">
-            <td class="desc-icon"><svg><use href="#icon-rosette"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-rosette.svg#icon-rosette"/></svg></td>
             <td class="desc-name">icon-rosette</td>
             <td>A pleated show-ribbon rosette: 12 petal-pleats radiating around a central disc with an inner ring and a five-point star, two notched ribbon tails hanging below.</td>
           </tr>
           <tr data-color="gold">
-            <td class="desc-icon"><svg><use href="#icon-medal"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-medal.svg#icon-medal"/></svg></td>
             <td class="desc-name">icon-medal</td>
             <td>A circular award medal hanging from two crossed ribbons knotted at the top, with a five-point star centered on the disc.</td>
           </tr>
           <tr data-color="gold">
-            <td class="desc-icon"><svg><use href="#icon-trophy"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-trophy.svg#icon-trophy"/></svg></td>
             <td class="desc-name">icon-trophy</td>
             <td>A two-handled championship cup sitting on a short stem and rectangular base plinth; classic loving-cup silhouette.</td>
           </tr>
           <tr data-color="gold">
-            <td class="desc-icon"><svg><use href="#icon-star"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-star.svg#icon-star"/></svg></td>
             <td class="desc-name">icon-star</td>
             <td>A solid five-point star with golden-ratio proportions, drawn from a single continuous outline.</td>
           </tr>
           <tr data-color="gold">
-            <td class="desc-icon"><svg><use href="#icon-certificate"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-certificate.svg#icon-certificate"/></svg></td>
             <td class="desc-name">icon-certificate</td>
             <td>A horizontal certificate document with a thin inner border and two text lines, plus a circular award seal with two ribbon tails attached at the bottom-center.</td>
           </tr>
 
           <tr class="desc-family-row"><td colspan="3">Health &amp; standards</td></tr>
           <tr data-color="green">
-            <td class="desc-icon"><svg><use href="#icon-hip"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-hip.svg#icon-hip"/></svg></td>
             <td class="desc-name">icon-hip</td>
             <td>An anatomical hip-joint diagram: two mirrored sockets on left and right with solid femoral-head circles, connected by a curved pelvic arch above and below, and a dashed center axis.</td>
           </tr>
           <tr data-color="green">
-            <td class="desc-icon"><svg><use href="#icon-shield-check"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-shield-check.svg#icon-shield-check"/></svg></td>
             <td class="desc-name">icon-shield-check</td>
             <td>A solid heraldic shield (flat top, pointed bottom) with a knockout-white check mark centered on the face — verification badge.</td>
           </tr>
           <tr data-color="green">
-            <td class="desc-icon"><svg><use href="#icon-dna"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-dna.svg#icon-dna"/></svg></td>
             <td class="desc-name">icon-dna</td>
             <td>A DNA double-helix: two sine-wave strands twisting around a vertical axis, connected by four horizontal rungs, with short flat caps at top and bottom.</td>
           </tr>
           <tr data-color="red">
-            <td class="desc-icon"><svg><use href="#icon-heart-paw"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-heart-paw.svg#icon-heart-paw"/></svg></td>
             <td class="desc-name">icon-heart-paw</td>
             <td>A solid heart shape with a knockout-white paw print (main pad + four toe pads) cut out of its center.</td>
           </tr>
 
           <tr class="desc-family-row"><td colspan="3">Contact &amp; navigation</td></tr>
           <tr data-color="charcoal">
-            <td class="desc-icon"><svg><use href="#icon-phone"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-phone.svg#icon-phone"/></svg></td>
             <td class="desc-name">icon-phone</td>
             <td>A classic telephone handset (receiver) tilted at roughly 45°, earpiece upper-left and mouthpiece lower-right, drawn as a single rounded silhouette.</td>
           </tr>
           <tr data-color="charcoal">
-            <td class="desc-icon"><svg><use href="#icon-email"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-email.svg#icon-email"/></svg></td>
             <td class="desc-name">icon-email</td>
             <td>A horizontal envelope with a visible chevron flap at top and two diagonal side folds, slightly rounded corners.</td>
           </tr>
           <tr data-color="charcoal">
-            <td class="desc-icon"><svg><use href="#icon-location"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-location.svg#icon-location"/></svg></td>
             <td class="desc-name">icon-location</td>
             <td>A teardrop-shaped map pin (rounded top, pointed bottom) with a circular hole punched through the upper portion.</td>
           </tr>
           <tr data-color="charcoal">
-            <td class="desc-icon"><svg><use href="#icon-calendar"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-calendar.svg#icon-calendar"/></svg></td>
             <td class="desc-name">icon-calendar</td>
             <td>A wall-calendar grid: rounded rectangle body with a horizontal divider near the top, two binding rings rising above, and six date dots arranged in two rows of three.</td>
           </tr>
           <tr data-color="red">
-            <td class="desc-icon"><svg><use href="#icon-quote"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-quote.svg#icon-quote"/></svg></td>
             <td class="desc-name">icon-quote</td>
             <td>A pair of solid editorial opening quotation marks ("66"-style curls), side by side, with hollow tails curving down and to the left.</td>
           </tr>
           <tr data-color="charcoal">
-            <td class="desc-icon"><svg><use href="#icon-user"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-user.svg#icon-user"/></svg></td>
             <td class="desc-name">icon-user</td>
             <td>A simple person silhouette: a circular head above a curved shoulder/torso line — generic avatar fallback.</td>
           </tr>
           <tr data-color="red">
-            <td class="desc-icon"><svg><use href="#icon-arrow-right"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-arrow-right.svg#icon-arrow-right"/></svg></td>
             <td class="desc-name">icon-arrow-right</td>
             <td>A right-pointing arrow with a full horizontal shaft and a chevron arrowhead, drawn in stroke (not solid).</td>
           </tr>
           <tr data-color="charcoal">
-            <td class="desc-icon"><svg><use href="#icon-close"/></svg></td>
+            <td class="desc-icon"><svg><use href="assets/inline/icon-close.svg#icon-close"/></svg></td>
             <td class="desc-name">icon-close</td>
             <td>Two diagonal lines crossed to form an X with rounded line caps — a dismiss / close affordance.</td>
           </tr>

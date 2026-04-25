@@ -1,25 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Dog Paw With Rose Blossom Icon</title>
-  <desc id="desc">A grayscale composite mark showing a dog paw print with four toe pads, one main pad, and a small rose blossom nested inside the central pad.</desc>
+  <title id="title">Classic Dog Paw Print With Rose Blossom Icon</title>
+  <desc id="desc">A grayscale classic dog paw print with four oval toe pads, a rounded heart-shaped central pad, and a small rose blossom nested inside the central pad.</desc>
 
   <g stroke="#111111" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Four toe pads -->
-    <ellipse cx="178" cy="122" rx="40" ry="58" fill="#4A4A4A" transform="rotate(-14 178 122)" />
-    <ellipse cx="250" cy="96" rx="42" ry="62" fill="#2B2B2B" transform="rotate(-4 250 96)" />
-    <ellipse cx="322" cy="96" rx="42" ry="62" fill="#2B2B2B" transform="rotate(4 322 96)" />
-    <ellipse cx="394" cy="122" rx="40" ry="58" fill="#4A4A4A" transform="rotate(14 394 122)" />
+    <!-- Upper toe pads -->
+    <ellipse cx="208" cy="118" rx="42" ry="58" fill="#2B2B2B" transform="rotate(-8 208 118)" />
+    <ellipse cx="304" cy="118" rx="42" ry="58" fill="#2B2B2B" transform="rotate(8 304 118)" />
 
-    <!-- Main central pad -->
-    <path fill="#6A6A6A" d="M286 190c48 0 78 28 95 65 35 8 63 39 63 79 0 61-52 100-116 79-23 21-61 21-84 0-64 21-116-18-116-79 0-40 28-71 63-79 17-37 47-65 95-65z"/>
+    <!-- Outer-lower toe pads -->
+    <ellipse cx="128" cy="198" rx="40" ry="56" fill="#4A4A4A" transform="rotate(-28 128 198)" />
+    <ellipse cx="384" cy="198" rx="40" ry="56" fill="#4A4A4A" transform="rotate(28 384 198)" />
+
+    <!-- Rounded heart-shaped main pad -->
+    <path
+      fill="#6A6A6A"
+      d="M256 230
+         C298 230 325 260 334 296
+         C370 304 396 333 396 372
+         C396 423 350 454 302 430
+         C282 462 230 462 210 430
+         C162 454 116 423 116 372
+         C116 333 142 304 178 296
+         C187 260 214 230 256 230Z"
+    />
 
     <!-- Inner pad highlight -->
-    <path fill="#BDBDBD" d="M286 222c36 0 58 21 71 49 26 6 47 29 47 59 0 45-38 74-85 58-17 16-49 16-66 0-47 16-85-13-85-58 0-30 21-53 47-59 13-28 35-49 71-49z"/>
+    <path
+      fill="#BDBDBD"
+      d="M256 264
+         C287 264 307 286 314 314
+         C341 320 360 341 360 370
+         C360 407 326 430 291 412
+         C276 436 236 436 221 412
+         C186 430 152 407 152 370
+         C152 341 171 320 198 314
+         C205 286 225 264 256 264Z"
+    />
 
-    <!-- Nested rose blossom inside pad -->
+    <!-- Small rose blossom nested inside central pad -->
     <g stroke="#111111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-      <path fill="#3A3A3A" d="M286 259c17-16 42-8 47 14 23-6 42 14 32 36 22 13 20 41-2 53 8 23-13 43-36 35-10 22-40 23-52 2-22 9-44-10-38-34-23-10-27-39-7-53-10-22 10-45 33-38 5-10 12-15 23-15z"/>
-      <path fill="#8A8A8A" d="M286 285c9-9 24-4 27 8 13-3 24 8 18 21 13 7 11 24-2 31 4 13-8 25-21 20-6 12-23 13-29 1-13 5-25-6-21-19-14-6-16-23-4-31-6-13 6-26 19-22 3-6 7-9 13-9z"/>
-      <path fill="none" d="M292 306c10 2 13 14 5 19-8 5-20-1-20-11 0-12 14-20 28-13 15 7 18 27 5 38-14 12-37 6-44-11"/>
+      <path
+        fill="#3A3A3A"
+        d="M256 292
+           C272 276 297 284 302 306
+           C325 300 344 320 334 342
+           C356 355 354 383 332 395
+           C340 418 319 438 296 430
+           C286 452 256 453 244 432
+           C222 441 200 422 206 398
+           C183 388 179 359 199 346
+           C189 324 209 301 232 308
+           C237 298 245 292 256 292Z"
+      />
+
+      <path
+        fill="#8A8A8A"
+        d="M256 316
+           C266 306 281 311 284 324
+           C298 320 309 332 303 345
+           C316 353 314 370 301 377
+           C306 391 293 403 280 398
+           C274 411 256 411 250 399
+           C237 404 224 393 228 379
+           C214 373 212 355 225 347
+           C219 334 231 320 245 324
+           C248 319 252 316 256 316Z"
+      />
+
+      <path
+        fill="none"
+        d="M263 338
+           C273 340 276 352 268 357
+           C260 362 248 356 248 346
+           C248 334 262 326 276 333
+           C291 340 294 360 281 371
+           C267 383 244 377 237 360"
+      />
     </g>
   </g>
 </svg>
