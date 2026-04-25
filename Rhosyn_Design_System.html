@@ -1,0 +1,1824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rhosyn German Shepherds — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* === Refined palette ============================== */
+    /* Welsh Rose — primary */
+    --rhosyn-red: #B22234;        /* primary brand red */
+    --rhosyn-crimson: #8B0000;    /* deep, hover/pressed */
+    --rhosyn-rose: #DC143C;       /* accent rose */
+    --rhosyn-light: #E8505B;      /* on dark backgrounds */
+    --rhosyn-tint: #FFF5F5;       /* surfaces */
+
+    /* GSD black & tan */
+    --gsd-black: #0D0D0D;
+    --gsd-charcoal: #1A1A1A;
+    --gsd-graphite: #2A2A2A;      /* NEW — refined elevation tier */
+    --gsd-tan: #C4A35A;
+    --gsd-mahogany: #8B4513;
+    --gsd-copper: #B87333;
+
+    /* Championship gold — refined to slightly warmer, less yellow */
+    --gold: #D4AF37;
+    --gold-light: #E5C158;
+    --gold-dark: #B8960C;
+
+    /* Health green */
+    --green-health: #228B22;
+    --green-light: #2E8B57;
+
+    /* Warm neutrals */
+    --cream: #FDF5E6;
+    --cream-light: #FFFAF0;
+    --rose-tint: #FFF5F5;
+    --warm-white: #FEFEFE;
+    --soft-gray: #F5F0EB;
+    --hairline: rgba(13, 13, 13, 0.08);
+
+    /* Text */
+    --text-primary: #1A1A1A;
+    --text-secondary: #4A4A4A;
+    --text-muted: #6A6A6A;
+    --text-light: #888888;
+
+    /* Type */
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    /* Spacing scale (matches landing page exactly) */
+    --space-xs: 0.25rem;  /*  4px */
+    --space-sm: 0.5rem;   /*  8px */
+    --space-md: 1rem;     /* 16px */
+    --space-lg: 2rem;     /* 32px */
+    --space-xl: 3rem;     /* 48px */
+    --space-2xl: 5rem;    /* 80px */
+    --space-3xl: 8rem;    /*128px */
+
+    /* Easing */
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-elegant: cubic-bezier(0.23, 1, 0.32, 1);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+    --shadow-gold: 0 4px 20px rgba(212,175,55,0.30);
+
+    /* Radii */
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 1rem;
+    --radius-pill: 9999px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: var(--cream-light);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; color: var(--text-primary); }
+  code { font-family: var(--font-mono); font-size: 0.82em; }
+
+  /* === Layout shell ================================== */
+  .shell { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+  @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } }
+
+  .sidebar {
+    background: var(--gsd-charcoal);
+    color: #f5f0eb;
+    padding: var(--space-xl) var(--space-lg);
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    border-right: 1px solid rgba(212,175,55,0.15);
+  }
+  @media (max-width: 900px) { .sidebar { position: static; height: auto; } }
+
+  .sidebar__brand { display: flex; align-items: center; gap: 12px; margin-bottom: var(--space-xl); }
+  .sidebar__brand-mark {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rhosyn-red), var(--rhosyn-crimson));
+    display: grid; place-items: center; color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(212,175,55,0.3), inset 0 0 16px rgba(0,0,0,0.4);
+  }
+  .sidebar__brand-name { font-family: var(--font-display); font-size: 1.25rem; line-height: 1; color: #fff; }
+  .sidebar__brand-tagline { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+
+  .sidebar__section-title {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245,240,235,0.4); margin: var(--space-lg) 0 var(--space-sm);
+    padding-bottom: var(--space-sm); border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .sidebar__section-title:first-of-type { margin-top: 0; }
+
+  .sidebar__nav { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .sidebar__nav a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 4px;
+    color: rgba(245,240,235,0.7); text-decoration: none;
+    font-size: 0.85rem; transition: all 0.2s var(--ease-smooth);
+  }
+  .sidebar__nav a:hover { background: rgba(255,255,255,0.04); color: #fff; }
+  .sidebar__nav a::before {
+    content: ""; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--rhosyn-light); opacity: 0.5;
+  }
+
+  .sidebar__meta { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.7rem; color: rgba(245,240,235,0.45); line-height: 1.6; }
+  .sidebar__meta a { color: var(--gold); text-decoration: none; }
+
+  /* === Content =====================================  */
+  main { padding: var(--space-2xl) var(--space-2xl); max-width: 1280px; }
+  @media (max-width: 900px) { main { padding: var(--space-xl) var(--space-lg); } }
+
+  .page-header { margin-bottom: var(--space-2xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--hairline); }
+  .page-header__eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rhosyn-red); font-weight: 600; margin-bottom: var(--space-md); }
+  .page-header__eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--rhosyn-red); }
+  .page-header h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); letter-spacing: -0.02em; margin-bottom: var(--space-md); }
+  .page-header h1 em { font-style: italic; color: var(--rhosyn-red); }
+  .page-header__lede { font-family: var(--font-display); font-size: 1.4rem; font-style: italic; color: var(--text-secondary); max-width: 720px; line-height: 1.45; }
+  .page-header__intent {
+    margin-top: var(--space-lg); padding: var(--space-md) var(--space-lg);
+    border-left: 3px solid var(--gold); background: rgba(212,175,55,0.08);
+    font-size: 0.92rem; color: var(--text-secondary); border-radius: 0 4px 4px 0;
+  }
+  .page-header__intent strong { color: var(--text-primary); }
+
+  section.block { margin-bottom: var(--space-3xl); scroll-margin-top: var(--space-lg); }
+  .block__head { margin-bottom: var(--space-xl); }
+  .block__eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: var(--space-sm); }
+  .block__eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--text-muted); }
+  .block h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: var(--space-sm); letter-spacing: -0.01em; }
+  .block__sub { color: var(--text-secondary); max-width: 720px; }
+
+  .subblock { margin-top: var(--space-xl); }
+  .subblock__title { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-primary); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--hairline); }
+
+  /* === Cards / grids ================================ */
+  .grid { display: grid; gap: var(--space-md); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+
+  /* === Color swatches =============================== */
+  .swatch {
+    background: #fff; border-radius: 4px; overflow: hidden;
+    box-shadow: var(--shadow-sm); border: 1px solid var(--hairline);
+    transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+  }
+  .swatch:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .swatch__chip { height: 110px; position: relative; display: flex; align-items: flex-end; padding: 12px; }
+  .swatch__chip-tag { font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 8px; background: rgba(255,255,255,0.85); border-radius: 2px; color: var(--text-primary); }
+  .swatch__chip-tag--dark { background: rgba(0,0,0,0.6); color: #fff; }
+  .swatch__body { padding: 14px 16px; }
+  .swatch__name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+  .swatch__hex { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .swatch__var { font-family: var(--font-mono); font-size: 0.72rem; color: var(--rhosyn-red); margin-top: 8px; }
+  .swatch__role { font-size: 0.78rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.5; }
+
+  /* Usage matrix table */
+  .matrix { width: 100%; border-collapse: collapse; background: #fff; border-radius: 4px; overflow: hidden; box-shadow: var(--shadow-sm); }
+  .matrix th, .matrix td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--hairline); font-size: 0.85rem; vertical-align: top; }
+  .matrix th { background: var(--soft-gray); font-family: var(--font-body); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
+  .matrix tr:last-child td { border-bottom: 0; }
+  .matrix .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; margin-right: 8px; box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
+  .matrix code { background: var(--soft-gray); padding: 2px 6px; border-radius: 3px; }
+
+  /* === Type specimens =============================== */
+  .type-spec { background: #fff; padding: var(--space-lg); border-radius: 4px; box-shadow: var(--shadow-sm); border: 1px solid var(--hairline); margin-bottom: var(--space-md); }
+  .type-spec__meta { display: flex; flex-wrap: wrap; gap: var(--space-md); font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-bottom: var(--space-md); padding-bottom: var(--space-md); border-bottom: 1px solid var(--hairline); }
+  .type-spec__meta span strong { color: var(--text-primary); font-weight: 600; }
+  .type-spec__sample { color: var(--text-primary); }
+  .h1-sample { font-family: var(--font-display); font-size: 4.5rem; font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; }
+  .h1-sample em { font-style: italic; color: var(--rhosyn-red); }
+  .h2-sample { font-family: var(--font-display); font-size: 3rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+  .h3-sample { font-family: var(--font-display); font-size: 1.85rem; font-weight: 600; line-height: 1.2; }
+  .h4-sample { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; }
+  .lede-sample { font-family: var(--font-display); font-size: 1.5rem; font-style: italic; line-height: 1.45; color: var(--gsd-tan); }
+  .body-sample { font-family: var(--font-body); font-size: 1rem; line-height: 1.7; color: var(--text-secondary); }
+  .label-sample { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rhosyn-red); display: inline-flex; align-items: center; gap: 8px; }
+  .label-sample::before { content: ""; width: 28px; height: 1px; background: var(--rhosyn-red); }
+  .nav-sample { font-family: var(--font-body); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-secondary); }
+
+  /* === Spacing scale =============================== */
+  .space-row { display: flex; align-items: center; gap: var(--space-md); padding: 10px 14px; background: #fff; border: 1px solid var(--hairline); border-radius: 3px; margin-bottom: 6px; font-family: var(--font-mono); font-size: 0.78rem; }
+  .space-row__bar { background: var(--rhosyn-red); height: 14px; border-radius: 2px; flex-shrink: 0; }
+  .space-row__name { width: 110px; color: var(--text-primary); font-weight: 600; }
+  .space-row__value { color: var(--text-muted); }
+
+  /* === Shadow + radius cards ======================= */
+  .shadow-card { background: #fff; padding: var(--space-lg); border-radius: 4px; text-align: center; }
+  .shadow-card__name { font-family: var(--font-mono); font-size: 0.78rem; color: var(--rhosyn-red); margin-top: var(--space-md); }
+  .shadow-card__use { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+  .radius-card { background: var(--soft-gray); padding: var(--space-lg); display: grid; place-items: center; min-height: 130px; border: 1px solid var(--hairline); }
+  .radius-card__shape { width: 80px; height: 80px; background: var(--rhosyn-red); }
+  .radius-card__name { margin-top: var(--space-md); font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-primary); text-align: center; }
+  .radius-card__use { font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 2px; }
+
+  /* === Buttons ===================================== */
+  .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 1rem 2rem; font-family: var(--font-body); font-size: 0.875rem;
+    font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    border-radius: 2px; cursor: pointer; border: none;
+    transition: all 0.3s var(--ease-smooth);
+  }
+  .btn--primary { background: var(--rhosyn-red); color: #fff; box-shadow: var(--shadow-md); }
+  .btn--primary:hover { background: var(--rhosyn-crimson); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn--secondary { background: transparent; color: var(--text-primary); border: 2px solid var(--text-primary); }
+  .btn--secondary:hover { background: var(--text-primary); color: #fff; }
+  .btn--gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--gsd-black); box-shadow: var(--shadow-gold); }
+  .btn--gold:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); transform: translateY(-2px); }
+  .btn--ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn--ghost:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.5); }
+
+  .btn-stage--dark { background: var(--gsd-charcoal); padding: var(--space-lg); border-radius: 4px; }
+
+  /* === Iconography ================================= */
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-md); }
+  .icon-tile {
+    background: #fff; border: 1px solid var(--hairline); border-radius: 4px;
+    padding: var(--space-md); display: flex; flex-direction: column; align-items: center; gap: 10px;
+    transition: all 0.25s var(--ease-smooth);
+  }
+  .icon-tile:hover { border-color: var(--rhosyn-red); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .icon-tile svg { width: 42px; height: 42px; color: var(--rhosyn-red); }
+  .icon-tile__name { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); }
+  .icon-tile__use { font-size: 0.7rem; color: var(--text-muted); text-align: center; line-height: 1.4; }
+
+  /* === Section anatomy cards ======================= */
+  .anatomy {
+    background: #fff; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--hairline); box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-lg);
+  }
+  .anatomy__hero {
+    height: 220px; position: relative; overflow: hidden;
+    display: flex; align-items: flex-end; padding: var(--space-md);
+  }
+  .anatomy__hero-tag {
+    background: rgba(0,0,0,0.6); color: #fff; padding: 4px 10px;
+    font-family: var(--font-mono); font-size: 0.7rem; border-radius: 2px;
+    backdrop-filter: blur(8px);
+  }
+  .anatomy__body { padding: var(--space-lg); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  @media (max-width: 700px) { .anatomy__body { grid-template-columns: 1fr; } }
+  .anatomy__title { font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 4px; }
+  .anatomy__desc { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: var(--space-md); }
+  .anatomy h5 {
+    font-family: var(--font-body); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: var(--space-sm);
+  }
+  .anatomy ul { list-style: none; font-size: 0.85rem; color: var(--text-secondary); }
+  .anatomy ul li { padding: 4px 0; padding-left: 18px; position: relative; }
+  .anatomy ul li::before { content: ""; position: absolute; left: 0; top: 12px; width: 8px; height: 1px; background: var(--rhosyn-red); }
+  .anatomy ul li code { background: var(--soft-gray); padding: 1px 5px; border-radius: 2px; font-size: 0.78rem; color: var(--rhosyn-red); }
+  .anatomy__cms {
+    grid-column: 1 / -1; padding: var(--space-md);
+    background: var(--rose-tint); border-left: 3px solid var(--rhosyn-red);
+    border-radius: 0 4px 4px 0; font-size: 0.83rem; color: var(--text-secondary);
+  }
+  .anatomy__cms strong { color: var(--rhosyn-red); font-weight: 600; }
+
+  /* hero backgrounds for anatomy */
+  .bg-hero {
+    background:
+      linear-gradient(135deg, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.6) 40%, rgba(139,0,0,0.3) 100%),
+      radial-gradient(circle at 30% 70%, #4a2020 0%, #0d0d0d 70%);
+  }
+  .bg-heritage { background: var(--cream); display: flex; align-items: center; justify-content: center; }
+  .bg-heritage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 70% 50%, rgba(178,34,52,0.05), transparent 60%); }
+  .bg-achievements {
+    background:
+      radial-gradient(circle at 10% 20%, rgba(178,34,52,0.25) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(212,175,55,0.18) 0%, transparent 40%),
+      var(--gsd-charcoal);
+  }
+  .bg-puppies { background: linear-gradient(180deg, var(--rose-tint) 0%, var(--cream) 100%); }
+  .bg-health { background: #fff; }
+  .bg-gallery { background: var(--gsd-charcoal); }
+  .bg-testimonials { background: var(--cream); }
+  .bg-contact { background: var(--gsd-charcoal); }
+  .bg-footer { background: var(--gsd-black); }
+
+  /* === Motion timeline ============================= */
+  .motion-row {
+    display: grid; grid-template-columns: 200px 1fr 140px;
+    gap: var(--space-md); align-items: center;
+    padding: var(--space-md); background: #fff; border: 1px solid var(--hairline);
+    border-radius: 4px; margin-bottom: 8px; font-size: 0.85rem;
+  }
+  @media (max-width: 700px) { .motion-row { grid-template-columns: 1fr; } }
+  .motion-row__name { font-family: var(--font-mono); font-size: 0.78rem; color: var(--rhosyn-red); }
+  .motion-row__demo { height: 40px; position: relative; background: var(--soft-gray); border-radius: 3px; overflow: hidden; }
+  .motion-row__demo .dot {
+    position: absolute; top: 50%; left: 0; width: 24px; height: 24px;
+    background: var(--rhosyn-red); border-radius: 50%; transform: translateY(-50%);
+  }
+  .motion-row__time { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); text-align: right; }
+
+  @keyframes demoSmooth { 0% { left: 0; } 50% { left: calc(100% - 24px); } 100% { left: 0; } }
+  @keyframes demoBounce { 0% { left: 0; } 50% { left: calc(100% - 24px); } 100% { left: 0; } }
+  @keyframes demoElegant { 0% { left: 0; } 50% { left: calc(100% - 24px); } 100% { left: 0; } }
+  .motion-row[data-ease="smooth"] .dot { animation: demoSmooth 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+  .motion-row[data-ease="bounce"] .dot { animation: demoBounce 3s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite; background: var(--gold); }
+  .motion-row[data-ease="elegant"] .dot { animation: demoElegant 3s cubic-bezier(0.23, 1, 0.32, 1) infinite; background: var(--gsd-tan); }
+
+  /* === Accessibility cards ========================= */
+  .a11y-card {
+    background: #fff; padding: var(--space-lg); border-radius: 4px;
+    border: 1px solid var(--hairline); box-shadow: var(--shadow-sm);
+  }
+  .a11y-card h4 { font-size: 1.1rem; margin-bottom: var(--space-sm); display: flex; align-items: center; gap: 10px; }
+  .a11y-card h4 .pass { color: var(--green-health); }
+  .a11y-card h4 .fail { color: var(--rhosyn-red); }
+  .a11y-card p { font-size: 0.88rem; color: var(--text-secondary); }
+  .a11y-card code { background: var(--soft-gray); padding: 2px 6px; border-radius: 3px; font-size: 0.78rem; color: var(--rhosyn-red); }
+
+  .contrast-pair {
+    display: grid; grid-template-columns: 100px 1fr 90px;
+    gap: var(--space-md); align-items: center;
+    padding: 10px 14px; border: 1px solid var(--hairline); border-radius: 3px;
+    margin-bottom: 6px; background: #fff;
+  }
+  .contrast-pair__sample { padding: 8px 10px; border-radius: 2px; font-size: 0.85rem; text-align: center; font-weight: 500; }
+  .contrast-pair__pair { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+  .contrast-pair__ratio { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; text-align: right; }
+  .ratio-pass { color: var(--green-health); }
+  .ratio-warn { color: #c47a00; }
+  .ratio-fail { color: var(--rhosyn-red); }
+
+  /* === Logo lockup =================================  */
+  .logo-stage {
+    background: #fff; border: 1px solid var(--hairline); border-radius: 4px;
+    padding: var(--space-xl) var(--space-lg);
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; min-height: 140px;
+  }
+  .logo-stage--dark { background: var(--gsd-charcoal); }
+  .logo-stage--cream { background: var(--cream); }
+
+  .logo-mark { width: 56px; height: 56px; }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text__name { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1; color: var(--text-primary); }
+  .logo-text__tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+  .logo-stage--dark .logo-text__name { color: #fff; }
+  .logo-stage--dark .logo-text__tag { color: var(--gold); }
+
+  /* === Notes ======================================= */
+  .note {
+    background: rgba(212,175,55,0.10); border-left: 3px solid var(--gold);
+    padding: var(--space-md) var(--space-lg); border-radius: 0 4px 4px 0;
+    color: var(--text-secondary); font-size: 0.9rem; margin-top: var(--space-md);
+  }
+  .note strong { color: var(--text-primary); }
+
+  /* refined-palette callout */
+  .refined-callout {
+    margin-top: var(--space-md); padding: var(--space-md) var(--space-lg);
+    background: var(--gsd-charcoal); color: #f5f0eb; border-radius: 4px;
+    font-size: 0.86rem; line-height: 1.6; border: 1px solid rgba(212,175,55,0.3);
+  }
+  .refined-callout strong { color: var(--gold); }
+  .refined-callout ul { list-style: none; margin-top: 8px; }
+  .refined-callout ul li { padding: 3px 0 3px 18px; position: relative; }
+  .refined-callout ul li::before { content: "→"; position: absolute; left: 0; color: var(--rhosyn-light); }
+
+  /* token format toggle */
+  .token-tabs { display: flex; gap: 2px; margin-bottom: var(--space-md); background: var(--soft-gray); padding: 3px; border-radius: 4px; width: fit-content; }
+  .token-tab {
+    padding: 8px 16px; font-family: var(--font-body); font-size: 0.78rem;
+    font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    background: transparent; border: none; cursor: pointer; border-radius: 3px;
+    color: var(--text-muted);
+  }
+  .token-tab.active { background: #fff; color: var(--rhosyn-red); box-shadow: var(--shadow-sm); }
+  .token-pane { display: none; }
+  .token-pane.active { display: block; }
+
+  pre.code-block {
+    background: var(--gsd-black); color: #f5f0eb;
+    padding: var(--space-lg); border-radius: 4px;
+    font-family: var(--font-mono); font-size: 0.78rem;
+    line-height: 1.6; overflow-x: auto;
+    border: 1px solid rgba(212,175,55,0.15);
+  }
+  pre.code-block .k { color: var(--gold); }
+  pre.code-block .v { color: var(--rhosyn-light); }
+  pre.code-block .c { color: rgba(245,240,235,0.4); font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- shared SVG symbols (copied from landing page) -->
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <symbol id="s-rose" viewBox="0 0 100 100">
+      <path fill="currentColor" d="M50,10c-5,0-9,4-9,9c0,3,1.5,5.7,3.8,7.4C38.5,28.7,34,35.6,34,43.5c0,0.2,0,0.3,0,0.5C25.6,46.7,20,54.6,20,64c0,13.8,11.2,25,25,25h10c13.8,0,25-11.2,25-25c0-9.4-5.6-17.3-14-20c0-0.2,0-0.3,0-0.5c0-7.9-4.5-14.8-10.8-17.1C57.5,24.7,59,22,59,19C59,14,55,10,50,10z M50,16c1.7,0,3,1.3,3,3s-1.3,3-3,3s-3-1.3-3-3S48.3,16,50,16z M50,28c6.6,0,12,5.4,12,12c0,0.7-0.1,1.4-0.2,2.1C57.8,41.4,54,41,50,41s-7.8,0.4-11.8,1.1C38.1,41.4,38,40.7,38,40C38,33.4,43.4,28,50,28z M50,47c11,0,20,7.2,20,16c0,10.5-8.5,19-19,19H49c-10.5,0-19-8.5-19-19C30,54.2,39,47,50,47z"/>
+      <ellipse fill="currentColor" cx="50" cy="63" rx="12" ry="10" opacity="0.3"/>
+    </symbol>
+    <symbol id="s-rose-paw" viewBox="0 0 100 100">
+      <path fill="currentColor" d="M50,5c-4,0-7,3-7,7c0,2.4,1.2,4.5,3,5.8C40.2,20.4,36,26.5,36,33.5c0,0.5,0,1,0.1,1.5C28.6,37.5,24,44.4,24,52.5C24,64.4,33.6,74,45.5,74h9c11.9,0,21.5-9.6,21.5-21.5c0-8.1-4.6-15-12.1-17.5c0.1-0.5,0.1-1,0.1-1.5c0-7-4.2-13.1-10-15.7c1.8-1.3,3-3.4,3-5.8C57,8,54,5,50,5z M50,10c1.1,0,2,0.9,2,2s-0.9,2-2,2s-2-0.9-2-2S48.9,10,50,10z M50,22c5.5,0,10,4.5,10,10c0,1-0.2,2-0.5,3C56.2,34.4,53.2,34,50,34s-6.2,0.4-9.5,1c-0.3-1-0.5-2-0.5-3C40,26.5,44.5,22,50,22z"/>
+      <circle fill="currentColor" cx="35" cy="85" r="6"/><circle fill="currentColor" cx="65" cy="85" r="6"/>
+      <circle fill="currentColor" cx="25" cy="78" r="4"/><circle fill="currentColor" cx="75" cy="78" r="4"/>
+      <ellipse fill="currentColor" cx="50" cy="92" rx="10" ry="6"/>
+    </symbol>
+    <symbol id="s-paw" viewBox="0 0 50 50">
+      <ellipse fill="currentColor" cx="25" cy="35" rx="12" ry="10"/>
+      <circle fill="currentColor" cx="12" cy="20" r="6"/><circle fill="currentColor" cx="38" cy="20" r="6"/>
+      <circle fill="currentColor" cx="6" cy="32" r="5"/><circle fill="currentColor" cx="44" cy="32" r="5"/>
+    </symbol>
+    <symbol id="s-rosette" viewBox="0 0 60 80">
+      <polygon fill="currentColor" points="20,45 10,80 25,65 30,80 35,65 40,80 50,45" opacity="0.8"/>
+      <circle fill="currentColor" cx="30" cy="25" r="23"/>
+      <circle fill="none" stroke="currentColor" stroke-width="2" cx="30" cy="25" r="18"/>
+      <text x="30" y="30" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">1</text>
+    </symbol>
+    <symbol id="s-medal" viewBox="0 0 50 70">
+      <path fill="currentColor" d="M35,0L25,20L15,0L10,0L22,25L10,25L10,30L22,30L22,35C12,37,5,46,5,55C5,66,14,75,25,75S45,66,45,55C45,46,38,37,28,35L28,30L40,30L40,25L28,25L40,0Z"/>
+      <circle fill="currentColor" cx="25" cy="55" r="15" opacity="0.7"/>
+    </symbol>
+    <symbol id="s-trophy" viewBox="0 0 60 70">
+      <path fill="currentColor" d="M50,5L45,5L45,0L15,0L15,5L10,5C5,5,0,10,0,15L0,25C0,32,5,38,12,40C14,48,20,55,28,57L28,62L20,62L20,70L40,70L40,62L32,62L32,57C40,55,46,48,48,40C55,38,60,32,60,25L60,15C60,10,55,5,50,5ZM10,25L10,15L15,15L15,35C12,33,10,29,10,25ZM50,25C50,29,48,33,45,35L45,15L50,15Z"/>
+    </symbol>
+    <symbol id="s-star" viewBox="0 0 50 50">
+      <polygon fill="currentColor" points="25,2 32,18 50,20 37,33 40,50 25,42 10,50 13,33 0,20 18,18"/>
+    </symbol>
+    <symbol id="s-certificate" viewBox="0 0 60 50">
+      <rect fill="currentColor" x="0" y="0" width="60" height="40" rx="2"/>
+      <rect fill="currentColor" x="5" y="5" width="50" height="30" rx="1" opacity="0.3"/>
+      <circle fill="currentColor" cx="50" cy="40" r="10"/>
+      <path fill="currentColor" d="M46,40L48,44L52,44L49,47L50,51L46,48L42,51L43,47L40,44L44,44Z" opacity="0.7"/>
+    </symbol>
+    <symbol id="s-hip" viewBox="0 0 60 50">
+      <ellipse fill="none" stroke="currentColor" stroke-width="3" cx="15" cy="25" rx="12" ry="15"/>
+      <ellipse fill="none" stroke="currentColor" stroke-width="3" cx="45" cy="25" rx="12" ry="15"/>
+      <line stroke="currentColor" stroke-width="4" x1="27" y1="25" x2="33" y2="25"/>
+      <circle fill="currentColor" cx="15" cy="25" r="5"/><circle fill="currentColor" cx="45" cy="25" r="5"/>
+    </symbol>
+    <symbol id="s-dna" viewBox="0 0 40 60">
+      <path fill="none" stroke="currentColor" stroke-width="3" d="M10,5 Q30,15 10,25 Q-10,35 10,45 Q30,55 10,55"/>
+      <path fill="none" stroke="currentColor" stroke-width="3" d="M30,5 Q10,15 30,25 Q50,35 30,45 Q10,55 30,55"/>
+      <line stroke="currentColor" stroke-width="2" x1="12" y1="10" x2="28" y2="10"/>
+      <line stroke="currentColor" stroke-width="2" x1="10" y1="20" x2="30" y2="20"/>
+      <line stroke="currentColor" stroke-width="2" x1="10" y1="30" x2="30" y2="30"/>
+      <line stroke="currentColor" stroke-width="2" x1="10" y1="40" x2="30" y2="40"/>
+      <line stroke="currentColor" stroke-width="2" x1="12" y1="50" x2="28" y2="50"/>
+    </symbol>
+    <symbol id="s-shield" viewBox="0 0 50 60">
+      <path fill="currentColor" d="M25,0L0,10L0,30C0,47,25,60,25,60S50,47,50,30L50,10Z"/>
+      <polyline fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="15,30 22,38 35,22"/>
+    </symbol>
+    <symbol id="s-heart-paw" viewBox="0 0 60 55">
+      <path fill="currentColor" d="M30,55L25,50C10,37,0,28,0,17C0,8,7,0,17,0C23,0,28,3,30,7C32,3,37,0,43,0C53,0,60,8,60,17C60,28,50,37,35,50Z"/>
+      <ellipse fill="white" cx="30" cy="28" rx="8" ry="6" opacity="0.5"/>
+      <circle fill="white" cx="22" cy="18" r="4" opacity="0.5"/>
+      <circle fill="white" cx="38" cy="18" r="4" opacity="0.5"/>
+    </symbol>
+    <symbol id="s-phone" viewBox="0 0 50 50">
+      <path fill="currentColor" d="M45,35l-8-5c-2-1-4-1-5,1l-3,3c-1,1-2,1-3,0l-8-8c-1-1-1-2,0-3l3-3c2-1,2-3,1-5L17,7c-1-2-4-3-6-1L5,12c-2,2-3,5-2,8c3,12,13,22,25,25c3,1,6,0,8-2l6-6C44,35,45,33,45,35z"/>
+    </symbol>
+    <symbol id="s-email" viewBox="0 0 60 45">
+      <rect fill="currentColor" x="0" y="0" width="60" height="45" rx="3"/>
+      <polyline fill="none" stroke="white" stroke-width="3" points="0,0 30,25 60,0" opacity="0.5"/>
+    </symbol>
+    <symbol id="s-location" viewBox="0 0 40 55">
+      <path fill="currentColor" d="M20,0C9,0,0,9,0,20C0,35,20,55,20,55S40,35,40,20C40,9,31,0,20,0Z"/>
+      <circle fill="white" cx="20" cy="20" r="8" opacity="0.5"/>
+    </symbol>
+    <symbol id="s-calendar" viewBox="0 0 50 50">
+      <rect fill="currentColor" x="0" y="5" width="50" height="45" rx="3"/>
+      <rect fill="currentColor" x="5" y="0" width="8" height="10" rx="2"/>
+      <rect fill="currentColor" x="37" y="0" width="8" height="10" rx="2"/>
+    </symbol>
+    <symbol id="s-quote" viewBox="0 0 50 40">
+      <path fill="currentColor" d="M0,25L0,40L15,40L15,25L5,25C5,15,10,10,20,10L20,0C5,0,0,10,0,25Z"/>
+      <path fill="currentColor" d="M25,25L25,40L40,40L40,25L30,25C30,15,35,10,45,10L45,0C30,0,25,10,25,25Z"/>
+    </symbol>
+    <symbol id="s-user" viewBox="0 0 50 50">
+      <circle fill="currentColor" cx="25" cy="15" r="12"/>
+      <path fill="currentColor" d="M5,50C5,37,14,27,25,27S45,37,45,50Z"/>
+    </symbol>
+    <symbol id="s-arrow" viewBox="0 0 40 40">
+      <polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="15,8 27,20 15,32"/>
+    </symbol>
+    <symbol id="s-close" viewBox="0 0 40 40">
+      <line stroke="currentColor" stroke-width="4" stroke-linecap="round" x1="8" y1="8" x2="32" y2="32"/>
+      <line stroke="currentColor" stroke-width="4" stroke-linecap="round" x1="32" y1="8" x2="8" y2="32"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="shell">
+
+  <!-- ================== SIDEBAR =================== -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-mark">
+        <svg width="22" height="22"><use href="#s-rose-paw"/></svg>
+      </div>
+      <div>
+        <div class="sidebar__brand-name">Rhosyn</div>
+        <div class="sidebar__brand-tagline">Design System</div>
+      </div>
+    </div>
+
+    <div class="sidebar__section-title">Foundations</div>
+    <ul class="sidebar__nav">
+      <li><a href="#brand">Brand &amp; Voice</a></li>
+      <li><a href="#color">Color System</a></li>
+      <li><a href="#typography">Typography</a></li>
+      <li><a href="#spacing">Spacing &amp; Radii</a></li>
+      <li><a href="#shadows">Shadows</a></li>
+      <li><a href="#tokens">Token Export</a></li>
+    </ul>
+
+    <div class="sidebar__section-title">Library</div>
+    <ul class="sidebar__nav">
+      <li><a href="#logo">Logo Lockup</a></li>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#iconography">Iconography</a></li>
+      <li><a href="#motion">Motion</a></li>
+    </ul>
+
+    <div class="sidebar__section-title">Page Anatomy</div>
+    <ul class="sidebar__nav">
+      <li><a href="#sec-hero">01 · Hero</a></li>
+      <li><a href="#sec-heritage">02 · Heritage</a></li>
+      <li><a href="#sec-achievements">03 · Achievements</a></li>
+      <li><a href="#sec-dogs">04 · Our Dogs</a></li>
+      <li><a href="#sec-puppies">05 · Puppies</a></li>
+      <li><a href="#sec-health">06 · Health</a></li>
+      <li><a href="#sec-gallery">07 · Gallery</a></li>
+      <li><a href="#sec-testimonials">08 · Testimonials</a></li>
+      <li><a href="#sec-contact">09 · Contact</a></li>
+      <li><a href="#sec-footer">10 · Footer</a></li>
+    </ul>
+
+    <div class="sidebar__section-title">Standards</div>
+    <ul class="sidebar__nav">
+      <li><a href="#a11y">Accessibility</a></li>
+      <li><a href="#imagery">Imagery &amp; Media</a></li>
+    </ul>
+
+    <div class="sidebar__meta">
+      Reference mockup: <a href="reference/landing_page.html">landing_page.html</a><br/>
+      Target stack: Next.js · Payload CMS v3 · Tailwind<br/>
+      v1.0 · April 2026
+    </div>
+  </aside>
+
+  <!-- ================== MAIN =================== -->
+  <main>
+
+    <header class="page-header">
+      <span class="page-header__eyebrow">Visual reference · Claude Code handoff</span>
+      <h1>Rhosyn German Shepherds<br/><em>Design System</em></h1>
+      <p class="page-header__lede">A visual fidelity contract for the Next.js + Payload CMS port — every token, motion curve, icon, and section in the existing landing-page mockup, captured as a single navigable reference.</p>
+      <div class="page-header__intent">
+        <strong>How to use this document.</strong> The Rhosyn marketing site already exists as a static HTML mockup and as a Next.js + Payload CMS v3 codebase. This styleguide is the bridge: it documents what the mockup looks like and how it behaves, so component implementations stay faithful to the original. Tokens are exported in two formats (CSS variables for global stylesheet, Tailwind theme extension for utility classes) and Payload collections are referenced — not redefined — in each section's CMS notes.
+      </div>
+    </header>
+
+    <!-- ============== BRAND ============== -->
+    <section class="block" id="brand">
+      <div class="block__head">
+        <span class="block__eyebrow">01 · Foundations</span>
+        <h2>Brand &amp; Voice</h2>
+        <p class="block__sub">Fifty-plus years of breeding excellence in Willunga, South Australia. The brand reads as heritage-craft: serious, warm, championship-grade — never corporate, never cute.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="a11y-card">
+          <h4>Tone</h4>
+          <p>Confident but not boastful. Plain-spoken about achievements; reverent about the dogs. Welsh-rose heritage shows up in vocabulary (<em>Rhosyn</em>, "soundness of character") not in pastiche.</p>
+        </div>
+        <div class="a11y-card">
+          <h4>Visual mood</h4>
+          <p>Editorial warmth meets show-ring formality. Cream paper, deep charcoal, championship gold accents and a single signature red. Photography is hero, not decoration.</p>
+        </div>
+        <div class="a11y-card">
+          <h4>Don'ts</h4>
+          <p>No paw-print patterns, no playful sans, no rainbow gradients, no stock-photo families on lawns, no rounded "friendly" buttons. The dogs are working champions — the design respects that.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== COLOR ============== -->
+    <section class="block" id="color">
+      <div class="block__head">
+        <span class="block__eyebrow">02 · Foundations</span>
+        <h2>Color System</h2>
+        <p class="block__sub">Three palettes that work together: <strong>Welsh Rose</strong> (the brand red, Welsh for "rose"), <strong>Black &amp; Tan</strong> (German Shepherd coat), and <strong>Championship Gold</strong> (recognition, awards, accents).</p>
+
+        <div class="refined-callout">
+          <strong>Refinements from the mockup.</strong> The original palette is solid. Three small tightenings:
+          <ul>
+            <li>Added <code>--gsd-graphite #2A2A2A</code> as a third dark tier — needed for elevated surfaces on dark sections (form wrapper, achievement cards) where pure charcoal looks flat.</li>
+            <li>Tightened gold usage rule: gold is <em>recognition only</em> (badges, medals, "championship" affordances). It is never an interactive primary — that's always Welsh Rose.</li>
+            <li>Codified <code>--rhosyn-light #E8505B</code> as the on-dark variant of the brand red. Pure <code>--rhosyn-red</code> doesn't pass AA on charcoal; light does.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="subblock__title">Welsh Rose · primary</h3>
+      <div class="grid grid-4">
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#B22234"><span class="swatch__chip-tag swatch__chip-tag--dark">AA on cream</span></div>
+          <div class="swatch__body">
+            <div class="swatch__name">Rhosyn Red</div>
+            <div class="swatch__hex">#B22234</div>
+            <div class="swatch__var">--rhosyn-red</div>
+            <div class="swatch__role">Primary actions, brand accents, section labels.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#8B0000"><span class="swatch__chip-tag swatch__chip-tag--dark">AA on cream</span></div>
+          <div class="swatch__body">
+            <div class="swatch__name">Crimson</div>
+            <div class="swatch__hex">#8B0000</div>
+            <div class="swatch__var">--rhosyn-crimson</div>
+            <div class="swatch__role">Primary :hover / pressed state.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#DC143C"><span class="swatch__chip-tag swatch__chip-tag--dark">Display only</span></div>
+          <div class="swatch__body">
+            <div class="swatch__name">Rose</div>
+            <div class="swatch__hex">#DC143C</div>
+            <div class="swatch__var">--rhosyn-rose</div>
+            <div class="swatch__role">Decorative accents, large display text only.</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#E8505B"><span class="swatch__chip-tag swatch__chip-tag--dark">For dark BG</span></div>
+          <div class="swatch__body">
+            <div class="swatch__name">Rhosyn Light</div>
+            <div class="swatch__hex">#E8505B</div>
+            <div class="swatch__var">--rhosyn-light</div>
+            <div class="swatch__role">Use on charcoal — links, accent text, hero italic.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Black &amp; Tan · GSD coat</h3>
+      <div class="grid grid-4">
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#0D0D0D"><span class="swatch__chip-tag swatch__chip-tag--dark">Footer</span></div>
+          <div class="swatch__body"><div class="swatch__name">GSD Black</div><div class="swatch__hex">#0D0D0D</div><div class="swatch__var">--gsd-black</div><div class="swatch__role">Footer, deepest base.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#1A1A1A"><span class="swatch__chip-tag swatch__chip-tag--dark">Sections</span></div>
+          <div class="swatch__body"><div class="swatch__name">Charcoal</div><div class="swatch__hex">#1A1A1A</div><div class="swatch__var">--gsd-charcoal</div><div class="swatch__role">Hero, Achievements, Gallery, Contact background.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#2A2A2A"><span class="swatch__chip-tag swatch__chip-tag--dark">Refined</span></div>
+          <div class="swatch__body"><div class="swatch__name">Graphite</div><div class="swatch__hex">#2A2A2A</div><div class="swatch__var">--gsd-graphite</div><div class="swatch__role">Elevated surfaces on dark — cards, form wrappers.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#C4A35A"><span class="swatch__chip-tag swatch__chip-tag--dark">Subhead</span></div>
+          <div class="swatch__body"><div class="swatch__name">GSD Tan</div><div class="swatch__hex">#C4A35A</div><div class="swatch__var">--gsd-tan</div><div class="swatch__role">Italic display subheads on dark backgrounds.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#8B4513"><span class="swatch__chip-tag swatch__chip-tag--dark">Rare</span></div>
+          <div class="swatch__body"><div class="swatch__name">Mahogany</div><div class="swatch__hex">#8B4513</div><div class="swatch__var">--gsd-mahogany</div><div class="swatch__role">Reserved — deep warmth, used sparingly.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#B87333"><span class="swatch__chip-tag swatch__chip-tag--dark">Rare</span></div>
+          <div class="swatch__body"><div class="swatch__name">Copper</div><div class="swatch__hex">#B87333</div><div class="swatch__var">--gsd-copper</div><div class="swatch__role">Reserved accent.</div></div>
+        </div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Championship Gold &amp; Health Green</h3>
+      <div class="grid grid-4">
+        <div class="swatch">
+          <div class="swatch__chip" style="background:linear-gradient(135deg,#D4AF37,#B8960C)"><span class="swatch__chip-tag swatch__chip-tag--dark">Recognition only</span></div>
+          <div class="swatch__body"><div class="swatch__name">Gold</div><div class="swatch__hex">#D4AF37</div><div class="swatch__var">--gold</div><div class="swatch__role">Years badge, achievement icons, medals — never as an interactive primary.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#E5C158"><span class="swatch__chip-tag">Hover/glow</span></div>
+          <div class="swatch__body"><div class="swatch__name">Gold Light</div><div class="swatch__hex">#E5C158</div><div class="swatch__var">--gold-light</div><div class="swatch__role">Gold gradient peak, shimmer animation.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#B8960C"><span class="swatch__chip-tag swatch__chip-tag--dark">Gradient end</span></div>
+          <div class="swatch__body"><div class="swatch__name">Gold Dark</div><div class="swatch__hex">#B8960C</div><div class="swatch__var">--gold-dark</div><div class="swatch__role">Bottom of gold gradient.</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__chip" style="background:#228B22"><span class="swatch__chip-tag swatch__chip-tag--dark">Health pass</span></div>
+          <div class="swatch__body"><div class="swatch__name">Health Green</div><div class="swatch__hex">#228B22</div><div class="swatch__var">--green-health</div><div class="swatch__role">Health-test pass states, "DM Clear" indicators.</div></div>
+        </div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Warm neutrals &amp; surfaces</h3>
+      <div class="grid grid-4">
+        <div class="swatch"><div class="swatch__chip" style="background:#FFFAF0;border:1px solid var(--hairline)"><span class="swatch__chip-tag">Body BG</span></div><div class="swatch__body"><div class="swatch__name">Cream Light</div><div class="swatch__hex">#FFFAF0</div><div class="swatch__var">--cream-light</div><div class="swatch__role">Default page background.</div></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#FDF5E6"><span class="swatch__chip-tag">Section BG</span></div><div class="swatch__body"><div class="swatch__name">Cream</div><div class="swatch__hex">#FDF5E6</div><div class="swatch__var">--cream</div><div class="swatch__role">Heritage / Testimonials background.</div></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#FFF5F5"><span class="swatch__chip-tag">Pink wash</span></div><div class="swatch__body"><div class="swatch__name">Rose Tint</div><div class="swatch__hex">#FFF5F5</div><div class="swatch__var">--rose-tint</div><div class="swatch__role">Puppies section gradient origin, inline highlights.</div></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#F5F0EB"><span class="swatch__chip-tag">Chips</span></div><div class="swatch__body"><div class="swatch__name">Soft Gray</div><div class="swatch__hex">#F5F0EB</div><div class="swatch__var">--soft-gray</div><div class="swatch__role">Detail chips, health badge surfaces, subtle dividers.</div></div></div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Usage rules</h3>
+      <table class="matrix">
+        <thead><tr><th>Context</th><th>Background</th><th>Body text</th><th>Headings</th><th>Primary action</th><th>Accents</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Light sections</strong><br/><small>Heritage, Dogs, Puppies, Health, Testimonials</small></td>
+            <td><span class="dot" style="background:#FFFAF0"></span><code>cream-light</code></td>
+            <td><code>text-secondary</code></td>
+            <td><code>text-primary</code></td>
+            <td><code>rhosyn-red</code></td>
+            <td><code>gold</code> for badges, <code>green-health</code> for pass-state</td>
+          </tr>
+          <tr>
+            <td><strong>Dark sections</strong><br/><small>Hero, Achievements, Gallery, Contact</small></td>
+            <td><span class="dot" style="background:#1A1A1A"></span><code>gsd-charcoal</code></td>
+            <td><code>rgba(255,255,255,0.7)</code></td>
+            <td><code>#fff</code></td>
+            <td><code>rhosyn-red</code> (button) or <code>rhosyn-light</code> (link)</td>
+            <td><code>gold</code> labels &amp; icons</td>
+          </tr>
+          <tr>
+            <td><strong>Footer</strong></td>
+            <td><span class="dot" style="background:#0D0D0D"></span><code>gsd-black</code></td>
+            <td><code>rgba(255,255,255,0.5)</code></td>
+            <td><code>#fff</code></td>
+            <td>—</td>
+            <td><code>rhosyn-light</code> for links, <code>gold</code> for affiliations</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============== TYPOGRAPHY ============== -->
+    <section class="block" id="typography">
+      <div class="block__head">
+        <span class="block__eyebrow">03 · Foundations</span>
+        <h2>Typography</h2>
+        <p class="block__sub">A two-family system. <strong>Cormorant Garamond</strong> carries the editorial weight — every heading, italic subhead, dog name, testimonial quote. <strong>Montserrat</strong> handles everything operational — body copy, navigation, labels, buttons, form fields.</p>
+      </div>
+
+      <div class="type-spec">
+        <div class="type-spec__meta">
+          <span><strong>H1 · Display</strong></span>
+          <span>Cormorant Garamond / 600</span>
+          <span>clamp(2.5rem, 6vw, 5rem)</span>
+          <span>line-height 1.2 · -0.02em tracking</span>
+        </div>
+        <div class="type-spec__sample"><div class="h1-sample">Breeding <em>Excellence</em><br/>For Over 50 Years</div></div>
+      </div>
+
+      <div class="type-spec">
+        <div class="type-spec__meta">
+          <span><strong>H2 · Section title</strong></span>
+          <span>Cormorant Garamond / 600</span>
+          <span>clamp(2rem, 4vw, 3.5rem)</span>
+          <span>line-height 1.2 · -0.01em tracking</span>
+        </div>
+        <div class="type-spec__sample"><div class="h2-sample">A Legacy of Excellence Since 1973</div></div>
+      </div>
+
+      <div class="type-spec">
+        <div class="type-spec__meta">
+          <span><strong>H3 · Card title</strong></span>
+          <span>Cormorant Garamond / 600</span>
+          <span>clamp(1.5rem, 3vw, 2rem)</span>
+          <span>line-height 1.2</span>
+        </div>
+        <div class="type-spec__sample"><div class="h3-sample">*Lenin vd Grafenburg</div></div>
+      </div>
+
+      <div class="type-spec">
+        <div class="type-spec__meta">
+          <span><strong>H4 · Sub-card heading</strong></span>
+          <span>Cormorant Garamond / 600</span>
+          <span>clamp(1.25rem, 2vw, 1.5rem)</span>
+        </div>
+        <div class="type-spec__sample"><div class="h4-sample">Health Guarantees</div></div>
+      </div>
+
+      <div class="type-spec">
+        <div class="type-spec__meta">
+          <span><strong>Lede · Italic display</strong></span>
+          <span>Cormorant Garamond / 400 italic</span>
+          <span>clamp(1.25rem, 2.5vw, 1.75rem)</span>
+          <span>color: gsd-tan (on dark) / text-secondary (on light)</span>
+        </div>
+        <div class="type-spec__sample" style="background:var(--gsd-charcoal); padding:24px; border-radius:4px;"><div class="lede-sample">One of Australia's most decorated German Shepherd kennels, renowned for soundness of character and exceptional quality.</div></div>
+      </div>
+
+      <div class="type-spec">
+        <div class="type-spec__meta">
+          <span><strong>Body</strong></span>
+          <span>Montserrat / 400</span>
+          <span>1rem · line-height 1.7</span>
+          <span>color: text-secondary</span>
+        </div>
+        <div class="type-spec__sample"><p class="body-sample">Rhosyn Kennels was founded by Stephen &amp; Christine Collins in the picturesque hills of Willunga, South Australia. The name "Rhosyn" — Welsh for "rose" — reflects our heritage and has become synonymous with the richly pigmented black and tan German Shepherds we're renowned for producing.</p></div>
+      </div>
+
+      <div class="type-spec">
+        <div class="type-spec__meta">
+          <span><strong>Section label</strong></span>
+          <span>Montserrat / 600</span>
+          <span>0.75rem · 0.2em tracking · uppercase</span>
+          <span>color: rhosyn-red (or gold on dark)</span>
+        </div>
+        <div class="type-spec__sample"><span class="label-sample">Our Heritage</span></div>
+      </div>
+
+      <div class="type-spec">
+        <div class="type-spec__meta">
+          <span><strong>Nav link</strong></span>
+          <span>Montserrat / 500</span>
+          <span>0.8rem · 0.05em tracking · uppercase</span>
+        </div>
+        <div class="type-spec__sample"><span class="nav-sample">Our Story · Achievements · Our Dogs · Puppies · Health · Gallery · Contact</span></div>
+      </div>
+
+      <div class="note"><strong>Pairing rule.</strong> Cormorant headings always anchor to a Montserrat label or eyebrow above them. The label/eyebrow is small, uppercase, tracked-out — it cues "this is editorial" before the serif lands. Don't omit it.</div>
+    </section>
+
+    <!-- ============== SPACING ============== -->
+    <section class="block" id="spacing">
+      <div class="block__head">
+        <span class="block__eyebrow">04 · Foundations</span>
+        <h2>Spacing &amp; Radii</h2>
+        <p class="block__sub">A 7-step rem-based scale plus a 4-step radius set. Section verticals use <code>--space-3xl</code>; cards use <code>--space-lg</code>; chips use <code>--space-sm</code>.</p>
+      </div>
+
+      <h3 class="subblock__title">Spacing scale</h3>
+      <div>
+        <div class="space-row"><span class="space-row__name">--space-xs</span><span class="space-row__value">0.25rem · 4px</span><div class="space-row__bar" style="width:4px"></div></div>
+        <div class="space-row"><span class="space-row__name">--space-sm</span><span class="space-row__value">0.5rem · 8px</span><div class="space-row__bar" style="width:8px"></div></div>
+        <div class="space-row"><span class="space-row__name">--space-md</span><span class="space-row__value">1rem · 16px</span><div class="space-row__bar" style="width:16px"></div></div>
+        <div class="space-row"><span class="space-row__name">--space-lg</span><span class="space-row__value">2rem · 32px</span><div class="space-row__bar" style="width:32px"></div></div>
+        <div class="space-row"><span class="space-row__name">--space-xl</span><span class="space-row__value">3rem · 48px</span><div class="space-row__bar" style="width:48px"></div></div>
+        <div class="space-row"><span class="space-row__name">--space-2xl</span><span class="space-row__value">5rem · 80px</span><div class="space-row__bar" style="width:80px"></div></div>
+        <div class="space-row"><span class="space-row__name">--space-3xl</span><span class="space-row__value">8rem · 128px</span><div class="space-row__bar" style="width:128px"></div></div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Section rhythm</h3>
+      <table class="matrix">
+        <thead><tr><th>Element</th><th>Vertical padding</th><th>Container max-width</th><th>Inner gap</th></tr></thead>
+        <tbody>
+          <tr><td>Page section (Hero, Heritage, etc.)</td><td><code>space-3xl</code> top &amp; bottom</td><td>1400px</td><td><code>space-2xl</code> between header &amp; grid</td></tr>
+          <tr><td>Section header</td><td><code>space-2xl</code> below</td><td>—</td><td><code>space-md</code> between label / h2 / lede</td></tr>
+          <tr><td>Card grid</td><td>—</td><td>—</td><td><code>space-lg</code> (mobile <code>space-md</code>)</td></tr>
+          <tr><td>Card interior</td><td><code>space-lg</code></td><td>—</td><td><code>space-md</code></td></tr>
+          <tr><td>Form fields</td><td><code>space-md</code> per field</td><td>—</td><td><code>space-md</code> between fields</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Border radii</h3>
+      <div class="grid grid-4">
+        <div class="radius-card"><div><div class="radius-card__shape" style="border-radius:2px"></div><div class="radius-card__name">--radius-sm · 2px</div><div class="radius-card__use">Buttons, badges, tags, form fields</div></div></div>
+        <div class="radius-card"><div><div class="radius-card__shape" style="border-radius:4px"></div><div class="radius-card__name">--radius-md · 4px</div><div class="radius-card__use">Cards, images, surfaces</div></div></div>
+        <div class="radius-card"><div><div class="radius-card__shape" style="border-radius:1rem"></div><div class="radius-card__name">--radius-lg · 16px</div><div class="radius-card__use">Timeline panel only</div></div></div>
+        <div class="radius-card"><div><div class="radius-card__shape" style="border-radius:9999px"></div><div class="radius-card__name">--radius-pill</div><div class="radius-card__use">Chips, certifications, dog detail tags, year badge (50+)</div></div></div>
+      </div>
+
+      <div class="note"><strong>Editorial restraint.</strong> Default radius is <code>4px</code>. The site is intentionally low-roundness — squareness reads as serious / show-ring formal. The pill (<code>9999px</code>) is reserved for chips that need a clear container outline.</div>
+    </section>
+
+    <!-- ============== SHADOWS ============== -->
+    <section class="block" id="shadows">
+      <div class="block__head">
+        <span class="block__eyebrow">05 · Foundations</span>
+        <h2>Shadows</h2>
+        <p class="block__sub">Soft, warm, single-direction. Used to lift cards on cream backgrounds; on dark sections, prefer <code>border: 1px solid rgba(255,255,255,0.08)</code> instead of shadow.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="shadow-card" style="box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+          <div style="height:60px"></div>
+          <div class="shadow-card__name">--shadow-sm</div>
+          <div class="shadow-card__use">Inputs, hairlines, subtle</div>
+        </div>
+        <div class="shadow-card" style="box-shadow: 0 4px 12px rgba(0,0,0,0.10);">
+          <div style="height:60px"></div>
+          <div class="shadow-card__name">--shadow-md</div>
+          <div class="shadow-card__use">Default card resting</div>
+        </div>
+        <div class="shadow-card" style="box-shadow: 0 10px 40px rgba(0,0,0,0.12);">
+          <div style="height:60px"></div>
+          <div class="shadow-card__name">--shadow-lg</div>
+          <div class="shadow-card__use">Card :hover, hero image</div>
+        </div>
+        <div class="shadow-card" style="box-shadow: 0 20px 60px rgba(0,0,0,0.15);">
+          <div style="height:60px"></div>
+          <div class="shadow-card__name">--shadow-xl</div>
+          <div class="shadow-card__use">Heritage hero image, mobile-nav drawer</div>
+        </div>
+        <div class="shadow-card" style="box-shadow: 0 4px 20px rgba(212,175,55,0.30); background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--gsd-black);">
+          <div style="height:60px; display:grid; place-items:center; font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;">50+</div>
+          <div class="shadow-card__name" style="color: var(--gsd-black);">--shadow-gold</div>
+          <div class="shadow-card__use" style="color: var(--gsd-black); opacity: 0.7;">Years badge, gold buttons</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== TOKENS EXPORT ============== -->
+    <section class="block" id="tokens">
+      <div class="block__head">
+        <span class="block__eyebrow">06 · Foundations</span>
+        <h2>Token Export</h2>
+        <p class="block__sub">Same tokens, two consumers. Drop the CSS variables into <code>app/globals.css</code>; merge the Tailwind block into <code>tailwind.config.ts</code>. The two are kept in sync — change one, change the other.</p>
+      </div>
+
+      <div class="token-tabs" role="tablist">
+        <button class="token-tab active" data-tab="css">CSS Variables</button>
+        <button class="token-tab" data-tab="tw">Tailwind theme</button>
+      </div>
+
+      <div class="token-pane active" data-pane="css">
+<pre class="code-block"><span class="c">/* app/globals.css — paste under @layer base */</span>
+:root {
+  <span class="c">/* Welsh Rose */</span>
+  <span class="k">--rhosyn-red</span>: <span class="v">#B22234</span>;
+  <span class="k">--rhosyn-crimson</span>: <span class="v">#8B0000</span>;
+  <span class="k">--rhosyn-rose</span>: <span class="v">#DC143C</span>;
+  <span class="k">--rhosyn-light</span>: <span class="v">#E8505B</span>;
+  <span class="k">--rhosyn-tint</span>: <span class="v">#FFF5F5</span>;
+
+  <span class="c">/* Black &amp; Tan */</span>
+  <span class="k">--gsd-black</span>: <span class="v">#0D0D0D</span>;
+  <span class="k">--gsd-charcoal</span>: <span class="v">#1A1A1A</span>;
+  <span class="k">--gsd-graphite</span>: <span class="v">#2A2A2A</span>;
+  <span class="k">--gsd-tan</span>: <span class="v">#C4A35A</span>;
+  <span class="k">--gsd-mahogany</span>: <span class="v">#8B4513</span>;
+  <span class="k">--gsd-copper</span>: <span class="v">#B87333</span>;
+
+  <span class="c">/* Championship gold */</span>
+  <span class="k">--gold</span>: <span class="v">#D4AF37</span>;
+  <span class="k">--gold-light</span>: <span class="v">#E5C158</span>;
+  <span class="k">--gold-dark</span>: <span class="v">#B8960C</span>;
+
+  <span class="c">/* Health */</span>
+  <span class="k">--green-health</span>: <span class="v">#228B22</span>;
+
+  <span class="c">/* Warm neutrals */</span>
+  <span class="k">--cream</span>: <span class="v">#FDF5E6</span>;
+  <span class="k">--cream-light</span>: <span class="v">#FFFAF0</span>;
+  <span class="k">--rose-tint</span>: <span class="v">#FFF5F5</span>;
+  <span class="k">--soft-gray</span>: <span class="v">#F5F0EB</span>;
+
+  <span class="c">/* Text */</span>
+  <span class="k">--text-primary</span>: <span class="v">#1A1A1A</span>;
+  <span class="k">--text-secondary</span>: <span class="v">#4A4A4A</span>;
+  <span class="k">--text-muted</span>: <span class="v">#6A6A6A</span>;
+
+  <span class="c">/* Type */</span>
+  <span class="k">--font-display</span>: <span class="v">"Cormorant Garamond"</span>, Georgia, serif;
+  <span class="k">--font-body</span>: <span class="v">"Montserrat"</span>, system-ui, sans-serif;
+
+  <span class="c">/* Spacing */</span>
+  <span class="k">--space-xs</span>: <span class="v">0.25rem</span>;  <span class="c">/* 4 */</span>
+  <span class="k">--space-sm</span>: <span class="v">0.5rem</span>;   <span class="c">/* 8 */</span>
+  <span class="k">--space-md</span>: <span class="v">1rem</span>;     <span class="c">/* 16 */</span>
+  <span class="k">--space-lg</span>: <span class="v">2rem</span>;     <span class="c">/* 32 */</span>
+  <span class="k">--space-xl</span>: <span class="v">3rem</span>;     <span class="c">/* 48 */</span>
+  <span class="k">--space-2xl</span>: <span class="v">5rem</span>;    <span class="c">/* 80 */</span>
+  <span class="k">--space-3xl</span>: <span class="v">8rem</span>;    <span class="c">/* 128 */</span>
+
+  <span class="c">/* Radii */</span>
+  <span class="k">--radius-sm</span>: <span class="v">2px</span>;
+  <span class="k">--radius-md</span>: <span class="v">4px</span>;
+  <span class="k">--radius-lg</span>: <span class="v">1rem</span>;
+  <span class="k">--radius-pill</span>: <span class="v">9999px</span>;
+
+  <span class="c">/* Easing */</span>
+  <span class="k">--ease-smooth</span>: <span class="v">cubic-bezier(0.4, 0, 0.2, 1)</span>;
+  <span class="k">--ease-bounce</span>: <span class="v">cubic-bezier(0.68, -0.55, 0.265, 1.55)</span>;
+  <span class="k">--ease-elegant</span>: <span class="v">cubic-bezier(0.23, 1, 0.32, 1)</span>;
+
+  <span class="c">/* Shadows */</span>
+  <span class="k">--shadow-sm</span>: <span class="v">0 1px 3px rgba(0,0,0,0.08)</span>;
+  <span class="k">--shadow-md</span>: <span class="v">0 4px 12px rgba(0,0,0,0.10)</span>;
+  <span class="k">--shadow-lg</span>: <span class="v">0 10px 40px rgba(0,0,0,0.12)</span>;
+  <span class="k">--shadow-xl</span>: <span class="v">0 20px 60px rgba(0,0,0,0.15)</span>;
+  <span class="k">--shadow-gold</span>: <span class="v">0 4px 20px rgba(212,175,55,0.30)</span>;
+}</pre>
+      </div>
+
+      <div class="token-pane" data-pane="tw">
+<pre class="code-block"><span class="c">// tailwind.config.ts — extend block</span>
+theme: {
+  extend: {
+    <span class="k">colors</span>: {
+      <span class="k">rhosyn</span>: {
+        <span class="k">DEFAULT</span>: <span class="v">"#B22234"</span>,
+        <span class="k">crimson</span>: <span class="v">"#8B0000"</span>,
+        <span class="k">rose</span>:    <span class="v">"#DC143C"</span>,
+        <span class="k">light</span>:   <span class="v">"#E8505B"</span>,
+        <span class="k">tint</span>:    <span class="v">"#FFF5F5"</span>,
+      },
+      <span class="k">gsd</span>: {
+        <span class="k">black</span>:    <span class="v">"#0D0D0D"</span>,
+        <span class="k">charcoal</span>: <span class="v">"#1A1A1A"</span>,
+        <span class="k">graphite</span>: <span class="v">"#2A2A2A"</span>,
+        <span class="k">tan</span>:      <span class="v">"#C4A35A"</span>,
+        <span class="k">mahogany</span>: <span class="v">"#8B4513"</span>,
+        <span class="k">copper</span>:   <span class="v">"#B87333"</span>,
+      },
+      <span class="k">gold</span>: {
+        <span class="k">DEFAULT</span>: <span class="v">"#D4AF37"</span>,
+        <span class="k">light</span>:   <span class="v">"#E5C158"</span>,
+        <span class="k">dark</span>:    <span class="v">"#B8960C"</span>,
+      },
+      <span class="k">cream</span>: { <span class="k">DEFAULT</span>: <span class="v">"#FDF5E6"</span>, <span class="k">light</span>: <span class="v">"#FFFAF0"</span> },
+      <span class="k">soft-gray</span>: <span class="v">"#F5F0EB"</span>,
+      <span class="k">health</span>: <span class="v">"#228B22"</span>,
+    },
+    <span class="k">fontFamily</span>: {
+      <span class="k">display</span>: [<span class="v">"Cormorant Garamond"</span>, <span class="v">"Georgia"</span>, <span class="v">"serif"</span>],
+      <span class="k">body</span>:    [<span class="v">"Montserrat"</span>, <span class="v">"system-ui"</span>, <span class="v">"sans-serif"</span>],
+    },
+    <span class="k">spacing</span>: {
+      <span class="v">"3xl"</span>: <span class="v">"8rem"</span>,  <span class="c">// matches --space-3xl</span>
+    },
+    <span class="k">borderRadius</span>: { <span class="k">pill</span>: <span class="v">"9999px"</span> },
+    <span class="k">boxShadow</span>: {
+      <span class="k">gold</span>: <span class="v">"0 4px 20px rgba(212,175,55,0.30)"</span>,
+      <span class="k">card</span>: <span class="v">"0 4px 12px rgba(0,0,0,0.10)"</span>,
+      <span class="k">cardHover</span>: <span class="v">"0 10px 40px rgba(0,0,0,0.12)"</span>,
+      <span class="k">drawer</span>: <span class="v">"0 20px 60px rgba(0,0,0,0.15)"</span>,
+    },
+    <span class="k">transitionTimingFunction</span>: {
+      <span class="k">smooth</span>:  <span class="v">"cubic-bezier(0.4, 0, 0.2, 1)"</span>,
+      <span class="k">bounce</span>:  <span class="v">"cubic-bezier(0.68, -0.55, 0.265, 1.55)"</span>,
+      <span class="k">elegant</span>: <span class="v">"cubic-bezier(0.23, 1, 0.32, 1)"</span>,
+    },
+  },
+}</pre>
+      </div>
+
+      <div class="note"><strong>Single source of truth.</strong> Tailwind reads CSS variables via <code>theme: { colors: { rhosyn: "rgb(var(--rhosyn-red) / &lt;alpha-value&gt;)" } }</code> if you'd rather have CSS-vars own the values and Tailwind reference them. Pick one direction and stick with it — don't have both define hex codes independently.</div>
+    </section>
+
+    <!-- ============== LOGO ============== -->
+    <section class="block" id="logo">
+      <div class="block__head">
+        <span class="block__eyebrow">07 · Library</span>
+        <h2>Logo Lockup</h2>
+        <p class="block__sub">Rose-with-paw mark + wordmark + tagline. The mark is decorative SVG only — the <code>"Rhosyn"</code> wordmark is the real brand identity. Mark colors with brand red on light, gold on dark.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="logo-stage">
+          <svg class="logo-mark" style="color: var(--rhosyn-red)"><use href="#s-rose-paw"/></svg>
+          <div class="logo-text">
+            <span class="logo-text__name">Rhosyn</span>
+            <span class="logo-text__tag">German Shepherds</span>
+          </div>
+        </div>
+        <div class="logo-stage logo-stage--cream">
+          <svg class="logo-mark" style="color: var(--rhosyn-red)"><use href="#s-rose-paw"/></svg>
+          <div class="logo-text">
+            <span class="logo-text__name">Rhosyn</span>
+            <span class="logo-text__tag">German Shepherds</span>
+          </div>
+        </div>
+        <div class="logo-stage logo-stage--dark">
+          <svg class="logo-mark" style="color: var(--gold)"><use href="#s-rose-paw"/></svg>
+          <div class="logo-text">
+            <span class="logo-text__name">Rhosyn</span>
+            <span class="logo-text__tag">German Shepherds</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note"><strong>Hover behaviour.</strong> On the header logo, the mark rotates <code>10deg</code> and scales <code>1.05</code> on hover — <code>transition: transform 0.4s var(--ease-smooth)</code>. The wordmark stays still. This is the only "playful" motion in the system; don't apply it elsewhere.</div>
+    </section>
+
+    <!-- ============== BUTTONS ============== -->
+    <section class="block" id="buttons">
+      <div class="block__head">
+        <span class="block__eyebrow">08 · Library</span>
+        <h2>Buttons</h2>
+        <p class="block__sub">Four variants. Always uppercase, tracked, square-cornered. Hover lifts <code>-2px</code> with a shadow upgrade — never a color animation.</p>
+      </div>
+
+      <h3 class="subblock__title">On light backgrounds</h3>
+      <div class="btn-row" style="background:#fff; padding:var(--space-lg); border-radius:4px; border:1px solid var(--hairline);">
+        <button class="btn btn--primary">Inquire About Puppies</button>
+        <button class="btn btn--secondary">Learn More</button>
+        <button class="btn btn--gold">View Champions</button>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">On dark backgrounds</h3>
+      <div class="btn-row btn-stage--dark">
+        <button class="btn btn--primary">Inquire About Puppies</button>
+        <button class="btn btn--ghost">Call Stephen</button>
+        <button class="btn btn--gold">View Champions</button>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Specifications</h3>
+      <table class="matrix">
+        <thead><tr><th>Variant</th><th>Surface</th><th>Resting</th><th>Hover</th><th>Use for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Primary</strong></td><td>Light or dark</td><td><code>bg: rhosyn-red</code> · <code>color: #fff</code> · <code>shadow-md</code></td><td><code>bg: rhosyn-crimson</code> · <code>shadow-lg</code> · <code>translateY(-2px)</code></td><td>The single most important CTA on each section.</td></tr>
+          <tr><td><strong>Secondary</strong></td><td>Light only</td><td><code>border: 2px text-primary</code> · transparent</td><td><code>bg: text-primary</code> · <code>color: #fff</code></td><td>Tertiary actions on light surfaces.</td></tr>
+          <tr><td><strong>Ghost</strong></td><td>Dark only</td><td><code>bg: rgba(255,255,255,0.1)</code> · <code>border: 1px rgba(255,255,255,0.3)</code> · <code>backdrop-blur</code></td><td><code>bg: rgba(255,255,255,0.2)</code></td><td>Hero secondary CTA (e.g. "Call Stephen").</td></tr>
+          <tr><td><strong>Gold</strong></td><td>Light or dark</td><td>Linear gradient gold→gold-dark · <code>shadow-gold</code></td><td>Gradient peaks brighter · <code>translateY(-2px)</code></td><td>Reserved for championship/award affordances. Rare.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note"><strong>Sizing.</strong> One size only — <code>padding: 1rem 2rem</code>, <code>font-size: 0.875rem</code>, <code>letter-spacing: 0.05em</code>. There is no "small" or "large" variant. If a button feels wrong-sized, the layout around it is wrong.</div>
+    </section>
+
+    <!-- ============== ICONOGRAPHY ============== -->
+    <section class="block" id="iconography">
+      <div class="block__head">
+        <span class="block__eyebrow">09 · Library</span>
+        <h2>Iconography</h2>
+        <p class="block__sub">A 22-icon SVG symbol set, embedded once in <code>&lt;svg class="svg-defs"&gt;</code> at the top of the document and referenced via <code>&lt;use href="#icon-name"/&gt;</code>. All icons are <code>currentColor</code> — they inherit from their context.</p>
+      </div>
+
+      <h3 class="subblock__title">Brand &amp; identity</h3>
+      <div class="icon-grid">
+        <div class="icon-tile"><svg><use href="#s-rose"/></svg><div class="icon-tile__name">icon-rose</div><div class="icon-tile__use">Heritage section watermark</div></div>
+        <div class="icon-tile"><svg><use href="#s-rose-paw"/></svg><div class="icon-tile__name">icon-rose-paw</div><div class="icon-tile__use">Header logo, footer logo</div></div>
+        <div class="icon-tile"><svg><use href="#s-paw"/></svg><div class="icon-tile__name">icon-paw</div><div class="icon-tile__use">Decorative</div></div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Achievements &amp; recognition</h3>
+      <div class="icon-grid">
+        <div class="icon-tile"><svg style="color:var(--gold)"><use href="#s-rosette"/></svg><div class="icon-tile__name">icon-rosette</div><div class="icon-tile__use">National wins, hero badge</div></div>
+        <div class="icon-tile"><svg style="color:var(--gold)"><use href="#s-medal"/></svg><div class="icon-tile__name">icon-medal</div><div class="icon-tile__use">Champions count</div></div>
+        <div class="icon-tile"><svg style="color:var(--gold)"><use href="#s-trophy"/></svg><div class="icon-tile__name">icon-trophy</div><div class="icon-tile__use">National class wins</div></div>
+        <div class="icon-tile"><svg style="color:var(--gold)"><use href="#s-star"/></svg><div class="icon-tile__name">icon-star</div><div class="icon-tile__use">Reserved</div></div>
+        <div class="icon-tile"><svg style="color:var(--gold)"><use href="#s-certificate"/></svg><div class="icon-tile__name">icon-certificate</div><div class="icon-tile__use">GSDC, breed survey</div></div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Health &amp; standards</h3>
+      <div class="icon-grid">
+        <div class="icon-tile"><svg style="color:var(--green-health)"><use href="#s-hip"/></svg><div class="icon-tile__name">icon-hip</div><div class="icon-tile__use">Hip dysplasia rating</div></div>
+        <div class="icon-tile"><svg style="color:var(--green-health)"><use href="#s-shield"/></svg><div class="icon-tile__name">icon-shield-check</div><div class="icon-tile__use">Excellent grade, elbow clear</div></div>
+        <div class="icon-tile"><svg style="color:var(--green-health)"><use href="#s-dna"/></svg><div class="icon-tile__name">icon-dna</div><div class="icon-tile__use">DM genetic test</div></div>
+        <div class="icon-tile"><svg style="color:var(--rhosyn-red)"><use href="#s-heart-paw"/></svg><div class="icon-tile__name">icon-heart-paw</div><div class="icon-tile__use">Puppy pack inclusions</div></div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Contact &amp; navigation</h3>
+      <div class="icon-grid">
+        <div class="icon-tile"><svg><use href="#s-phone"/></svg><div class="icon-tile__name">icon-phone</div><div class="icon-tile__use">Call CTA</div></div>
+        <div class="icon-tile"><svg><use href="#s-email"/></svg><div class="icon-tile__name">icon-email</div><div class="icon-tile__use">Email CTA</div></div>
+        <div class="icon-tile"><svg><use href="#s-location"/></svg><div class="icon-tile__name">icon-location</div><div class="icon-tile__use">Address block</div></div>
+        <div class="icon-tile"><svg><use href="#s-calendar"/></svg><div class="icon-tile__name">icon-calendar</div><div class="icon-tile__use">Years stat, "by appointment"</div></div>
+        <div class="icon-tile"><svg><use href="#s-quote"/></svg><div class="icon-tile__name">icon-quote</div><div class="icon-tile__use">Testimonial card watermark</div></div>
+        <div class="icon-tile"><svg><use href="#s-user"/></svg><div class="icon-tile__name">icon-user</div><div class="icon-tile__use">Testimonial avatar fallback</div></div>
+        <div class="icon-tile"><svg><use href="#s-arrow"/></svg><div class="icon-tile__name">icon-arrow-right</div><div class="icon-tile__use">Inline links, carousels</div></div>
+        <div class="icon-tile"><svg><use href="#s-close"/></svg><div class="icon-tile__name">icon-close</div><div class="icon-tile__use">Lightbox / drawer dismiss</div></div>
+      </div>
+
+      <div class="note">
+        <strong>Implementation rules.</strong>
+        Inline the entire <code>&lt;svg class="svg-defs"&gt;…&lt;/svg&gt;</code> block in the root layout (<code>app/layout.tsx</code>) — once, hidden, top of <code>&lt;body&gt;</code>. Reference per-icon as <code>&lt;svg aria-hidden="true"&gt;&lt;use href="#icon-rose"/&gt;&lt;/svg&gt;</code>. Always set color via <code>color:</code> on the <code>&lt;svg&gt;</code> element so paths inherit. Default sizing in CSS: header logo <code>50×50</code>, achievement icons <code>50×50</code>, detail-chip icons <code>14×14</code>, contact-method icons <code>24×24</code>.
+      </div>
+    </section>
+
+    <!-- ============== MOTION ============== -->
+    <section class="block" id="motion">
+      <div class="block__head">
+        <span class="block__eyebrow">10 · Library</span>
+        <h2>Motion Guidelines</h2>
+        <p class="block__sub">The site has three classes of motion: <strong>entry</strong> (fade-in on scroll), <strong>response</strong> (button hover, card lift), and <strong>ambient</strong> (hero scroll pulse, gold shimmer). Every motion uses one of three named easings.</p>
+      </div>
+
+      <h3 class="subblock__title">Easing curves</h3>
+      <div>
+        <div class="motion-row" data-ease="smooth">
+          <div>
+            <div class="motion-row__name">--ease-smooth</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">cubic-bezier(0.4, 0, 0.2, 1)</div>
+          </div>
+          <div class="motion-row__demo"><div class="dot"></div></div>
+          <div class="motion-row__time">All UI · default</div>
+        </div>
+        <div class="motion-row" data-ease="elegant">
+          <div>
+            <div class="motion-row__name">--ease-elegant</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">cubic-bezier(0.23, 1, 0.32, 1)</div>
+          </div>
+          <div class="motion-row__demo"><div class="dot"></div></div>
+          <div class="motion-row__time">Entry / fade-ins</div>
+        </div>
+        <div class="motion-row" data-ease="bounce">
+          <div>
+            <div class="motion-row__name">--ease-bounce</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">cubic-bezier(0.68, -0.55, 0.265, 1.55)</div>
+          </div>
+          <div class="motion-row__demo"><div class="dot"></div></div>
+          <div class="motion-row__time">Reserved · use sparingly</div>
+        </div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Catalog</h3>
+      <table class="matrix">
+        <thead><tr><th>Behaviour</th><th>Where</th><th>Duration</th><th>Easing</th><th>Properties</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Fade up on enter</strong></td><td><code>.fade-in</code> on every section's content</td><td>0.8s</td><td>elegant</td><td><code>opacity 0→1</code> · <code>translateY(30px → 0)</code></td></tr>
+          <tr><td><strong>Fade left on enter</strong></td><td>Heritage image, Puppies content</td><td>0.8s</td><td>elegant</td><td><code>opacity 0→1</code> · <code>translateX(-40px → 0)</code></td></tr>
+          <tr><td><strong>Fade right on enter</strong></td><td>Heritage content, Puppies image</td><td>0.8s</td><td>elegant</td><td><code>opacity 0→1</code> · <code>translateX(40px → 0)</code></td></tr>
+          <tr><td><strong>Hero stagger</strong></td><td>Hero badge / title / lede / CTAs</td><td>1s · delays 0.8/1.0/1.2/1.4s</td><td>elegant</td><td>fadeUp keyframe</td></tr>
+          <tr><td><strong>Hero image fade</strong></td><td>Hero background photo</td><td>1.5s · delay 0.3s</td><td>smooth</td><td><code>opacity 0 → 0.7</code> (note: caps at 0.7 — gradient overlay carries readability)</td></tr>
+          <tr><td><strong>Button hover</strong></td><td>All buttons</td><td>0.3s</td><td>smooth</td><td><code>translateY(-2px)</code> · shadow upgrade</td></tr>
+          <tr><td><strong>Card hover</strong></td><td>Dog cards, achievement cards, health badges</td><td>0.4s</td><td>smooth</td><td><code>translateY(-5 to -8px)</code> · shadow lg → xl</td></tr>
+          <tr><td><strong>Image zoom</strong></td><td>Dog cards, gallery items</td><td>0.6s</td><td>smooth</td><td><code>transform: scale(1.05 to 1.1)</code></td></tr>
+          <tr><td><strong>Logo wink</strong></td><td>Header logo only</td><td>0.4s</td><td>smooth</td><td><code>rotate(10deg) scale(1.05)</code></td></tr>
+          <tr><td><strong>Counter count-up</strong></td><td>Achievement numbers</td><td>2s on enter</td><td>linear (ease-out feel)</td><td>JS-driven, <code>0 → data-target</code></td></tr>
+          <tr><td><strong>Scroll pulse</strong></td><td>Hero scroll indicator line</td><td>2s · infinite</td><td>linear</td><td><code>scaleY(1 ↔ 0.7)</code> · opacity (0.5 ↔ 1)</td></tr>
+          <tr><td><strong>Gold shimmer</strong></td><td><code>.gold-shimmer</code> text gradient</td><td>3s · infinite</td><td>linear</td><td>background-position 200% ↔ -200%</td></tr>
+          <tr><td><strong>Header collapse</strong></td><td>Header on scroll past 60px</td><td>0.4s</td><td>smooth</td><td>padding shrink, backdrop-blur, drop shadow</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note"><strong>Reduced motion.</strong> Wrap all <code>animation</code> and <code>transition</code> declarations in <code>@media (prefers-reduced-motion: no-preference)</code>, or apply the inverse <code>@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }</code>. Fade-in elements should default to their <em>final</em> state when reduced motion is on — never hide them entirely.</div>
+    </section>
+
+    <!-- ===================== SECTIONS ===================== -->
+
+    <section class="block" id="sec-hero">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 01</span>
+        <h2>Hero</h2>
+        <p class="block__sub">Full-viewport, dark, immersive. Hero photo at 70% opacity over charcoal, with a 3-stop diagonal overlay (charcoal → charcoal/60 → crimson/30).</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero bg-hero">
+          <span class="anatomy__hero-tag">100vh · gsd-charcoal + photo @ 0.7 + diagonal overlay</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Composition</div>
+            <div class="anatomy__desc">Top-aligned content with a <code>120px</code> top padding to clear the fixed header. Heritage badge → H1 → italic lede → button row → scroll-indicator pinned to bottom-center.</div>
+            <h5>Layers (back to front)</h5>
+            <ul>
+              <li><code>.hero__background</code> — image at <code>opacity: 0.7</code></li>
+              <li><code>.hero__overlay</code> — 3-stop diagonal gradient</li>
+              <li><code>.hero__pattern</code> — two radial accents (red @ 20%/80%, gold @ 80%/20%)</li>
+              <li><code>.hero__content</code> — z-index 10, container-constrained</li>
+            </ul>
+          </div>
+          <div>
+            <h5>Type stack</h5>
+            <ul>
+              <li>Heritage badge — gold pill, rosette icon, est-year copy</li>
+              <li>H1 with one italicized accent word in <code>--rhosyn-light</code></li>
+              <li>Lede in <code>--gsd-tan</code>, italic Cormorant</li>
+              <li>Two CTAs — primary red + ghost (call)</li>
+              <li>Scroll indicator — small caps "scroll to explore" + 60px pulsing line</li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Hero image (Media), badge text, headline (with italic-word marker), lede, primary CTA label + link, secondary CTA label + tel/email link.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-heritage">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 02</span>
+        <h2>Heritage</h2>
+        <p class="block__sub">Cream background. Three-column on desktop (image · narrative · timeline), two-column on tablet, stacked on mobile. The timeline is a dark island inside the cream — it provides chronological scaffolding without breaking the warm tone.</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero bg-heritage" style="background:var(--cream); position:relative;">
+          <span class="anatomy__hero-tag">Cream · 1fr 1.2fr 0.8fr · timeline panel = charcoal island</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Image column (left)</div>
+            <h5>Anatomy</h5>
+            <ul>
+              <li>500px-tall rounded image with <code>shadow-xl</code></li>
+              <li>Red accent block <code>200×200</code> behind bottom-right corner (z-index -1)</li>
+              <li>Gold "50+ Years" disc badge (top-right of image, <code>shadow-gold</code>)</li>
+              <li>Founder card under image — circular SVG portrait + name + title</li>
+            </ul>
+          </div>
+          <div>
+            <div class="anatomy__title">Narrative column (center)</div>
+            <h5>Type stack</h5>
+            <ul>
+              <li>Section label — "Our Heritage" in red</li>
+              <li>H2 — "A Legacy of Excellence Since 1973"</li>
+              <li>3 body paragraphs, key phrases bolded</li>
+              <li>Founder strip with a 60px circular avatar + name + title</li>
+            </ul>
+          </div>
+          <div>
+            <div class="anatomy__title">Timeline (right)</div>
+            <h5>Anatomy</h5>
+            <ul>
+              <li>Dark panel — <code>rgba(26,26,26,0.95)</code>, gold border at 40%, <code>radius-lg</code></li>
+              <li>Giant "R" watermark in bottom-right at 2% opacity</li>
+              <li>Vertical gold rail on the left with 12px circular markers (gold + 4px gold/20% halo)</li>
+              <li>4 entries: 1973 · 1980s–90s · 2000s · Today</li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Heritage image, narrative paragraphs (rich text), founder name &amp; title &amp; portrait, year-badge value. Timeline entries are a repeater (year, title, body — body supports inline bold + italic).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-achievements">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 03</span>
+        <h2>Achievements</h2>
+        <p class="block__sub">Charcoal background with two radial spotlights (red @ top-left, gold @ bottom-right). Centered header in gold-eyebrow style, then a 5-up grid of stat cards with count-up numbers.</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero bg-achievements">
+          <span class="anatomy__hero-tag">gsd-charcoal · 2 radial accents · 5-col grid</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Header</div>
+            <ul>
+              <li>Section label "Our Record" in <code>--gold</code></li>
+              <li>H2 with "Championship" running through gold-shimmer animation</li>
+              <li>Lede in white/70</li>
+            </ul>
+          </div>
+          <div>
+            <div class="anatomy__title">Stat card</div>
+            <ul>
+              <li>Glass surface — <code>bg: rgba(255,255,255,0.03)</code> + <code>border: rgba(255,255,255,0.08)</code></li>
+              <li>50px gold icon at 0.8 opacity, top-centered</li>
+              <li>Display number <code>3.5rem</code> Cormorant 700, suffix <code>+</code> in <code>--rhosyn-light</code></li>
+              <li>Tracked-out uppercase label in white/60</li>
+              <li>Hover: lift 5px, border glows gold/30</li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Stat repeater — icon (select from icon set), target number, suffix string, label.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-dogs">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 04</span>
+        <h2>Our Dogs</h2>
+        <p class="block__sub">Cream-light background. Centered header + tab pills + 2-column card grid for studs. Each card is an editorial portrait at top, structured details below.</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero" style="background:var(--cream-light); display:flex; align-items:center; justify-content:center;">
+          <span class="anatomy__hero-tag">cream-light · centered · 2-col card grid</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Tabs</div>
+            <ul>
+              <li>Pill-shaped, 50px radius, transparent border</li>
+              <li>Hover/active: red text, red border</li>
+              <li>Active: filled red, white text</li>
+              <li>Tabs filter dog kind: Studs · Females · Past Champions</li>
+            </ul>
+          </div>
+          <div>
+            <div class="anatomy__title">Dog card</div>
+            <ul>
+              <li>White surface, <code>shadow-md</code>, <code>radius-md</code></li>
+              <li>350px portrait at top, <code>scale(1.05)</code> on card hover</li>
+              <li>Top-left gold pill badge ("Imported Germany", "VA1 Europe")</li>
+              <li>Cormorant H3 dog name (asterisk denotes import)</li>
+              <li>Origin line in red — "(Imp Gmy) · 'a' ED · DM Clear"</li>
+              <li>Detail chips row — soft-gray pills with green icons (Excellent, HD'A', DM Clear)</li>
+              <li>Description paragraph</li>
+              <li>Services subsection — hairline divider, label, rose-tint chips</li>
+              <li>Card hover: lift 8px, shadow upgrades to xl</li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Pulls from existing <em>Dogs</em> collection. Each dog: name, kind (stud/female/past-champion), portrait (Media), origin badge (gold pill), origin line, health credentials (multi-select), description, services-available chips.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-puppies">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 05</span>
+        <h2>Puppies</h2>
+        <p class="block__sub">Soft pink-to-cream gradient background. Two-column: narrative+info-cards on left, big photo with floating price badge on right. Image and copy swap order on mobile.</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero bg-puppies">
+          <span class="anatomy__hero-tag">gradient(rose-tint → cream) · 2 col · image + price badge</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Info cards (left)</div>
+            <ul>
+              <li>White card, side-by-side icon+content</li>
+              <li>50px circular soft-gray icon disc with red icon inside</li>
+              <li>Cormorant H4 title + body paragraph (supports bold inline)</li>
+              <li>Three cards: Registration Options · What's Included · Health Guarantees</li>
+            </ul>
+          </div>
+          <div>
+            <div class="anatomy__title">Image &amp; price badge (right)</div>
+            <ul>
+              <li>500px-tall image, <code>shadow-lg</code></li>
+              <li>White price badge floats at <code>bottom-left</code> with <code>shadow-lg</code></li>
+              <li>Tracked uppercase label "Starting From" + Cormorant 1.75rem bold red price range</li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Hero image (Media), narrative paragraph, info-cards repeater (icon select + title + rich-text body), price label, price-value range, primary CTA (link).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-health">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 06</span>
+        <h2>Health Standards</h2>
+        <p class="block__sub">Pure white background — most clinical-feeling section. Centered header + 4-up health-badge grid + horizontal certifications strip below.</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero bg-health" style="display:flex; align-items:center; justify-content:center;">
+          <span class="anatomy__hero-tag">#fff · centered · 4-up grid + cert strip</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Health badge</div>
+            <ul>
+              <li>Soft-gray surface, <code>radius-md</code>, centered content</li>
+              <li>60px circular white disc with <code>shadow-sm</code>, 30px green icon inside</li>
+              <li>Cormorant H4 title + small muted subtitle</li>
+              <li>Hover: surface → cream, lift 5px, gain <code>shadow-md</code></li>
+              <li>4 badges: Hip Dysplasia · Elbow Dysplasia · DM Testing · Breed Survey</li>
+            </ul>
+          </div>
+          <div>
+            <div class="anatomy__title">Certifications strip</div>
+            <ul>
+              <li>Soft-gray container with internal padding <code>space-xl</code></li>
+              <li>Pill-shaped white badges with <code>shadow-sm</code></li>
+              <li>20px gold icon + label ("GSDC of Australia Member", etc.)</li>
+              <li>Flex-wrapped, centered</li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Health-badges repeater (icon, title, subtitle), certifications repeater (icon, label).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-gallery">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 07</span>
+        <h2>Gallery</h2>
+        <p class="block__sub">Charcoal background. Asymmetric grid where the first item spans 2×2; remaining items fill a 4-column grid. Lightbox on click. Hover reveals dark-bottom-gradient caption.</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero bg-gallery">
+          <span class="anatomy__hero-tag">gsd-charcoal · grid (1×2-2 + 1×1 fillers) · lightbox</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Gallery item</div>
+            <ul>
+              <li>1:1 aspect ratio, <code>radius-md</code>, overflow hidden</li>
+              <li>Image scales to <code>1.1</code> on hover (0.6s)</li>
+              <li>Bottom caption gradient appears on hover (transparent → black/70)</li>
+              <li>First item: <code>grid-column: span 2</code> + <code>grid-row: span 2</code></li>
+            </ul>
+          </div>
+          <div>
+            <div class="anatomy__title">Lightbox</div>
+            <ul>
+              <li>Full-viewport overlay at <code>rgba(0,0,0,0.95)</code></li>
+              <li>Close button top-right — 50px translucent circle</li>
+              <li>Image max-width/height 90vw/90vh, contain-fit</li>
+              <li>Esc closes; arrow keys navigate prev/next</li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Gallery repeater on Page block — image (Media), caption, optional <em>featured</em> flag (drives the 2×2 spotlight slot).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-testimonials">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 08</span>
+        <h2>Testimonials</h2>
+        <p class="block__sub">Cream background. Single-card carousel — one testimonial visible at a time, full-width on the section's <code>900px</code> container. Dot navigation underneath.</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero bg-testimonials">
+          <span class="anatomy__hero-tag">cream · 900px container · sliding carousel</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Testimonial card</div>
+            <ul>
+              <li>White, <code>space-xl</code> padding, <code>shadow-md</code></li>
+              <li>Decorative quote icon top-right, <code>--rhosyn-light</code> @ 0.2 opacity</li>
+              <li>Cormorant italic body — clamp(1.1rem, 2vw, 1.4rem), 1.8 line-height</li>
+              <li>Footer: 60px gray-disc avatar (icon-user fallback) · name + location · rose-tint pill badge</li>
+            </ul>
+          </div>
+          <div>
+            <div class="anatomy__title">Carousel</div>
+            <ul>
+              <li>Track translateX in 100% increments, 0.5s smooth</li>
+              <li>Dots — 10px circles, black/20 default, brand red + scale(1.2) when active</li>
+              <li>Auto-advance every 6s; pause on hover</li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Pulls from existing <em>Testimonials</em> collection. Each: quote (rich text), author name, location, badge label (e.g. "Puppy buyer 2024"), optional avatar (Media).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-contact">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 09</span>
+        <h2>Contact</h2>
+        <p class="block__sub">Charcoal background with the radial accent set. Two columns: contact methods on the left, form panel on the right. Form panel is a translucent island.</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero bg-contact">
+          <span class="anatomy__hero-tag">gsd-charcoal · radial accents · 2 col</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Methods (left)</div>
+            <ul>
+              <li>Section label in gold</li>
+              <li>H2 in white, lede in white/70</li>
+              <li>3 method rows: 50px circular outline icon (gold) + heading + line</li>
+              <li>Phone, Email, Location · email/phone are <code>--rhosyn-light</code> links</li>
+              <li>Gold-bordered note — "By appointment only" copy</li>
+            </ul>
+          </div>
+          <div>
+            <div class="anatomy__title">Form panel (right)</div>
+            <ul>
+              <li>Translucent surface — <code>rgba(255,255,255,0.03)</code> + <code>border 1px rgba(255,255,255,0.08)</code></li>
+              <li>Cormorant 1.5rem form title</li>
+              <li>Field surfaces — <code>rgba(255,255,255,0.05)</code> with brand-red focus border</li>
+              <li>Two-column row for first/last name; collapses on mobile</li>
+              <li>Textarea min 120px, vertical resize</li>
+              <li>Primary red submit, full-width</li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Contact methods (repeater — icon, label, value, link), note copy. Form posts to existing <em>Inquiries</em> collection — confirm field names match (firstName, lastName, email, phone, interestedIn, message).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sec-footer">
+      <div class="block__head">
+        <span class="block__eyebrow">Section · 10</span>
+        <h2>Footer</h2>
+        <p class="block__sub">Pure black. Three columns: brand block · quick links · legal links. Below them, an affiliations strip; bottom row carries copyright + designed-by credit.</p>
+      </div>
+
+      <div class="anatomy">
+        <div class="anatomy__hero bg-footer">
+          <span class="anatomy__hero-tag">gsd-black · 3 col · affiliations · bottom row</span>
+        </div>
+        <div class="anatomy__body">
+          <div>
+            <div class="anatomy__title">Anatomy</div>
+            <ul>
+              <li>Brand block — logo + tagline + 300px-max paragraph</li>
+              <li>Two link columns — uppercase tracked title + vertical link list, white/50</li>
+              <li>Affiliations strip — gold-icon + label rows, white/40</li>
+              <li>Bottom — copyright (white/40) + "Designed by" credit (red link)</li>
+              <li>Hover state on all links: white/50 → <code>--rhosyn-light</code></li>
+            </ul>
+          </div>
+          <div class="anatomy__cms">
+            <strong>CMS surface.</strong> Footer global — brand description, link groups (label + items), affiliations repeater, copyright text, designer credit (rich text).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== ACCESSIBILITY ============== -->
+    <section class="block" id="a11y">
+      <div class="block__head">
+        <span class="block__eyebrow">11 · Standards</span>
+        <h2>Accessibility</h2>
+        <p class="block__sub">WCAG 2.2 AA target. Three areas need careful enforcement: contrast on cream/charcoal, focus visibility on dark surfaces, and ARIA on the gallery + testimonial carousel.</p>
+      </div>
+
+      <h3 class="subblock__title">Contrast — common pairs</h3>
+      <div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#FFFAF0;color:#1A1A1A;">text-primary</div>
+          <span class="contrast-pair__pair">#1A1A1A on #FFFAF0</span>
+          <span class="contrast-pair__ratio ratio-pass">15.9 :1 ✓ AAA</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#FFFAF0;color:#4A4A4A;">text-secondary</div>
+          <span class="contrast-pair__pair">#4A4A4A on #FFFAF0</span>
+          <span class="contrast-pair__ratio ratio-pass">8.5 :1 ✓ AAA</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#FFFAF0;color:#6A6A6A;">text-muted</div>
+          <span class="contrast-pair__pair">#6A6A6A on #FFFAF0</span>
+          <span class="contrast-pair__ratio ratio-pass">5.4 :1 ✓ AA</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#FFFAF0;color:#B22234;">rhosyn-red link</div>
+          <span class="contrast-pair__pair">#B22234 on #FFFAF0</span>
+          <span class="contrast-pair__ratio ratio-pass">5.7 :1 ✓ AA</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#1A1A1A;color:#fff;">white on charcoal</div>
+          <span class="contrast-pair__pair">#FFFFFF on #1A1A1A</span>
+          <span class="contrast-pair__ratio ratio-pass">17.4 :1 ✓ AAA</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#1A1A1A;color:#E8505B;">rhosyn-light on charcoal</div>
+          <span class="contrast-pair__pair">#E8505B on #1A1A1A</span>
+          <span class="contrast-pair__ratio ratio-pass">5.1 :1 ✓ AA</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#1A1A1A;color:#B22234;">⚠ rhosyn-red on charcoal</div>
+          <span class="contrast-pair__pair">#B22234 on #1A1A1A</span>
+          <span class="contrast-pair__ratio ratio-fail">3.0 :1 ✗ FAIL</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#1A1A1A;color:#D4AF37;">gold on charcoal</div>
+          <span class="contrast-pair__pair">#D4AF37 on #1A1A1A</span>
+          <span class="contrast-pair__ratio ratio-pass">8.0 :1 ✓ AAA</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#1A1A1A;color:#C4A35A;">gsd-tan on charcoal</div>
+          <span class="contrast-pair__pair">#C4A35A on #1A1A1A</span>
+          <span class="contrast-pair__ratio ratio-pass">7.0 :1 ✓ AAA</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#1A1A1A;color:rgba(255,255,255,0.7);">body on dark</div>
+          <span class="contrast-pair__pair">white/70 on #1A1A1A</span>
+          <span class="contrast-pair__ratio ratio-pass">10.8 :1 ✓ AAA</span>
+        </div>
+        <div class="contrast-pair">
+          <div class="contrast-pair__sample" style="background:#0D0D0D;color:rgba(255,255,255,0.5);">⚠ footer body</div>
+          <span class="contrast-pair__pair">white/50 on #0D0D0D</span>
+          <span class="contrast-pair__ratio ratio-warn">8.5 :1 ✓ AA · borderline for small text</span>
+        </div>
+      </div>
+
+      <div class="note"><strong>Action items.</strong> (1) Never use <code>--rhosyn-red</code> for text or icons on charcoal — always use <code>--rhosyn-light</code>. (2) Footer link labels at <code>white/50</code> are fine ratio-wise but small — bump to <code>white/65</code> or use <code>:hover</code> to <code>rhosyn-light</code> as the primary read state. (3) Hero subtitle in <code>--gsd-tan</code> over the photo — the photo+overlay must keep cumulative effective contrast ≥ 4.5:1 across the text bbox; QA per-image.</div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Focus &amp; keyboard</h3>
+      <div class="grid grid-2">
+        <div class="a11y-card">
+          <h4><span class="pass">●</span> Focus ring</h4>
+          <p>Default browser outline is removed in many places — replace with <code>outline: 2px solid var(--rhosyn-red); outline-offset: 2px</code> on <code>:focus-visible</code> for every interactive (links, buttons, tabs, gallery items, form fields, dots).</p>
+        </div>
+        <div class="a11y-card">
+          <h4><span class="pass">●</span> Skip link</h4>
+          <p>Add <code>&lt;a href="#main" class="visually-hidden focus:not-visually-hidden"&gt;Skip to content&lt;/a&gt;</code> as the first focusable element. Visible only on focus, top-left, on cream background.</p>
+        </div>
+        <div class="a11y-card">
+          <h4><span class="pass">●</span> Tab pills</h4>
+          <p>Implement as <code>role="tablist"</code> + <code>role="tab"</code> with <code>aria-selected</code>, plus <code>aria-controls</code> targeting each panel. Arrow-key navigation between tabs.</p>
+        </div>
+        <div class="a11y-card">
+          <h4><span class="pass">●</span> Carousel</h4>
+          <p>Testimonial track uses <code>aria-roledescription="carousel"</code>; dots are <code>role="tab"</code>; auto-advance pauses on focus or hover; provides "Previous / Next" SR-only buttons.</p>
+        </div>
+        <div class="a11y-card">
+          <h4><span class="pass">●</span> Gallery lightbox</h4>
+          <p>Open uses <code>role="dialog" aria-modal="true" aria-labelledby="caption-id"</code>. Trap focus inside; restore focus on close. Esc closes; ←/→ navigate. Image alt = caption.</p>
+        </div>
+        <div class="a11y-card">
+          <h4><span class="pass">●</span> Mobile drawer</h4>
+          <p>Toggle is <code>aria-expanded</code> + <code>aria-controls</code>. Drawer is <code>role="dialog" aria-modal="true"</code>. Focus moves into the drawer on open; trapped until close.</p>
+        </div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Form patterns</h3>
+      <table class="matrix">
+        <thead><tr><th>Concern</th><th>Implementation</th></tr></thead>
+        <tbody>
+          <tr><td>Labels</td><td>Visible above each field — never placeholder-only. <code>htmlFor</code> + <code>id</code> pair.</td></tr>
+          <tr><td>Required fields</td><td>Marked with <code>aria-required="true"</code> and a visible <code>*</code> in the label. No color-only signaling.</td></tr>
+          <tr><td>Errors</td><td>Inline below the field, <code>role="alert"</code>, <code>aria-describedby</code> from the field. Border becomes <code>--rhosyn-red</code> + 2px and gains an icon.</td></tr>
+          <tr><td>Submission</td><td>On submit, focus moves to the success/error region. Region is <code>role="status"</code> for success or <code>role="alert"</code> for failure.</td></tr>
+          <tr><td>Honeypot</td><td>Hidden field for spam, plus Payload's built-in form rate limiting.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note"><strong>Reduced motion.</strong> All entry animations (<code>fade-in*</code>) must default to their final state when <code>prefers-reduced-motion: reduce</code>. The hero image fade and counter count-up should be replaced with the resolved state on mount. The carousel should not auto-advance.</div>
+    </section>
+
+    <!-- ============== IMAGERY ============== -->
+    <section class="block" id="imagery">
+      <div class="block__head">
+        <span class="block__eyebrow">12 · Standards</span>
+        <h2>Imagery &amp; Media</h2>
+        <p class="block__sub">All imagery is sourced from the Payload Media collection. The mockup uses Unsplash placeholders with <code>TODO: Replace with actual…</code> markers — those are the canonical replacement points.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="a11y-card">
+          <h4>Aspect &amp; sizing</h4>
+          <p>
+            Hero: <code>1920×1080</code>, focal subject upper-third.<br/>
+            Heritage portrait: <code>800×600</code> · 4:3.<br/>
+            Dog cards: <code>800×600</code> rendered into a <code>350px</code> tall window.<br/>
+            Puppies: <code>800×600</code>, 500px tall window.<br/>
+            Gallery: square, served in 1×1 (regular) and 2×2 (featured) sizes.<br/>
+            Testimonial avatar: optional <code>200×200</code> circle, fall back to <code>icon-user</code>.
+          </p>
+        </div>
+        <div class="a11y-card">
+          <h4>Treatment</h4>
+          <p>Hero image displays at <code>opacity: 0.7</code> with the diagonal overlay on top — original is preserved in Media; opacity is a CSS layer. Other images render at full fidelity. Use <code>next/image</code> with <code>fill</code> and <code>object-fit: cover</code> for cropped slots; supply <code>sizes</code> to keep srcset honest.</p>
+        </div>
+        <div class="a11y-card">
+          <h4>Alt text</h4>
+          <p>Every Media doc requires <code>alt</code> in Payload (mark the field required). Patterns: dog photos = "<em>{name}</em>, <em>{role}</em>"; gallery = caption text; founder portrait = "Stephen &amp; Christine Collins, founders of Rhosyn Kennels". Decorative images (heritage accent block, hero pattern) get <code>alt=""</code>.</p>
+        </div>
+        <div class="a11y-card">
+          <h4>Loading priority</h4>
+          <p>Hero image: <code>priority</code>, <code>loading="eager"</code>. Above-the-fold (heritage hero, first dog card): <code>loading="eager"</code> at desktop, <code>"lazy"</code> below 1024. All others <code>loading="lazy"</code>. Provide <code>blurDataURL</code> placeholders from Payload's image pipeline.</p>
+        </div>
+      </div>
+
+      <div class="note"><strong>From the mockup.</strong> Eight <code>TODO: Replace with actual…</code> markers exist in <a href="reference/landing_page.html">reference/landing_page.html</a>. Each is a Media slot the CMS owns: hero, heritage portrait, founder portrait (currently SVG), 2× stud portraits, puppies hero, 6× gallery slots. Wire each section's image fields to those slots.</div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Token tabs
+  document.querySelectorAll('.token-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll('.token-tab').forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.token-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === target));
+    });
+  });
+
+  // Smooth scroll already on html { scroll-behavior } — this just preserves the location.hash scroll-margin
+  // Active link highlight on scroll
+  const links = [...document.querySelectorAll('.sidebar__nav a')];
+  const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const linkByEl = new Map(sections.map((el, i) => [el, links[i]]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.style.color = '');
+        const link = linkByEl.get(e.target);
+        if (link) { link.style.color = '#fff'; link.style.background = 'rgba(255,255,255,0.06)'; }
+      } else {
+        const link = linkByEl.get(e.target);
+        if (link) { link.style.background = ''; }
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => io.observe(s));
+</script>
+
+</body>
+</html>
