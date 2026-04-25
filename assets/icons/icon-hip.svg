@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">German Shepherd Hip Xray Icon</title>
+  <desc id="desc">A grayscale SVG icon inspired by a ventrodorsal dog hip xray, showing pelvis, hip sockets, femoral heads, femur bones, and central spine line.</desc>
+
+  <rect width="512" height="512" rx="36" fill="#0F0F0F"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- soft xray glow mass -->
+    <path d="M120 98C86 148 78 248 104 356C128 452 178 474 222 424C245 397 250 342 250 284C250 220 238 158 208 122C184 94 150 74 120 98Z" fill="#8A8A8A" opacity="0.28"/>
+    <path d="M392 98C426 148 434 248 408 356C384 452 334 474 290 424C267 397 262 342 262 284C262 220 274 158 304 122C328 94 362 74 392 98Z" fill="#8A8A8A" opacity="0.28"/>
+
+    <!-- pelvis wings -->
+    <path d="M130 86C176 84 220 126 232 188C240 230 224 268 196 290C166 314 126 300 112 260C94 208 94 124 130 86Z" fill="#D8D8D8" opacity="0.78" stroke="#F2F2F2" stroke-width="8"/>
+    <path d="M382 86C336 84 292 126 280 188C272 230 288 268 316 290C346 314 386 300 400 260C418 208 418 124 382 86Z" fill="#D8D8D8" opacity="0.78" stroke="#F2F2F2" stroke-width="8"/>
+
+    <!-- central spine / sacrum -->
+    <path d="M256 54V314" stroke="#E6E6E6" stroke-width="14" opacity="0.8"/>
+    <path d="M232 86C246 104 266 104 280 86" stroke="#9A9A9A" stroke-width="7"/>
+    <path d="M230 128C246 146 266 146 282 128" stroke="#9A9A9A" stroke-width="7"/>
+    <path d="M232 170C246 188 266 188 280 170" stroke="#9A9A9A" stroke-width="7"/>
+    <path d="M238 222C250 236 262 236 274 222" stroke="#9A9A9A" stroke-width="7"/>
+
+    <!-- hip sockets -->
+    <path d="M176 208C196 178 236 184 250 218C262 250 240 284 204 286C172 288 152 260 160 230C163 222 168 214 176 208Z" fill="#3A3A3A" stroke="#EFEFEF" stroke-width="8"/>
+    <path d="M336 208C316 178 276 184 262 218C250 250 272 284 308 286C340 288 360 260 352 230C349 222 344 214 336 208Z" fill="#3A3A3A" stroke="#EFEFEF" stroke-width="8"/>
+
+    <!-- femoral heads / ball joints -->
+    <circle cx="214" cy="238" r="28" fill="#F5F5F5" stroke="#111111" stroke-width="6"/>
+    <circle cx="298" cy="238" r="28" fill="#F5F5F5" stroke="#111111" stroke-width="6"/>
+
+    <!-- femoral necks -->
+    <path d="M198 260C178 288 166 326 164 366" stroke="#DADADA" stroke-width="28"/>
+    <path d="M314 260C334 288 346 326 348 366" stroke="#DADADA" stroke-width="28"/>
+
+    <!-- femur shafts -->
+    <path d="M162 356C158 398 150 434 132 468" stroke="#CFCFCF" stroke-width="34"/>
+    <path d="M350 356C354 398 362 434 380 468" stroke="#CFCFCF" stroke-width="34"/>
+
+    <!-- inner marrow line -->
+    <path d="M164 358C160 398 154 428 140 456" stroke="#6A6A6A" stroke-width="8" opacity="0.8"/>
+    <path d="M348 358C352 398 358 428 372 456" stroke="#6A6A6A" stroke-width="8" opacity="0.8"/>
+
+    <!-- lower pelvis / pubic arch -->
+    <path d="M190 318C218 350 238 374 256 424C274 374 294 350 322 318" stroke="#E6E6E6" stroke-width="16"/>
+    <path d="M226 334C242 352 270 352 286 334" stroke="#8A8A8A" stroke-width="9"/>
+
+    <!-- subtle vertical symmetry guide -->
+    <path d="M256 64V452" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="12 14" opacity="0.38"/>
+  </g>
+</svg>

@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rhosyn Iconography · Specimen &amp; spec sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rhosyn-red: #B22234;
+    --rhosyn-crimson: #8B0000;
+    --rhosyn-light: #DC143C;
+    --gsd-black: #0D0D0D;
+    --gsd-charcoal: #1A1A1A;
+    --gsd-graphite: #2A2A2A;
+    --gold: #D4AF37;
+    --gold-light: #E5C158;
+    --green-health: #228B22;
+    --cream: #FDF5E6;
+    --cream-light: #FFFAF0;
+    --warm-white: #FEFEFE;
+    --hairline: rgba(13,13,13,0.08);
+    --text-primary: #1A1A1A;
+    --text-secondary: #4A4A4A;
+    --text-muted: #6A6A6A;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 5rem;
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-elegant: cubic-bezier(0.23, 1, 0.32, 1);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--cream-light);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; }
+  code { font-family: var(--font-mono); font-size: 0.85em; background: rgba(178,34,52,0.06); color: var(--rhosyn-crimson); padding: 1px 6px; border-radius: 3px; }
+  a { color: var(--rhosyn-red); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* === Layout shell ============================== */
+  .layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  .sidebar {
+    background: var(--gsd-charcoal);
+    color: #f5f0eb;
+    padding: var(--space-xl) var(--space-lg);
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    border-right: 1px solid rgba(212,175,55,0.15);
+  }
+  @media (max-width: 900px) { .sidebar { position: static; height: auto; } }
+  .sidebar__brand { display: flex; align-items: center; gap: 12px; margin-bottom: var(--space-xl); }
+  .sidebar__brand-mark {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rhosyn-red), var(--rhosyn-crimson));
+    display: grid; place-items: center; color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(212,175,55,0.3), inset 0 0 16px rgba(0,0,0,0.4);
+  }
+  .sidebar__brand-mark svg { width: 26px; height: 26px; }
+  .sidebar__brand-name { font-family: var(--font-display); font-size: 1.25rem; line-height: 1; color: #fff; }
+  .sidebar__brand-tagline { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-top: 5px; }
+
+  .sidebar__section-title {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245,240,235,0.4); margin: var(--space-lg) 0 var(--space-sm);
+    padding-bottom: var(--space-sm); border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .sidebar__section-title:first-of-type { margin-top: 0; }
+  .sidebar__nav { list-style: none; }
+  .sidebar__nav li + li { margin-top: 2px; }
+  .sidebar__nav a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 10px; border-radius: 4px;
+    color: rgba(245,240,235,0.7); font-size: 0.85rem;
+    transition: all 0.2s var(--ease-smooth);
+  }
+  .sidebar__nav a:hover { background: rgba(255,255,255,0.04); color: #fff; text-decoration: none; }
+  .sidebar__nav a svg { width: 16px; height: 16px; opacity: .5; flex: none; }
+  .sidebar__nav a:hover svg { opacity: 1; color: var(--gold); }
+
+  .sidebar__meta { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.7rem; color: rgba(245,240,235,0.45); line-height: 1.6; }
+  .sidebar__meta a { color: var(--gold); }
+
+  /* === Main content ============================== */
+  main { padding: var(--space-2xl); max-width: 1300px; }
+  @media (max-width: 900px) { main { padding: var(--space-xl) var(--space-md); } }
+
+  .page-header { margin-bottom: var(--space-2xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--hairline); }
+  .page-header__eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rhosyn-red); font-weight: 600; margin-bottom: var(--space-md); }
+  .page-header__eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--rhosyn-red); }
+  .page-header h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); letter-spacing: -0.02em; margin-bottom: var(--space-md); }
+  .page-header h1 em { font-style: italic; color: var(--rhosyn-red); }
+  .page-header__lede { font-family: var(--font-display); font-size: 1.4rem; font-style: italic; color: var(--text-secondary); max-width: 720px; line-height: 1.45; }
+  .page-header__intent {
+    margin-top: var(--space-lg); padding: var(--space-md) var(--space-lg);
+    border-left: 3px solid var(--gold); background: rgba(212,175,55,0.08);
+    font-size: 0.92rem; color: var(--text-secondary); border-radius: 0 4px 4px 0;
+  }
+  .page-header__intent strong { color: var(--text-primary); }
+
+  section.block { margin-bottom: var(--space-2xl); scroll-margin-top: var(--space-md); }
+  .block__head { margin-bottom: var(--space-xl); }
+  .block__eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: var(--space-sm); }
+  .block__eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--text-muted); }
+  .block__head h2 { font-size: 2.25rem; letter-spacing: -0.01em; margin-bottom: var(--space-sm); }
+  .block__head h2 em { font-style: italic; color: var(--rhosyn-red); }
+  .block__sub { color: var(--text-secondary); max-width: 760px; font-size: 0.95rem; }
+
+  .subblock__title { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; padding-bottom: var(--space-sm); border-bottom: 1px solid var(--hairline); margin-bottom: var(--space-lg); }
+
+  /* === Specimen card ============================ */
+  .specimen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-md); }
+  .specimen {
+    background: #fff; border: 1px solid var(--hairline); border-radius: 6px;
+    padding: var(--space-lg); display: flex; flex-direction: column; gap: 14px;
+    transition: all 0.25s var(--ease-smooth); position: relative;
+  }
+  .specimen:hover { border-color: var(--rhosyn-red); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .specimen__hero {
+    height: 120px; background:
+      linear-gradient(135deg, var(--cream) 0%, var(--warm-white) 100%);
+    border-radius: 4px;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+  }
+  .specimen__hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 12px 12px;
+    opacity: .6;
+  }
+  .specimen__hero svg { width: 56px; height: 56px; position: relative; z-index: 1; }
+  .specimen[data-color="red"] .specimen__hero svg { color: var(--rhosyn-red); }
+  .specimen[data-color="gold"] .specimen__hero svg { color: var(--gold-light); filter: drop-shadow(0 1px 2px rgba(120,90,0,0.25)); }
+  .specimen[data-color="green"] .specimen__hero svg { color: var(--green-health); }
+  .specimen[data-color="charcoal"] .specimen__hero svg { color: var(--gsd-charcoal); }
+
+  .specimen__name { font-family: var(--font-mono); font-size: 0.78rem; color: var(--rhosyn-crimson); font-weight: 500; }
+  .specimen__use { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* sizing strip */
+  .specimen__sizes { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-sm); padding: 10px 12px; background: var(--cream-light); border-radius: 4px; border: 1px solid var(--hairline); }
+  .specimen__size { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .specimen__size svg { color: inherit; }
+  .specimen__size-label { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); }
+  .specimen[data-color="red"] .specimen__sizes svg { color: var(--rhosyn-red); }
+  .specimen[data-color="gold"] .specimen__sizes svg { color: var(--gold-dark, #B8960C); }
+  .specimen[data-color="green"] .specimen__sizes svg { color: var(--green-health); }
+  .specimen[data-color="charcoal"] .specimen__sizes svg { color: var(--gsd-charcoal); }
+
+  /* === Hero specimens (large) =================== */
+  .hero-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md);
+    background: var(--gsd-charcoal); padding: var(--space-xl);
+    border-radius: 6px; margin-bottom: var(--space-xl);
+  }
+  @media (max-width: 700px) { .hero-strip { grid-template-columns: 1fr; } }
+  .hero-cell { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: var(--space-lg); border: 1px solid rgba(212,175,55,0.15); border-radius: 4px; }
+  .hero-cell svg { width: 80px; height: 80px; }
+  .hero-cell:nth-child(1) svg { color: var(--rhosyn-light); }
+  .hero-cell:nth-child(2) svg { color: var(--gold-light); }
+  .hero-cell:nth-child(3) svg { color: #f5f0eb; }
+  .hero-cell__name { font-family: var(--font-mono); font-size: 0.78rem; color: var(--gold); }
+  .hero-cell__caption { font-family: var(--font-display); font-style: italic; color: rgba(245,240,235,0.6); font-size: 0.95rem; text-align: center; }
+
+  /* === Construction ============================ */
+  .construction-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-xl); }
+  .construction-cell { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); }
+  .construction-frame {
+    width: 192px; height: 192px;
+    background: var(--warm-white); border: 1px solid var(--hairline); border-radius: 4px;
+    position: relative;
+    background-image:
+      linear-gradient(to right, rgba(178,34,52,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(178,34,52,0.05) 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+  .construction-frame::before {
+    content: ""; position: absolute; inset: 8px;
+    border: 1px dashed rgba(178,34,52,0.25); border-radius: 2px;
+  }
+  .construction-frame svg { position: absolute; inset: 0; margin: auto; width: 144px; height: 144px; color: var(--rhosyn-red); }
+  .construction-cell__caption { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-align: center; }
+  .construction-cell__caption strong { display: block; color: var(--text-primary); font-weight: 600; margin-bottom: 2px; font-family: var(--font-body); font-size: 0.8rem; }
+
+  /* === Code blocks ============================== */
+  .code-block { background: var(--gsd-charcoal); color: #f5f0eb; padding: var(--space-md) var(--space-lg); border-radius: 4px; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.6; overflow-x: auto; margin: var(--space-md) 0; }
+  .code-block .c-tag { color: #FF9AAA; }
+  .code-block .c-attr { color: var(--gold-light); }
+  .code-block .c-str { color: #B5E6A1; }
+  .code-block .c-comment { color: rgba(245,240,235,0.4); font-style: italic; }
+  .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  @media (max-width: 800px) { .code-grid { grid-template-columns: 1fr; } }
+  .code-grid h4 { font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-sm); font-weight: 700; }
+
+  /* === In-context examples ====================== */
+  .context-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-md); }
+  .context-card { background: #fff; border: 1px solid var(--hairline); border-radius: 6px; padding: var(--space-lg); }
+  .context-card__label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: var(--space-md); }
+
+  .ctx-button {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px;
+    background: var(--rhosyn-red); color: #fff; border: none; border-radius: 2px;
+    font-family: var(--font-body); font-weight: 600; font-size: 0.9rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s var(--ease-smooth);
+  }
+  .ctx-button:hover { background: var(--rhosyn-crimson); }
+  .ctx-button svg { width: 16px; height: 16px; }
+
+  .ctx-stat { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-md); background: var(--cream); border-radius: 4px; }
+  .ctx-stat svg { width: 36px; height: 36px; color: var(--gold-dark, #B8960C); flex: none; }
+  .ctx-stat__value { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; color: var(--gsd-charcoal); }
+  .ctx-stat__label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+  .ctx-contact { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+  .ctx-contact + .ctx-contact { border-top: 1px solid var(--hairline); }
+  .ctx-contact svg { width: 18px; height: 18px; color: var(--rhosyn-red); flex: none; }
+  .ctx-contact__text { font-size: 0.92rem; color: var(--text-secondary); }
+
+  .ctx-health { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .ctx-health__row { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: rgba(34,139,34,0.06); border-radius: 4px; }
+  .ctx-health__row svg { width: 22px; height: 22px; color: var(--green-health); flex: none; }
+  .ctx-health__row span { font-size: 0.85rem; color: var(--text-secondary); }
+  .ctx-health__row strong { color: var(--text-primary); font-weight: 600; }
+
+  .ctx-quote { position: relative; padding: var(--space-md) 0 var(--space-md) var(--space-2xl); }
+  .ctx-quote svg { position: absolute; left: 0; top: 6px; width: 36px; height: 36px; color: var(--rhosyn-red); opacity: .25; }
+  .ctx-quote p { font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--text-secondary); line-height: 1.5; }
+  .ctx-quote cite { display: block; margin-top: var(--space-sm); font-style: normal; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* === Specs table ============================== */
+  .specs-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; font-size: 0.88rem; }
+  .specs-table th { text-align: left; padding: 12px var(--space-md); background: var(--cream); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--hairline); }
+  .specs-table td { padding: 12px var(--space-md); border-bottom: 1px solid var(--hairline); color: var(--text-secondary); vertical-align: middle; }
+  .specs-table tr:last-child td { border-bottom: none; }
+  .specs-table td:first-child { font-family: var(--font-mono); font-size: 0.82rem; color: var(--rhosyn-crimson); white-space: nowrap; }
+
+  /* === Color matrix ============================= */
+  .color-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); }
+  .color-cell { padding: var(--space-lg); border-radius: 4px; display: flex; flex-direction: column; align-items: center; gap: 12px; border: 1px solid var(--hairline); }
+  .color-cell svg { width: 44px; height: 44px; }
+  .color-cell--red { background: rgba(178,34,52,0.04); }
+  .color-cell--red svg { color: var(--rhosyn-red); }
+  .color-cell--gold { background: rgba(212,175,55,0.06); }
+  .color-cell--gold svg { color: var(--gold); filter: drop-shadow(0 1px 2px rgba(120,90,0,0.25)); }
+  .color-cell--green { background: rgba(34,139,34,0.04); }
+  .color-cell--green svg { color: var(--green-health); }
+  .color-cell--charcoal { background: var(--cream); }
+  .color-cell--charcoal svg { color: var(--gsd-charcoal); }
+  .color-cell--inverse { background: var(--gsd-charcoal); }
+  .color-cell--inverse svg { color: var(--gold-light); }
+  .color-cell--inverse .color-cell__name,
+  .color-cell--inverse .color-cell__role { color: rgba(245,240,235,0.85); }
+  .color-cell--inverse .color-cell__token { color: rgba(245,240,235,0.5); }
+
+  .color-cell__name { font-size: 0.85rem; font-weight: 600; }
+  .color-cell__token { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
+  .color-cell__role { font-size: 0.78rem; color: var(--text-secondary); text-align: center; line-height: 1.4; }
+
+  /* === Rules list =============================== */
+  .rules { background: #fff; border: 1px solid var(--hairline); border-radius: 4px; padding: var(--space-lg); }
+  .rules h4 { font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rhosyn-red); margin-bottom: var(--space-md); font-weight: 700; }
+  .rules__list { list-style: none; }
+  .rules__list li { padding: 10px 0; border-bottom: 1px solid var(--hairline); display: flex; gap: 14px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
+  .rules__list li:last-child { border-bottom: none; }
+  .rules__list li::before {
+    content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--rhosyn-red); margin-top: 9px;
+  }
+  .rules__list li strong { color: var(--text-primary); font-weight: 600; }
+
+  .donts { background: rgba(178,34,52,0.04); border-color: rgba(178,34,52,0.2); }
+  .donts h4 { color: var(--rhosyn-crimson); }
+  .donts .rules__list li::before { background: var(--rhosyn-crimson); }
+
+  /* === Footer =================================== */
+  .doc-footer { margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: 1px solid var(--hairline); font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); }
+
+  /* === Descriptions table ====================== */
+  .desc-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; font-size: 0.88rem; }
+  .desc-table thead th { text-align: left; padding: 12px var(--space-md); background: var(--cream); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--hairline); }
+  .desc-table td { padding: 14px var(--space-md); border-bottom: 1px solid var(--hairline); color: var(--text-secondary); vertical-align: middle; line-height: 1.5; }
+  .desc-table tr:last-child td { border-bottom: none; }
+  .desc-table td.desc-icon { width: 56px; text-align: center; }
+  .desc-table td.desc-icon svg { width: 28px; height: 28px; vertical-align: middle; }
+  .desc-table tr[data-color="red"] td.desc-icon svg { color: var(--rhosyn-red); }
+  .desc-table tr[data-color="gold"] td.desc-icon svg { color: var(--gold-dark, #B8960C); }
+  .desc-table tr[data-color="green"] td.desc-icon svg { color: var(--green-health); }
+  .desc-table tr[data-color="charcoal"] td.desc-icon svg { color: var(--gsd-charcoal); }
+  .desc-table td.desc-name { font-family: var(--font-mono); font-size: 0.78rem; color: var(--rhosyn-crimson); white-space: nowrap; width: 165px; }
+  .desc-family-row td { background: var(--cream-light); font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; padding: 10px var(--space-md); }
+</style>
+</head>
+<body>
+
+<!-- ============== SPRITE (inlined for portability) ============== -->
+<svg style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="icon-rose" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 6.5c2.4 0 4.4 1.6 4.4 4 0 1.4-.7 2.6-1.8 3.4 2.4.5 4.2 2.4 4.2 4.8 0 1.7-.9 3.1-2.3 4 1.4.6 2.4 2 2.4 3.6 0 2.2-2 4-4.4 4h-5c-2.4 0-4.4-1.8-4.4-4 0-1.6 1-3 2.4-3.6-1.4-.9-2.3-2.3-2.3-4 0-2.4 1.8-4.3 4.2-4.8-1.1-.8-1.8-2-1.8-3.4 0-2.4 2-4 4.4-4z" fill="currentColor" fill-opacity=".12"/>
+      <path d="M13.5 17.5c.8-1.4 2-2.2 3.5-2 1.5.2 2.5 1.2 3 2.5.4 1.4 0 2.8-1 3.6-1 .8-2.5 1-3.7.4"/>
+      <path d="M14.8 19.5c.4-.8 1.2-1.2 2-1.1.9.1 1.5.7 1.7 1.5.2.8-.2 1.6-.9 1.9"/>
+      <path d="M16 26v2.5"/>
+    </symbol>
+    <symbol id="icon-rose-paw" viewBox="0 0 32 32">
+      <path d="M16 14c-3.6 0-6.5 2.6-6.5 6 0 2.5 2 4.5 4.5 4.5h4c2.5 0 4.5-2 4.5-4.5 0-3.4-2.9-6-6.5-6z" fill="currentColor"/>
+      <ellipse cx="11" cy="10" rx="2.1" ry="2.6" fill="currentColor"/>
+      <ellipse cx="16" cy="8" rx="2.2" ry="2.7" fill="currentColor"/>
+      <ellipse cx="21" cy="10" rx="2.1" ry="2.6" fill="currentColor"/>
+      <g transform="translate(16 19)">
+        <circle r="3.2" fill="#fff" fill-opacity=".22"/>
+        <path d="M-2.2 0c0-1.4 1-2.4 2.2-2.4S2.2-1.4 2.2 0c0 1.3-1 2.3-2.2 2.3S-2.2 1.3-2.2 0z" fill="#fff" fill-opacity=".35"/>
+        <path d="M-1.2 0c0-.8.5-1.4 1.2-1.4S1.2-.8 1.2 0c0 .7-.5 1.3-1.2 1.3S-1.2.7-1.2 0z" fill="#fff" fill-opacity=".5"/>
+        <circle r=".5" fill="#fff" fill-opacity=".7"/>
+      </g>
+    </symbol>
+    <symbol id="icon-paw" viewBox="0 0 24 24">
+      <path d="M12 13.2c-2.8 0-5 2-5 4.4 0 1.7 1.4 3 3.2 3 .8 0 1.2-.3 1.8-.3s1 .3 1.8.3c1.8 0 3.2-1.3 3.2-3 0-2.4-2.2-4.4-5-4.4z" fill="currentColor"/>
+      <ellipse cx="7.2" cy="10.5" rx="1.7" ry="2.2" fill="currentColor"/>
+      <ellipse cx="16.8" cy="10.5" rx="1.7" ry="2.2" fill="currentColor"/>
+      <ellipse cx="3.8" cy="13.5" rx="1.5" ry="2" fill="currentColor"/>
+      <ellipse cx="20.2" cy="13.5" rx="1.5" ry="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-rosette" viewBox="0 0 32 32">
+      <path d="M11 18.5L7.5 30l4-2.5 1.5 2.5 2-9z" fill="currentColor" fill-opacity=".75"/>
+      <path d="M21 18.5L24.5 30l-4-2.5L19 30l-2-9z" fill="currentColor" fill-opacity=".75"/>
+      <g transform="translate(16 14)">
+        <g fill="currentColor" fill-opacity=".55">
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(30)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(90)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(150)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(210)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(270)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(300)"/>
+          <ellipse cx="0" cy="-9" rx="2.4" ry="3.4" transform="rotate(330)"/>
+        </g>
+        <circle r="6" fill="currentColor"/>
+        <circle r="4.2" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".6"/>
+        <circle r="3.4" fill="currentColor" fill-opacity=".6"/>
+        <path d="M0 -2.6L.7-.8 2.6-.8 1.1.4l.6 1.9L0 1.2-1.7 2.3l.6-1.9-1.5-1.2L-.7-.8z" fill="#fff" fill-opacity=".95"/>
+      </g>
+    </symbol>
+    <symbol id="icon-medal" viewBox="0 0 32 32">
+      <path d="M9 2L13.5 14l3.5-2-4-10z" fill="currentColor" fill-opacity=".7"/>
+      <path d="M23 2L18.5 14 15 12l4-10z" fill="currentColor" fill-opacity=".55"/>
+      <rect x="13.5" y="11" width="5" height="3" rx="1" fill="currentColor"/>
+      <circle cx="16" cy="22" r="7" fill="currentColor"/>
+      <circle cx="16" cy="22" r="5.2" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".6"/>
+      <path d="M16 18.5l1 2.1 2.3.2-1.7 1.5.5 2.3-2.1-1.2-2.1 1.2.5-2.3-1.7-1.5 2.3-.2z" fill="#fff" fill-opacity=".95"/>
+    </symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 4h8v5a4 4 0 0 1-8 0V4z" fill="currentColor" fill-opacity=".15"/>
+      <path d="M8 5.5H5.5A2.5 2.5 0 0 0 5.5 10.5H8"/>
+      <path d="M16 5.5h2.5a2.5 2.5 0 0 1 0 5H16"/>
+      <path d="M12 13v3.5"/>
+      <path d="M9 16.5h6"/>
+      <path d="M8 20h8" stroke-width="1.8"/>
+      <path d="M9 18l-.5 2M15 18l.5 2"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="M12 2.5l2.94 6.13 6.56.86-4.83 4.6 1.21 6.56L12 17.4l-5.88 3.25 1.21-6.56-4.83-4.6 6.56-.86z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-certificate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="14" rx="1.5" fill="currentColor" fill-opacity=".08"/>
+      <rect x="5" y="5" width="14" height="10" rx="0.5" stroke-width="0.7" stroke-opacity=".6"/>
+      <path d="M8 8.5h8" stroke-width="1"/>
+      <path d="M9.5 11h5" stroke-width="1"/>
+      <circle cx="12" cy="18.5" r="2.3" fill="currentColor" fill-opacity=".25"/>
+      <path d="M10.4 20.2l-.8 2.3 1.6-.7M13.6 20.2l.8 2.3-1.6-.7"/>
+      <path d="M11 18.5l.8.8L13 18" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="icon-hip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 8c-1.5 0-2.5 1.2-2.5 3v3c0 1.8 1 3 2.5 3l2-1v-7z" fill="currentColor" fill-opacity=".15"/>
+      <path d="M19 8c1.5 0 2.5 1.2 2.5 3v3c0 1.8-1 3-2.5 3l-2-1v-7z" fill="currentColor" fill-opacity=".15"/>
+      <circle cx="5" cy="12.5" r="1.5" fill="currentColor"/>
+      <circle cx="19" cy="12.5" r="1.5" fill="currentColor"/>
+      <path d="M7 9c1.5-1 3-1.5 5-1.5s3.5.5 5 1.5"/>
+      <path d="M7 16c1.5 1 3 1.5 5 1.5s3.5-.5 5-1.5"/>
+      <path d="M12 9.5v6" stroke-dasharray="1 1.5" stroke-width="1"/>
+    </symbol>
+    <symbol id="icon-shield-check" viewBox="0 0 24 24">
+      <path d="M12 2L3.5 5v6.5c0 5.2 3.6 9.4 8.5 10.5 4.9-1.1 8.5-5.3 8.5-10.5V5z" fill="currentColor"/>
+      <path d="M7.5 12l3 3 6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-dna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 3c0 3 8 5 8 8s-8 2-8 5"/>
+      <path d="M16 3c0 3-8 5-8 8s8 2 8 5"/>
+      <path d="M9.5 5h5M8.3 8h7.4M8.3 14h7.4M9.5 17h5" stroke-width="1.2"/>
+      <path d="M7 3h10M7 21h10" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="icon-heart-paw" viewBox="0 0 32 32">
+      <path d="M16 28.5l-1.6-1.5C8 21.5 3.5 17.4 3.5 12.5 3.5 8.4 6.7 5 11 5c2.4 0 4 1.1 5 2.6 1-1.5 2.6-2.6 5-2.6 4.3 0 7.5 3.4 7.5 7.5 0 4.9-4.5 9-10.9 14.5z" fill="currentColor"/>
+      <g fill="#fff" fill-opacity=".88">
+        <path d="M16 17c-2 0-3.5 1.5-3.5 3.2 0 1.2 1 2 2.2 2 .5 0 .9-.2 1.3-.2s.8.2 1.3.2c1.2 0 2.2-.8 2.2-2 0-1.7-1.5-3.2-3.5-3.2z"/>
+        <ellipse cx="12.7" cy="14.8" rx="1.1" ry="1.4"/>
+        <ellipse cx="19.3" cy="14.8" rx="1.1" ry="1.4"/>
+        <ellipse cx="10.5" cy="17.2" rx=".95" ry="1.25"/>
+        <ellipse cx="21.5" cy="17.2" rx=".95" ry="1.25"/>
+      </g>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5.5 4.5c0-.8.7-1.5 1.5-1.5h2.2c.7 0 1.3.5 1.5 1.2l.9 3.4c.2.8-.1 1.5-.7 1.9l-1.5 1c1 2.4 3 4.4 5.4 5.4l1-1.5c.4-.6 1.1-.9 1.9-.7l3.4.9c.7.2 1.2.8 1.2 1.5V18c0 .8-.7 1.5-1.5 1.5h-1.5C10.5 19.5 4.5 13.5 4.5 6V5z" fill="currentColor" fill-opacity=".12"/>
+    </symbol>
+    <symbol id="icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="5" width="19" height="14" rx="1.5" fill="currentColor" fill-opacity=".08"/>
+      <path d="M3 6.5l9 6.5 9-6.5"/>
+      <path d="M3 18.5l6.5-6M21 18.5l-6.5-6" stroke-opacity=".5" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="icon-location" viewBox="0 0 24 24">
+      <path d="M12 2.5c-4.4 0-8 3.4-8 7.6 0 5.7 8 11.4 8 11.4s8-5.7 8-11.4c0-4.2-3.6-7.6-8-7.6z" fill="currentColor"/>
+      <circle cx="12" cy="10" r="2.8" fill="#fff"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" fill="currentColor" fill-opacity=".08"/>
+      <path d="M3.5 9h17" stroke-width="1.2"/>
+      <path d="M8 3v3.5M16 3v3.5"/>
+      <circle cx="8" cy="13" r=".7" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="13" r=".7" fill="currentColor" stroke="none"/>
+      <circle cx="16" cy="13" r=".7" fill="currentColor" stroke="none"/>
+      <circle cx="8" cy="16.5" r=".7" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="16.5" r=".7" fill="currentColor" stroke="none"/>
+      <circle cx="16" cy="16.5" r=".7" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-quote" viewBox="0 0 24 24">
+      <path d="M4.5 5.5h4.8c.4 0 .7.3.7.7v4.5c0 3-1.7 5-4.5 6-.5.2-1-.2-1-.7v-.6c0-.4.2-.7.6-.8 1.4-.5 2.2-1.4 2.4-2.8H4.5c-.4 0-.7-.3-.7-.7V6.2c0-.4.3-.7.7-.7z" fill="currentColor"/>
+      <path d="M14 5.5h4.8c.4 0 .7.3.7.7v4.5c0 3-1.7 5-4.5 6-.5.2-1-.2-1-.7v-.6c0-.4.2-.7.6-.8 1.4-.5 2.2-1.4 2.4-2.8H14c-.4 0-.7-.3-.7-.7V6.2c0-.4.3-.7.7-.7z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity=".15"/>
+      <path d="M4.5 20.5c0-3.6 3.4-6.5 7.5-6.5s7.5 2.9 7.5 6.5"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 12h15"/>
+      <path d="M13.5 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 6l12 12"/>
+      <path d="M18 6L6 18"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="layout">
+
+  <!-- ============== SIDEBAR ============== -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-mark"><svg><use href="#icon-rose-paw"/></svg></div>
+      <div>
+        <div class="sidebar__brand-name">Rhosyn</div>
+        <div class="sidebar__brand-tagline">Iconography</div>
+      </div>
+    </div>
+
+    <div class="sidebar__section-title">On this page</div>
+    <ul class="sidebar__nav">
+      <li><a href="#hero"><svg><use href="#icon-rose-paw"/></svg> Overview</a></li>
+      <li><a href="#system"><svg><use href="#icon-shield-check"/></svg> System rules</a></li>
+      <li><a href="#brand"><svg><use href="#icon-rose"/></svg> Brand emblems</a></li>
+      <li><a href="#recognition"><svg><use href="#icon-rosette"/></svg> Recognition</a></li>
+      <li><a href="#health"><svg><use href="#icon-dna"/></svg> Health &amp; standards</a></li>
+      <li><a href="#contact"><svg><use href="#icon-phone"/></svg> Contact &amp; nav</a></li>
+      <li><a href="#construction"><svg><use href="#icon-certificate"/></svg> Construction</a></li>
+      <li><a href="#color"><svg><use href="#icon-star"/></svg> Color matrix</a></li>
+      <li><a href="#context"><svg><use href="#icon-quote"/></svg> In context</a></li>
+      <li><a href="#descriptions"><svg><use href="#icon-certificate"/></svg> Descriptions</a></li>
+      <li><a href="#usage"><svg><use href="#icon-arrow-right"/></svg> Usage &amp; code</a></li>
+    </ul>
+
+    <div class="sidebar__section-title">Companion docs</div>
+    <ul class="sidebar__nav">
+      <li><a href="Rhosyn Design System.html"><svg><use href="#icon-arrow-right"/></svg> Design system</a></li>
+      <li><a href="reference/landing_page.html"><svg><use href="#icon-arrow-right"/></svg> Landing page mockup</a></li>
+    </ul>
+
+    <div class="sidebar__meta">
+      Single-color via <code style="background:transparent;color:var(--gold-light);padding:0">currentColor</code>. Sprite at <code style="background:transparent;color:var(--gold-light);padding:0">assets/icons/icons.svg</code>.
+    </div>
+  </aside>
+
+  <!-- ============== MAIN ============== -->
+  <main>
+
+    <!-- ============== HEADER ============== -->
+    <header class="page-header" id="hero">
+      <span class="page-header__eyebrow">Visual reference · 20 icons</span>
+      <h1>Rhosyn <em>Iconography</em></h1>
+      <p class="page-header__lede">A purpose-built mark set for a Welsh-rooted, championship-grade German Shepherd kennel — replacing the rough first-pass icons with a tuned, optically-balanced library.</p>
+      <div class="page-header__intent">
+        <strong>What changed.</strong> All 20 icons rebuilt from scratch on a unified grid (24×24 utility, 32×32 emblems), with consistent stroke weights, round caps/joins, balanced negative space, and a coherent visual voice across four families. Single-color via <code>currentColor</code> so they inherit any brand color contextually.
+      </div>
+
+      <div class="hero-strip" style="margin-top:var(--space-xl)">
+        <div class="hero-cell">
+          <svg><use href="#icon-rose-paw"/></svg>
+          <div class="hero-cell__name">icon-rose-paw</div>
+          <div class="hero-cell__caption">The primary brand emblem — a rose blooming inside a paw print.</div>
+        </div>
+        <div class="hero-cell">
+          <svg><use href="#icon-rosette"/></svg>
+          <div class="hero-cell__name">icon-rosette</div>
+          <div class="hero-cell__caption">Pleated 12-petal show ribbon with cut tails.</div>
+        </div>
+        <div class="hero-cell">
+          <svg><use href="#icon-shield-check"/></svg>
+          <div class="hero-cell__name">icon-shield-check</div>
+          <div class="hero-cell__caption">Heraldic shield with knockout check — health verification.</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============== SYSTEM RULES ============== -->
+    <section class="block" id="system">
+      <div class="block__head">
+        <span class="block__eyebrow">01 · Foundations</span>
+        <h2>System <em>rules</em></h2>
+        <p class="block__sub">Every icon obeys the same construction grid so they read as a family at any size.</p>
+      </div>
+
+      <table class="specs-table">
+        <thead>
+          <tr><th>Property</th><th>Value</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>viewBox (utility)</td><td>0 0 24 24</td><td>Industry standard for line/utility icons; one pixel = one unit at 24px.</td></tr>
+          <tr><td>viewBox (emblem)</td><td>0 0 32 32</td><td>Brand &amp; recognition marks need more grid units for fine detail (rose petals, rosette pleats).</td></tr>
+          <tr><td>Stroke weight</td><td>1.5px (line), 1.75px (arrow/close)</td><td>1.5 reads cleanly at 16–24px; navigation marks bumped to 1.75 for visual weight parity with body text.</td></tr>
+          <tr><td>Caps / joins</td><td>round / round</td><td>Softer, more organic feel matching the Cormorant display type.</td></tr>
+          <tr><td>Color application</td><td><code>currentColor</code></td><td>Single-color icons inherit from CSS <code>color</code> — no hard-coded fills means automatic theme support.</td></tr>
+          <tr><td>Internal contrast</td><td>opacity 0.4–0.7 on secondary fills</td><td>Adds depth to emblems (medal disc, rosette ring) without breaking the single-color contract.</td></tr>
+          <tr><td>Knockout fills</td><td><code>#fff</code> only on shield, location pin, heart-paw</td><td>Where a checkmark or paw needs to read as a hole, white is intentional and fixed.</td></tr>
+          <tr><td>Optical centering</td><td>Visible bounds, not bbox</td><td>Asymmetric icons (arrow, location pin) are nudged to optically center within tile, not mathematically.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============== BRAND ============== -->
+    <section class="block" id="brand">
+      <div class="block__head">
+        <span class="block__eyebrow">02 · Family A</span>
+        <h2>Brand <em>emblems</em></h2>
+        <p class="block__sub">The kennel's identity marks — rose, rose-paw composite, and standalone paw. Always rendered in <code>--rhosyn-red</code>.</p>
+      </div>
+
+      <div class="specimen-grid">
+        <div class="specimen" data-color="red">
+          <div class="specimen__hero"><svg><use href="#icon-rose"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-rose</div>
+            <div class="specimen__use">Heritage section watermark; section dividers; CMS empty-state placeholder.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-rose"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-rose"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-rose"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-rose"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-rose"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="red">
+          <div class="specimen__hero"><svg><use href="#icon-rose-paw"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-rose-paw</div>
+            <div class="specimen__use">Primary lockup mark — header logo, footer, favicon, app icon. The signature emblem.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-rose-paw"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="red">
+          <div class="specimen__hero"><svg><use href="#icon-paw"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-paw</div>
+            <div class="specimen__use">Decorative accent — list bullets, pup-card markers, scroll indicators. Used sparingly.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-paw"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-paw"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-paw"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-paw"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-paw"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== RECOGNITION ============== -->
+    <section class="block" id="recognition">
+      <div class="block__head">
+        <span class="block__eyebrow">03 · Family B</span>
+        <h2>Recognition <em>&amp; achievement</em></h2>
+        <p class="block__sub">Awards, titles, and certifications — all rendered in <code>--gold</code> so the achievement family is visually distinct from brand and utility marks.</p>
+      </div>
+
+      <div class="specimen-grid">
+        <div class="specimen" data-color="gold">
+          <div class="specimen__hero"><svg><use href="#icon-rosette"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-rosette</div>
+            <div class="specimen__use">National wins; hero badge; achievement-stats card. The richest of the gold marks — 12-pleat ribbon with star center.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-rosette"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-rosette"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-rosette"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-rosette"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="gold">
+          <div class="specimen__hero"><svg><use href="#icon-medal"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-medal</div>
+            <div class="specimen__use">Champions count stat; individual title badges. Crossed-ribbon hanging medal with star.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-medal"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-medal"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-medal"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-medal"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="gold">
+          <div class="specimen__hero"><svg><use href="#icon-trophy"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-trophy</div>
+            <div class="specimen__use">National class wins; "Best of Breed" callouts. Two-handled cup on plinth.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-trophy"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-trophy"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-trophy"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-trophy"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="gold">
+          <div class="specimen__hero"><svg><use href="#icon-star"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-star</div>
+            <div class="specimen__use">Reserved — rating systems, featured pup flag. Golden-ratio 5-point star.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-star"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-star"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-star"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-star"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="gold">
+          <div class="specimen__hero"><svg><use href="#icon-certificate"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-certificate</div>
+            <div class="specimen__use">GSDC registration; breed survey results; DNA profile attached. Document with embossed seal.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-certificate"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-certificate"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-certificate"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-certificate"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== HEALTH ============== -->
+    <section class="block" id="health">
+      <div class="block__head">
+        <span class="block__eyebrow">04 · Family C</span>
+        <h2>Health <em>&amp; standards</em></h2>
+        <p class="block__sub">Health-clearance and welfare marks — rendered in <code>--green-health</code> with one exception (heart-paw, in <code>--rhosyn-red</code>).</p>
+      </div>
+
+      <div class="specimen-grid">
+        <div class="specimen" data-color="green">
+          <div class="specimen__hero"><svg><use href="#icon-hip"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-hip</div>
+            <div class="specimen__use">OFA hip rating; dysplasia clearance line. Anatomically-suggestive dual hip socket diagram.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-hip"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-hip"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-hip"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-hip"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="green">
+          <div class="specimen__hero"><svg><use href="#icon-shield-check"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-shield-check</div>
+            <div class="specimen__use">"Excellent" grade; elbow clearance; verification badges. Heraldic shield with knockout check.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-shield-check"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-shield-check"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-shield-check"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-shield-check"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="green">
+          <div class="specimen__hero"><svg><use href="#icon-dna"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-dna</div>
+            <div class="specimen__use">Degenerative myelopathy genetic test; pedigree DNA verification. Double helix with crossbars.</div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-dna"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-dna"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-dna"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-dna"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="red">
+          <div class="specimen__hero"><svg><use href="#icon-heart-paw"/></svg></div>
+          <div>
+            <div class="specimen__name">icon-heart-paw</div>
+            <div class="specimen__use">Puppy-pack inclusions; "we care" messaging. Filled heart with knockout paw print. <em style="font-style:italic">Always red, never green.</em></div>
+          </div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-heart-paw"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-heart-paw"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-heart-paw"/></svg><span class="specimen__size-label">32</span></div>
+            <div class="specimen__size"><svg width="48" height="48"><use href="#icon-heart-paw"/></svg><span class="specimen__size-label">48</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== CONTACT & NAV ============== -->
+    <section class="block" id="contact">
+      <div class="block__head">
+        <span class="block__eyebrow">05 · Family D</span>
+        <h2>Contact <em>&amp; navigation</em></h2>
+        <p class="block__sub">Utility line icons. Render in <code>--text-primary</code> by default; recolor via <code>currentColor</code> as the surface demands.</p>
+      </div>
+
+      <div class="specimen-grid">
+        <div class="specimen" data-color="charcoal">
+          <div class="specimen__hero"><svg><use href="#icon-phone"/></svg></div>
+          <div><div class="specimen__name">icon-phone</div><div class="specimen__use">"Call" CTA; phone number row in footer / contact block.</div></div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-phone"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-phone"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-phone"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-phone"/></svg><span class="specimen__size-label">32</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="charcoal">
+          <div class="specimen__hero"><svg><use href="#icon-email"/></svg></div>
+          <div><div class="specimen__name">icon-email</div><div class="specimen__use">"Email" CTA; contact form heading; newsletter signup.</div></div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-email"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-email"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-email"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-email"/></svg><span class="specimen__size-label">32</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="charcoal">
+          <div class="specimen__hero"><svg><use href="#icon-location"/></svg></div>
+          <div><div class="specimen__name">icon-location</div><div class="specimen__use">Address row; "find us" CTA; map pin in directions block.</div></div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-location"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-location"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-location"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-location"/></svg><span class="specimen__size-label">32</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="charcoal">
+          <div class="specimen__hero"><svg><use href="#icon-calendar"/></svg></div>
+          <div><div class="specimen__name">icon-calendar</div><div class="specimen__use">Years stat; "by appointment" line; available litter dates.</div></div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-calendar"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-calendar"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-calendar"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-calendar"/></svg><span class="specimen__size-label">32</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="red">
+          <div class="specimen__hero"><svg><use href="#icon-quote"/></svg></div>
+          <div><div class="specimen__name">icon-quote</div><div class="specimen__use">Testimonial card watermark — sized large at low opacity.</div></div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-quote"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-quote"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-quote"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-quote"/></svg><span class="specimen__size-label">32</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="charcoal">
+          <div class="specimen__hero"><svg><use href="#icon-user"/></svg></div>
+          <div><div class="specimen__name">icon-user</div><div class="specimen__use">Testimonial avatar fallback; account / profile placeholder.</div></div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-user"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-user"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-user"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-user"/></svg><span class="specimen__size-label">32</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="red">
+          <div class="specimen__hero"><svg><use href="#icon-arrow-right"/></svg></div>
+          <div><div class="specimen__name">icon-arrow-right</div><div class="specimen__use">Inline links; carousel controls; CTA buttons; "read more" affordance.</div></div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-arrow-right"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-arrow-right"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-arrow-right"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-arrow-right"/></svg><span class="specimen__size-label">32</span></div>
+          </div>
+        </div>
+
+        <div class="specimen" data-color="charcoal">
+          <div class="specimen__hero"><svg><use href="#icon-close"/></svg></div>
+          <div><div class="specimen__name">icon-close</div><div class="specimen__use">Lightbox dismiss; drawer close; modal cancel; tag remove.</div></div>
+          <div class="specimen__sizes">
+            <div class="specimen__size"><svg width="16" height="16"><use href="#icon-close"/></svg><span class="specimen__size-label">16</span></div>
+            <div class="specimen__size"><svg width="20" height="20"><use href="#icon-close"/></svg><span class="specimen__size-label">20</span></div>
+            <div class="specimen__size"><svg width="24" height="24"><use href="#icon-close"/></svg><span class="specimen__size-label">24</span></div>
+            <div class="specimen__size"><svg width="32" height="32"><use href="#icon-close"/></svg><span class="specimen__size-label">32</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== CONSTRUCTION ============== -->
+    <section class="block" id="construction">
+      <div class="block__head">
+        <span class="block__eyebrow">06 · How they're drawn</span>
+        <h2>Construction <em>grid</em></h2>
+        <p class="block__sub">Each icon is built on an 8-unit subgrid with 1-unit padding from the viewBox edge — keeping content inside a 22-unit (or 30-unit, for emblems) safe area. The dashed border below shows the inner safe area.</p>
+      </div>
+
+      <div class="construction-row">
+        <div class="construction-cell">
+          <div class="construction-frame"><svg><use href="#icon-rose-paw"/></svg></div>
+          <div class="construction-cell__caption"><strong>Emblem (32×32)</strong>3 toe pads + main pad + nested rose. Uses opacity 0.22→0.7 for inner depth.</div>
+        </div>
+        <div class="construction-cell">
+          <div class="construction-frame"><svg><use href="#icon-rosette"/></svg></div>
+          <div class="construction-cell__caption"><strong>Rosette (32×32)</strong>12 ellipses rotated 30° around center, then disc, ring, medallion, star.</div>
+        </div>
+        <div class="construction-cell">
+          <div class="construction-frame"><svg><use href="#icon-shield-check"/></svg></div>
+          <div class="construction-cell__caption"><strong>Filled w/ knockout (24×24)</strong>Single filled path; check stroked in <code>#fff</code> at 2px for max readability.</div>
+        </div>
+        <div class="construction-cell">
+          <div class="construction-frame"><svg><use href="#icon-arrow-right"/></svg></div>
+          <div class="construction-cell__caption"><strong>Pure stroke (24×24)</strong>Two paths only: shaft + chevron. 1.75px stroke, round caps.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== COLOR MATRIX ============== -->
+    <section class="block" id="color">
+      <div class="block__head">
+        <span class="block__eyebrow">07 · Color application</span>
+        <h2>Color <em>matrix</em></h2>
+        <p class="block__sub">Each icon family has a default color. Override via <code>currentColor</code> only when context demands it — and never apply gold to a non-recognition icon.</p>
+      </div>
+
+      <div class="color-matrix">
+        <div class="color-cell color-cell--red">
+          <svg><use href="#icon-rose-paw"/></svg>
+          <div class="color-cell__name">Rhosyn red</div>
+          <div class="color-cell__token">--rhosyn-red · #B22234</div>
+          <div class="color-cell__role">Brand emblems, primary CTAs, hover-only links over light surfaces.</div>
+        </div>
+        <div class="color-cell color-cell--gold">
+          <svg><use href="#icon-rosette"/></svg>
+          <div class="color-cell__name">Championship gold</div>
+          <div class="color-cell__token">--gold · #D4AF37</div>
+          <div class="color-cell__role">Recognition family <em>only</em> — rosette, medal, trophy, star, certificate. Reserved color.</div>
+        </div>
+        <div class="color-cell color-cell--green">
+          <svg><use href="#icon-shield-check"/></svg>
+          <div class="color-cell__name">Health green</div>
+          <div class="color-cell__token">--green-health · #228B22</div>
+          <div class="color-cell__role">Health-clearance family — hip, shield-check, dna. Heart-paw is the exception (red).</div>
+        </div>
+        <div class="color-cell color-cell--charcoal">
+          <svg><use href="#icon-phone"/></svg>
+          <div class="color-cell__name">Charcoal</div>
+          <div class="color-cell__token">--gsd-charcoal · #1A1A1A</div>
+          <div class="color-cell__role">Default for utility icons on light surfaces — phone, email, location, calendar, user, close.</div>
+        </div>
+        <div class="color-cell color-cell--inverse">
+          <svg><use href="#icon-rose-paw"/></svg>
+          <div class="color-cell__name">Cream / gold on dark</div>
+          <div class="color-cell__token">#F5F0EB · D4AF37</div>
+          <div class="color-cell__role">On <code style="color:var(--gold-light)">--gsd-charcoal</code> backgrounds — header, footer. Use cream for utility, gold for accent.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== IN CONTEXT ============== -->
+    <section class="block" id="context">
+      <div class="block__head">
+        <span class="block__eyebrow">08 · In situ</span>
+        <h2>In <em>context</em></h2>
+        <p class="block__sub">How the icons read inside real component patterns from the landing page.</p>
+      </div>
+
+      <div class="context-grid">
+
+        <div class="context-card">
+          <div class="context-card__label">Primary CTA</div>
+          <button class="ctx-button"><svg><use href="#icon-phone"/></svg> Call to inquire</button>
+          <div style="margin-top:14px"><button class="ctx-button" style="background:transparent;color:var(--rhosyn-red);border:1.5px solid var(--rhosyn-red)">View available pups <svg><use href="#icon-arrow-right"/></svg></button></div>
+        </div>
+
+        <div class="context-card">
+          <div class="context-card__label">Achievement stats</div>
+          <div class="ctx-stat"><svg><use href="#icon-rosette"/></svg><div><div class="ctx-stat__value">14</div><div class="ctx-stat__label">National wins</div></div></div>
+          <div class="ctx-stat" style="margin-top:8px"><svg><use href="#icon-medal"/></svg><div><div class="ctx-stat__value">38</div><div class="ctx-stat__label">Champions produced</div></div></div>
+        </div>
+
+        <div class="context-card">
+          <div class="context-card__label">Contact block</div>
+          <div class="ctx-contact"><svg><use href="#icon-phone"/></svg><div class="ctx-contact__text">+44 1234 567 890</div></div>
+          <div class="ctx-contact"><svg><use href="#icon-email"/></svg><div class="ctx-contact__text"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4129242d2d2e0133292e32382f6f2439202c312d24">[email&#160;protected]</a></div></div>
+          <div class="ctx-contact"><svg><use href="#icon-location"/></svg><div class="ctx-contact__text">Pen-y-Bryn Farm · Powys, Wales</div></div>
+          <div class="ctx-contact"><svg><use href="#icon-calendar"/></svg><div class="ctx-contact__text">Visits by appointment</div></div>
+        </div>
+
+        <div class="context-card">
+          <div class="context-card__label">Health certifications</div>
+          <div class="ctx-health">
+            <div class="ctx-health__row"><svg><use href="#icon-hip"/></svg><span><strong>OFA Hip:</strong> Excellent</span></div>
+            <div class="ctx-health__row"><svg><use href="#icon-shield-check"/></svg><span><strong>OFA Elbow:</strong> Normal</span></div>
+            <div class="ctx-health__row"><svg><use href="#icon-dna"/></svg><span><strong>DM:</strong> Clear / Clear</span></div>
+          </div>
+        </div>
+
+        <div class="context-card" style="grid-column:span 2">
+          <div class="context-card__label">Testimonial</div>
+          <div class="ctx-quote">
+            <svg><use href="#icon-quote"/></svg>
+            <p>From the moment we collected our pup, the depth of care, structure, and pedigree behind every Rhosyn shepherd was evident. He carries himself like the champions in his line.</p>
+            <cite>— A. Llewellyn · Cardiff</cite>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============== DESCRIPTIONS ============== -->
+    <section class="block" id="descriptions">
+      <div class="block__head">
+        <span class="block__eyebrow">09 · Reference</span>
+        <h2>Visual <em>descriptions</em></h2>
+        <p class="block__sub">A one-line plain-language description of every icon — useful for art-direction handoff, asset briefs, or regenerating the set in another tool.</p>
+      </div>
+
+      <table class="desc-table">
+        <thead>
+          <tr><th></th><th>Name</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+
+          <tr class="desc-family-row"><td colspan="3">Brand emblems</td></tr>
+          <tr data-color="red">
+            <td class="desc-icon"><svg><use href="#icon-rose"/></svg></td>
+            <td class="desc-name">icon-rose</td>
+            <td>A stylised rose blossom seen face-on with layered petals and a tight spiral bud at center; short stem stub at the base, no leaves.</td>
+          </tr>
+          <tr data-color="red">
+            <td class="desc-icon"><svg><use href="#icon-rose-paw"/></svg></td>
+            <td class="desc-name">icon-rose-paw</td>
+            <td>A composite mark: a four-toed dog paw print (three top toes + main pad) with a small rose blossom nested inside the central pad.</td>
+          </tr>
+          <tr data-color="red">
+            <td class="desc-icon"><svg><use href="#icon-paw"/></svg></td>
+            <td class="desc-name">icon-paw</td>
+            <td>A classic dog paw print: one rounded heart-shaped main pad with four oval toe pads above it (two upper, two outer-lower).</td>
+          </tr>
+
+          <tr class="desc-family-row"><td colspan="3">Recognition &amp; achievement</td></tr>
+          <tr data-color="gold">
+            <td class="desc-icon"><svg><use href="#icon-rosette"/></svg></td>
+            <td class="desc-name">icon-rosette</td>
+            <td>A pleated show-ribbon rosette: 12 petal-pleats radiating around a central disc with an inner ring and a five-point star, two notched ribbon tails hanging below.</td>
+          </tr>
+          <tr data-color="gold">
+            <td class="desc-icon"><svg><use href="#icon-medal"/></svg></td>
+            <td class="desc-name">icon-medal</td>
+            <td>A circular award medal hanging from two crossed ribbons knotted at the top, with a five-point star centered on the disc.</td>
+          </tr>
+          <tr data-color="gold">
+            <td class="desc-icon"><svg><use href="#icon-trophy"/></svg></td>
+            <td class="desc-name">icon-trophy</td>
+            <td>A two-handled championship cup sitting on a short stem and rectangular base plinth; classic loving-cup silhouette.</td>
+          </tr>
+          <tr data-color="gold">
+            <td class="desc-icon"><svg><use href="#icon-star"/></svg></td>
+            <td class="desc-name">icon-star</td>
+            <td>A solid five-point star with golden-ratio proportions, drawn from a single continuous outline.</td>
+          </tr>
+          <tr data-color="gold">
+            <td class="desc-icon"><svg><use href="#icon-certificate"/></svg></td>
+            <td class="desc-name">icon-certificate</td>
+            <td>A horizontal certificate document with a thin inner border and two text lines, plus a circular award seal with two ribbon tails attached at the bottom-center.</td>
+          </tr>
+
+          <tr class="desc-family-row"><td colspan="3">Health &amp; standards</td></tr>
+          <tr data-color="green">
+            <td class="desc-icon"><svg><use href="#icon-hip"/></svg></td>
+            <td class="desc-name">icon-hip</td>
+            <td>An anatomical hip-joint diagram: two mirrored sockets on left and right with solid femoral-head circles, connected by a curved pelvic arch above and below, and a dashed center axis.</td>
+          </tr>
+          <tr data-color="green">
+            <td class="desc-icon"><svg><use href="#icon-shield-check"/></svg></td>
+            <td class="desc-name">icon-shield-check</td>
+            <td>A solid heraldic shield (flat top, pointed bottom) with a knockout-white check mark centered on the face — verification badge.</td>
+          </tr>
+          <tr data-color="green">
+            <td class="desc-icon"><svg><use href="#icon-dna"/></svg></td>
+            <td class="desc-name">icon-dna</td>
+            <td>A DNA double-helix: two sine-wave strands twisting around a vertical axis, connected by four horizontal rungs, with short flat caps at top and bottom.</td>
+          </tr>
+          <tr data-color="red">
+            <td class="desc-icon"><svg><use href="#icon-heart-paw"/></svg></td>
+            <td class="desc-name">icon-heart-paw</td>
+            <td>A solid heart shape with a knockout-white paw print (main pad + four toe pads) cut out of its center.</td>
+          </tr>
+
+          <tr class="desc-family-row"><td colspan="3">Contact &amp; navigation</td></tr>
+          <tr data-color="charcoal">
+            <td class="desc-icon"><svg><use href="#icon-phone"/></svg></td>
+            <td class="desc-name">icon-phone</td>
+            <td>A classic telephone handset (receiver) tilted at roughly 45°, earpiece upper-left and mouthpiece lower-right, drawn as a single rounded silhouette.</td>
+          </tr>
+          <tr data-color="charcoal">
+            <td class="desc-icon"><svg><use href="#icon-email"/></svg></td>
+            <td class="desc-name">icon-email</td>
+            <td>A horizontal envelope with a visible chevron flap at top and two diagonal side folds, slightly rounded corners.</td>
+          </tr>
+          <tr data-color="charcoal">
+            <td class="desc-icon"><svg><use href="#icon-location"/></svg></td>
+            <td class="desc-name">icon-location</td>
+            <td>A teardrop-shaped map pin (rounded top, pointed bottom) with a circular hole punched through the upper portion.</td>
+          </tr>
+          <tr data-color="charcoal">
+            <td class="desc-icon"><svg><use href="#icon-calendar"/></svg></td>
+            <td class="desc-name">icon-calendar</td>
+            <td>A wall-calendar grid: rounded rectangle body with a horizontal divider near the top, two binding rings rising above, and six date dots arranged in two rows of three.</td>
+          </tr>
+          <tr data-color="red">
+            <td class="desc-icon"><svg><use href="#icon-quote"/></svg></td>
+            <td class="desc-name">icon-quote</td>
+            <td>A pair of solid editorial opening quotation marks ("66"-style curls), side by side, with hollow tails curving down and to the left.</td>
+          </tr>
+          <tr data-color="charcoal">
+            <td class="desc-icon"><svg><use href="#icon-user"/></svg></td>
+            <td class="desc-name">icon-user</td>
+            <td>A simple person silhouette: a circular head above a curved shoulder/torso line — generic avatar fallback.</td>
+          </tr>
+          <tr data-color="red">
+            <td class="desc-icon"><svg><use href="#icon-arrow-right"/></svg></td>
+            <td class="desc-name">icon-arrow-right</td>
+            <td>A right-pointing arrow with a full horizontal shaft and a chevron arrowhead, drawn in stroke (not solid).</td>
+          </tr>
+          <tr data-color="charcoal">
+            <td class="desc-icon"><svg><use href="#icon-close"/></svg></td>
+            <td class="desc-name">icon-close</td>
+            <td>Two diagonal lines crossed to form an X with rounded line caps — a dismiss / close affordance.</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============== USAGE ============== -->
+    <section class="block" id="usage">
+      <div class="block__head">
+        <span class="block__eyebrow">09 · Implementation</span>
+        <h2>Usage <em>&amp; code</em></h2>
+        <p class="block__sub">Two consumption patterns — pick one per page. Don't mix.</p>
+      </div>
+
+      <div class="code-grid">
+        <div>
+          <h4>① External sprite (recommended)</h4>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:var(--space-sm)">One HTTP request, browser-cached, scales to many pages. Reference any icon by id.</p>
+<pre class="code-block"><span class="c-comment">&lt;!-- in &lt;head&gt; (preload optional) --&gt;</span>
+<span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-str">"preload"</span> <span class="c-attr">as</span>=<span class="c-str">"image"</span>
+      <span class="c-attr">href</span>=<span class="c-str">"/assets/icons/icons.svg"</span> <span class="c-tag">/&gt;</span>
+
+<span class="c-comment">&lt;!-- usage anywhere --&gt;</span>
+<span class="c-tag">&lt;svg</span> <span class="c-attr">width</span>=<span class="c-str">"24"</span> <span class="c-attr">height</span>=<span class="c-str">"24"</span> <span class="c-attr">aria-hidden</span>=<span class="c-str">"true"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;use</span> <span class="c-attr">href</span>=<span class="c-str">"/assets/icons/icons.svg#icon-rose-paw"</span><span class="c-tag">/&gt;</span>
+<span class="c-tag">&lt;/svg&gt;</span></pre>
+        </div>
+        <div>
+          <h4>② Inline sprite</h4>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:var(--space-sm)">Paste the &lt;defs&gt; block from <code>icons.svg</code> at top of <code>&lt;body&gt;</code>. Zero extra requests, slightly larger HTML.</p>
+<pre class="code-block"><span class="c-comment">&lt;!-- top of &lt;body&gt; --&gt;</span>
+<span class="c-tag">&lt;svg</span> <span class="c-attr">style</span>=<span class="c-str">"display:none"</span> <span class="c-attr">aria-hidden</span>=<span class="c-str">"true"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;defs&gt;</span> <span class="c-comment">/* paste 20 symbols */</span> <span class="c-tag">&lt;/defs&gt;</span>
+<span class="c-tag">&lt;/svg&gt;</span>
+
+<span class="c-comment">&lt;!-- usage (note: # only) --&gt;</span>
+<span class="c-tag">&lt;svg</span> <span class="c-attr">aria-hidden</span>=<span class="c-str">"true"</span><span class="c-tag">&gt;&lt;use</span> <span class="c-attr">href</span>=<span class="c-str">"#icon-rose-paw"</span><span class="c-tag">/&gt;&lt;/svg&gt;</span></pre>
+        </div>
+      </div>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Sizing &amp; coloring with CSS</h3>
+<pre class="code-block"><span class="c-comment">/* base — applies to every &lt;use&gt; site */</span>
+.icon {
+  width: 1em;          <span class="c-comment">/* matches font-size by default */</span>
+  height: 1em;
+  color: currentColor; <span class="c-comment">/* inherit from parent */</span>
+  flex: none;          <span class="c-comment">/* defend against flex shrink */</span>
+  vertical-align: -0.125em; <span class="c-comment">/* optical baseline */</span>
+}
+
+<span class="c-comment">/* family overrides */</span>
+.icon--gold      { color: var(--gold); }
+.icon--green     { color: var(--green-health); }
+.icon--brand     { color: var(--rhosyn-red); }
+.icon--inverse   { color: #f5f0eb; }
+
+<span class="c-comment">/* common sizes */</span>
+.icon--sm  { width: 16px; height: 16px; }
+.icon--md  { width: 24px; height: 24px; }
+.icon--lg  { width: 32px; height: 32px; }
+.icon--xl  { width: 48px; height: 48px; }</pre>
+
+      <h3 class="subblock__title" style="margin-top:var(--space-xl)">Accessibility</h3>
+      <table class="specs-table">
+        <thead><tr><th>Use case</th><th>Markup</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Decorative</td>
+            <td><code>&lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;</code> — most common; icon already paired with visible text.</td>
+          </tr>
+          <tr>
+            <td>Standalone (no text)</td>
+            <td><code>&lt;svg role="img" aria-label="Close dialog"&gt;…&lt;/svg&gt;</code> — give it an accessible name.</td>
+          </tr>
+          <tr>
+            <td>Interactive button</td>
+            <td>Put the label on the button: <code>&lt;button aria-label="Close"&gt;&lt;svg aria-hidden="true"…&gt;</code>.</td>
+          </tr>
+          <tr>
+            <td>Hit target</td>
+            <td>Minimum 44×44px for any icon-only button. Pad the button, don't size up the SVG.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);margin-top:var(--space-xl)" class="code-grid">
+        <div class="rules">
+          <h4>Do</h4>
+          <ul class="rules__list">
+            <li><strong>Use family colors consistently.</strong> Recognition is gold, health is green, brand is red. The system breaks if mixed.</li>
+            <li><strong>Inherit color via <code>currentColor</code>.</strong> Set <code>color</code> on the parent — never hard-code <code>fill</code> on the SVG.</li>
+            <li><strong>Pair icons with text.</strong> Icons are always supplementary unless inside a labeled icon-only button.</li>
+            <li><strong>Pad buttons, don't scale icons.</strong> Hit target = 44×44 minimum; icon stays 16–24px.</li>
+            <li><strong>Use the sprite.</strong> Don't paste full <code>&lt;svg&gt;</code> blocks per usage — bloats HTML.</li>
+          </ul>
+        </div>
+        <div class="rules donts">
+          <h4>Don't</h4>
+          <ul class="rules__list">
+            <li><strong>Don't apply gold to non-recognition icons.</strong> Gold is reserved — it dilutes when used decoratively.</li>
+            <li><strong>Don't recolor heart-paw green.</strong> It's a brand expression, not a health mark, even though the file lives in the health family.</li>
+            <li><strong>Don't add drop shadows or gradients.</strong> The icons are flat by design; depth lives in the brand emblem opacity layers only.</li>
+            <li><strong>Don't crop the safe area.</strong> 1-unit padding inside the viewBox is non-negotiable — never zoom the icon to "fit".</li>
+            <li><strong>Don't rotate or mirror.</strong> Arrow has only one direction (right); for "back" use <code>transform:scaleX(-1)</code> in CSS, not a new SVG.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <span>Rhosyn Iconography · 20 marks · v1.0</span>
+      <span>Sprite: <code>assets/icons/icons.svg</code> · Individual files: <code>assets/icons/icon-*.svg</code></span>
+    </footer>
+  </main>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

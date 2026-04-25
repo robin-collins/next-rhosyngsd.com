@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Grayscale Stylised Rose Blossom Icon</title>
+  <desc id="desc">A grayscale face-on rose blossom with layered petals, a tight spiral bud at the center, and a short stem stub at the base with no leaves.</desc>
+
+  <g stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#2B2B2B" d="M256 76c46 0 76 31 87 70 39-15 84-3 107 32 25 38 10 87-25 115 32 31 41 80 14 117-28 39-80 45-120 26-18 39-54 67-100 61-45-6-74-44-82-86-42 6-87-15-103-56-17-44 8-86 45-107-24-37-23-87 9-120 33-34 82-30 117-6 10-35 29-46 51-46z"/>
+
+    <path fill="#555555" d="M256 128c34-34 84-21 98 26 46-12 82 27 63 70 41 24 39 78-3 101 17 45-23 84-69 68-21 43-81 45-103 4-45 19-88-19-75-67-45-19-53-76-13-104-20-43 19-89 65-74 9-20 22-24 37-24z"/>
+
+    <path fill="#8A8A8A" d="M256 178c24-23 60-10 67 22 32-6 57 24 42 54 29 18 24 59-8 73 10 33-22 60-53 47-16 30-59 30-74 0-31 13-63-15-52-48-33-14-38-56-7-74-14-31 12-61 44-53 8-16 22-21 41-21z"/>
+
+    <path fill="#DADADA" d="M256 221c16-15 40-7 45 15 22-4 38 16 28 36 20 12 16 40-6 49 6 22-15 40-36 31-11 20-39 20-49 0-21 9-42-10-35-31-22-9-25-38-5-50-9-20 8-41 29-36 6-10 15-14 29-14z"/>
+
+    <path fill="none" d="M268 248c20 4 26 28 9 39-16 10-40-2-40-22 0-25 29-41 58-27 31 14 36 55 10 78-28 25-76 13-91-22"/>
+
+    <path fill="none" stroke="#111111" stroke-width="22" d="M256 456v38"/>
+  </g>
+</svg>
