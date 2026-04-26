@@ -21,11 +21,16 @@ import {
 import type { PedigreeResponse, PedigreeNode } from "@/lib/schemas/dog";
 import type { LinebreedingAnalysis } from "@/lib/linebreeding";
 
+export interface PdfPhoto {
+  url: string;
+  aspect: number; // width / height
+}
+
 interface PedigreePDFProps {
   pedigree: PedigreeResponse;
   linebreeding: LinebreedingAnalysis;
-  /** Map of dog name → absolute photo URL */
-  photos?: Record<string, string>;
+  /** Map of dog name → absolute photo URL (+ aspect ratio for letterboxing) */
+  photos?: Record<string, PdfPhoto>;
 }
 
 // A4 landscape: 842 × 595 pt. 8mm (~23pt) margins leaves ~796 × 549 usable.
@@ -83,11 +88,6 @@ const styles = StyleSheet.create({
     marginBottom: HERO_MB,
     height: HERO_H,
   },
-  heroPhoto: {
-    width: 106,
-    height: HERO_H,
-    objectFit: "cover",
-  },
   heroBody: {
     flex: 1,
   },
@@ -124,11 +124,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     overflow: "hidden",
   },
-  cellPhoto: {
-    maxWidth: "100%",
-    maxHeight: "100%",
-    objectFit: "contain",
-  },
   cellText: {
     paddingLeft: 3,
     paddingRight: 3,
@@ -157,27 +152,35 @@ function slotFor(path: string): number {
 
 function AncestorCell({
   node,
-  photoUrl,
+  photo,
   width,
   height,
   gen,
 }: {
   node: PedigreeNode;
-  photoUrl: string | undefined;
+  photo: PdfPhoto | undefined;
   width: number;
   height: number;
   gen: number;
 }) {
   const photoH = GEN_PHOTO_H[gen] ?? 0;
   const nameSize = GEN_NAME_SIZE[gen] ?? 6;
-  const showPhoto = photoH > 0 && photoH < height - 6 && photoUrl;
+  const showPhoto = photoH > 0 && photoH < height - 6 && photo;
+
+  // Fit the photo into the (cell width, photoH) box while preserving its
+  // true aspect ratio. Without this, @react-pdf/renderer stretches the
+  // pixels to fill any fixed width+height assigned to Image.
+  const aspect = photo?.aspect ?? 4 / 3;
+  const fitByHeight = photoH * aspect;
+  const imgW = Math.min(width, fitByHeight);
+  const imgH = imgW / aspect;
 
   return (
     <View style={[styles.cell, { width, height }]} wrap={false}>
       {showPhoto && (
         <View style={[styles.photoBox, { height: photoH }]}>
           {/* eslint-disable-next-line jsx-a11y/alt-text -- @react-pdf/renderer Image, not HTML img */}
-          <Image src={photoUrl!} style={styles.cellPhoto} />
+          <Image src={photo.url} style={{ width: imgW, height: imgH }} />
         </View>
       )}
       <View style={styles.cellText}>
@@ -218,6 +221,8 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
   }
 
   const heroPhoto = photos[target.name];
+  const heroAspect = heroPhoto?.aspect ?? 4 / 3;
+  const heroImgW = Math.min(HERO_H * heroAspect, 160);
   const heroMetaBits: string[] = [];
   if (target.registration_number) heroMetaBits.push(target.registration_number);
   if (target.sex) heroMetaBits.push(target.sex === "M" ? "Male" : "Female");
@@ -244,7 +249,10 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
         <View style={styles.hero}>
           {heroPhoto && (
             // eslint-disable-next-line jsx-a11y/alt-text -- @react-pdf/renderer Image
-            <Image src={heroPhoto} style={styles.heroPhoto} />
+            <Image
+              src={heroPhoto.url}
+              style={{ width: heroImgW, height: HERO_H }}
+            />
           )}
           <View style={styles.heroBody}>
             <Text style={styles.heroName}>
@@ -270,7 +278,7 @@ export const PedigreePDF: React.FC<PedigreePDFProps> = ({
                     <AncestorCell
                       key={`${gen}-${slot}-${node.id}`}
                       node={node}
-                      photoUrl={photos[node.name]}
+                      photo={photos[node.name]}
                       width={w}
                       height={cellH}
                       gen={gen}

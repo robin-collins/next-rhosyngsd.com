@@ -12,7 +12,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { renderToStream } from "@react-pdf/renderer";
 import type { PedigreeResponse } from "@/lib/schemas/dog";
 import type { LinebreedingAnalysis } from "@/lib/linebreeding";
-import { PedigreePDF } from "@/lib/pdf/PedigreePDF";
+import { PedigreePDF, type PdfPhoto } from "@/lib/pdf/PedigreePDF";
 import { getDogPhotos, getPrimaryPhotosByDogNames } from "@/lib/dog-photos";
 
 export async function GET(
@@ -67,18 +67,44 @@ export async function GET(
       return `${origin}${url.startsWith("/") ? url : `/${url}`}`;
     };
 
-    const photoMap: Record<string, string> = {};
+    // Payload dog-photos imageSizes: thumbnail 400×400 (1:1), carousel
+    // 1200×800 (3:2), fullsize 2400×1600 (3:2). Pick the aspect that
+    // matches the variant we actually load so the PDF can letterbox.
+    const photoMap: Record<string, PdfPhoto> = {};
     const targetHero = targetPhotos[0];
     if (targetHero) {
       const src =
         targetHero.fullsizeUrl || targetHero.carouselUrl || targetHero.url;
       const abs = absolutize(src);
-      if (abs) photoMap[pedigreeData.target.name] = abs;
+      if (abs) {
+        const aspect =
+          targetHero.fullsizeUrl
+            ? 2400 / 1600
+            : targetHero.carouselUrl
+              ? 1200 / 800
+              : targetHero.width && targetHero.height
+                ? targetHero.width / targetHero.height
+                : 4 / 3;
+        photoMap[pedigreeData.target.name] = { url: abs, aspect };
+      }
     }
+    // Prefer the carousel (3:2) or full-size variant over the thumbnail,
+    // which is a square (1:1) centre-cropped by Payload — landscape dog
+    // photos lose their top/bottom in the thumbnail and look cropped
+    // even after letterboxing in the PDF.
     for (const [name, photo] of ancestorPhotos.entries()) {
-      const src = photo.thumbnailUrl || photo.carouselUrl || photo.url;
+      const src = photo.carouselUrl || photo.fullsizeUrl || photo.url;
       const abs = absolutize(src);
-      if (abs) photoMap[name] = abs;
+      if (abs) {
+        const aspect = photo.carouselUrl
+          ? 1200 / 800
+          : photo.fullsizeUrl
+            ? 2400 / 1600
+            : photo.width && photo.height
+              ? photo.width / photo.height
+              : 4 / 3;
+        photoMap[name] = { url: abs, aspect };
+      }
     }
 
     const pdfStream = await renderToStream(
