@@ -7,6 +7,7 @@ import {
   type Dog,
   type ProgenyResponse,
 } from "@/lib/schemas/dog";
+import { getPrimaryPhotosByDogNames } from "@/lib/dog-photos";
 import { z } from "zod";
 
 /**
@@ -150,6 +151,16 @@ export async function GET(
     // Calculate total pages
     const totalPages = Math.ceil(total / limit);
 
+    // Fetch primary photo per dog in a single query, keyed by name
+    const photoMap = await getPrimaryPhotosByDogNames(
+      validatedProgeny.map((d) => d.name),
+    );
+    const photos: Record<string, string> = {};
+    for (const [name, photo] of photoMap.entries()) {
+      const url = photo.thumbnailUrl || photo.carouselUrl || photo.url;
+      if (url) photos[name] = url;
+    }
+
     // Validate response with Zod schema
     const response = ProgenyResponseSchema.parse({
       progeny: validatedProgeny,
@@ -157,6 +168,7 @@ export async function GET(
       page,
       limit,
       totalPages,
+      photos,
       cached: false,
     });
 

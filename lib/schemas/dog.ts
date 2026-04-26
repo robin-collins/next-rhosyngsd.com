@@ -302,6 +302,8 @@ export const ProgenyResponseSchema = z.object({
   page: z.number().int().min(1),
   limit: z.number().int().min(1).max(100),
   totalPages: z.number().int().min(0),
+  /** Map of dog name → primary photo URL (thumbnail). Missing keys = no photo. */
+  photos: z.record(z.string(), z.string()).optional(),
   cached: z.boolean().optional(),
 });
 

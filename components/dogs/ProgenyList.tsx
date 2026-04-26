@@ -36,6 +36,7 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
   initialSexFilter = "all",
 }) => {
   const [progeny, setProgeny] = useState<Dog[]>([]);
+  const [photos, setPhotos] = useState<Record<string, string>>({});
   const [total, setTotal] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
@@ -71,8 +72,10 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
 
         if (append) {
           setProgeny((prev) => [...prev, ...data.progeny]);
+          setPhotos((prev) => ({ ...prev, ...(data.photos ?? {}) }));
         } else {
           setProgeny(data.progeny);
+          setPhotos(data.photos ?? {});
         }
 
         setTotal(data.total);
@@ -222,7 +225,7 @@ export const ProgenyList: React.FC<ProgenyListProps> = ({
           <DogCard
             key={dog.id}
             dog={dog}
-            photoUrl={null} // Photos would need to be fetched separately if needed
+            photoUrl={photos[dog.name] ?? null}
           />
         ))}
       </DogCardGrid>
