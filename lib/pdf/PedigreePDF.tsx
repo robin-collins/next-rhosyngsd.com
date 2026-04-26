@@ -118,11 +118,16 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     justifyContent: "flex-start",
   },
-  cellPhoto: {
+  photoBox: {
     width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
+  },
+  cellPhoto: {
+    maxWidth: "100%",
+    maxHeight: "100%",
     objectFit: "contain",
-    objectPositionX: "center",
-    objectPositionY: "center",
   },
   cellText: {
     paddingLeft: 3,
@@ -170,11 +175,10 @@ function AncestorCell({
   return (
     <View style={[styles.cell, { width, height }]} wrap={false}>
       {showPhoto && (
-        // eslint-disable-next-line jsx-a11y/alt-text -- @react-pdf/renderer Image, not HTML img
-        <Image
-          src={photoUrl!}
-          style={[styles.cellPhoto, { height: photoH }]}
-        />
+        <View style={[styles.photoBox, { height: photoH }]}>
+          {/* eslint-disable-next-line jsx-a11y/alt-text -- @react-pdf/renderer Image, not HTML img */}
+          <Image src={photoUrl!} style={styles.cellPhoto} />
+        </View>
       )}
       <View style={styles.cellText}>
         <Text style={[styles.cellName, { fontSize: nameSize }]}>
