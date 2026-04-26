@@ -239,14 +239,14 @@
     border-radius: 2px; cursor: pointer; border: none;
     transition: all 0.3s var(--ease-smooth);
   }
-  .btn--primary { background: var(--rhosyn-red); color: #fff; box-shadow: var(--shadow-md); }
-  .btn--primary:hover { background: var(--rhosyn-crimson); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-  .btn--secondary { background: transparent; color: var(--text-primary); border: 2px solid var(--text-primary); }
-  .btn--secondary:hover { background: var(--text-primary); color: #fff; }
-  .btn--gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--gsd-black); box-shadow: var(--shadow-gold); }
-  .btn--gold:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); transform: translateY(-2px); }
-  .btn--ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-  .btn--ghost:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.5); }
+  .btn-primary { background: var(--rhosyn-red); color: #fff; box-shadow: var(--shadow-md); }
+  .btn-primary:hover { background: var(--rhosyn-crimson); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-secondary { background: transparent; color: var(--text-primary); border: 2px solid var(--text-primary); }
+  .btn-secondary:hover { background: var(--text-primary); color: #fff; }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: var(--gsd-black); box-shadow: var(--shadow-gold); }
+  .btn-gold:hover { background: linear-gradient(135deg, var(--gold-light), var(--gold)); transform: translateY(-2px); }
+  .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.5); }
 
   .btn-stage--dark { background: var(--gsd-charcoal); padding: var(--space-lg); border-radius: 4px; }
 
@@ -1117,16 +1117,16 @@ theme: {
 
       <h3 class="subblock__title">On light backgrounds</h3>
       <div class="btn-row" style="background:#fff; padding:var(--space-lg); border-radius:4px; border:1px solid var(--hairline);">
-        <button class="btn btn--primary">Inquire About Puppies</button>
-        <button class="btn btn--secondary">Learn More</button>
-        <button class="btn btn--gold">View Champions</button>
+        <button class="btn btn-primary">Inquire About Puppies</button>
+        <button class="btn btn-secondary">Learn More</button>
+        <button class="btn btn-gold">View Champions</button>
       </div>
 
       <h3 class="subblock__title" style="margin-top:var(--space-xl)">On dark backgrounds</h3>
       <div class="btn-row btn-stage--dark">
-        <button class="btn btn--primary">Inquire About Puppies</button>
-        <button class="btn btn--ghost">Call Stephen</button>
-        <button class="btn btn--gold">View Champions</button>
+        <button class="btn btn-primary">Inquire About Puppies</button>
+        <button class="btn btn-ghost">Call Stephen</button>
+        <button class="btn btn-gold">View Champions</button>
       </div>
 
       <h3 class="subblock__title" style="margin-top:var(--space-xl)">Specifications</h3>

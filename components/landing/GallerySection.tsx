@@ -153,10 +153,10 @@ export default function GallerySection({
 
   return (
     <>
-      <section id="gallery" className="bg-[#2a2a2a] py-24">
+      <section id="gallery" className="bg-[#2a2a2a] py-3xl">
         <div className="container mx-auto px-4">
           {/* Header */}
-          <div className="animate-fade-in mb-16 text-center">
+          <div className="animate-fade-in mb-2xl text-center">
             <div className="mb-4 inline-flex items-center gap-3">
               <div className="h-[2px] w-12 bg-[#d4af37]" />
               <span className="text-sm font-medium tracking-wider text-[#d4af37] uppercase">
@@ -170,7 +170,7 @@ export default function GallerySection({
           </div>
 
           {/* Masonry Grid */}
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-md md:grid-cols-3 xl:grid-cols-4">
             {images.map((image, index) => (
               <div
                 key={index}

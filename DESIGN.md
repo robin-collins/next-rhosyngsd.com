@@ -2,6 +2,10 @@
 
 > **The canonical, authoritative design system for this project is `Rhosyn_Design_System.html` in the repository root.** Open it in a browser and read it end-to-end before writing or modifying any component, page, layout, or stylesheet. This markdown file is a stub pointer — the HTML document supersedes any conflicting guidance in markdown form.
 
+## Naming Decisions
+
+**Button class naming:** Single-hyphen convention (`.btn-primary`, `.btn-secondary`, `.btn-gold`, `.btn-ghost`). This aligns with the implementation in `app/globals.css` and is more natural in Tailwind-adjacent codebases. The design system HTML was updated on 2026-04-26 to match the code convention.
+
 ## Where to look
 
 | For…                                          | Open                                                  |
