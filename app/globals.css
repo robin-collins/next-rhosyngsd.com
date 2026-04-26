@@ -787,14 +787,14 @@ html:not([data-theme]) h6 {
 
 /* Print Styles */
 @media print {
-  /* Page Setup */
+  /* Page Setup — single A4 landscape page for the pedigree */
   @page {
     size: A4 landscape;
-    margin: 1cm 1.5cm;
+    margin: 10mm 12mm;
   }
 
   @page :first {
-    margin-top: 1.5cm;
+    margin-top: 10mm;
   }
 
   /* Reset body and general elements */
@@ -937,27 +937,54 @@ html:not([data-theme]) h6 {
     fill: none !important;
   }
 
-  /* Pedigree page hero — compact full-width in print */
-  .pedigree-hero {
-    margin-bottom: 6pt !important;
-    break-inside: avoid;
-  }
-  .pedigree-hero h1 {
-    font-size: 16pt !important;
-    margin-top: 4pt !important;
-    margin-bottom: 0 !important;
-    color: #000 !important;
-  }
-  .pedigree-hero .section-label {
-    display: none !important;
+  /* Keep the pedigree-hero <header> visible even though the global
+   * rule above hides <header> elements */
+  header.pedigree-hero {
+    display: block !important;
+    margin: 0 0 4pt 0 !important;
   }
 
-  /* Rigid-grid pedigree layout (replaces old SVG chart) */
+  /* Page budget on A4 landscape with 10mm top/bottom, 12mm side margins:
+   * usable ≈ 277 × 190 mm (~786 × 538 pt). Hero 60pt + metadata 16pt +
+   * grid 445pt + gaps + header ≈ 540pt total. */
+
+  /* Metadata card — inline row, tiny */
+  .pedigree-hero + dl {
+    display: block !important;
+    clear: both !important;
+    padding: 0 !important;
+    margin: 0 0 6pt 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: 7.5pt !important;
+    line-height: 1.2 !important;
+  }
+  .pedigree-hero + dl > div {
+    display: inline !important;
+    margin-right: 10pt !important;
+  }
+  .pedigree-hero + dl dt {
+    display: inline !important;
+    font-size: 6.5pt !important;
+    letter-spacing: 0.1em !important;
+    color: #555 !important;
+    margin-right: 3pt !important;
+  }
+  .pedigree-hero + dl dd {
+    display: inline !important;
+    margin: 0 !important;
+    font-size: 7.5pt !important;
+    font-weight: 600 !important;
+    color: #000 !important;
+  }
+
+  /* Rigid grid — sized to fill the remaining page height */
   .pedigree-grid {
     width: 100% !important;
     min-width: 0 !important;
-    grid-template-rows: repeat(32, minmax(16pt, 1fr)) !important;
-    gap: 1.5pt !important;
+    height: 445pt !important;
+    grid-template-rows: repeat(32, 1fr) !important;
+    gap: 1pt !important;
     padding: 0 !important;
     page-break-inside: avoid;
   }
@@ -974,12 +1001,35 @@ html:not([data-theme]) h6 {
     background: white !important;
   }
   .pedigree-grid [class*="border-hairline"] {
-    border-color: #333 !important;
+    border-color: #555 !important;
   }
-  /* Keep ancestor images in print */
   .pedigree-grid img {
     max-width: none !important;
-    max-height: none !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+  }
+  /* Shrink typography inside cells so everything fits */
+  .pedigree-grid .font-display {
+    font-size: 7pt !important;
+    line-height: 1.1 !important;
+  }
+  .pedigree-grid [class*="text-[15px]"],
+  .pedigree-grid [class*="text-[13px]"] {
+    font-size: 7.5pt !important;
+  }
+  .pedigree-grid [class*="text-[11.5px]"] {
+    font-size: 6.5pt !important;
+  }
+  .pedigree-grid [class*="text-[10.5px]"] {
+    font-size: 6pt !important;
+  }
+  .pedigree-grid [class*="text-[9.5px]"] {
+    font-size: 5.5pt !important;
+  }
+  .pedigree-grid [class*="text-secondary"],
+  .pedigree-grid [class*="text-muted"] {
+    font-size: 5.5pt !important;
+    color: #555 !important;
   }
 
   /* Dog Profile Specific */

@@ -122,9 +122,9 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
       </div>
 
       <main className="container mx-auto max-w-container px-lg pt-8 pb-2xl md:pt-12 md:pb-3xl print:p-0">
-        {/* Cinematic full-width hero with overlaid name */}
+        {/* Cinematic full-width hero with overlaid name (screen only) */}
         <header className="pedigree-hero relative mb-6 overflow-hidden rounded-lg">
-          <div className="bg-soft-gray relative aspect-[21/9] w-full print:aspect-[5/2]">
+          <div className="bg-soft-gray relative aspect-[21/9] w-full print:hidden">
             {heroPhoto ? (
               <Image
                 src={
@@ -150,11 +150,11 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
             )}
             {/* Gradient for name legibility */}
             <div
-              className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent print:hidden"
+              className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
               aria-hidden="true"
             />
             {/* Overlay content */}
-            <div className="absolute inset-x-0 bottom-0 px-6 py-6 md:px-10 md:py-8 print:hidden">
+            <div className="absolute inset-x-0 bottom-0 px-6 py-6 md:px-10 md:py-8">
               <span className="mb-2 inline-block text-[10px] font-semibold tracking-[0.22em] text-white/85 uppercase">
                 5-Generation Pedigree
               </span>
@@ -165,9 +165,32 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
               </h1>
             </div>
           </div>
-          {/* Print-only name block (no gradient overlay) */}
-          <div className="hidden print:mt-3 print:block">
-            <h1 className="font-display text-2xl font-semibold leading-tight text-black">
+          {/* Print-only compact hero: small photo + name + dob beside it */}
+          <div className="hidden print:flex print:items-center print:gap-3">
+            <div className="print:bg-white relative h-[60pt] w-[100pt] flex-none overflow-hidden print:block hidden">
+              {heroPhoto ? (
+                <Image
+                  src={
+                    heroPhoto.fullsizeUrl ||
+                    heroPhoto.carouselUrl ||
+                    heroPhoto.url
+                  }
+                  alt={dogName}
+                  width={200}
+                  height={120}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <Image
+                  src="/icons/animal-image-placeholder.svg"
+                  alt=""
+                  width={200}
+                  height={120}
+                  className="h-full w-full object-contain opacity-50"
+                />
+              )}
+            </div>
+            <h1 className="font-display text-[14pt] font-semibold leading-tight text-black">
               {pedigree.target.titles
                 ? `${pedigree.target.titles} ${dogName}`
                 : dogName}
