@@ -6,6 +6,21 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
 
+/**
+ * Convert an absolute PayloadCMS URL to a relative path.
+ * PayloadCMS prefixes URLs with PAYLOAD_PUBLIC_SERVER_URL (e.g.
+ * https://rhosyngsd.com), but we want relative paths so next/image
+ * works in both dev and production.
+ */
+function toRelativeUrl(url: string | undefined): string | undefined {
+  if (!url) return url;
+  try {
+    return new URL(url).pathname;
+  } catch {
+    return url;
+  }
+}
+
 export interface DogPhotoData {
   id: string | number;
   url: string;
@@ -53,10 +68,13 @@ export async function getDogPhotos(dogName: string): Promise<DogPhotoData[]> {
 
       return {
         id: photo.id,
-        url: typeof photoData.url === "string" ? photoData.url : "",
-        thumbnailUrl: photoData.sizes?.thumbnail?.url,
-        carouselUrl: photoData.sizes?.carousel?.url,
-        fullsizeUrl: photoData.sizes?.fullsize?.url,
+        url:
+          typeof photoData.url === "string"
+            ? (toRelativeUrl(photoData.url) ?? "")
+            : "",
+        thumbnailUrl: toRelativeUrl(photoData.sizes?.thumbnail?.url),
+        carouselUrl: toRelativeUrl(photoData.sizes?.carousel?.url),
+        fullsizeUrl: toRelativeUrl(photoData.sizes?.fullsize?.url),
         caption: photoData.caption || null,
         displayOrder: photoData.displayOrder || 0,
         width: photoData.width,
@@ -106,10 +124,13 @@ export async function getDogPhotosByDogId(
 
       return {
         id: photo.id,
-        url: typeof photoData.url === "string" ? photoData.url : "",
-        thumbnailUrl: photoData.sizes?.thumbnail?.url,
-        carouselUrl: photoData.sizes?.carousel?.url,
-        fullsizeUrl: photoData.sizes?.fullsize?.url,
+        url:
+          typeof photoData.url === "string"
+            ? (toRelativeUrl(photoData.url) ?? "")
+            : "",
+        thumbnailUrl: toRelativeUrl(photoData.sizes?.thumbnail?.url),
+        carouselUrl: toRelativeUrl(photoData.sizes?.carousel?.url),
+        fullsizeUrl: toRelativeUrl(photoData.sizes?.fullsize?.url),
         caption: photoData.caption || null,
         displayOrder: photoData.displayOrder || 0,
         width: photoData.width,

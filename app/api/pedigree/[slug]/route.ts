@@ -66,33 +66,38 @@ export async function GET(
     }
 
     // Execute recursive CTE query for pedigree with linebreeding
+    // NOTE: Postgres disallows LIMIT/ORDER BY directly in the anchor of a
+    // WITH RECURSIVE CTE. The base case is wrapped in a subquery so LIMIT 1
+    // lives inside it rather than as a modifier of the anchor term.
     const pedigreeQuery = `
       WITH RECURSIVE pedigree AS (
         -- BASE CASE: Target dog (generation 0)
-        SELECT
-          id,
-          name,
-          sex,
-          date_of_birth,
-          sire,
-          dam,
-          registration_number,
-          titles,
-          obedience,
-          grade,
-          hip_score,
-          elbow_score,
-          classification,
-          certifications,
-          hneg,
-          ''::TEXT AS path,
-          0 AS gen,
-          name AS ancestor_name,
-          NULL::INTEGER AS primary_photo_id
-        FROM dogs
-        WHERE normalize_dog_name(name) = normalize_dog_name($1)
-          AND activated = TRUE
-        LIMIT 1
+        SELECT * FROM (
+          SELECT
+            id,
+            name,
+            sex,
+            date_of_birth,
+            sire,
+            dam,
+            registration_number,
+            titles,
+            obedience,
+            grade,
+            hip_score,
+            elbow_score,
+            classification,
+            certifications,
+            hneg,
+            ''::TEXT AS path,
+            0 AS gen,
+            name AS ancestor_name,
+            NULL::INTEGER AS primary_photo_id
+          FROM dogs
+          WHERE normalize_dog_name(name) = normalize_dog_name($1)
+            AND activated = TRUE
+          LIMIT 1
+        ) target_dog
 
         UNION ALL
 

@@ -62,30 +62,34 @@ export async function GET(
       `
       WITH RECURSIVE pedigree AS (
         -- Base case: Target dog (generation 0)
-        SELECT
-          id,
-          name,
-          sex,
-          date_of_birth,
-          sire,
-          dam,
-          registration_number,
-          titles,
-          obedience,
-          grade,
-          hip_score,
-          elbow_score,
-          classification,
-          certifications,
-          hneg,
-          colour,
-          ''::TEXT AS path,
-          0 AS gen,
-          name AS ancestor_name
-        FROM dogs
-        WHERE normalize_dog_name(name) = normalize_dog_name($1)
-          AND activated = TRUE
-        LIMIT 1
+        -- Anchor is wrapped in a subquery because Postgres disallows
+        -- LIMIT/ORDER BY directly in the anchor of a WITH RECURSIVE CTE.
+        SELECT * FROM (
+          SELECT
+            id,
+            name,
+            sex,
+            date_of_birth,
+            sire,
+            dam,
+            registration_number,
+            titles,
+            obedience,
+            grade,
+            hip_score,
+            elbow_score,
+            classification,
+            certifications,
+            hneg,
+            colour,
+            ''::TEXT AS path,
+            0 AS gen,
+            name AS ancestor_name
+          FROM dogs
+          WHERE normalize_dog_name(name) = normalize_dog_name($1)
+            AND activated = TRUE
+          LIMIT 1
+        ) target_dog
 
         UNION ALL
 

@@ -133,12 +133,12 @@ export async function GET(
         created_at,
         updated_at,
         CASE
-          WHEN $2 IS NOT NULL AND normalize_dog_name(sire) = normalize_dog_name($2)
-           AND $3 IS NOT NULL AND normalize_dog_name(dam) = normalize_dog_name($3)
+          WHEN $2::text IS NOT NULL AND normalize_dog_name(sire) = normalize_dog_name($2::text)
+           AND $3::text IS NOT NULL AND normalize_dog_name(dam) = normalize_dog_name($3::text)
           THEN 'full'
-          WHEN $2 IS NOT NULL AND normalize_dog_name(sire) = normalize_dog_name($2)
+          WHEN $2::text IS NOT NULL AND normalize_dog_name(sire) = normalize_dog_name($2::text)
           THEN 'paternal'
-          WHEN $3 IS NOT NULL AND normalize_dog_name(dam) = normalize_dog_name($3)
+          WHEN $3::text IS NOT NULL AND normalize_dog_name(dam) = normalize_dog_name($3::text)
           THEN 'maternal'
           ELSE 'none'
         END AS sibling_category
@@ -146,9 +146,9 @@ export async function GET(
       WHERE activated = TRUE
         AND id != $1
         AND (
-          ($2 IS NOT NULL AND normalize_dog_name(sire) = normalize_dog_name($2))
+          ($2::text IS NOT NULL AND normalize_dog_name(sire) = normalize_dog_name($2::text))
           OR
-          ($3 IS NOT NULL AND normalize_dog_name(dam) = normalize_dog_name($3))
+          ($3::text IS NOT NULL AND normalize_dog_name(dam) = normalize_dog_name($3::text))
         )
       ORDER BY sibling_category, date_of_birth DESC NULLS LAST, name
     `;
