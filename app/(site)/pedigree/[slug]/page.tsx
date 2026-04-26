@@ -138,7 +138,16 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
                 priority
                 className="object-cover"
               />
-            ) : null}
+            ) : (
+              <Image
+                src="/icons/animal-image-placeholder.svg"
+                alt=""
+                fill
+                sizes="(max-width: 768px) 60vw, 400px"
+                priority
+                className="object-contain object-center p-8 opacity-30"
+              />
+            )}
             {/* Gradient for name legibility */}
             <div
               className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent print:hidden"

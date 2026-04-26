@@ -69,7 +69,7 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
           }}
           aria-label={`${node.name} — profile`}
         >
-          {photoSrc && (
+          {photoSrc ? (
             <Image
               src={photoSrc}
               alt=""
@@ -82,6 +82,14 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
                     : "(max-width: 1024px) 7vw, 90px"
               }
               className="object-cover object-center"
+            />
+          ) : (
+            <Image
+              src="/icons/animal-image-placeholder.svg"
+              alt=""
+              fill
+              sizes="200px"
+              className="object-contain object-center p-2 opacity-40"
             />
           )}
         </Link>

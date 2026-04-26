@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
         hostname: "rhosyngsd.com",
       },
     ],
+    // Allow next/image to serve local SVGs (e.g. animal-image-placeholder.svg)
+    // with a strict CSP that prevents embedded scripts from executing.
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   typescript: {
     ignoreBuildErrors: true,
