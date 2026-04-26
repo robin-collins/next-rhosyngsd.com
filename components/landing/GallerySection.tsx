@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 
@@ -57,8 +57,11 @@ export default function GallerySection({
 }: GallerySectionProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeImage, setActiveImage] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 
   const openLightbox = (index: number) => {
+    previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
     setActiveImage(index);
     setLightboxOpen(true);
   };
@@ -66,30 +69,87 @@ export default function GallerySection({
   const closeLightbox = useCallback(() => {
     setLightboxOpen(false);
     setActiveImage(null);
+    // Restore focus to the thumbnail that opened the lightbox
+    setTimeout(() => {
+      previouslyFocusedRef.current?.focus();
+    }, 0);
   }, []);
 
   const getLargeImageSrc = (src: string) => {
     return src;
   };
 
-  // Handle keyboard events
+  const goToPrevious = useCallback(() => {
+    if (activeImage === null) return;
+    setActiveImage((activeImage - 1 + images.length) % images.length);
+  }, [activeImage, images.length]);
+
+  const goToNext = useCallback(() => {
+    if (activeImage === null) return;
+    setActiveImage((activeImage + 1) % images.length);
+  }, [activeImage, images.length]);
+
+  const goToFirst = useCallback(() => {
+    setActiveImage(0);
+  }, []);
+
+  const goToLast = useCallback(() => {
+    setActiveImage(images.length - 1);
+  }, [images.length]);
+
+  // Handle keyboard events, focus trap, and restore focus on close
   useEffect(() => {
+    if (!lightboxOpen) return;
+
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    // Focus the close button when dialog opens
+    const focusable = dialog.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    // Focus the close button immediately
+    first?.focus();
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && lightboxOpen) {
+      if (e.key === "Escape") {
+        e.preventDefault();
         closeLightbox();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToPrevious();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goToNext();
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        goToFirst();
+      } else if (e.key === "End") {
+        e.preventDefault();
+        goToLast();
+      } else if (e.key === "Tab") {
+        // Focus trap: cycle through focusable elements
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
       }
     };
 
-    if (lightboxOpen) {
-      document.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
-    }
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [lightboxOpen, closeLightbox]);
+  }, [lightboxOpen, closeLightbox, goToPrevious, goToNext, goToFirst, goToLast]);
 
   return (
     <>
@@ -155,19 +215,20 @@ export default function GallerySection({
       {/* Lightbox Modal */}
       {lightboxOpen && activeImage !== null && (
         <div
+          ref={dialogRef}
           className="animate-fade-in fixed inset-0 z-[2000] flex items-center justify-center bg-black/95"
           onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
-          aria-label="Image lightbox"
+          aria-label="Gallery image viewer"
         >
           {/* Close Button */}
           <button
             onClick={closeLightbox}
             className="absolute top-8 right-8 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 transition-colors duration-300 hover:bg-white/20"
-            aria-label="Close lightbox"
+            aria-label="Close gallery viewer"
           >
-            <X className="h-6 w-6 text-white" />
+            <X className="h-6 w-6 text-white" aria-hidden="true" />
           </button>
 
           {/* Large Image */}
