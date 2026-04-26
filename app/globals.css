@@ -943,16 +943,21 @@ html:not([data-theme]) h6 {
     fill: none !important;
   }
 
-  /* Zero out the main container paddings/margins in print */
+  /* Zero out the main container paddings/margins in print. Lock the
+   * entire pedigree (hero + meta + grid) into a single unbreakable block
+   * so it can never be split across pages. */
   main.container,
   main {
     padding: 0 !important;
     margin: 0 !important;
     max-width: 100% !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 
   /* Keep the pedigree-hero <header> visible even though the global
-   * rule above hides <header> elements */
+   * rule above hides <header> elements. Glue it to the grid that
+   * follows so they can never split across pages. */
   header.pedigree-hero {
     display: block !important;
     margin: 0 0 3pt 0 !important;
@@ -961,7 +966,10 @@ html:not([data-theme]) h6 {
     border: 0 !important;
     border-radius: 0 !important;
     overflow: visible !important;
-    break-inside: avoid;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
 
   /* Print-only hero: small photo + name/details in a compact row */
@@ -1002,17 +1010,22 @@ html:not([data-theme]) h6 {
     display: none !important;
   }
 
-  /* Rigid grid — flush cells, no gaps, no padding, fill remaining height */
+  /* Rigid grid — flush cells, no gaps, no padding, fill remaining height.
+   * A4 landscape usable height ≈ 549pt. Hero + meta ≈ 72pt. Grid gets
+   * the remaining ~460pt with a small safety buffer so hero + grid
+   * always fit on one page together. */
   .pedigree-grid {
     width: 100% !important;
     min-width: 0 !important;
-    height: 470pt !important;
-    max-height: 470pt !important;
+    height: 460pt !important;
+    max-height: 460pt !important;
     grid-template-rows: repeat(32, 1fr) !important;
     gap: 0 !important;
     padding: 0 !important;
-    page-break-inside: avoid;
-    break-inside: avoid;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    break-before: avoid !important;
+    page-break-before: avoid !important;
     overflow: hidden;
     border: 0.5pt solid #000 !important;
   }
@@ -1053,7 +1066,8 @@ html:not([data-theme]) h6 {
     max-height: 100% !important;
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover !important;
+    object-fit: contain !important;
+    object-position: center center !important;
     inset: auto !important;
   }
   /* Photo container: per-generation heights matching the PDF layout.
@@ -1067,23 +1081,23 @@ html:not([data-theme]) h6 {
     background: white !important;
     align-self: stretch !important;
   }
-  /* Gen 1 (spans 16 rows = ~235pt): photo ~78% of cell */
+  /* Gen 1 (spans 16 rows = ~235pt): photo fills most of the cell */
   .pedigree-grid
     > div[style*="span 16"]
     a[aria-label*="profile"] {
     height: 78% !important;
   }
-  /* Gen 2 (spans 8 rows = ~117pt): photo ~65% */
+  /* Gen 2 (spans 8 rows = ~117pt): photo fills most of the cell */
   .pedigree-grid
     > div[style*="span 8"]
     a[aria-label*="profile"] {
-    height: 65% !important;
+    height: 75% !important;
   }
-  /* Gen 3 (spans 4 rows = ~58pt): photo ~50% */
+  /* Gen 3 (spans 4 rows = ~58pt): photo fills most of the cell */
   .pedigree-grid
     > div[style*="span 4"]
     a[aria-label*="profile"] {
-    height: 50% !important;
+    height: 68% !important;
   }
   /* Text area: minimum padding */
   .pedigree-grid div[class*="flex-col"] > div[class*="flex-col"],
