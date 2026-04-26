@@ -95,7 +95,7 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
   }
 
   return (
-    <div className="bg-cream-light min-h-screen print:bg-white">
+    <div className="bg-cream-light min-h-screen pb-16 md:pb-24 print:bg-white print:pb-0">
       {/* Spacer to clear the fixed LandingHeader (~98px) */}
       <div className="h-[98px] print:hidden" aria-hidden="true" />
 
