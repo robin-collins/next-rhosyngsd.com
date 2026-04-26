@@ -58,3 +58,8 @@ logs/
 *.log
 NextJS_Console_Errors.md
 bash_Console_Errors.md
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
