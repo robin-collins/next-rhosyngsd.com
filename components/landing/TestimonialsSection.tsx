@@ -51,6 +51,12 @@ export default function TestimonialsSection({
   useEffect(() => {
     if (isPaused || testimonials.length <= 1) return;
 
+    // Respect reduced motion preference
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
     const interval = setInterval(() => {
       setActiveIndex((current) => (current + 1) % testimonials.length);
     }, 6000);
@@ -113,6 +119,9 @@ export default function TestimonialsSection({
         {/* Carousel Container */}
         <div
           className="testimonials__carousel mx-auto max-w-[900px]"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Customer testimonials"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -129,7 +138,6 @@ export default function TestimonialsSection({
               style={{
                 transform: `translateX(-${activeIndex * 100}%)`,
               }}
-              role="region"
               aria-live="polite"
               aria-atomic="true"
             >
@@ -137,9 +145,12 @@ export default function TestimonialsSection({
                 <div
                   key={index}
                   className="testimonials__slide px-md w-full flex-shrink-0"
-                  role="tabpanel"
-                  id={`testimonial-${index}`}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`Slide ${index + 1} of ${testimonials.length}`}
                   aria-hidden={index !== activeIndex}
+                  id={`testimonial-panel-${index}`}
+                  aria-labelledby={`testimonial-tab-${index}`}
                 >
                   <article className="testimonial-card p-2xl relative rounded-2xl bg-white shadow-lg">
                     {/* Quote Icon */}
@@ -194,6 +205,7 @@ export default function TestimonialsSection({
               {testimonials.map((_, index) => (
                 <button
                   key={index}
+                  id={`testimonial-tab-${index}`}
                   className={`testimonials__dot h-2.5 w-2.5 rounded-full transition-all duration-300 ${
                     index === activeIndex
                       ? "bg-rhosyn-red w-8"
@@ -202,7 +214,7 @@ export default function TestimonialsSection({
                   onClick={() => handleDotClick(index)}
                   role="tab"
                   aria-selected={index === activeIndex}
-                  aria-controls={`testimonial-${index}`}
+                  aria-controls={`testimonial-panel-${index}`}
                   aria-label={`View testimonial ${index + 1} of ${testimonials.length}`}
                 />
               ))}
