@@ -164,12 +164,33 @@ html[data-theme] h6 {
   /* Font Families */
   --font-mono: var(--font-mono);
 
-  /* Max Widths */
-  --container: 1400px;
-  --width-narrow: 900px;
+  /* Max Widths (Tailwind utilities: max-w-container, max-w-narrow) */
+  --max-width-container: 1400px;
+  --max-width-narrow: 900px;
 
   /* Custom Durations */
   --duration-400: 400ms;
+
+  /* Heading Type Scale (Tailwind utilities: text-h1..h4) */
+  --text-h1: clamp(2.5rem, 6vw, 5rem);
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(2rem, 4vw, 3.5rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 600;
+  --text-h3: clamp(1.5rem, 3vw, 2rem);
+  --text-h3--line-height: 1.3;
+  --text-h3--font-weight: 600;
+  --text-h4: clamp(1.25rem, 2vw, 1.5rem);
+  --text-h4--line-height: 1.4;
+  --text-h4--font-weight: 600;
+
+  /* Easing Curves (Tailwind utilities: ease-smooth, ease-bounce, ease-elegant) */
+  --ease-smooth: var(--ease-smooth);
+  --ease-bounce: var(--ease-bounce);
+  --ease-elegant: var(--ease-elegant);
 }
 
 /* Base Styles - scoped to exclude PayloadCMS admin */
