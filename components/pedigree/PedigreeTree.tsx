@@ -65,7 +65,7 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
           className="bg-soft-gray relative block flex-none self-center overflow-hidden"
           style={{
             aspectRatio: "4 / 3",
-            width: gen === 1 ? "100%" : gen === 2 ? "80%" : "65%",
+            width: gen === 1 ? "100%" : gen === 2 ? "80%" : "33%",
           }}
           aria-label={`${node.name} — profile`}
         >
@@ -79,7 +79,7 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
                   ? "(max-width: 1024px) 30vw, 420px"
                   : gen === 2
                     ? "(max-width: 1024px) 20vw, 260px"
-                    : "(max-width: 1024px) 13vw, 170px"
+                    : "(max-width: 1024px) 7vw, 90px"
               }
               className="object-cover object-center"
             />
