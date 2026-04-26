@@ -57,7 +57,7 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
 
   return (
     <div
-      className={`group border-hairline bg-warm-white hover:border-rhosyn-red/40 flex flex-col overflow-hidden rounded-md border shadow-[0_1px_2px_rgba(13,13,13,0.04)] transition-colors ${isCommon ? "ring-gold ring-1 ring-offset-0" : ""}`}
+      className={`group border-hairline bg-warm-white hover:border-rhosyn-red/40 flex h-full min-h-0 flex-col overflow-hidden rounded-md border shadow-[0_1px_2px_rgba(13,13,13,0.04)] transition-colors ${isCommon ? "ring-gold ring-1 ring-offset-0" : ""}`}
     >
       {hasImage && (
         <Link
@@ -87,7 +87,7 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
         </Link>
       )}
       <div
-        className={`flex min-w-0 flex-col overflow-hidden px-3 py-2 leading-tight ${!hasImage ? "items-center text-center" : ""}`}
+        className={`flex min-w-0 flex-1 flex-col justify-center overflow-hidden px-3 py-2 leading-tight ${!hasImage ? "items-center text-center" : ""}`}
       >
         <Link
           href={`/dogs/${slug}`}
@@ -185,11 +185,10 @@ export function PedigreeTree({
 
       <div className="overflow-x-auto print:overflow-visible">
         <div
-          className="pedigree-grid grid min-w-[1100px] gap-[5px] print:min-w-0 print:gap-[3px]"
+          className="pedigree-grid grid min-w-[1100px] gap-[3px] print:min-w-0 print:gap-[2px]"
           style={{
             gridTemplateColumns,
-            gridAutoRows: "minmax(28px, auto)",
-            gridTemplateRows: "repeat(32, minmax(28px, auto))",
+            gridTemplateRows: "repeat(32, minmax(22px, 1fr))",
           }}
         >
           {cells.map(({ gen, slot, node }) => {
@@ -198,7 +197,6 @@ export function PedigreeTree({
             return (
               <div
                 key={`${gen}:${slot}:${node.id}`}
-                className="self-start"
                 style={{
                   gridColumn: `${gen}`,
                   gridRow: `${rowStart} / span ${rowSpan}`,
