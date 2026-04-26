@@ -96,8 +96,11 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
 
   return (
     <div className="bg-cream-light min-h-screen print:bg-white">
-      {/* Action bar — hidden in print */}
-      <div className="border-hairline bg-warm-white/90 sticky top-0 z-40 border-b backdrop-blur print:hidden">
+      {/* Spacer to clear the fixed LandingHeader (~98px) */}
+      <div className="h-[98px] print:hidden" aria-hidden="true" />
+
+      {/* Action bar — hidden in print, sticky below the LandingHeader */}
+      <div className="border-hairline bg-warm-white/90 sticky top-[98px] z-30 border-b backdrop-blur print:hidden">
         <div className="container mx-auto max-w-container flex items-center justify-between px-lg py-3">
           <Link
             href={`/dogs/${slug}`}
@@ -118,7 +121,7 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
         </div>
       </div>
 
-      <main className="container mx-auto max-w-container px-lg py-8 md:py-12 print:py-0">
+      <main className="container mx-auto max-w-container px-lg pt-8 pb-8 md:pt-12 md:pb-12 print:p-0">
         {/* Cinematic full-width hero with overlaid name */}
         <header className="pedigree-hero relative mb-6 overflow-hidden rounded-lg">
           <div className="bg-soft-gray relative aspect-[21/9] w-full print:aspect-[5/2]">
