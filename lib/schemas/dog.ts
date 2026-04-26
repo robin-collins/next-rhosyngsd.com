@@ -158,11 +158,13 @@ export const PedigreeNodeSchema = z.object({
 
 /**
  * Linebreeding Entry Schema
- * Represents an ancestor appearing multiple times in pedigree
+ * Represents an ancestor appearing on BOTH sire and dam sides of the pedigree.
+ * lb_gens uses the canonical breeder notation "<sire_gens>-<dam_gens>",
+ * e.g. "3-3" (Vegas du Haut Mansard) or "3,5-5" (Karma v Ochsentor).
  */
 export const LinebreedingEntrySchema = z.object({
   name: z.string(),
-  lb_gens: z.string(), // e.g., "3-4" = appears in gen 3 and 4
+  lb_gens: z.string(),
   min_gen: z.number().int().min(1).max(5),
 });
 

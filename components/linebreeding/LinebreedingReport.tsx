@@ -18,6 +18,7 @@ import {
   sortCommonAncestors,
   analyzeLinebreedingIntent,
   getLinebreedingIntentDescription,
+  generateLinebreedingSummary,
 } from "@/lib/linebreeding";
 
 interface LinebreedingReportProps {
@@ -104,23 +105,22 @@ export default function LinebreedingReport({
   const sortedAncestors = sortCommonAncestors(analysis.common_ancestors);
   const intent = analyzeLinebreedingIntent(analysis);
   const intentDescription = getLinebreedingIntentDescription(intent);
+  const canonicalSummary = generateLinebreedingSummary(analysis);
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="text-center">
-        <div className="section-label mb-4 justify-center">
-          Linebreeding Analysis
+      {/* Canonical Breeder Notation — the primary display */}
+      {sortedAncestors.length > 0 && (
+        <div className="bg-warm-white border-hairline rounded-md border p-lg md:p-xl">
+          <span className="section-label mb-md">Line Breeding</span>
+          <p className="font-display text-text-primary text-xl leading-relaxed md:text-2xl">
+            {canonicalSummary}
+          </p>
+          <p className="text-text-muted mt-md text-xs tracking-wider uppercase">
+            Sire-side generations – Dam-side generations. Sorted by closeness.
+          </p>
         </div>
-        <h2 className="mb-2 text-3xl font-semibold md:text-4xl">
-          Coefficient of Inbreeding
-        </h2>
-        <p className="text-muted mx-auto max-w-2xl">
-          Analysis of common ancestors appearing multiple times within a
-          5-generation pedigree. This helps identify intentional linebreeding
-          patterns and assess genetic diversity.
-        </p>
-      </div>
+      )}
 
       {/* COI Gauge */}
       <div className="flex justify-center py-6">
@@ -129,16 +129,6 @@ export default function LinebreedingReport({
           classification={analysis.coi_classification}
           size="large"
         />
-      </div>
-
-      {/* Summary */}
-      <div className="mx-auto max-w-3xl">
-        <div className="rounded-r-lg border-l-4 border-[var(--rhosyn-red)] bg-[var(--cream)] p-6">
-          <h3 className="mb-2 text-lg font-semibold">Summary</h3>
-          <p className="leading-relaxed text-[var(--text-secondary)]">
-            {analysis.summary}
-          </p>
-        </div>
       </div>
 
       {/* Linebreeding Intent Analysis */}

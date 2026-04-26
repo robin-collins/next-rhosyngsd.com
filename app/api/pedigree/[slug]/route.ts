@@ -157,31 +157,39 @@ export async function GET(
         WHERE p.gen < 5
       ),
 
-      -- Identify common ancestors (appearing multiple times)
+      -- Identify common ancestors (appearing on BOTH sire and dam sides).
+      -- lb_gens is the canonical "sire_gens-dam_gens" notation, e.g.
+      -- "3-3" for Vegas du Haut Mansard or "3,5-5" for Karma v Ochsentor.
       common_ancestors AS (
         SELECT
           ancestor_name AS name,
           normalize_dog_name(ancestor_name) AS name_normalized,
           COUNT(*) AS occurrence_count,
-          STRING_AGG(DISTINCT gen::TEXT, '-' ORDER BY gen::TEXT) AS lb_gens,
+          (
+            COALESCE(STRING_AGG(DISTINCT gen::TEXT, ',' ORDER BY gen::TEXT)
+              FILTER (WHERE LEFT(path, 1) = 'S'), '')
+            || '-'
+            || COALESCE(STRING_AGG(DISTINCT gen::TEXT, ',' ORDER BY gen::TEXT)
+              FILTER (WHERE LEFT(path, 1) = 'D'), '')
+          ) AS lb_gens,
           MIN(gen) AS min_gen,
           ARRAY_AGG(path ORDER BY path) AS paths,
           SUM(POWER(0.5, gen + 1)) AS coi_contribution
         FROM pedigree
         WHERE gen > 0
         GROUP BY ancestor_name, normalize_dog_name(ancestor_name)
-        HAVING COUNT(*) > 1
+        HAVING bool_or(LEFT(path, 1) = 'S') AND bool_or(LEFT(path, 1) = 'D')
       ),
 
-      -- Linebreeding summary
+      -- Canonical linebreeding summary: "Name S-D, Name S-D, ..."
       linebreeding_summary AS (
         SELECT
           CASE
             WHEN COUNT(*) = 0 THEN 'None detected'
             ELSE STRING_AGG(
-              name || ' (gen ' || lb_gens || ', ' || occurrence_count || 'x)',
+              name || ' ' || lb_gens,
               ', '
-              ORDER BY min_gen, occurrence_count DESC
+              ORDER BY min_gen, occurrence_count DESC, name
             )
           END AS summary,
           COALESCE(SUM(coi_contribution), 0) AS total_coi

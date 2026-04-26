@@ -57,7 +57,7 @@ export default function CommonAncestorCard({
 
         {/* Ancestor Information */}
         <div className="min-w-0 flex-1">
-          {/* Name and Link */}
+          {/* Name and canonical notation */}
           <div className="mb-2 flex items-start justify-between gap-2">
             <Link
               href={`/dogs/${slug}`}
@@ -65,8 +65,11 @@ export default function CommonAncestorCard({
             >
               {ancestor.name}
             </Link>
-            <div className="flex-shrink-0 rounded-full bg-[var(--rose-tint)] px-3 py-1 text-sm font-semibold text-[var(--rhosyn-red)]">
-              {ancestor.occurrence_count}x
+            <div
+              className="bg-rose-tint text-rhosyn-red border-rhosyn-red/20 flex-shrink-0 rounded-pill border px-3 py-1 font-mono text-sm font-semibold"
+              title="Sire-side generations — Dam-side generations"
+            >
+              {ancestor.sire_gens}-{ancestor.dam_gens}
             </div>
           </div>
 

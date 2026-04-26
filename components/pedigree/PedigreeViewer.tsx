@@ -212,8 +212,10 @@ export function PedigreeViewer({ slug, initialData }: PedigreeViewerProps) {
                     className="flex items-center justify-between rounded bg-white px-3 py-2 text-sm"
                   >
                     <span className="font-medium text-gray-900">{lb.name}</span>
-                    <span className="text-xs text-gray-600">
-                      Appears in generation{lb.lb_gens.includes("-") ? "s" : ""}{" "}
+                    <span
+                      className="font-mono text-xs text-[var(--rhosyn-crimson)]"
+                      title="Sire-side generations — Dam-side generations"
+                    >
                       {lb.lb_gens}
                     </span>
                   </div>

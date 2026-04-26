@@ -146,31 +146,39 @@ export async function GET(
         WHERE p.gen < 5
       ),
 
-      -- Common ancestors: Identify dogs appearing multiple times in pedigree
+      -- Common ancestors: Dogs appearing on BOTH the sire and dam sides of
+      -- the pedigree. This is the canonical definition of linebreeding —
+      -- an ancestor appearing only on one side doesn't reinforce traits.
+      -- Output notation: "<sire_gens>-<dam_gens>" e.g. "3-3" or "3,5-5".
       common_ancestors AS (
         SELECT
           ancestor_name AS name,
           normalize_dog_name(ancestor_name) AS name_normalized,
           COUNT(*) AS occurrence_count,
           STRING_AGG(DISTINCT gen::TEXT, '-' ORDER BY gen::TEXT) AS generations,
+          STRING_AGG(DISTINCT gen::TEXT, ',' ORDER BY gen::TEXT)
+            FILTER (WHERE LEFT(path, 1) = 'S') AS sire_gens,
+          STRING_AGG(DISTINCT gen::TEXT, ',' ORDER BY gen::TEXT)
+            FILTER (WHERE LEFT(path, 1) = 'D') AS dam_gens,
           MIN(gen) AS first_gen,
           ARRAY_AGG(path ORDER BY path) AS paths,
           SUM(POWER(0.5, gen + 1)) AS coi_contribution
         FROM pedigree
         WHERE gen > 0
         GROUP BY ancestor_name, normalize_dog_name(ancestor_name)
-        HAVING COUNT(*) > 1
+        HAVING bool_or(LEFT(path, 1) = 'S') AND bool_or(LEFT(path, 1) = 'D')
       ),
 
-      -- Linebreeding summary
+      -- Canonical linebreeding summary — "Name S-D, Name S-D, ..."
+      -- e.g. "Vegas du Haut Mansard 3-3, Karma v Ochsentor 3,5-5"
       linebreeding_summary AS (
         SELECT
           CASE
             WHEN COUNT(*) = 0 THEN 'None detected'
             ELSE STRING_AGG(
-              name || ' (gen ' || generations || ', ' || occurrence_count || 'x)',
+              name || ' ' || sire_gens || '-' || dam_gens,
               ', '
-              ORDER BY first_gen, occurrence_count DESC
+              ORDER BY first_gen, occurrence_count DESC, name
             )
           END AS summary,
           COALESCE(SUM(coi_contribution), 0) AS total_coi
@@ -188,11 +196,13 @@ export async function GET(
               'name_normalized', ca.name_normalized,
               'occurrence_count', ca.occurrence_count,
               'generations', ca.generations,
+              'sire_gens', ca.sire_gens,
+              'dam_gens', ca.dam_gens,
               'first_gen', ca.first_gen,
               'paths', ca.paths,
               'coi_contribution', ca.coi_contribution
             )
-            ORDER BY ca.first_gen, ca.occurrence_count DESC
+            ORDER BY ca.first_gen, ca.occurrence_count DESC, ca.name
           ) FILTER (WHERE ca.name IS NOT NULL),
           '[]'::json
         ) AS common_ancestors

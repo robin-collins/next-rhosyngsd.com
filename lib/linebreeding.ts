@@ -10,13 +10,17 @@ import { z } from "zod";
 
 /**
  * Common Ancestor Schema
- * Represents a dog that appears multiple times in a pedigree
+ * Represents a dog appearing on BOTH sire and dam sides of a pedigree —
+ * the canonical definition of linebreeding. An ancestor on only one side
+ * doesn't reinforce traits and is not included.
  */
 export const CommonAncestorSchema = z.object({
   name: z.string(),
   name_normalized: z.string(),
   occurrence_count: z.number().int().positive(),
-  generations: z.string(), // e.g., "2-3-4" for generations 2, 3, and 4
+  generations: z.string(), // e.g., "2-3-4" — every unique gen where ancestor appears (legacy)
+  sire_gens: z.string(), // e.g., "3" or "3,5" — generations on the sire side of the pedigree
+  dam_gens: z.string(), // e.g., "3" or "5" — generations on the dam side of the pedigree
   first_gen: z.number().int().min(1).max(5),
   paths: z.array(z.string()), // e.g., ["SS", "DS", "DSD"]
   coi_contribution: z.number(), // Contribution to overall COI
@@ -169,27 +173,29 @@ export function sortCommonAncestors(
 }
 
 /**
- * Generate human-readable summary of linebreeding
+ * Format a single ancestor's canonical linebreeding notation:
+ * "<Name> <sire_gens>-<dam_gens>", e.g. "Vegas du Haut Mansard 3-3"
+ * or "Karma v Ochsentor 3,5-5".
+ */
+export function formatAncestorNotation(ancestor: CommonAncestor): string {
+  return `${ancestor.name} ${ancestor.sire_gens}-${ancestor.dam_gens}`;
+}
+
+/**
+ * Canonical linebreeding summary string, sorted by closeness.
+ * Matches the format breeders use in pedigree records:
+ *   "Vegas du Haut Mansard 3-3, Karma v Ochsentor 3,5-5, Ursus v Batu 5-5"
  */
 export function generateLinebreedingSummary(
   analysis: LinebreedingAnalysis,
 ): string {
   if (analysis.common_ancestors.length === 0) {
-    return "No common ancestors detected - this dog has no linebreeding in the 5-generation pedigree.";
+    return "None detected";
   }
 
-  const { coi_percentage, common_ancestors } = analysis;
-  const topAncestors = sortCommonAncestors(common_ancestors).slice(0, 3);
-
-  const ancestorList = topAncestors
-    .map((a) => `${a.name} (appears ${a.occurrence_count}x)`)
+  return sortCommonAncestors(analysis.common_ancestors)
+    .map(formatAncestorNotation)
     .join(", ");
-
-  return `COI: ${coi_percentage.toFixed(2)}%. Common ancestors: ${ancestorList}${
-    common_ancestors.length > 3
-      ? `, and ${common_ancestors.length - 3} more`
-      : ""
-  }.`;
 }
 
 /**
