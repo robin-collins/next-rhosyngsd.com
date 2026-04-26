@@ -4,7 +4,6 @@ import type { PedigreeNode } from "@/lib/schemas/dog";
 import type { DogPhotoData } from "@/lib/dog-photos";
 
 interface PedigreeTreeProps {
-  target: PedigreeNode;
   ancestors: PedigreeNode[];
   photos: Map<string, DogPhotoData>;
   commonAncestorNames: Set<string>;
@@ -20,212 +19,146 @@ function slugify(name: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-// Visual size per generation (height in px of the photo + the card itself)
-const GEN_SIZES: Record<number, { cardH: number; photoH: number }> = {
-  1: { cardH: 128, photoH: 96 }, // sire / dam
-  2: { cardH: 96, photoH: 64 }, // grandparents
-  3: { cardH: 72, photoH: 44 }, // great-grandparents
-  4: { cardH: 52, photoH: 0 }, // no image
-  5: { cardH: 40, photoH: 0 }, // no image, just name
+/** Number of base rows each generation cell spans (gen N spans 2^(5-N)). */
+const GEN_SPAN: Record<number, number> = { 1: 16, 2: 8, 3: 4, 4: 2, 5: 1 };
+
+/** Whether the generation shows an image. */
+const GEN_HAS_IMAGE: Record<number, boolean> = {
+  1: true,
+  2: true,
+  3: true,
+  4: false,
+  5: false,
 };
 
-// Horizontal spacing per generation column
-const GEN_COL_WIDTH = 220;
-const TARGET_COL_WIDTH = 0; // Target dog is shown above the tree, not in the grid
+/** Slot index (0-based) at its own generation, derived from path S=0/D=1 MSB-first. */
+function slotFor(path: string): number {
+  let slot = 0;
+  for (const c of path) slot = slot * 2 + (c === "D" ? 1 : 0);
+  return slot;
+}
+
+interface CellProps {
+  node: PedigreeNode;
+  photo: DogPhotoData | undefined;
+  isCommon: boolean;
+  gen: number;
+}
+
+function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
+  const slug = slugify(node.name);
+  const hasImage = GEN_HAS_IMAGE[gen];
+  const photoSrc = photo?.thumbnailUrl || photo?.url;
+
+  return (
+    <div
+      className={`border-hairline bg-warm-white flex h-full min-h-0 overflow-hidden rounded-sm border ${isCommon ? "ring-gold ring-1" : ""}`}
+    >
+      {hasImage && (
+        <Link
+          href={`/dogs/${slug}`}
+          className={`bg-soft-gray relative flex-none overflow-hidden ${gen === 1 ? "w-[45%]" : gen === 2 ? "w-[42%]" : "w-[40%]"}`}
+        >
+          {photoSrc ? (
+            <Image
+              src={photoSrc}
+              alt={node.name}
+              fill
+              sizes="200px"
+              className="object-cover"
+            />
+          ) : (
+            <div className="text-text-muted flex h-full w-full items-center justify-center text-[9px] tracking-wider uppercase">
+              No photo
+            </div>
+          )}
+        </Link>
+      )}
+      <div
+        className={`flex min-w-0 flex-1 flex-col justify-center overflow-hidden leading-tight ${gen <= 2 ? "px-2 py-1.5" : gen === 3 ? "px-2 py-1" : "px-1.5 py-0.5"}`}
+      >
+        <Link
+          href={`/dogs/${slug}`}
+          className={`font-display text-rhosyn-red hover:text-rhosyn-crimson truncate font-semibold ${gen === 1 ? "text-[13px]" : gen === 2 ? "text-[11.5px]" : gen === 3 ? "text-[10.5px]" : gen === 4 ? "text-[9.5px]" : "text-[9px]"}`}
+          title={node.name}
+        >
+          {node.name}
+        </Link>
+        {gen <= 3 && node.titles && (
+          <div
+            className={`text-text-muted truncate ${gen === 1 ? "text-[10px]" : "text-[9px]"}`}
+          >
+            {node.titles}
+          </div>
+        )}
+        {gen <= 3 && node.registration_number && (
+          <div
+            className={`text-text-muted truncate font-mono ${gen === 1 ? "text-[9.5px]" : "text-[8.5px]"}`}
+          >
+            REG #{node.registration_number}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 /**
- * 5-generation pedigree tree with slot-based canonical layout.
- * Gen 1..5 are shown in columns with decreasing size; generation 4-5 are
- * name-only cards. Each cell is a link to /dogs/{slug}.
+ * 5-generation pedigree in a rigid grid.
+ *
+ * Column = generation (1..5), row-span per gen = 2^(5-gen). Each cell stacks
+ * vertically with no connecting lines — matches the legacy layout.
  */
 export function PedigreeTree({
   ancestors,
   photos,
   commonAncestorNames,
 }: PedigreeTreeProps) {
-  const MAX_GEN = 5;
-  const leafCount = Math.pow(2, MAX_GEN); // 32 leaf slots at gen 5
-  const LEAF_HEIGHT = GEN_SIZES[5]!.cardH + 6; // tight vertical pitch
-  const totalHeight = leafCount * LEAF_HEIGHT;
-
-  // Build {gen} => slot => node map from paths (S=0, D=1 MSB first)
-  const nodesBySlot = new Map<string, PedigreeNode>(); // key: `${gen}:${slot}`
-  for (const node of ancestors) {
-    if (node.gen < 1 || node.gen > MAX_GEN) continue;
-    let slot = 0;
-    for (const c of node.path) slot = slot * 2 + (c === "D" ? 1 : 0);
-    nodesBySlot.set(`${node.gen}:${slot}`, node);
+  const byKey = new Map<string, PedigreeNode>();
+  for (const a of ancestors) {
+    if (a.gen >= 1 && a.gen <= 5) {
+      byKey.set(`${a.gen}:${slotFor(a.path)}`, a);
+    }
   }
 
-  // Compute position for a given (gen, slot)
-  const posFor = (gen: number, slot: number) => {
-    const leafSpan = Math.pow(2, MAX_GEN - gen);
-    const leafStart = slot * leafSpan;
-    const centerLeaf = leafStart + leafSpan / 2;
-    const y = centerLeaf * LEAF_HEIGHT;
-    const x = (gen - 1) * GEN_COL_WIDTH + TARGET_COL_WIDTH;
-    return { x, y };
-  };
-
-  const chartWidth = MAX_GEN * GEN_COL_WIDTH + 16;
-
-  // Build lines — each child at gen N connects back to its parent-of-this-branch
-  // at gen N-1 (which is the dog further up the tree we're describing). The
-  // gen 1 nodes connect back to the target rendered separately.
-  const lines: Array<{ d: string; key: string }> = [];
-  for (const node of ancestors) {
-    if (node.gen < 1 || node.gen > MAX_GEN) continue;
-    let slot = 0;
-    for (const c of node.path) slot = slot * 2 + (c === "D" ? 1 : 0);
-    const myPos = posFor(node.gen, slot);
-
-    if (node.gen === 1) {
-      // Connect to (implicit) target at x = -GEN_COL_WIDTH/2, centred vertically
-      const x1 = -20;
-      const y1 = totalHeight / 2;
-      const x2 = myPos.x;
-      const y2 = myPos.y;
-      const midX = (x1 + x2) / 2;
-      lines.push({
-        key: `t->${node.path}`,
-        d: `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`,
-      });
-    } else {
-      // Connect to parent one gen up; parent's slot is Math.floor(slot/2)
-      const parentSlot = Math.floor(slot / 2);
-      const parentPos = posFor(node.gen - 1, parentSlot);
-      const parentCardW = 200;
-      const x1 = parentPos.x + parentCardW;
-      const y1 = parentPos.y;
-      const x2 = myPos.x;
-      const y2 = myPos.y;
-      const midX = (x1 + x2) / 2;
-      lines.push({
-        key: `${node.gen - 1}:${parentSlot}->${node.path}`,
-        d: `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`,
-      });
+  // Emit cells in DOM order sorted by (gen asc, slot asc) — browsers respect
+  // CSS grid placement regardless of DOM order, but keeping it deterministic.
+  const cells: Array<{ gen: number; slot: number; node: PedigreeNode }> = [];
+  for (let gen = 1; gen <= 5; gen++) {
+    const slots = Math.pow(2, gen);
+    for (let slot = 0; slot < slots; slot++) {
+      const node = byKey.get(`${gen}:${slot}`);
+      if (node) cells.push({ gen, slot, node });
     }
   }
 
   return (
-    <div className="border-hairline bg-warm-white overflow-x-auto rounded-md border p-md print:overflow-visible print:border-0">
-      {/* Generation header strip */}
+    <div className="border-hairline bg-warm-white print:bg-white print:border-0 rounded-md border overflow-x-auto">
       <div
-        className="text-text-muted relative mb-sm"
-        style={{ width: `${chartWidth}px`, minWidth: "100%" }}
+        className="pedigree-grid grid min-w-[1100px] gap-[3px] p-2 print:min-w-0 print:gap-[2px] print:p-0"
+        style={{
+          gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)",
+          gridTemplateRows: "repeat(32, minmax(22px, 1fr))",
+        }}
       >
-        {[1, 2, 3, 4, 5].map((gen) => (
-          <div
-            key={`h-${gen}`}
-            className="absolute text-[10px] font-semibold tracking-[0.15em] uppercase"
-            style={{
-              left: `${(gen - 1) * GEN_COL_WIDTH}px`,
-              width: `${GEN_COL_WIDTH - 12}px`,
-            }}
-          >
-            {gen === 1
-              ? "Sire / Dam"
-              : gen === 2
-                ? "Grandparents"
-                : gen === 3
-                  ? "Great-grandparents"
-                  : gen === 4
-                    ? "Gen 4"
-                    : "Gen 5"}
-          </div>
-        ))}
-      </div>
-
-      <div
-        className="relative"
-        style={{ width: `${chartWidth}px`, height: `${totalHeight}px`, minWidth: "100%" }}
-      >
-        {/* Connection lines */}
-        <svg
-          className="pointer-events-none absolute inset-0"
-          width={chartWidth}
-          height={totalHeight}
-        >
-          {lines.map((line) => (
-            <path
-              key={line.key}
-              d={line.d}
-              stroke="var(--hairline)"
-              strokeWidth="1.5"
-              fill="none"
-            />
-          ))}
-        </svg>
-
-        {/* Cells */}
-        {Array.from(nodesBySlot.entries()).map(([key, node]) => {
-          const [genStr, slotStr] = key.split(":");
-          const gen = parseInt(genStr!, 10);
-          const slot = parseInt(slotStr!, 10);
-          const { x, y } = posFor(gen, slot);
-          const sizes = GEN_SIZES[gen]!;
-          const photo = photos.get(node.name);
-          const isCommon = commonAncestorNames.has(node.name);
-          const slug = slugify(node.name);
-          const sexDotClass =
-            node.sex === "M"
-              ? "bg-blue-600"
-              : node.sex === "F"
-                ? "bg-pink-600"
-                : "bg-gray-400";
-
+        {cells.map(({ gen, slot, node }) => {
+          const rowSpan = GEN_SPAN[gen]!;
+          const rowStart = slot * rowSpan + 1;
           return (
-            <Link
-              key={`node-${key}`}
-              href={`/dogs/${slug}`}
-              className={`border-hairline hover:border-rhosyn-red/40 bg-warm-white absolute block overflow-hidden rounded-sm border shadow-sm transition-colors ${isCommon ? "ring-gold ring-1" : ""}`}
+            <div
+              key={`${gen}:${slot}:${node.id}`}
               style={{
-                left: `${x}px`,
-                top: `${y - sizes.cardH / 2}px`,
-                width: `${GEN_COL_WIDTH - 16}px`,
-                height: `${sizes.cardH}px`,
+                gridColumn: `${gen}`,
+                gridRow: `${rowStart} / span ${rowSpan}`,
               }}
-              title={node.name}
             >
-              {sizes.photoH > 0 && (
-                <div
-                  className="bg-soft-gray relative w-full overflow-hidden"
-                  style={{ height: `${sizes.photoH}px` }}
-                >
-                  {photo?.thumbnailUrl || photo?.url ? (
-                    <Image
-                      src={photo.thumbnailUrl || photo.url}
-                      alt={node.name}
-                      fill
-                      sizes="220px"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="text-text-muted flex h-full w-full items-center justify-center text-[10px] tracking-wider uppercase">
-                      No photo
-                    </div>
-                  )}
-                </div>
-              )}
-              <div className="flex items-center justify-between gap-1 px-2 py-1">
-                <div className="min-w-0">
-                  <div className="font-display text-text-primary truncate text-xs font-semibold leading-tight">
-                    {node.name}
-                  </div>
-                  {gen <= 3 && node.titles && (
-                    <div className="text-text-muted truncate text-[9px] leading-tight">
-                      {node.titles}
-                    </div>
-                  )}
-                </div>
-                <span
-                  className={`flex h-2 w-2 flex-none rounded-full ${sexDotClass}`}
-                  aria-label={
-                    node.sex === "M" ? "Male" : node.sex === "F" ? "Female" : "Unknown"
-                  }
-                />
-              </div>
-            </Link>
+              <AncestorCell
+                node={node}
+                photo={photos.get(node.name)}
+                isCommon={commonAncestorNames.has(node.name)}
+                gen={gen}
+              />
+            </div>
           );
         })}
       </div>

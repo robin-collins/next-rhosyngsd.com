@@ -99,7 +99,7 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
 
       <main className="container mx-auto max-w-container px-lg py-2xl print:py-md">
         {/* Hero */}
-        <header className="mb-2xl gap-xl grid grid-cols-1 md:grid-cols-[auto,1fr] md:items-end">
+        <header className="pedigree-hero mb-2xl gap-xl grid grid-cols-1 md:grid-cols-[auto,1fr] md:items-end">
           <div className="border-hairline bg-warm-white relative h-[280px] w-[280px] overflow-hidden rounded-md border md:h-[320px] md:w-[320px] print:h-[200px] print:w-[200px]">
             {heroPhoto ? (
               <Image
@@ -178,7 +178,6 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
 
         {/* The tree itself */}
         <PedigreeTree
-          target={pedigree.target}
           ancestors={pedigree.ancestors as PedigreeNode[]}
           photos={ancestorPhotos}
           commonAncestorNames={commonAncestorNames}
