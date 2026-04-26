@@ -250,8 +250,10 @@ export default function LandingHeader() {
                               transform: isNavDropdownOpen
                                 ? "translateY(0)"
                                 : "translateY(-8px)",
-                              transition:
-                                "opacity 0.25s ease, transform 0.25s ease, background-color 0.2s, color 0.2s",
+                              transitionProperty:
+                                "opacity, transform, background-color, color",
+                              transitionDuration: "0.25s, 0.25s, 0.2s, 0.2s",
+                              transitionTimingFunction: "ease",
                             }}
                           >
                             <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-[var(--soft-gray)] transition-all duration-200 group-hover:bg-[var(--rhosyn-red)] group-hover:text-white">
