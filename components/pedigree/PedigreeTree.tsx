@@ -22,7 +22,7 @@ function slugify(name: string): string {
 /** Number of base rows each generation cell spans (gen N spans 2^(5-N)). */
 const GEN_SPAN: Record<number, number> = { 1: 16, 2: 8, 3: 4, 4: 2, 5: 1 };
 
-/** Whether the generation shows an image. */
+/** Does this generation render a photo? */
 const GEN_HAS_IMAGE: Record<number, boolean> = {
   1: true,
   2: true,
@@ -31,7 +31,12 @@ const GEN_HAS_IMAGE: Record<number, boolean> = {
   5: false,
 };
 
-/** Slot index (0-based) at its own generation, derived from path S=0/D=1 MSB-first. */
+/**
+ * Progressive column widths — fractional ratios (sum = 1).
+ * Gen 1 widest (image-first layout), then narrowing through gen 5.
+ */
+const COL_FR = [4, 3.2, 2.6, 2, 1.6]; // ≈ 30% / 24% / 19% / 15% / 12%
+
 function slotFor(path: string): number {
   let slot = 0;
   for (const c of path) slot = slot * 2 + (c === "D" ? 1 : 0);
@@ -52,50 +57,57 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
 
   return (
     <div
-      className={`border-hairline bg-warm-white flex h-full min-h-0 overflow-hidden rounded-sm border ${isCommon ? "ring-gold ring-1" : ""}`}
+      className={`group border-hairline bg-warm-white hover:border-rhosyn-red/40 flex h-full min-h-0 overflow-hidden rounded-md border shadow-[0_1px_2px_rgba(13,13,13,0.04)] transition-colors ${isCommon ? "ring-gold ring-1 ring-offset-0" : ""}`}
     >
       {hasImage && (
         <Link
           href={`/dogs/${slug}`}
-          className={`bg-soft-gray relative flex-none overflow-hidden ${gen === 1 ? "w-[45%]" : gen === 2 ? "w-[42%]" : "w-[40%]"}`}
+          className="bg-soft-gray relative flex-none overflow-hidden"
+          style={{ width: gen === 1 ? "46%" : gen === 2 ? "44%" : "42%" }}
+          aria-label={`${node.name} — profile`}
         >
-          {photoSrc ? (
+          {photoSrc && (
             <Image
               src={photoSrc}
-              alt={node.name}
+              alt=""
               fill
-              sizes="200px"
+              sizes={gen === 1 ? "260px" : gen === 2 ? "200px" : "150px"}
               className="object-cover"
             />
-          ) : (
-            <div className="text-text-muted flex h-full w-full items-center justify-center text-[9px] tracking-wider uppercase">
-              No photo
-            </div>
           )}
         </Link>
       )}
-      <div
-        className={`flex min-w-0 flex-1 flex-col justify-center overflow-hidden leading-tight ${gen <= 2 ? "px-2 py-1.5" : gen === 3 ? "px-2 py-1" : "px-1.5 py-0.5"}`}
-      >
+      <div className="flex min-w-0 flex-1 flex-col justify-center overflow-hidden px-3 py-2 leading-tight">
         <Link
           href={`/dogs/${slug}`}
-          className={`font-display text-rhosyn-red hover:text-rhosyn-crimson truncate font-semibold ${gen === 1 ? "text-[13px]" : gen === 2 ? "text-[11.5px]" : gen === 3 ? "text-[10.5px]" : gen === 4 ? "text-[9.5px]" : "text-[9px]"}`}
+          className={`font-display text-rhosyn-red hover:text-rhosyn-crimson truncate font-semibold ${
+            gen === 1
+              ? "text-[15px]"
+              : gen === 2
+                ? "text-[13px]"
+                : gen === 3
+                  ? "text-[11.5px]"
+                  : gen === 4
+                    ? "text-[10.5px]"
+                    : "text-[9.5px]"
+          }`}
           title={node.name}
         >
           {node.name}
         </Link>
         {gen <= 3 && node.titles && (
           <div
-            className={`text-text-muted truncate ${gen === 1 ? "text-[10px]" : "text-[9px]"}`}
+            className={`text-text-secondary mt-0.5 truncate ${gen === 1 ? "text-[11px]" : "text-[10px]"}`}
+            title={node.titles}
           >
             {node.titles}
           </div>
         )}
         {gen <= 3 && node.registration_number && (
           <div
-            className={`text-text-muted truncate font-mono ${gen === 1 ? "text-[9.5px]" : "text-[8.5px]"}`}
+            className={`text-text-muted mt-0.5 truncate font-mono ${gen === 1 ? "text-[10.5px]" : "text-[9.5px]"}`}
           >
-            REG #{node.registration_number}
+            {node.registration_number}
           </div>
         )}
       </div>
@@ -106,8 +118,10 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
 /**
  * 5-generation pedigree in a rigid grid.
  *
- * Column = generation (1..5), row-span per gen = 2^(5-gen). Each cell stacks
- * vertically with no connecting lines — matches the legacy layout.
+ * Column widths scale down progressively from gen 1 (widest) to gen 5
+ * (narrowest), matching the image-first layout. Each cell in generation N
+ * spans 2^(5-N) base rows so its vertical extent reflects how many
+ * descendants in the pedigree it contributes to.
  */
 export function PedigreeTree({
   ancestors,
@@ -121,8 +135,6 @@ export function PedigreeTree({
     }
   }
 
-  // Emit cells in DOM order sorted by (gen asc, slot asc) — browsers respect
-  // CSS grid placement regardless of DOM order, but keeping it deterministic.
   const cells: Array<{ gen: number; slot: number; node: PedigreeNode }> = [];
   for (let gen = 1; gen <= 5; gen++) {
     const slots = Math.pow(2, gen);
@@ -132,36 +144,63 @@ export function PedigreeTree({
     }
   }
 
+  const headerLabels = [
+    "Parents",
+    "Grandparents",
+    "Great-Grandparents",
+    "Gen 4",
+    "Gen 5",
+  ];
+
+  const gridTemplateColumns = COL_FR.map((n) => `${n}fr`).join(" ");
+
   return (
-    <div className="border-hairline bg-warm-white print:bg-white print:border-0 rounded-md border overflow-x-auto">
+    <section>
+      {/* Column headers */}
       <div
-        className="pedigree-grid grid min-w-[1100px] gap-[3px] p-2 print:min-w-0 print:gap-[2px] print:p-0"
-        style={{
-          gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)",
-          gridTemplateRows: "repeat(32, minmax(22px, 1fr))",
-        }}
+        className="mb-2 hidden gap-[5px] px-1 md:grid print:grid print:gap-[3px]"
+        style={{ gridTemplateColumns }}
       >
-        {cells.map(({ gen, slot, node }) => {
-          const rowSpan = GEN_SPAN[gen]!;
-          const rowStart = slot * rowSpan + 1;
-          return (
-            <div
-              key={`${gen}:${slot}:${node.id}`}
-              style={{
-                gridColumn: `${gen}`,
-                gridRow: `${rowStart} / span ${rowSpan}`,
-              }}
-            >
-              <AncestorCell
-                node={node}
-                photo={photos.get(node.name)}
-                isCommon={commonAncestorNames.has(node.name)}
-                gen={gen}
-              />
-            </div>
-          );
-        })}
+        {headerLabels.map((label, i) => (
+          <div
+            key={label}
+            className={`text-text-muted border-hairline border-b pb-1 text-[10px] font-semibold tracking-[0.15em] uppercase ${i === 0 ? "text-rhosyn-red/80" : ""}`}
+          >
+            {label}
+          </div>
+        ))}
       </div>
-    </div>
+
+      <div className="overflow-x-auto print:overflow-visible">
+        <div
+          className="pedigree-grid grid min-w-[1100px] gap-[5px] print:min-w-0 print:gap-[3px]"
+          style={{
+            gridTemplateColumns,
+            gridTemplateRows: "repeat(32, minmax(24px, 1fr))",
+          }}
+        >
+          {cells.map(({ gen, slot, node }) => {
+            const rowSpan = GEN_SPAN[gen]!;
+            const rowStart = slot * rowSpan + 1;
+            return (
+              <div
+                key={`${gen}:${slot}:${node.id}`}
+                style={{
+                  gridColumn: `${gen}`,
+                  gridRow: `${rowStart} / span ${rowSpan}`,
+                }}
+              >
+                <AncestorCell
+                  node={node}
+                  photo={photos.get(node.name)}
+                  isCommon={commonAncestorNames.has(node.name)}
+                  gen={gen}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }

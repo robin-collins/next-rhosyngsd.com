@@ -937,26 +937,19 @@ html:not([data-theme]) h6 {
     fill: none !important;
   }
 
-  /* Pedigree page hero — compact in print */
+  /* Pedigree page hero — compact full-width in print */
   .pedigree-hero {
-    display: grid !important;
-    grid-template-columns: 140pt 1fr !important;
-    gap: 12pt !important;
-    margin-bottom: 10pt !important;
+    margin-bottom: 6pt !important;
+    break-inside: avoid;
   }
   .pedigree-hero h1 {
     font-size: 16pt !important;
-    margin-top: 0 !important;
-    margin-bottom: 4pt !important;
+    margin-top: 4pt !important;
+    margin-bottom: 0 !important;
+    color: #000 !important;
   }
   .pedigree-hero .section-label {
     display: none !important;
-  }
-  .pedigree-hero dl {
-    font-size: 8.5pt !important;
-  }
-  .pedigree-hero dt {
-    font-size: 7pt !important;
   }
 
   /* Rigid-grid pedigree layout (replaces old SVG chart) */

@@ -48,9 +48,8 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
 
   const dogName = pedigree.target.name;
 
-  // Collect every ancestor name (+ target) and fetch photos in one batch
   const ancestorNames = pedigree.ancestors
-    .filter((a) => a.gen <= 3) // photos only needed for gen 1-3
+    .filter((a) => a.gen <= 3)
     .map((a) => a.name);
   const [targetPhotos, ancestorPhotos] = await Promise.all([
     getDogPhotos(dogName),
@@ -62,34 +61,56 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
     pedigree.linebreeding.map((lb) => lb.name),
   );
 
-  const [day, month, year] =
+  const formattedDOB =
     pedigree.target.date_of_birth instanceof Date
-      ? [
-          pedigree.target.date_of_birth.getDate(),
-          pedigree.target.date_of_birth.toLocaleString("en-GB", {
-            month: "long",
-          }),
-          pedigree.target.date_of_birth.getFullYear(),
-        ]
-      : [null, null, null];
+      ? pedigree.target.date_of_birth.toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })
+      : null;
+
+  // Metadata rows for the compact card below the hero
+  const metaRows: Array<{ label: string; value: React.ReactNode }> = [];
+  if (pedigree.target.registration_number) {
+    metaRows.push({
+      label: "Registration",
+      value: (
+        <span className="font-mono">{pedigree.target.registration_number}</span>
+      ),
+    });
+  }
+  if (pedigree.target.sex) {
+    metaRows.push({
+      label: "Sex",
+      value: pedigree.target.sex === "M" ? "Male" : "Female",
+    });
+  }
+  if (formattedDOB) metaRows.push({ label: "Born", value: formattedDOB });
+  if (pedigree.target.sire) {
+    metaRows.push({ label: "Sire", value: pedigree.target.sire });
+  }
+  if (pedigree.target.dam) {
+    metaRows.push({ label: "Dam", value: pedigree.target.dam });
+  }
 
   return (
     <div className="bg-cream-light min-h-screen print:bg-white">
       {/* Action bar — hidden in print */}
-      <div className="border-hairline bg-warm-white/80 sticky top-0 z-40 border-b backdrop-blur print:hidden">
-        <div className="container mx-auto max-w-container flex items-center justify-between px-lg py-md">
+      <div className="border-hairline bg-warm-white/90 sticky top-0 z-40 border-b backdrop-blur print:hidden">
+        <div className="container mx-auto max-w-container flex items-center justify-between px-lg py-3">
           <Link
             href={`/dogs/${slug}`}
-            className="text-text-secondary hover:text-rhosyn-red gap-sm inline-flex items-center text-sm font-semibold"
+            className="text-text-secondary hover:text-rhosyn-red inline-flex items-center gap-2 text-sm font-semibold"
           >
             <ArrowLeft className="h-4 w-4" /> Back to profile
           </Link>
-          <div className="gap-sm flex items-center">
+          <div className="flex items-center gap-2">
             <PrintButton />
             <Link
               href={`/api/pedigree/${slug}/pdf`}
               target="_blank"
-              className="bg-rhosyn-red hover:bg-rhosyn-crimson gap-sm inline-flex items-center rounded-md px-4 py-2 text-sm font-semibold text-white transition-colors"
+              className="bg-rhosyn-red hover:bg-rhosyn-crimson inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold text-white transition-colors"
             >
               <Download className="h-4 w-4" /> Download PDF
             </Link>
@@ -97,84 +118,66 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
         </div>
       </div>
 
-      <main className="container mx-auto max-w-container px-lg py-2xl print:py-md">
-        {/* Hero */}
-        <header className="pedigree-hero mb-2xl gap-xl grid grid-cols-1 md:grid-cols-[auto,1fr] md:items-end">
-          <div className="border-hairline bg-warm-white relative h-[280px] w-[280px] overflow-hidden rounded-md border md:h-[320px] md:w-[320px] print:h-[200px] print:w-[200px]">
+      <main className="container mx-auto max-w-container px-lg py-8 md:py-12 print:py-0">
+        {/* Cinematic full-width hero with overlaid name */}
+        <header className="pedigree-hero relative mb-6 overflow-hidden rounded-lg">
+          <div className="bg-soft-gray relative aspect-[21/9] w-full print:aspect-[5/2]">
             {heroPhoto ? (
               <Image
                 src={
-                  heroPhoto.carouselUrl ||
                   heroPhoto.fullsizeUrl ||
+                  heroPhoto.carouselUrl ||
                   heroPhoto.url
                 }
                 alt={dogName}
                 fill
-                sizes="320px"
+                sizes="(max-width: 768px) 100vw, 1400px"
                 priority
                 className="object-cover"
               />
-            ) : (
-              <div className="text-text-muted flex h-full w-full items-center justify-center text-sm tracking-wider uppercase">
-                No photo available
-              </div>
-            )}
+            ) : null}
+            {/* Gradient for name legibility */}
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent print:hidden"
+              aria-hidden="true"
+            />
+            {/* Overlay content */}
+            <div className="absolute inset-x-0 bottom-0 px-6 py-6 md:px-10 md:py-8 print:hidden">
+              <span className="mb-2 inline-block text-[10px] font-semibold tracking-[0.22em] text-white/85 uppercase">
+                5-Generation Pedigree
+              </span>
+              <h1 className="font-display text-3xl font-semibold leading-[1.05] tracking-[-0.01em] text-white md:text-5xl lg:text-6xl">
+                {pedigree.target.titles
+                  ? `${pedigree.target.titles} ${dogName}`
+                  : dogName}
+              </h1>
+            </div>
           </div>
-          <div>
-            <span className="section-label mb-md">5-Generation Pedigree</span>
-            <h1 className="font-display text-text-primary text-h1 mb-sm font-semibold leading-[1.1] tracking-[-0.02em]">
+          {/* Print-only name block (no gradient overlay) */}
+          <div className="hidden print:mt-3 print:block">
+            <h1 className="font-display text-2xl font-semibold leading-tight text-black">
               {pedigree.target.titles
                 ? `${pedigree.target.titles} ${dogName}`
                 : dogName}
             </h1>
-            <dl className="text-text-secondary gap-y-1 gap-x-lg grid grid-cols-[auto,1fr] text-sm">
-              {pedigree.target.registration_number && (
-                <>
-                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
-                    Registration
-                  </dt>
-                  <dd className="font-mono">
-                    {pedigree.target.registration_number}
-                  </dd>
-                </>
-              )}
-              {day !== null && (
-                <>
-                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
-                    Born
-                  </dt>
-                  <dd>
-                    {day} {month} {year}
-                  </dd>
-                </>
-              )}
-              {pedigree.target.sex && (
-                <>
-                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
-                    Sex
-                  </dt>
-                  <dd>{pedigree.target.sex === "M" ? "Male" : "Female"}</dd>
-                </>
-              )}
-              {pedigree.target.sire && (
-                <>
-                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
-                    Sire
-                  </dt>
-                  <dd>{pedigree.target.sire}</dd>
-                </>
-              )}
-              {pedigree.target.dam && (
-                <>
-                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
-                    Dam
-                  </dt>
-                  <dd>{pedigree.target.dam}</dd>
-                </>
-              )}
-            </dl>
           </div>
         </header>
+
+        {/* Compact metadata card */}
+        {metaRows.length > 0 && (
+          <dl className="bg-warm-white border-hairline mb-8 grid grid-cols-2 gap-x-6 gap-y-3 rounded-lg border px-5 py-4 text-sm md:grid-cols-4 md:px-6 lg:grid-cols-5 print:mb-3 print:grid-cols-5 print:gap-2 print:border-0 print:bg-transparent print:px-0 print:py-1 print:text-xs">
+            {metaRows.map((row) => (
+              <div key={row.label} className="min-w-0">
+                <dt className="text-text-muted text-[10px] font-semibold tracking-[0.15em] uppercase">
+                  {row.label}
+                </dt>
+                <dd className="text-text-primary mt-0.5 truncate text-[15px] font-medium print:text-xs">
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
         {/* The tree itself */}
         <PedigreeTree
@@ -186,4 +189,3 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
     </div>
   );
 }
-
