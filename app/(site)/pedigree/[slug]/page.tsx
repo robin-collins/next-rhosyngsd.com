@@ -99,8 +99,8 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
       {/* Spacer to clear the fixed LandingHeader (~98px) */}
       <div className="h-[98px] print:hidden" aria-hidden="true" />
 
-      {/* Action bar — hidden in print, sticky below the LandingHeader */}
-      <div className="border-hairline bg-warm-white/90 sticky top-[98px] z-30 border-b backdrop-blur print:hidden">
+      {/* Action bar — hidden in print, anchored (not sticky) */}
+      <div className="border-hairline bg-warm-white border-b print:hidden">
         <div className="container mx-auto max-w-container flex items-center justify-between px-lg py-3">
           <Link
             href={`/dogs/${slug}`}
