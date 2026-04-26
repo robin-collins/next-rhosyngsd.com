@@ -25,7 +25,7 @@ import { HealthScores } from "./HealthScores";
 import { ShowResults } from "./ShowResults";
 import { RelatedDogs } from "./RelatedDogs";
 import LinebreedingReportDynamic from "@/components/linebreeding/LinebreedingReportDynamic";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import type { DogPhotoData } from "@/lib/dog-photos";
 
 interface DogProfileProps {
@@ -292,12 +292,21 @@ export const DogProfile: React.FC<DogProfileProps> = ({
                 PDF.
               </p>
             </div>
-            <Link
-              href={`/pedigree/${slug}`}
-              className="bg-rhosyn-red hover:bg-rhosyn-crimson gap-sm inline-flex items-center rounded-md px-5 py-3 text-sm font-semibold text-white transition-colors"
-            >
-              View pedigree <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="gap-sm flex flex-col items-stretch md:items-end">
+              <Link
+                href={`/pedigree/${slug}`}
+                className="bg-rhosyn-red hover:bg-rhosyn-crimson gap-sm inline-flex items-center justify-center rounded-md px-5 py-3 text-sm font-semibold text-white transition-colors"
+              >
+                View pedigree <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href={`/api/pedigree/${slug}/pdf`}
+                target="_blank"
+                className="border-hairline text-text-secondary hover:border-rhosyn-red hover:text-rhosyn-red gap-sm inline-flex items-center justify-center rounded-md border bg-white px-5 py-2.5 text-sm font-semibold transition-colors"
+              >
+                <Download className="h-4 w-4" /> Download PDF
+              </Link>
+            </div>
           </div>
         </section>
 
