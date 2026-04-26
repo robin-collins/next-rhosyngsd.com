@@ -288,12 +288,9 @@ export const DogProfile: React.FC<DogProfileProps> = ({
           <PedigreeViewerDynamic slug={slug} />
         </section>
 
-        {/* Linebreeding Analysis */}
+        {/* Line Breeding */}
         <section className="bg-warm-white border-hairline rounded-md border p-lg md:p-xl">
-          <span className="section-label mb-md">Analysis</span>
-          <h2 className="font-display text-text-primary text-h2 mb-lg font-semibold">
-            Linebreeding Analysis
-          </h2>
+          <span className="section-label mb-md">Line Breeding</span>
           <LinebreedingReportDynamic dogName={dog.name} />
         </section>
 
