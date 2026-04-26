@@ -57,13 +57,13 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
 
   return (
     <div
-      className={`group border-hairline bg-warm-white hover:border-rhosyn-red/40 flex h-full min-h-0 overflow-hidden rounded-md border shadow-[0_1px_2px_rgba(13,13,13,0.04)] transition-colors ${isCommon ? "ring-gold ring-1 ring-offset-0" : ""}`}
+      className={`group border-hairline bg-warm-white hover:border-rhosyn-red/40 flex h-full min-h-0 flex-col overflow-hidden rounded-md border shadow-[0_1px_2px_rgba(13,13,13,0.04)] transition-colors ${isCommon ? "ring-gold ring-1 ring-offset-0" : ""}`}
     >
       {hasImage && (
         <Link
           href={`/dogs/${slug}`}
-          className="bg-soft-gray relative flex-none overflow-hidden"
-          style={{ width: gen === 1 ? "46%" : gen === 2 ? "44%" : "42%" }}
+          className="bg-soft-gray relative block w-full flex-none overflow-hidden"
+          style={{ aspectRatio: "4 / 3" }}
           aria-label={`${node.name} — profile`}
         >
           {photoSrc && (
@@ -71,16 +71,26 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
               src={photoSrc}
               alt=""
               fill
-              sizes={gen === 1 ? "260px" : gen === 2 ? "200px" : "150px"}
-              className="object-cover"
+              sizes={
+                gen === 1
+                  ? "(max-width: 1024px) 30vw, 420px"
+                  : gen === 2
+                    ? "(max-width: 1024px) 24vw, 330px"
+                    : "(max-width: 1024px) 19vw, 260px"
+              }
+              className="object-cover object-center"
             />
           )}
         </Link>
       )}
-      <div className="flex min-w-0 flex-1 flex-col justify-center overflow-hidden px-3 py-2 leading-tight">
+      <div
+        className={`flex min-w-0 flex-1 flex-col justify-center overflow-hidden px-3 leading-tight ${
+          hasImage ? "py-2" : "py-2"
+        } ${!hasImage ? "items-center text-center" : ""}`}
+      >
         <Link
           href={`/dogs/${slug}`}
-          className={`font-display text-rhosyn-red hover:text-rhosyn-crimson truncate font-semibold ${
+          className={`font-display text-rhosyn-red hover:text-rhosyn-crimson w-full truncate font-semibold ${
             gen === 1
               ? "text-[15px]"
               : gen === 2
@@ -97,7 +107,7 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
         </Link>
         {gen <= 3 && node.titles && (
           <div
-            className={`text-text-secondary mt-0.5 truncate ${gen === 1 ? "text-[11px]" : "text-[10px]"}`}
+            className={`text-text-secondary mt-0.5 w-full truncate ${gen === 1 ? "text-[11px]" : "text-[10px]"}`}
             title={node.titles}
           >
             {node.titles}
@@ -105,7 +115,7 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
         )}
         {gen <= 3 && node.registration_number && (
           <div
-            className={`text-text-muted mt-0.5 truncate font-mono ${gen === 1 ? "text-[10.5px]" : "text-[9.5px]"}`}
+            className={`text-text-muted mt-0.5 w-full truncate font-mono ${gen === 1 ? "text-[10.5px]" : "text-[9.5px]"}`}
           >
             {node.registration_number}
           </div>
