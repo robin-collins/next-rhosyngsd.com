@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="icon-dna" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">DNA Double Helix Icon</title>
+  <desc id="desc">A DNA double helix inspired by a 3D model, with thick twisting ribbon strands, rounded rungs, and flat caps at top and bottom.</desc>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- back ribbon strand -->
+    <path
+      d="M352 36
+         C378 104 340 154 256 206
+         C172 258 124 315 168 388
+         C192 429 246 461 322 486"
+      stroke="currentColor"
+      stroke-opacity="0.55"
+      stroke-width="32"
+    />
+
+    <!-- rungs behind/front -->
+    <path d="M190 84H348" stroke="currentColor" stroke-opacity="0.35" stroke-width="24"/>
+    <path d="M166 150H316" stroke="currentColor" stroke-opacity="0.55" stroke-width="24"/>
+    <path d="M160 224H330" stroke="currentColor" stroke-opacity="0.35" stroke-width="24"/>
+    <path d="M172 304H342" stroke="currentColor" stroke-opacity="0.55" stroke-width="24"/>
+    <path d="M190 386H350" stroke="currentColor" stroke-opacity="0.35" stroke-width="24"/>
+    <path d="M218 458H360" stroke="currentColor" stroke-opacity="0.55" stroke-width="24"/>
+
+    <!-- rung segment shading (darker half) -->
+    <path d="M190 84H260" stroke="currentColor" stroke-opacity="0.85" stroke-width="24"/>
+    <path d="M246 150H316" stroke="#fff" stroke-opacity="0.45" stroke-width="24"/>
+    <path d="M160 224H238" stroke="currentColor" stroke-opacity="0.85" stroke-width="24"/>
+    <path d="M258 304H342" stroke="#fff" stroke-opacity="0.45" stroke-width="24"/>
+    <path d="M190 386H266" stroke="currentColor" stroke-opacity="0.85" stroke-width="24"/>
+    <path d="M292 458H360" stroke="#fff" stroke-opacity="0.45" stroke-width="24"/>
+
+    <!-- front ribbon strand -->
+    <path
+      d="M160 36
+         C134 104 172 154 256 206
+         C340 258 388 315 344 388
+         C320 429 266 461 190 486"
+      stroke="currentColor"
+      stroke-width="36"
+    />
+
+    <!-- ribbon highlights -->
+    <path
+      d="M171 62
+         C156 109 190 151 260 195"
+      stroke="currentColor"
+      stroke-opacity="0.45"
+      stroke-width="10"
+    />
+    <path
+      d="M338 64
+         C350 109 316 151 246 196"
+      stroke="#fff"
+      stroke-opacity="0.6"
+      stroke-width="10"
+    />
+
+    <!-- flat caps -->
+    <path d="M148 30H184" stroke="currentColor" stroke-width="34"/>
+    <path d="M328 30H364" stroke="currentColor" stroke-opacity="0.55" stroke-width="32"/>
+    <path d="M172 490H210" stroke="currentColor" stroke-width="34"/>
+    <path d="M304 490H340" stroke="currentColor" stroke-opacity="0.55" stroke-width="32"/>
+  </g>
+</svg>

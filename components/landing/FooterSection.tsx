@@ -18,7 +18,7 @@ export default function FooterSection() {
           {/* Brand Column */}
           <div className="footer__brand">
             <div className="gap-sm mb-md flex items-center">
-              <RosePawIcon className="text-rhosyn-red h-8 w-8" />
+              <RosePawIcon className="text-rhosyn-light h-8 w-8" />
               <span className="font-display text-lg font-semibold">
                 Rhosyn German Shepherds
               </span>

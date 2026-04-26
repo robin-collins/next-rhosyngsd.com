@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="icon-heart-paw" viewBox="0 0 32 32">
+  <path d="M16 28.5l-1.6-1.5C8 21.5 3.5 17.4 3.5 12.5 3.5 8.4 6.7 5 11 5c2.4 0 4 1.1 5 2.6 1-1.5 2.6-2.6 5-2.6 4.3 0 7.5 3.4 7.5 7.5 0 4.9-4.5 9-10.9 14.5z" fill="currentColor"/>
+  <g transform="translate(7.04 8.365) scale(0.035)" fill="#fff" fill-opacity="0.92">
+    <ellipse cx="208" cy="118" rx="42" ry="58" transform="rotate(-8 208 118)"/>
+    <ellipse cx="304" cy="118" rx="42" ry="58" transform="rotate(8 304 118)"/>
+    <ellipse cx="128" cy="198" rx="40" ry="56" transform="rotate(-28 128 198)"/>
+    <ellipse cx="384" cy="198" rx="40" ry="56" transform="rotate(28 384 198)"/>
+    <path d="M256 230
+             C298 230 325 260 334 296
+             C370 304 396 333 396 372
+             C396 423 350 454 302 430
+             C282 462 230 462 210 430
+             C162 454 116 423 116 372
+             C116 333 142 304 178 296
+             C187 260 214 230 256 230Z"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="icon-user" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">User avatar fallback icon</title>
+  <desc id="desc">A clean circular user avatar icon with a simple head and torso silhouette inside a soft circular frame.</desc>
+
+  <defs>
+    <clipPath id="user-avatar-clip">
+      <circle cx="256" cy="256" r="206"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="256" cy="256" r="224" fill="currentColor" fill-opacity="0.08"/>
+  <circle cx="256" cy="256" r="206" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-opacity="0.3" stroke-width="18"/>
+
+  <g clip-path="url(#user-avatar-clip)">
+    <circle cx="256" cy="174" r="72" fill="currentColor"/>
+    <path
+      d="M93 451c9-104 78-176 163-176s154 72 163 176c-42 34-98 55-163 55S135 485 93 451Z"
+      fill="currentColor"
+    />
+  </g>
+</svg>

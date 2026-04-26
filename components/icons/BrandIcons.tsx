@@ -4,35 +4,16 @@ type IconProps = SVGProps<SVGSVGElement>;
 
 export function RoseIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" {...props}>
-      <path
-        fill="currentColor"
-        d="M50,10c-5,0-9,4-9,9c0,3,1.5,5.7,3.8,7.4C38.5,28.7,34,35.6,34,43.5c0,0.2,0,0.3,0,0.5C25.6,46.7,20,54.6,20,64c0,13.8,11.2,25,25,25h10c13.8,0,25-11.2,25-25c0-9.4-5.6-17.3-14-20c0-0.2,0-0.3,0-0.5c0-7.9-4.5-14.8-10.8-17.1C57.5,24.7,59,22,59,19C59,14,55,10,50,10z M50,16c1.7,0,3,1.3,3,3s-1.3,3-3,3s-3-1.3-3-3S48.3,16,50,16z M50,28c6.6,0,12,5.4,12,12c0,0.7-0.1,1.4-0.2,2.1C57.8,41.4,54,41,50,41s-7.8,0.4-11.8,1.1C38.1,41.4,38,40.7,38,40C38,33.4,43.4,28,50,28z M50,47c11,0,20,7.2,20,16c0,10.5-8.5,19-19,19H49c-10.5,0-19-8.5-19-19C30,54.2,39,47,50,47z"
-      />
-      <ellipse
-        fill="currentColor"
-        cx="50"
-        cy="63"
-        rx="12"
-        ry="10"
-        opacity="0.3"
-      />
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...props}>
+      <use href="/icons/icon-rose.svg#icon-rose" />
     </svg>
   );
 }
 
 export function RosePawIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" {...props}>
-      <path
-        fill="currentColor"
-        d="M50,5c-4,0-7,3-7,7c0,2.4,1.2,4.5,3,5.8C40.2,20.4,36,26.5,36,33.5c0,0.5,0,1,0.1,1.5C28.6,37.5,24,44.4,24,52.5C24,64.4,33.6,74,45.5,74h9c11.9,0,21.5-9.6,21.5-21.5c0-8.1-4.6-15-12.1-17.5c0.1-0.5,0.1-1,0.1-1.5c0-7-4.2-13.1-10-15.7c1.8-1.3,3-3.4,3-5.8C57,8,54,5,50,5z M50,10c1.1,0,2,0.9,2,2s-0.9,2-2,2s-2-0.9-2-2S48.9,10,50,10z M50,22c5.5,0,10,4.5,10,10c0,1-0.2,2-0.5,3C56.2,34.4,53.2,34,50,34s-6.2,0.4-9.5,1c-0.3-1-0.5-2-0.5-3C40,26.5,44.5,22,50,22z"
-      />
-      <circle fill="currentColor" cx="35" cy="85" r="6" />
-      <circle fill="currentColor" cx="65" cy="85" r="6" />
-      <circle fill="currentColor" cx="25" cy="78" r="4" />
-      <circle fill="currentColor" cx="75" cy="78" r="4" />
-      <ellipse fill="currentColor" cx="50" cy="92" rx="10" ry="6" />
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...props}>
+      <use href="/icons/icon-rose-paw.svg#icon-rose-paw" />
     </svg>
   );
 }
@@ -61,12 +42,8 @@ export function GsdHeadIcon(props: IconProps) {
 
 export function PawIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 50 50" aria-hidden="true" {...props}>
-      <ellipse fill="currentColor" cx="25" cy="35" rx="12" ry="10" />
-      <circle fill="currentColor" cx="12" cy="20" r="6" />
-      <circle fill="currentColor" cx="38" cy="20" r="6" />
-      <circle fill="currentColor" cx="6" cy="32" r="5" />
-      <circle fill="currentColor" cx="44" cy="32" r="5" />
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...props}>
+      <use href="/icons/icon-paw.svg#icon-paw" />
     </svg>
   );
 }
@@ -87,16 +64,8 @@ export function GsdHeadSoftIcon(props: IconProps) {
 /** Ellipse-petaled rose with paw hint — used as animated header logo. */
 export function RosePawLogoIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 50 50" aria-hidden="true" {...props}>
-      <ellipse cx="25" cy="18" rx="8" ry="10" fill="currentColor" opacity="0.9" />
-      <ellipse cx="17" cy="22" rx="7" ry="9" fill="currentColor" opacity="0.85" transform="rotate(-30 17 22)" />
-      <ellipse cx="33" cy="22" rx="7" ry="9" fill="currentColor" opacity="0.85" transform="rotate(30 33 22)" />
-      <ellipse cx="15" cy="30" rx="6" ry="8" fill="currentColor" opacity="0.8" transform="rotate(-50 15 30)" />
-      <ellipse cx="35" cy="30" rx="6" ry="8" fill="currentColor" opacity="0.8" transform="rotate(50 35 30)" />
-      <circle cx="25" cy="26" r="5" fill="currentColor" />
-      <ellipse cx="25" cy="42" rx="4" ry="3" fill="currentColor" opacity="0.7" />
-      <circle cx="18" cy="38" r="2.5" fill="currentColor" opacity="0.6" />
-      <circle cx="32" cy="38" r="2.5" fill="currentColor" opacity="0.6" />
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...props}>
+      <use href="/icons/icon-rose-paw.svg#icon-rose-paw" />
     </svg>
   );
 }
@@ -104,8 +73,8 @@ export function RosePawLogoIcon(props: IconProps) {
 /** Simple filled circle — used as large background watermark at very low opacity. */
 export function RoseWatermarkIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" {...props}>
-      <circle cx="50" cy="50" r="45" fill="currentColor" />
+    <svg viewBox="0 0 32 32" aria-hidden="true" {...props}>
+      <use href="/icons/icon-rose.svg#icon-rose" />
     </svg>
   );
 }

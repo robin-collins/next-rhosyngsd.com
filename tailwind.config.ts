@@ -15,11 +15,13 @@ const config: Config = {
           crimson: "#8B0000",
           rose: "#DC143C",
           light: "#E8505B",
+          tint: "var(--rhosyn-tint)",
         },
         // Secondary Colors - GSD Black & Tan
         gsd: {
           black: "#0d0d0d",
           charcoal: "#1a1a1a",
+          graphite: "var(--gsd-graphite)",
           tan: "#C4A35A",
           mahogany: "#8B4513",
           copper: "#B87333",
@@ -43,6 +45,7 @@ const config: Config = {
         "rose-tint": "#FFF5F5",
         "warm-white": "#FEFEFE",
         "soft-gray": "#F5F0EB",
+        hairline: "var(--hairline)",
         // Text Colors
         text: {
           primary: "#1a1a1a",
@@ -55,12 +58,13 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-cormorant)", "Georgia", "serif"],
         body: ["var(--font-montserrat)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {
         // Heading Scale with clamp
         h1: [
           "clamp(2.5rem, 6vw, 5rem)",
-          { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "600" },
+          { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" },
         ],
         h2: [
           "clamp(2rem, 4vw, 3.5rem)",
@@ -138,8 +142,9 @@ const config: Config = {
       borderRadius: {
         sm: "2px",
         md: "4px",
-        lg: "8px",
+        lg: "1rem",
         xl: "1rem",
+        pill: "9999px",
       },
       maxWidth: {
         container: "1400px",

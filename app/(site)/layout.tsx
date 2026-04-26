@@ -83,8 +83,11 @@ export default function SiteLayout({
       <body
         className={`${cormorant.variable} ${montserrat.variable} antialiased`}
       >
+        <a href="#main" className="visually-hidden focus:not-visually-hidden">
+          Skip to content
+        </a>
         <LandingHeader />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <FooterSection />
 
         {/* Web Vitals Performance Monitoring */}
