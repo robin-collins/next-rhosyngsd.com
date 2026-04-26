@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 interface LandingMobileNavProps {
   isOpen: boolean;
@@ -13,17 +13,62 @@ export default function LandingMobileNav({
   onClose,
   navLinks,
 }: LandingMobileNavProps) {
-  // Close on escape key
+  const drawerRef = useRef<HTMLElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
+  // Close on escape key + Focus trap
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+    if (!isOpen) return undefined;
+
+    // Save the element that opened the drawer for focus restoration
+    returnFocusRef.current = document.activeElement as HTMLElement;
+
+    // Lock body scroll
+    document.body.style.overflow = "hidden";
+
+    // Focus first interactive element in drawer
+    const firstLink = drawerRef.current?.querySelector<HTMLAnchorElement>(
+      'a[href], button:not([disabled])'
+    );
+    firstLink?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      // Focus trap: Tab cycling
+      if (e.key === "Tab") {
+        const focusableElements = drawerRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled])'
+        );
+        if (!focusableElements || focusableElements.length === 0) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (!firstElement || !lastElement) return;
+
+        if (e.shiftKey && document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement.focus();
+        }
+      }
     };
 
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscape);
-      return () => document.removeEventListener("keydown", handleEscape);
-    }
-    return undefined;
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+
+      // Restore focus to toggle button
+      returnFocusRef.current?.focus();
+    };
   }, [isOpen, onClose]);
 
   return (
@@ -39,13 +84,17 @@ export default function LandingMobileNav({
 
       {/* Slide-in Panel */}
       <nav
+        ref={drawerRef}
+        id="mobile-nav-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
         className={`mobile-nav bg-cream p-3xl px-lg fixed top-0 z-50 h-screen w-full max-w-[400px] transition-all duration-400 lg:hidden ${
           isOpen ? "active right-0" : "-right-full"
         }`}
         style={{
           boxShadow: "var(--shadow-xl)",
         }}
-        aria-label="Mobile navigation"
       >
         <ul className="mobile-nav__list gap-lg flex list-none flex-col">
           {navLinks.map((link) => (

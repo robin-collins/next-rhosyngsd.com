@@ -185,6 +185,7 @@ export default function LandingHeader() {
                   }`}
                   aria-label="Toggle navigation menu"
                   aria-expanded={isNavDropdownOpen}
+                  aria-controls="nav-dropdown"
                 >
                   <span
                     className={`block h-[2px] w-5 transition-all duration-300 ${
@@ -205,6 +206,7 @@ export default function LandingHeader() {
 
                 {/* Nav Dropdown — always rendered, animated via CSS */}
                 <nav
+                  id="nav-dropdown"
                   className={`absolute top-full left-0 z-50 mt-2 w-64 origin-top rounded-xl border bg-white transition-all duration-300 ${
                     isNavDropdownOpen
                       ? "pointer-events-auto scale-y-100 opacity-100"
