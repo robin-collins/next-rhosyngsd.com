@@ -93,63 +93,57 @@ export async function GET(
 
         UNION ALL
 
-        -- Recursive case 1: Sires (paternal line)
+        -- Recursive: Walk sire + dam lines in a single UNION via LATERAL.
+        -- Postgres only allows ONE split between non-recursive and
+        -- recursive terms in a WITH RECURSIVE, so both parent lookups
+        -- must live inside one LATERAL-joined subquery.
         SELECT
-          s.id,
-          s.name,
-          s.sex,
-          s.date_of_birth,
-          s.sire,
-          s.dam,
-          s.registration_number,
-          s.titles,
-          s.obedience,
-          s.grade,
-          s.hip_score,
-          s.elbow_score,
-          s.classification,
-          s.certifications,
-          s.hneg,
-          s.colour,
-          p.path || 'S' AS path,
+          parent.id,
+          parent.name,
+          parent.sex,
+          parent.date_of_birth,
+          parent.sire,
+          parent.dam,
+          parent.registration_number,
+          parent.titles,
+          parent.obedience,
+          parent.grade,
+          parent.hip_score,
+          parent.elbow_score,
+          parent.classification,
+          parent.certifications,
+          parent.hneg,
+          parent.colour,
+          p.path || parent.parent_code AS path,
           p.gen + 1 AS gen,
-          s.name AS ancestor_name
+          parent.name AS ancestor_name
         FROM pedigree p
-        INNER JOIN dogs s ON normalize_dog_name(p.sire) = normalize_dog_name(s.name)
+        JOIN LATERAL (
+          SELECT
+            s.id, s.name, s.sex, s.date_of_birth, s.sire, s.dam,
+            s.registration_number, s.titles, s.obedience, s.grade,
+            s.hip_score, s.elbow_score, s.classification, s.certifications,
+            s.hneg, s.colour,
+            'S'::TEXT AS parent_code
+          FROM dogs s
+          WHERE p.sire IS NOT NULL
+            AND p.sire != ''
+            AND normalize_dog_name(s.name) = normalize_dog_name(p.sire)
+            AND s.activated = TRUE
+          UNION ALL
+          SELECT
+            d.id, d.name, d.sex, d.date_of_birth, d.sire, d.dam,
+            d.registration_number, d.titles, d.obedience, d.grade,
+            d.hip_score, d.elbow_score, d.classification, d.certifications,
+            d.hneg, d.colour,
+            'D'::TEXT AS parent_code
+          FROM dogs d
+          WHERE p.dam IS NOT NULL
+            AND p.dam != ''
+            AND normalize_dog_name(d.name) = normalize_dog_name(p.dam)
+            AND d.activated = TRUE
+        ) parent ON TRUE
         WHERE p.gen < 5
-          AND p.sire IS NOT NULL
-          AND p.sire != ''
-          AND s.activated = TRUE
-
-        UNION ALL
-
-        -- Recursive case 2: Dams (maternal line)
-        SELECT
-          d.id,
-          d.name,
-          d.sex,
-          d.date_of_birth,
-          d.sire,
-          d.dam,
-          d.registration_number,
-          d.titles,
-          d.obedience,
-          d.grade,
-          d.hip_score,
-          d.elbow_score,
-          d.classification,
-          d.certifications,
-          d.hneg,
-          d.colour,
-          p.path || 'D' AS path,
-          p.gen + 1 AS gen,
-          d.name AS ancestor_name
-        FROM pedigree p
-        INNER JOIN dogs d ON normalize_dog_name(p.dam) = normalize_dog_name(d.name)
-        WHERE p.gen < 5
-          AND p.dam IS NOT NULL
-          AND p.dam != ''
-          AND d.activated = TRUE
       ),
 
       -- Common ancestors: Identify dogs appearing multiple times in pedigree

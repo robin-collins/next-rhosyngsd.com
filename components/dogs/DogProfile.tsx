@@ -125,16 +125,17 @@ const TextSection: React.FC<{
   if (!content || content.trim() === "") return null;
 
   return (
-    <div
-      className={`bg-warm-white border-soft-gray rounded-lg border p-6 ${className}`}
+    <section
+      className={`bg-warm-white border-hairline rounded-md border p-lg md:p-xl ${className}`}
     >
-      <h2 className="font-display text-text-primary mb-4 text-2xl font-bold">
+      <span className="section-label mb-md">{title}</span>
+      <h2 className="font-display text-text-primary text-h3 mb-lg font-semibold">
         {title}
       </h2>
       <div className="prose prose-sm text-text-secondary max-w-none whitespace-pre-line">
         {content}
       </div>
-    </div>
+    </section>
   );
 };
 
@@ -148,12 +149,20 @@ export const DogProfile: React.FC<DogProfileProps> = ({
   // Construct full name with titles
   const fullName = dog.titles ? `${dog.titles} ${dog.name}` : dog.name;
 
+  // Build the editorial eyebrow from sex + classification
+  const eyebrowParts: string[] = [];
+  if (dog.sex === "M") eyebrowParts.push("Stud Dog");
+  else if (dog.sex === "F") eyebrowParts.push("Dam");
+  if (dog.classification) eyebrowParts.push(dog.classification);
+  else eyebrowParts.push("Rhosyn Pedigree");
+  const eyebrow = eyebrowParts.join(" · ");
+
   return (
-    <div className="bg-warm-white min-h-screen">
-      {/* Hero Section */}
-      <div className="from-soft-gray to-warm-white border-soft-gray border-b bg-gradient-to-b">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+    <div className="bg-cream-light min-h-screen">
+      {/* Hero Section — top padding clears the fixed LandingHeader (~98px) */}
+      <section className="bg-cream-light border-hairline border-b pt-[120px] pb-2xl md:pt-[140px] md:pb-3xl">
+        <div className="container mx-auto max-w-container px-lg">
+          <div className="grid grid-cols-1 items-start gap-2xl lg:grid-cols-2">
             {/* Photo Carousel */}
             <div className="w-full">
               <DogPhotoCarousel
@@ -164,9 +173,10 @@ export const DogProfile: React.FC<DogProfileProps> = ({
             </div>
 
             {/* Basic Info */}
-            <div className="space-y-6">
+            <div className="space-y-lg">
               <div>
-                <h1 className="font-display text-text-primary mb-2 text-4xl font-bold">
+                <span className="section-label mb-md">{eyebrow}</span>
+                <h1 className="font-display text-text-primary text-h1 mb-sm font-semibold leading-[1.2] tracking-[-0.02em]">
                   {fullName}
                 </h1>
                 {dog.registration_number && (
@@ -180,10 +190,10 @@ export const DogProfile: React.FC<DogProfileProps> = ({
               </div>
 
               {/* Badges and Info */}
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="gap-sm flex flex-wrap items-center">
                 <SexBadge sex={dog.sex ?? null} />
                 {dog.colour && (
-                  <span className="bg-warm-white text-text-primary border-soft-gray inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold">
+                  <span className="bg-warm-white text-text-primary border-hairline inline-flex items-center rounded-pill border px-3 py-1 text-sm font-semibold">
                     {dog.colour}
                   </span>
                 )}
@@ -191,19 +201,19 @@ export const DogProfile: React.FC<DogProfileProps> = ({
 
               {/* Date of Birth */}
               {dog.date_of_birth && (
-                <div className="bg-warm-white border-soft-gray rounded-lg border p-4">
-                  <span className="text-text-muted text-sm font-semibold">
-                    Born:
+                <div className="bg-warm-white border-hairline rounded-md border p-4">
+                  <span className="text-text-muted text-xs font-semibold tracking-[0.15em] uppercase">
+                    Born
                   </span>
-                  <p className="text-text-primary text-lg font-bold">
+                  <p className="text-text-primary mt-1 text-lg font-bold">
                     {formatDate(dog.date_of_birth)}
                   </p>
                 </div>
               )}
 
               {/* Parents */}
-              <div className="bg-warm-white border-soft-gray rounded-lg border">
-                <div className="divide-soft-gray grid grid-cols-2 divide-x">
+              <div className="bg-warm-white border-hairline rounded-md border">
+                <div className="grid grid-cols-2 divide-x divide-[var(--hairline)]">
                   <ParentLink
                     name={dog.sire ?? null}
                     slug={sireLink}
@@ -219,7 +229,7 @@ export const DogProfile: React.FC<DogProfileProps> = ({
 
               {/* Owner and Breeder */}
               {(dog.owner || dog.breeder) && (
-                <div className="space-y-2 text-sm">
+                <div className="space-y-1 text-sm">
                   {dog.owner && (
                     <p className="text-text-secondary">
                       <span className="font-semibold">Owner:</span> {dog.owner}
@@ -236,26 +246,29 @@ export const DogProfile: React.FC<DogProfileProps> = ({
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Main Content */}
-      <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-container px-lg py-3xl space-y-3xl">
         {/* Health Scores and Show Results */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <HealthScores
-            hipScore={dog.hip_score}
-            elbowScore={dog.elbow_score}
-            hneg={dog.hneg}
-          />
-          <ShowResults
-            titles={dog.titles}
-            grade={dog.grade}
-            classification={dog.classification}
-            obedience={dog.obedience}
-            certifications={dog.certifications}
-            showResults={dog.show_results}
-          />
-        </div>
+        <section>
+          <span className="section-label mb-md">Records &amp; Health</span>
+          <div className="mt-md gap-lg grid grid-cols-1 lg:grid-cols-2">
+            <HealthScores
+              hipScore={dog.hip_score}
+              elbowScore={dog.elbow_score}
+              hneg={dog.hneg}
+            />
+            <ShowResults
+              titles={dog.titles}
+              grade={dog.grade}
+              classification={dog.classification}
+              obedience={dog.obedience}
+              certifications={dog.certifications}
+              showResults={dog.show_results}
+            />
+          </div>
+        </section>
 
         {/* Critique */}
         <TextSection
@@ -267,23 +280,28 @@ export const DogProfile: React.FC<DogProfileProps> = ({
         <TextSection title="Breeding Advice" content={dog.breeding_advice} />
 
         {/* Pedigree Viewer */}
-        <div className="bg-warm-white border-soft-gray rounded-lg border p-6">
-          <h2 className="font-display text-text-primary mb-6 text-3xl font-bold">
+        <section className="bg-warm-white border-hairline rounded-md border p-lg md:p-xl">
+          <span className="section-label mb-md">Lineage</span>
+          <h2 className="font-display text-text-primary text-h2 mb-lg font-semibold">
             5-Generation Pedigree
           </h2>
           <PedigreeViewerDynamic slug={slug} />
-        </div>
+        </section>
 
         {/* Linebreeding Analysis */}
-        <div className="bg-warm-white border-soft-gray rounded-lg border p-6">
-          <h2 className="font-display text-text-primary mb-6 text-3xl font-bold">
+        <section className="bg-warm-white border-hairline rounded-md border p-lg md:p-xl">
+          <span className="section-label mb-md">Analysis</span>
+          <h2 className="font-display text-text-primary text-h2 mb-lg font-semibold">
             Linebreeding Analysis
           </h2>
           <LinebreedingReportDynamic dogName={dog.name} />
-        </div>
+        </section>
 
         {/* Related Dogs */}
-        <RelatedDogs dogSlug={slug} dogName={dog.name} />
+        <section>
+          <span className="section-label mb-md">Bloodline</span>
+          <RelatedDogs dogSlug={slug} dogName={dog.name} />
+        </section>
       </div>
     </div>
   );

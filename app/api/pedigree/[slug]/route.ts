@@ -65,10 +65,16 @@ export async function GET(
       return NextResponse.json(cached);
     }
 
-    // Execute recursive CTE query for pedigree with linebreeding
-    // NOTE: Postgres disallows LIMIT/ORDER BY directly in the anchor of a
-    // WITH RECURSIVE CTE. The base case is wrapped in a subquery so LIMIT 1
-    // lives inside it rather than as a modifier of the anchor term.
+    // Execute recursive CTE query for pedigree with linebreeding.
+    //
+    // NOTE 1: Postgres disallows LIMIT/ORDER BY directly in the anchor of a
+    // WITH RECURSIVE CTE, so the base case is wrapped in a subquery.
+    // NOTE 2: Postgres only permits ONE split between non-recursive and
+    // recursive terms. The original query had two recursive UNIONs (sires +
+    // dams), which makes PG treat the second branch as non-recursive and
+    // fail with "recursive reference to query must not appear within its
+    // non-recursive term". We collapse both parents into a single recursive
+    // term via a LATERAL UNION that tags rows with 'S' or 'D' for path.
     const pedigreeQuery = `
       WITH RECURSIVE pedigree AS (
         -- BASE CASE: Target dog (generation 0)
@@ -101,63 +107,54 @@ export async function GET(
 
         UNION ALL
 
-        -- RECURSIVE CASE 1: Sires (paternal line)
+        -- RECURSIVE CASE: Walk sire + dam lines in a single UNION via LATERAL
         SELECT
-          s.id,
-          s.name,
-          s.sex,
-          s.date_of_birth,
-          s.sire,
-          s.dam,
-          s.registration_number,
-          s.titles,
-          s.obedience,
-          s.grade,
-          s.hip_score,
-          s.elbow_score,
-          s.classification,
-          s.certifications,
-          s.hneg,
-          p.path || 'S' AS path,
+          parent.id,
+          parent.name,
+          parent.sex,
+          parent.date_of_birth,
+          parent.sire,
+          parent.dam,
+          parent.registration_number,
+          parent.titles,
+          parent.obedience,
+          parent.grade,
+          parent.hip_score,
+          parent.elbow_score,
+          parent.classification,
+          parent.certifications,
+          parent.hneg,
+          p.path || parent.parent_code AS path,
           p.gen + 1 AS gen,
-          s.name AS ancestor_name,
+          parent.name AS ancestor_name,
           NULL::INTEGER AS primary_photo_id
         FROM pedigree p
-        INNER JOIN dogs s ON normalize_dog_name(p.sire) = normalize_dog_name(s.name)
+        JOIN LATERAL (
+          SELECT
+            s.id, s.name, s.sex, s.date_of_birth, s.sire, s.dam,
+            s.registration_number, s.titles, s.obedience, s.grade,
+            s.hip_score, s.elbow_score, s.classification, s.certifications,
+            s.hneg,
+            'S'::TEXT AS parent_code
+          FROM dogs s
+          WHERE p.sire IS NOT NULL
+            AND p.sire != ''
+            AND normalize_dog_name(s.name) = normalize_dog_name(p.sire)
+            AND s.activated = TRUE
+          UNION ALL
+          SELECT
+            d.id, d.name, d.sex, d.date_of_birth, d.sire, d.dam,
+            d.registration_number, d.titles, d.obedience, d.grade,
+            d.hip_score, d.elbow_score, d.classification, d.certifications,
+            d.hneg,
+            'D'::TEXT AS parent_code
+          FROM dogs d
+          WHERE p.dam IS NOT NULL
+            AND p.dam != ''
+            AND normalize_dog_name(d.name) = normalize_dog_name(p.dam)
+            AND d.activated = TRUE
+        ) parent ON TRUE
         WHERE p.gen < 5
-          AND p.sire IS NOT NULL
-          AND p.sire != ''
-          AND s.activated = TRUE
-
-        UNION ALL
-
-        -- RECURSIVE CASE 2: Dams (maternal line)
-        SELECT
-          d.id,
-          d.name,
-          d.sex,
-          d.date_of_birth,
-          d.sire,
-          d.dam,
-          d.registration_number,
-          d.titles,
-          d.obedience,
-          d.grade,
-          d.hip_score,
-          d.elbow_score,
-          d.classification,
-          d.certifications,
-          d.hneg,
-          p.path || 'D' AS path,
-          p.gen + 1 AS gen,
-          d.name AS ancestor_name,
-          NULL::INTEGER AS primary_photo_id
-        FROM pedigree p
-        INNER JOIN dogs d ON normalize_dog_name(p.dam) = normalize_dog_name(d.name)
-        WHERE p.gen < 5
-          AND p.dam IS NOT NULL
-          AND p.dam != ''
-          AND d.activated = TRUE
       ),
 
       -- Identify common ancestors (appearing multiple times)
