@@ -47,11 +47,12 @@ const GEN_SPAN: Record<number, number> = { 1: 16, 2: 8, 3: 4, 4: 2, 5: 1 };
 
 const ROW_H = GRID_H / 32; // ≈ 15.3 pt per gen-5 row
 
-/** Per-generation photo height (in pt) inside the cell */
+/** Per-generation photo height (in pt) inside the cell. Mirrors the
+ * print-CSS percentages so browser-print and PDF look identical. */
 const GEN_PHOTO_H: Record<number, number> = {
   1: GEN_SPAN[1]! * ROW_H * 0.78, // ~191 pt
-  2: GEN_SPAN[2]! * ROW_H * 0.7, // ~86 pt
-  3: GEN_SPAN[3]! * ROW_H * 0.55, // ~33 pt
+  2: GEN_SPAN[2]! * ROW_H * 0.75, // ~92 pt
+  3: GEN_SPAN[3]! * ROW_H * 0.68, // ~42 pt
   4: 0,
   5: 0,
 };
@@ -119,7 +120,9 @@ const styles = StyleSheet.create({
   },
   cellPhoto: {
     width: "100%",
-    objectFit: "cover",
+    objectFit: "contain",
+    objectPositionX: "center",
+    objectPositionY: "center",
   },
   cellText: {
     paddingLeft: 3,
