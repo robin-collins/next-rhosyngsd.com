@@ -1,145 +1,190 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import Link from "next/link";
-import { Download } from "lucide-react";
-import PedigreeViewerDynamic from "@/components/pedigree/PedigreeViewerDynamic";
-import LinebreedingReportDynamic from "@/components/linebreeding/LinebreedingReportDynamic";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { Download, ArrowLeft } from "lucide-react";
+import type { PedigreeResponse, PedigreeNode } from "@/lib/schemas/dog";
+import { getPrimaryPhotosByDogNames, getDogPhotos } from "@/lib/dog-photos";
+import { PedigreeTree } from "@/components/pedigree/PedigreeTree";
+import { PrintButton } from "@/components/pedigree/PrintButton";
 
 interface PedigreePageProps {
-  params: Promise<{
-    slug: string;
-  }>;
+  params: Promise<{ slug: string }>;
 }
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
 }: PedigreePageProps): Promise<Metadata> {
   const { slug } = await params;
   const dogName = slug.replace(/-/g, " ");
-
-  const title = `Pedigree - ${dogName}`;
-  const description = `Interactive 5-generation pedigree with linebreeding analysis for ${dogName}. View ancestry, common ancestors, and coefficient of inbreeding (COI).`;
-
   return {
-    title,
-    description,
-    keywords: [
-      "German Shepherd pedigree",
-      dogName,
-      "linebreeding",
-      "coefficient of inbreeding",
-      "ancestry",
-      "5-generation pedigree",
-      "Rhosyn",
-    ],
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      url: `https://rhosyngsd.com/pedigree/${slug}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
+    title: `${dogName} — 5-Generation Pedigree`,
+    description: `Complete 5-generation pedigree for ${dogName}.`,
   };
+}
+
+async function fetchPedigree(
+  slug: string,
+): Promise<PedigreeResponse | null> {
+  try {
+    const baseUrl =
+      process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+    const res = await fetch(`${baseUrl}/api/pedigree/${slug}`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as PedigreeResponse;
+  } catch {
+    return null;
+  }
 }
 
 export default async function PedigreePage({ params }: PedigreePageProps) {
   const { slug } = await params;
-  const dogName = slug.replace(/-/g, " ");
+  const pedigree = await fetchPedigree(slug);
+  if (!pedigree) notFound();
 
-  // Breadcrumb structured data
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://rhosyngsd.com",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Dogs",
-        item: `https://rhosyngsd.com/dogs/${slug}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: `Pedigree - ${dogName}`,
-        item: `https://rhosyngsd.com/pedigree/${slug}`,
-      },
-    ],
-  };
+  const dogName = pedigree.target.name;
+
+  // Collect every ancestor name (+ target) and fetch photos in one batch
+  const ancestorNames = pedigree.ancestors
+    .filter((a) => a.gen <= 3) // photos only needed for gen 1-3
+    .map((a) => a.name);
+  const [targetPhotos, ancestorPhotos] = await Promise.all([
+    getDogPhotos(dogName),
+    getPrimaryPhotosByDogNames(ancestorNames),
+  ]);
+  const heroPhoto = targetPhotos[0];
+
+  const commonAncestorNames = new Set(
+    pedigree.linebreeding.map((lb) => lb.name),
+  );
+
+  const [day, month, year] =
+    pedigree.target.date_of_birth instanceof Date
+      ? [
+          pedigree.target.date_of_birth.getDate(),
+          pedigree.target.date_of_birth.toLocaleString("en-GB", {
+            month: "long",
+          }),
+          pedigree.target.date_of_birth.getFullYear(),
+        ]
+      : [null, null, null];
 
   return (
-    <div className="bg-cream-light min-h-screen px-4 py-12 md:px-8 md:py-16">
-      {/* JSON-LD Structured Data */}
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-
-      <div className="container mx-auto" style={{ maxWidth: "1600px" }}>
-        {/* Page header */}
-        <div className="mb-8">
-          <div className="mb-4 flex items-start justify-between gap-4">
-            <div className="section-label">Pedigree Analysis</div>
+    <div className="bg-cream-light min-h-screen print:bg-white">
+      {/* Action bar — hidden in print */}
+      <div className="border-hairline bg-warm-white/80 sticky top-0 z-40 border-b backdrop-blur print:hidden">
+        <div className="container mx-auto max-w-container flex items-center justify-between px-lg py-md">
+          <Link
+            href={`/dogs/${slug}`}
+            className="text-text-secondary hover:text-rhosyn-red gap-sm inline-flex items-center text-sm font-semibold"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to profile
+          </Link>
+          <div className="gap-sm flex items-center">
+            <PrintButton />
             <Link
               href={`/api/pedigree/${slug}/pdf`}
               target="_blank"
-              className="bg-rhosyn-red hover:bg-rhosyn-crimson inline-flex items-center gap-2 rounded-lg px-4 py-2 font-medium text-white transition-colors duration-200"
+              className="bg-rhosyn-red hover:bg-rhosyn-crimson gap-sm inline-flex items-center rounded-md px-4 py-2 text-sm font-semibold text-white transition-colors"
             >
-              <Download className="h-5 w-5" />
-              Download PDF
+              <Download className="h-4 w-4" /> Download PDF
             </Link>
-          </div>
-          <h1 className="font-display text-h2 text-gsd-black mb-3">
-            {dogName}
-          </h1>
-          <p className="text-text-secondary max-w-3xl text-base md:text-lg">
-            Interactive 5-generation pedigree with linebreeding coefficient
-            analysis. Click on any ancestor to view their detailed profile.
-          </p>
-        </div>
-
-        {/* Pedigree viewer component (dynamically loaded) */}
-        <PedigreeViewerDynamic slug={slug} />
-
-        {/* Linebreeding Analysis Section (dynamically loaded) */}
-        <div className="mt-12 border-t-2 border-[var(--rhosyn-red)] pt-12">
-          <LinebreedingReportDynamic dogName={dogName} />
-        </div>
-
-        {/* Information panel */}
-        <div className="mt-12 rounded-lg border border-gray-200 bg-white p-6 text-sm text-gray-600">
-          <h3 className="mb-3 font-semibold text-gray-900">
-            About Pedigree Analysis
-          </h3>
-          <div className="space-y-2">
-            <p>
-              This pedigree chart shows up to 5 generations of ancestors. Common
-              ancestors appearing multiple times in the pedigree are highlighted
-              with a gold &quot;LB&quot; badge (indicating linebreeding).
-            </p>
-            <p>
-              <strong>Path notation:</strong> &apos;S&apos; represents the sire
-              (father) line, &apos;D&apos; represents the dam (mother) line. For
-              example, &apos;SSD&apos; means &quot;sire&apos;s sire&apos;s
-              dam&quot; (paternal great-grandmother on the sire&apos;s side).
-            </p>
-            <p>
-              <strong>Health scores:</strong> HD = Hip Dysplasia, ED = Elbow
-              Dysplasia. Lower scores indicate better joint health.
-            </p>
           </div>
         </div>
       </div>
+
+      <main className="container mx-auto max-w-container px-lg py-2xl print:py-md">
+        {/* Hero */}
+        <header className="mb-2xl gap-xl grid grid-cols-1 md:grid-cols-[auto,1fr] md:items-end">
+          <div className="border-hairline bg-warm-white relative h-[280px] w-[280px] overflow-hidden rounded-md border md:h-[320px] md:w-[320px] print:h-[200px] print:w-[200px]">
+            {heroPhoto ? (
+              <Image
+                src={
+                  heroPhoto.carouselUrl ||
+                  heroPhoto.fullsizeUrl ||
+                  heroPhoto.url
+                }
+                alt={dogName}
+                fill
+                sizes="320px"
+                priority
+                className="object-cover"
+              />
+            ) : (
+              <div className="text-text-muted flex h-full w-full items-center justify-center text-sm tracking-wider uppercase">
+                No photo available
+              </div>
+            )}
+          </div>
+          <div>
+            <span className="section-label mb-md">5-Generation Pedigree</span>
+            <h1 className="font-display text-text-primary text-h1 mb-sm font-semibold leading-[1.1] tracking-[-0.02em]">
+              {pedigree.target.titles
+                ? `${pedigree.target.titles} ${dogName}`
+                : dogName}
+            </h1>
+            <dl className="text-text-secondary gap-y-1 gap-x-lg grid grid-cols-[auto,1fr] text-sm">
+              {pedigree.target.registration_number && (
+                <>
+                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
+                    Registration
+                  </dt>
+                  <dd className="font-mono">
+                    {pedigree.target.registration_number}
+                  </dd>
+                </>
+              )}
+              {day !== null && (
+                <>
+                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
+                    Born
+                  </dt>
+                  <dd>
+                    {day} {month} {year}
+                  </dd>
+                </>
+              )}
+              {pedigree.target.sex && (
+                <>
+                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
+                    Sex
+                  </dt>
+                  <dd>{pedigree.target.sex === "M" ? "Male" : "Female"}</dd>
+                </>
+              )}
+              {pedigree.target.sire && (
+                <>
+                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
+                    Sire
+                  </dt>
+                  <dd>{pedigree.target.sire}</dd>
+                </>
+              )}
+              {pedigree.target.dam && (
+                <>
+                  <dt className="text-text-muted text-xs font-semibold tracking-wider uppercase">
+                    Dam
+                  </dt>
+                  <dd>{pedigree.target.dam}</dd>
+                </>
+              )}
+            </dl>
+          </div>
+        </header>
+
+        {/* The tree itself */}
+        <PedigreeTree
+          target={pedigree.target}
+          ancestors={pedigree.ancestors as PedigreeNode[]}
+          photos={ancestorPhotos}
+          commonAncestorNames={commonAncestorNames}
+        />
+      </main>
     </div>
   );
 }
+

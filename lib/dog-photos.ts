@@ -88,6 +88,68 @@ export async function getDogPhotos(dogName: string): Promise<DogPhotoData[]> {
 }
 
 /**
+ * Fetch ONE primary photo per dog for a batch of dog names.
+ * Returns a Map keyed by the exact `dogName` passed in (not normalized).
+ * Used by the pedigree page to decorate ancestor nodes with a small image
+ * without firing one request per node.
+ */
+export async function getPrimaryPhotosByDogNames(
+  dogNames: string[],
+): Promise<Map<string, DogPhotoData>> {
+  const result = new Map<string, DogPhotoData>();
+  if (dogNames.length === 0) return result;
+
+  try {
+    const payload = await getPayload({ config });
+    const { docs } = await payload.find({
+      collection: "dog-photos",
+      where: {
+        dogName: { in: Array.from(new Set(dogNames)) },
+      },
+      sort: "displayOrder",
+      limit: dogNames.length * 5, // Plenty of headroom per dog
+    });
+
+    // Take the first (lowest displayOrder) photo per dog
+    for (const photo of docs) {
+      const pd = photo as unknown as {
+        dogName?: string;
+        url?: string;
+        sizes?: {
+          thumbnail?: { url?: string };
+          carousel?: { url?: string };
+          fullsize?: { url?: string };
+        };
+        caption?: string;
+        displayOrder?: number;
+        width?: number;
+        height?: number;
+      };
+      if (!pd.dogName || result.has(pd.dogName)) continue;
+
+      result.set(pd.dogName, {
+        id: photo.id,
+        url:
+          typeof pd.url === "string"
+            ? (toRelativeUrl(pd.url) ?? "")
+            : "",
+        thumbnailUrl: toRelativeUrl(pd.sizes?.thumbnail?.url),
+        carouselUrl: toRelativeUrl(pd.sizes?.carousel?.url),
+        fullsizeUrl: toRelativeUrl(pd.sizes?.fullsize?.url),
+        caption: pd.caption || null,
+        displayOrder: pd.displayOrder || 0,
+        width: pd.width,
+        height: pd.height,
+      });
+    }
+  } catch (error) {
+    console.error("[getPrimaryPhotosByDogNames] Error:", error);
+  }
+
+  return result;
+}
+
+/**
  * Fetch dog photos by dog ID
  * First looks up the dog name from the database, then fetches photos
  * @param dogId - The dog's database ID

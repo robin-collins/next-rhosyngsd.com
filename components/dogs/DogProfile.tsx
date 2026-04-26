@@ -24,8 +24,8 @@ import { DogPhotoCarousel } from "./DogPhotoCarousel";
 import { HealthScores } from "./HealthScores";
 import { ShowResults } from "./ShowResults";
 import { RelatedDogs } from "./RelatedDogs";
-import PedigreeViewerDynamic from "@/components/pedigree/PedigreeViewerDynamic";
 import LinebreedingReportDynamic from "@/components/linebreeding/LinebreedingReportDynamic";
+import { ArrowRight } from "lucide-react";
 import type { DogPhotoData } from "@/lib/dog-photos";
 
 interface DogProfileProps {
@@ -279,13 +279,26 @@ export const DogProfile: React.FC<DogProfileProps> = ({
         {/* Breeding Advice */}
         <TextSection title="Breeding Advice" content={dog.breeding_advice} />
 
-        {/* Pedigree Viewer */}
+        {/* Pedigree link */}
         <section className="bg-warm-white border-hairline rounded-md border p-lg md:p-xl">
           <span className="section-label mb-md">Lineage</span>
-          <h2 className="font-display text-text-primary text-h2 mb-lg font-semibold">
-            5-Generation Pedigree
-          </h2>
-          <PedigreeViewerDynamic slug={slug} />
+          <div className="gap-lg flex flex-col items-start justify-between md:flex-row md:items-center">
+            <div>
+              <h2 className="font-display text-text-primary text-h2 mb-sm font-semibold">
+                5-Generation Pedigree
+              </h2>
+              <p className="text-text-secondary text-sm md:text-base">
+                Full ancestry with photos, printable layout, and downloadable
+                PDF.
+              </p>
+            </div>
+            <Link
+              href={`/pedigree/${slug}`}
+              className="bg-rhosyn-red hover:bg-rhosyn-crimson gap-sm inline-flex items-center rounded-md px-5 py-3 text-sm font-semibold text-white transition-colors"
+            >
+              View pedigree <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </section>
 
         {/* Line Breeding */}
