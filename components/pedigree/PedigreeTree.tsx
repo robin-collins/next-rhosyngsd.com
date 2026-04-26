@@ -62,8 +62,11 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
       {hasImage && (
         <Link
           href={`/dogs/${slug}`}
-          className="bg-soft-gray relative block w-full flex-none overflow-hidden"
-          style={{ aspectRatio: "4 / 3" }}
+          className="bg-soft-gray relative block flex-none self-center overflow-hidden"
+          style={{
+            aspectRatio: "4 / 3",
+            width: gen === 1 ? "100%" : gen === 2 ? "80%" : "65%",
+          }}
           aria-label={`${node.name} — profile`}
         >
           {photoSrc && (
@@ -75,8 +78,8 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
                 gen === 1
                   ? "(max-width: 1024px) 30vw, 420px"
                   : gen === 2
-                    ? "(max-width: 1024px) 24vw, 330px"
-                    : "(max-width: 1024px) 19vw, 260px"
+                    ? "(max-width: 1024px) 20vw, 260px"
+                    : "(max-width: 1024px) 13vw, 170px"
               }
               className="object-cover object-center"
             />
