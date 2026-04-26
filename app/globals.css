@@ -1056,14 +1056,34 @@ html:not([data-theme]) h6 {
     object-fit: cover !important;
     inset: auto !important;
   }
-  /* Photo container: fill cell height, no padding */
+  /* Photo container: per-generation heights matching the PDF layout.
+   * Gen 1 cells are ~220pt tall so photos should be ~170pt. Gen 2 ~110pt
+   * so photos ~75pt. Gen 3 ~55pt so photos ~28pt. Using percentages so
+   * cells auto-scale with the locked grid height. */
   .pedigree-grid a[aria-label*="profile"] {
     width: 100% !important;
-    height: auto !important;
     aspect-ratio: auto !important;
     flex: none !important;
-    align-self: stretch !important;
     background: white !important;
+    align-self: stretch !important;
+  }
+  /* Gen 1 (spans 16 rows = ~235pt): photo ~78% of cell */
+  .pedigree-grid
+    > div[style*="span 16"]
+    a[aria-label*="profile"] {
+    height: 78% !important;
+  }
+  /* Gen 2 (spans 8 rows = ~117pt): photo ~65% */
+  .pedigree-grid
+    > div[style*="span 8"]
+    a[aria-label*="profile"] {
+    height: 65% !important;
+  }
+  /* Gen 3 (spans 4 rows = ~58pt): photo ~50% */
+  .pedigree-grid
+    > div[style*="span 4"]
+    a[aria-label*="profile"] {
+    height: 50% !important;
   }
   /* Text area: minimum padding */
   .pedigree-grid div[class*="flex-col"] > div[class*="flex-col"],
