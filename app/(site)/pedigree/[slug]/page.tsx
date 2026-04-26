@@ -121,7 +121,7 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
         </div>
       </div>
 
-      <main className="container mx-auto max-w-container px-lg pt-8 pb-8 md:pt-12 md:pb-12 print:p-0">
+      <main className="container mx-auto max-w-container px-lg pt-8 pb-2xl md:pt-12 md:pb-3xl print:p-0">
         {/* Cinematic full-width hero with overlaid name */}
         <header className="pedigree-hero relative mb-6 overflow-hidden rounded-lg">
           <div className="bg-soft-gray relative aspect-[21/9] w-full print:aspect-[5/2]">
