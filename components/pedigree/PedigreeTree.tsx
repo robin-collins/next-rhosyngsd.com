@@ -57,7 +57,7 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
 
   return (
     <div
-      className={`group border-hairline bg-warm-white hover:border-rhosyn-red/40 flex h-full min-h-0 flex-col overflow-hidden rounded-md border shadow-[0_1px_2px_rgba(13,13,13,0.04)] transition-colors ${isCommon ? "ring-gold ring-1 ring-offset-0" : ""}`}
+      className={`group border-hairline bg-warm-white hover:border-rhosyn-red/40 flex flex-col overflow-hidden rounded-md border shadow-[0_1px_2px_rgba(13,13,13,0.04)] transition-colors ${isCommon ? "ring-gold ring-1 ring-offset-0" : ""}`}
     >
       {hasImage && (
         <Link
@@ -84,9 +84,7 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
         </Link>
       )}
       <div
-        className={`flex min-w-0 flex-1 flex-col justify-center overflow-hidden px-3 leading-tight ${
-          hasImage ? "py-2" : "py-2"
-        } ${!hasImage ? "items-center text-center" : ""}`}
+        className={`flex min-w-0 flex-col overflow-hidden px-3 py-2 leading-tight ${!hasImage ? "items-center text-center" : ""}`}
       >
         <Link
           href={`/dogs/${slug}`}
@@ -126,12 +124,13 @@ function AncestorCell({ node, photo, isCommon, gen }: CellProps) {
 }
 
 /**
- * 5-generation pedigree in a rigid grid.
+ * 5-generation pedigree on a rigid grid.
  *
- * Column widths scale down progressively from gen 1 (widest) to gen 5
- * (narrowest), matching the image-first layout. Each cell in generation N
- * spans 2^(5-N) base rows so its vertical extent reflects how many
- * descendants in the pedigree it contributes to.
+ * 32 base rows; each gen N cell spans 2^(5-N) rows. Cells are sized to
+ * content (align-self: start) so they don't balloon to fill their row
+ * span — this keeps the tree compact while preserving the canonical
+ * adjacency metaphor: each gen N cell sits at the top of its row span,
+ * immediately next to its two children in gen N+1.
  */
 export function PedigreeTree({
   ancestors,
@@ -186,7 +185,8 @@ export function PedigreeTree({
           className="pedigree-grid grid min-w-[1100px] gap-[5px] print:min-w-0 print:gap-[3px]"
           style={{
             gridTemplateColumns,
-            gridTemplateRows: "repeat(32, minmax(24px, 1fr))",
+            gridAutoRows: "minmax(28px, auto)",
+            gridTemplateRows: "repeat(32, minmax(28px, auto))",
           }}
         >
           {cells.map(({ gen, slot, node }) => {
@@ -195,6 +195,7 @@ export function PedigreeTree({
             return (
               <div
                 key={`${gen}:${slot}:${node.id}`}
+                className="self-start"
                 style={{
                   gridColumn: `${gen}`,
                   gridRow: `${rowStart} / span ${rowSpan}`,
