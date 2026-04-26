@@ -790,11 +790,17 @@ html:not([data-theme]) h6 {
   /* Page Setup — single A4 landscape page for the pedigree */
   @page {
     size: A4 landscape;
-    margin: 10mm 12mm;
+    margin: 8mm 10mm;
   }
 
   @page :first {
-    margin-top: 10mm;
+    margin-top: 8mm;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   /* Reset body and general elements */
@@ -937,16 +943,52 @@ html:not([data-theme]) h6 {
     fill: none !important;
   }
 
+  /* Zero out the main container paddings/margins in print */
+  main.container,
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
   /* Keep the pedigree-hero <header> visible even though the global
    * rule above hides <header> elements */
   header.pedigree-hero {
     display: block !important;
-    margin: 0 0 4pt 0 !important;
+    margin: 0 0 3pt 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    break-inside: avoid;
   }
 
-  /* Page budget on A4 landscape with 10mm top/bottom, 12mm side margins:
-   * usable ≈ 277 × 190 mm (~786 × 538 pt). Hero 60pt + metadata 16pt +
-   * grid 445pt + gaps + header ≈ 540pt total. */
+  /* Print-only hero: small photo + name in a compact row */
+  .pedigree-print-hero {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8pt !important;
+    margin: 0 !important;
+  }
+  .pedigree-print-hero__photo {
+    width: 90pt !important;
+    height: 54pt !important;
+    object-fit: cover !important;
+    flex: none !important;
+  }
+  .pedigree-print-hero__name {
+    font-family: "Cormorant Garamond", Georgia, serif !important;
+    font-size: 13pt !important;
+    font-weight: 600 !important;
+    line-height: 1.1 !important;
+    color: #000 !important;
+    margin: 0 !important;
+  }
+
+  /* Page budget on A4 landscape with 8mm top/bottom, 10mm side margins:
+   * usable ≈ 281 × 194 mm (~797 × 550 pt). Hero 54pt + metadata 14pt +
+   * grid 460pt + gaps ≈ 540pt total. */
 
   /* Metadata card — inline row, tiny */
   .pedigree-hero + dl {
@@ -978,15 +1020,18 @@ html:not([data-theme]) h6 {
     color: #000 !important;
   }
 
-  /* Rigid grid — sized to fill the remaining page height */
+  /* Rigid grid — locked height, 32 rows × ~14pt each */
   .pedigree-grid {
     width: 100% !important;
     min-width: 0 !important;
-    height: 445pt !important;
-    grid-template-rows: repeat(32, 1fr) !important;
+    height: 460pt !important;
+    max-height: 460pt !important;
+    grid-template-rows: repeat(32, 14pt) !important;
     gap: 1pt !important;
     padding: 0 !important;
     page-break-inside: avoid;
+    break-inside: avoid;
+    overflow: hidden;
   }
   .pedigree-grid > div {
     page-break-inside: avoid;

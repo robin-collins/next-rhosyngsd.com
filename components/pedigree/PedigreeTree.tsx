@@ -176,9 +176,9 @@ export function PedigreeTree({
 
   return (
     <section>
-      {/* Column headers */}
+      {/* Column headers — hidden in print to save vertical space */}
       <div
-        className="mb-2 hidden gap-[5px] px-1 md:grid print:grid print:gap-[3px]"
+        className="mb-2 hidden gap-[5px] px-1 md:grid print:hidden"
         style={{ gridTemplateColumns }}
       >
         {headerLabels.map((label, i) => (

@@ -165,32 +165,30 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
               </h1>
             </div>
           </div>
-          {/* Print-only compact hero: small photo + name + dob beside it */}
-          <div className="hidden print:flex print:items-center print:gap-3">
-            <div className="print:bg-white relative h-[60pt] w-[100pt] flex-none overflow-hidden print:block hidden">
-              {heroPhoto ? (
-                <Image
-                  src={
-                    heroPhoto.fullsizeUrl ||
-                    heroPhoto.carouselUrl ||
-                    heroPhoto.url
-                  }
-                  alt={dogName}
-                  width={200}
-                  height={120}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <Image
-                  src="/icons/animal-image-placeholder.svg"
-                  alt=""
-                  width={200}
-                  height={120}
-                  className="h-full w-full object-contain opacity-50"
-                />
-              )}
-            </div>
-            <h1 className="font-display text-[14pt] font-semibold leading-tight text-black">
+          {/* Print-only compact hero */}
+          <div className="pedigree-print-hero hidden print:flex">
+            {heroPhoto ? (
+              <Image
+                src={
+                  heroPhoto.fullsizeUrl ||
+                  heroPhoto.carouselUrl ||
+                  heroPhoto.url
+                }
+                alt={dogName}
+                width={200}
+                height={120}
+                className="pedigree-print-hero__photo"
+              />
+            ) : (
+              <Image
+                src="/icons/animal-image-placeholder.svg"
+                alt=""
+                width={200}
+                height={120}
+                className="pedigree-print-hero__photo"
+              />
+            )}
+            <h1 className="pedigree-print-hero__name">
               {pedigree.target.titles
                 ? `${pedigree.target.titles} ${dogName}`
                 : dogName}
