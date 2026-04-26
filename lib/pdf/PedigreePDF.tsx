@@ -1,458 +1,284 @@
 /**
- * PDF Document Component for Pedigree Export
+ * PDF Document for Pedigree Export
  *
- * Generates a professional 5-generation pedigree PDF with:
- * - Full pedigree tree layout
- * - Photo thumbnails for ancestors (if available)
- * - Linebreeding analysis with COI calculation
- * - Dog information (titles, registration, health scores)
+ * Single-page A4 landscape layout that mirrors the screen/print version:
+ *   - Small target photo top-left, name + key details to its right
+ *   - 5-column grid below: gen 1 widest → gen 5 narrowest
+ *   - Gen 1-3 cells: photo on top, name + details below
+ *   - Gen 4-5 cells: text only
+ *   - Flush edges, no rounding, minimal padding
  */
 
 import React from "react";
-import { Document, Page, Text, View, StyleSheet } from "@react-pdf/renderer";
-import type { PedigreeResponse } from "@/lib/schemas/dog";
+import {
+  Document,
+  Page,
+  Text,
+  View,
+  Image,
+  StyleSheet,
+} from "@react-pdf/renderer";
+import type { PedigreeResponse, PedigreeNode } from "@/lib/schemas/dog";
 import type { LinebreedingAnalysis } from "@/lib/linebreeding";
-
-// Register fonts (optional - using default fonts for now)
-// Font.register({
-//   family: 'Roboto',
-//   src: 'https://fonts.gstatic.com/s/roboto/v30/KFOmCnqEu92Fr1Me5WZLCzYlKw.ttf',
-// });
-
-// PDF Styles
-const styles = StyleSheet.create({
-  page: {
-    padding: 30,
-    fontSize: 9,
-    fontFamily: "Helvetica",
-  },
-
-  // Header
-  header: {
-    marginBottom: 20,
-    borderBottom: "2 solid #8B0000",
-    paddingBottom: 10,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#1a1a1a",
-    marginBottom: 5,
-  },
-  subtitle: {
-    fontSize: 12,
-    color: "#666",
-    marginBottom: 3,
-  },
-
-  // Dog Info Section
-  infoSection: {
-    marginBottom: 15,
-    padding: 10,
-    backgroundColor: "#f9f9f9",
-    borderRadius: 4,
-  },
-  infoRow: {
-    flexDirection: "row",
-    marginBottom: 4,
-  },
-  infoLabel: {
-    width: 120,
-    fontWeight: "bold",
-    color: "#333",
-  },
-  infoValue: {
-    flex: 1,
-    color: "#666",
-  },
-
-  // Pedigree Tree
-  pedigreeSection: {
-    marginTop: 10,
-    marginBottom: 15,
-  },
-  sectionTitle: {
-    fontSize: 14,
-    fontWeight: "bold",
-    marginBottom: 10,
-    color: "#1a1a1a",
-    borderBottom: "1 solid #ddd",
-    paddingBottom: 5,
-  },
-
-  // Generation containers
-  genContainer: {
-    marginBottom: 8,
-  },
-  genLabel: {
-    fontSize: 10,
-    fontWeight: "bold",
-    marginBottom: 4,
-    color: "#8B0000",
-  },
-
-  // Dog card in tree
-  dogCard: {
-    marginBottom: 4,
-    padding: 6,
-    backgroundColor: "#fff",
-    border: "1 solid #ddd",
-    borderRadius: 3,
-  },
-  dogCardLB: {
-    backgroundColor: "#fff9e6",
-    border: "1 solid #d4af37",
-  },
-  dogName: {
-    fontSize: 10,
-    fontWeight: "bold",
-    color: "#1a1a1a",
-    marginBottom: 2,
-  },
-  dogDetails: {
-    fontSize: 8,
-    color: "#666",
-    marginBottom: 1,
-  },
-  dogPath: {
-    fontSize: 7,
-    color: "#999",
-    fontStyle: "italic",
-  },
-  lbBadge: {
-    backgroundColor: "#d4af37",
-    color: "#fff",
-    fontSize: 7,
-    padding: "2 4",
-    borderRadius: 2,
-    marginLeft: 5,
-  },
-
-  // Linebreeding Section
-  lbSection: {
-    marginTop: 15,
-    padding: 10,
-    backgroundColor: "#fff9e6",
-    border: "1 solid #d4af37",
-    borderRadius: 4,
-  },
-  lbTitle: {
-    fontSize: 12,
-    fontWeight: "bold",
-    marginBottom: 8,
-    color: "#8B0000",
-  },
-  coiRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 10,
-  },
-  coiLabel: {
-    fontSize: 10,
-    fontWeight: "bold",
-    marginRight: 10,
-  },
-  coiValue: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#8B0000",
-  },
-  coiClassification: {
-    fontSize: 9,
-    color: "#666",
-    marginLeft: 10,
-  },
-
-  commonAncestor: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 4,
-    padding: 4,
-    backgroundColor: "#fff",
-    borderRadius: 2,
-  },
-  ancestorName: {
-    fontSize: 9,
-    fontWeight: "bold",
-    color: "#333",
-  },
-  ancestorInfo: {
-    fontSize: 8,
-    color: "#666",
-  },
-
-  // Footer
-  footer: {
-    position: "absolute",
-    bottom: 20,
-    left: 30,
-    right: 30,
-    textAlign: "center",
-    fontSize: 8,
-    color: "#999",
-    borderTop: "1 solid #ddd",
-    paddingTop: 5,
-  },
-});
 
 interface PedigreePDFProps {
   pedigree: PedigreeResponse;
   linebreeding: LinebreedingAnalysis;
+  /** Map of dog name → absolute photo URL */
+  photos?: Record<string, string>;
 }
 
-/**
- * Format path notation to human-readable
- */
-function formatPath(path: string): string {
-  if (!path) return "Target Dog";
-  const parts = path.split("").map((char) => (char === "S" ? "Sire" : "Dam"));
-  return parts.join("'s ");
+// A4 landscape: 842 × 595 pt. 8mm (~23pt) margins leaves ~796 × 549 usable.
+const PAGE_PADDING_X = 20;
+const PAGE_PADDING_Y = 18;
+const USABLE_H = 595 - PAGE_PADDING_Y * 2; // ≈ 559
+const HERO_H = 64;
+const HERO_MB = 6;
+const GRID_H = USABLE_H - HERO_H - HERO_MB; // ≈ 489
+
+// Column widths as fractions that sum to 1; mirrors the web CSS [4, 3.2, 2.6, 2, 1.6]
+const TOTAL_COL_FR = 4 + 3.2 + 2.6 + 2 + 1.6;
+const COL_FRS = [4, 3.2, 2.6, 2, 1.6];
+const USABLE_W = 842 - PAGE_PADDING_X * 2; // ≈ 802
+const colWidth = (i: number) => (USABLE_W * COL_FRS[i]!) / TOTAL_COL_FR;
+
+/** Row span per generation: 2^(5 - gen) of the 32-row base grid */
+const GEN_SPAN: Record<number, number> = { 1: 16, 2: 8, 3: 4, 4: 2, 5: 1 };
+
+const ROW_H = GRID_H / 32; // ≈ 15.3 pt per gen-5 row
+
+/** Per-generation photo height (in pt) inside the cell */
+const GEN_PHOTO_H: Record<number, number> = {
+  1: GEN_SPAN[1]! * ROW_H * 0.78, // ~191 pt
+  2: GEN_SPAN[2]! * ROW_H * 0.7, // ~86 pt
+  3: GEN_SPAN[3]! * ROW_H * 0.55, // ~33 pt
+  4: 0,
+  5: 0,
+};
+
+/** Per-generation font size for name */
+const GEN_NAME_SIZE: Record<number, number> = {
+  1: 8.5,
+  2: 7.5,
+  3: 6.5,
+  4: 6,
+  5: 5.5,
+};
+
+const styles = StyleSheet.create({
+  page: {
+    paddingTop: PAGE_PADDING_Y,
+    paddingBottom: PAGE_PADDING_Y,
+    paddingLeft: PAGE_PADDING_X,
+    paddingRight: PAGE_PADDING_X,
+    fontFamily: "Helvetica",
+    fontSize: 8,
+    color: "#000",
+  },
+  hero: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 8,
+    marginBottom: HERO_MB,
+    height: HERO_H,
+  },
+  heroPhoto: {
+    width: 106,
+    height: HERO_H,
+    objectFit: "cover",
+  },
+  heroBody: {
+    flex: 1,
+  },
+  heroName: {
+    fontSize: 15,
+    fontWeight: 700,
+    marginBottom: 3,
+    lineHeight: 1.05,
+  },
+  heroMeta: {
+    fontSize: 7.5,
+    color: "#333",
+    lineHeight: 1.25,
+  },
+  grid: {
+    flexDirection: "row",
+    height: GRID_H,
+    borderTop: "0.5 solid #000",
+    borderLeft: "0.5 solid #000",
+  },
+  col: {
+    flexDirection: "column",
+  },
+  cell: {
+    borderRight: "0.5 solid #000",
+    borderBottom: "0.5 solid #000",
+    backgroundColor: "#fff",
+    overflow: "hidden",
+    justifyContent: "flex-start",
+  },
+  cellPhoto: {
+    width: "100%",
+    objectFit: "cover",
+  },
+  cellText: {
+    paddingLeft: 3,
+    paddingRight: 3,
+    paddingTop: 2,
+    paddingBottom: 1,
+    flex: 1,
+    justifyContent: "flex-start",
+  },
+  cellName: {
+    fontWeight: 700,
+    lineHeight: 1.05,
+  },
+  cellMeta: {
+    fontSize: 5.5,
+    color: "#555",
+    lineHeight: 1.1,
+    marginTop: 1,
+  },
+});
+
+function slotFor(path: string): number {
+  let slot = 0;
+  for (const c of path) slot = slot * 2 + (c === "D" ? 1 : 0);
+  return slot;
 }
 
-/**
- * Format date for display
- */
-function formatDate(date: Date | string | null): string {
-  if (!date) return "Unknown";
-  const d = typeof date === "string" ? new Date(date) : date;
-  return d.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+function AncestorCell({
+  node,
+  photoUrl,
+  width,
+  height,
+  gen,
+}: {
+  node: PedigreeNode;
+  photoUrl: string | undefined;
+  width: number;
+  height: number;
+  gen: number;
+}) {
+  const photoH = GEN_PHOTO_H[gen] ?? 0;
+  const nameSize = GEN_NAME_SIZE[gen] ?? 6;
+  const showPhoto = photoH > 0 && photoH < height - 6 && photoUrl;
+
+  return (
+    <View style={[styles.cell, { width, height }]} wrap={false}>
+      {showPhoto && (
+        // eslint-disable-next-line jsx-a11y/alt-text -- @react-pdf/renderer Image, not HTML img
+        <Image
+          src={photoUrl!}
+          style={[styles.cellPhoto, { height: photoH }]}
+        />
+      )}
+      <View style={styles.cellText}>
+        <Text style={[styles.cellName, { fontSize: nameSize }]}>
+          {node.name}
+        </Text>
+        {gen <= 3 && node.titles && (
+          <Text style={styles.cellMeta} wrap={false}>
+            {node.titles}
+          </Text>
+        )}
+        {gen <= 3 && node.registration_number && (
+          <Text style={styles.cellMeta}>{node.registration_number}</Text>
+        )}
+      </View>
+    </View>
+  );
 }
 
-/**
- * PedigreePDF Document Component
- */
+function EmptyCell({ width, height }: { width: number; height: number }) {
+  return <View style={[styles.cell, { width, height }]} />;
+}
+
 export const PedigreePDF: React.FC<PedigreePDFProps> = ({
   pedigree,
-  linebreeding,
+  photos = {},
 }) => {
   const { target, ancestors } = pedigree;
-  const commonAncestorNames = new Set(
-    linebreeding.common_ancestors.map((a) => a.name),
-  );
 
-  // Group ancestors by generation
-  const byGeneration: Record<number, typeof ancestors> = {};
-  ancestors.forEach((ancestor) => {
-    if (!byGeneration[ancestor.gen]) {
-      byGeneration[ancestor.gen] = [];
-    }
-    byGeneration[ancestor.gen]!.push(ancestor);
-  });
+  // bySlot[gen][slot] = node | undefined
+  const bySlot: Record<number, Array<PedigreeNode | undefined>> = {};
+  for (let gen = 1; gen <= 5; gen++) {
+    const count = Math.pow(2, gen);
+    bySlot[gen] = Array.from({ length: count }, () => undefined);
+  }
+  for (const a of ancestors) {
+    if (a.gen >= 1 && a.gen <= 5) bySlot[a.gen]![slotFor(a.path)] = a;
+  }
 
-  // Sort within each generation by path
-  Object.values(byGeneration).forEach((gen) => {
-    gen.sort((a, b) => a.path.localeCompare(b.path));
-  });
+  const heroPhoto = photos[target.name];
+  const heroMetaBits: string[] = [];
+  if (target.registration_number) heroMetaBits.push(target.registration_number);
+  if (target.sex) heroMetaBits.push(target.sex === "M" ? "Male" : "Female");
+  if (target.date_of_birth) {
+    const d =
+      typeof target.date_of_birth === "string"
+        ? new Date(target.date_of_birth)
+        : target.date_of_birth;
+    heroMetaBits.push(
+      d.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }),
+    );
+  }
+  if (target.sire) heroMetaBits.push(`Sire: ${target.sire}`);
+  if (target.dam) heroMetaBits.push(`Dam: ${target.dam}`);
 
   return (
     <Document>
-      <Page size="A4" style={styles.page}>
-        {/* Header */}
-        <View style={styles.header}>
-          <Text style={styles.title}>Pedigree Certificate</Text>
-          <Text style={styles.subtitle}>{target.name}</Text>
-          <Text style={styles.subtitle}>
-            Generated:{" "}
-            {new Date().toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </Text>
+      <Page size="A4" orientation="landscape" style={styles.page}>
+        {/* Hero */}
+        <View style={styles.hero}>
+          {heroPhoto && (
+            // eslint-disable-next-line jsx-a11y/alt-text -- @react-pdf/renderer Image
+            <Image src={heroPhoto} style={styles.heroPhoto} />
+          )}
+          <View style={styles.heroBody}>
+            <Text style={styles.heroName}>
+              {target.titles
+                ? `${target.titles} ${target.name}`
+                : target.name}
+            </Text>
+            {heroMetaBits.length > 0 && (
+              <Text style={styles.heroMeta}>{heroMetaBits.join(" · ")}</Text>
+            )}
+          </View>
         </View>
 
-        {/* Dog Information */}
-        <View style={styles.infoSection}>
-          <Text
-            style={
-              { fontSize: 11, fontWeight: "bold", marginBottom: 6 } as const
-            }
-          >
-            Dog Information
-          </Text>
-
-          <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>Name:</Text>
-            <Text style={styles.infoValue}>{target.name}</Text>
-          </View>
-
-          {target.sex && (
-            <View style={styles.infoRow}>
-              <Text style={styles.infoLabel}>Sex:</Text>
-              <Text style={styles.infoValue}>
-                {target.sex === "M" ? "Male" : "Female"}
-              </Text>
-            </View>
-          )}
-
-          {target.date_of_birth && (
-            <View style={styles.infoRow}>
-              <Text style={styles.infoLabel}>Date of Birth:</Text>
-              <Text style={styles.infoValue}>
-                {formatDate(target.date_of_birth)}
-              </Text>
-            </View>
-          )}
-
-          {target.registration_number && (
-            <View style={styles.infoRow}>
-              <Text style={styles.infoLabel}>Registration:</Text>
-              <Text style={styles.infoValue}>{target.registration_number}</Text>
-            </View>
-          )}
-
-          {target.titles && (
-            <View style={styles.infoRow}>
-              <Text style={styles.infoLabel}>Titles:</Text>
-              <Text style={styles.infoValue}>{target.titles}</Text>
-            </View>
-          )}
-
-          {(target.hip_score || target.elbow_score) && (
-            <View style={styles.infoRow}>
-              <Text style={styles.infoLabel}>Health Scores:</Text>
-              <Text style={styles.infoValue}>
-                {target.hip_score ? `HD: ${target.hip_score}` : ""}
-                {target.hip_score && target.elbow_score ? ", " : ""}
-                {target.elbow_score ? `ED: ${target.elbow_score}` : ""}
-              </Text>
-            </View>
-          )}
-        </View>
-
-        {/* 5-Generation Pedigree */}
-        <View style={styles.pedigreeSection}>
-          <Text style={styles.sectionTitle}>5-Generation Pedigree</Text>
-
-          {/* Generation 0 - Target */}
-          <View style={styles.genContainer}>
-            <Text style={styles.genLabel}>Target Dog</Text>
-            <View style={styles.dogCard}>
-              <Text style={styles.dogName}>{target.name}</Text>
-              {target.titles && (
-                <Text style={styles.dogDetails}>{target.titles}</Text>
-              )}
-              {target.registration_number && (
-                <Text style={styles.dogDetails}>
-                  Reg: {target.registration_number}
-                </Text>
-              )}
-            </View>
-          </View>
-
-          {/* Generations 1-5 */}
+        {/* 5-column grid */}
+        <View style={styles.grid}>
           {[1, 2, 3, 4, 5].map((gen) => {
-            const dogs = byGeneration[gen] || [];
-            if (dogs.length === 0) return null;
-
+            const w = colWidth(gen - 1);
+            const cellH = GEN_SPAN[gen]! * ROW_H;
             return (
-              <View key={gen} style={styles.genContainer}>
-                <Text style={styles.genLabel}>Generation {gen}</Text>
-                {dogs.map((dog, idx) => {
-                  const isCommon = commonAncestorNames.has(dog.name);
-                  const cardStyle = isCommon
-                    ? [styles.dogCard, styles.dogCardLB]
-                    : styles.dogCard;
-                  return (
-                    <View key={`${dog.id}-${idx}`} style={cardStyle}>
-                      <View
-                        style={
-                          {
-                            flexDirection: "row",
-                            alignItems: "center",
-                          } as const
-                        }
-                      >
-                        <Text style={styles.dogName}>{dog.name}</Text>
-                        {isCommon && <Text style={styles.lbBadge}>LB</Text>}
-                      </View>
-                      <Text style={styles.dogPath}>{formatPath(dog.path)}</Text>
-                      {dog.titles && (
-                        <Text style={styles.dogDetails}>{dog.titles}</Text>
-                      )}
-                      {(dog.hip_score || dog.elbow_score) && (
-                        <Text style={styles.dogDetails}>
-                          {dog.hip_score ? `HD: ${dog.hip_score}` : ""}
-                          {dog.hip_score && dog.elbow_score ? ", " : ""}
-                          {dog.elbow_score ? `ED: ${dog.elbow_score}` : ""}
-                        </Text>
-                      )}
-                    </View>
-                  );
-                })}
+              <View key={`col-${gen}`} style={[styles.col, { width: w }]}>
+                {bySlot[gen]!.map((node, slot) =>
+                  node ? (
+                    <AncestorCell
+                      key={`${gen}-${slot}-${node.id}`}
+                      node={node}
+                      photoUrl={photos[node.name]}
+                      width={w}
+                      height={cellH}
+                      gen={gen}
+                    />
+                  ) : (
+                    <EmptyCell
+                      key={`${gen}-${slot}-empty`}
+                      width={w}
+                      height={cellH}
+                    />
+                  ),
+                )}
               </View>
             );
           })}
-        </View>
-
-        {/* Linebreeding Analysis */}
-        <View style={styles.lbSection}>
-          <Text style={styles.lbTitle}>Linebreeding Analysis</Text>
-
-          <View style={styles.coiRow}>
-            <Text style={styles.coiLabel}>
-              Coefficient of Inbreeding (COI):
-            </Text>
-            <Text style={styles.coiValue}>
-              {linebreeding.coi_percentage.toFixed(2)}%
-            </Text>
-            <Text style={styles.coiClassification}>
-              ({linebreeding.coi_classification})
-            </Text>
-          </View>
-
-          {linebreeding.common_ancestors.length > 0 ? (
-            <View>
-              <Text
-                style={
-                  {
-                    fontSize: 10,
-                    fontWeight: "bold",
-                    marginBottom: 6,
-                  } as const
-                }
-              >
-                Common Ancestors:
-              </Text>
-              {linebreeding.common_ancestors
-                .slice(0, 5)
-                .map((ancestor, idx) => (
-                  <View key={idx} style={styles.commonAncestor}>
-                    <Text style={styles.ancestorName}>{ancestor.name}</Text>
-                    <Text style={styles.ancestorInfo}>
-                      Appears {ancestor.occurrence_count}x in gen{" "}
-                      {ancestor.generations}
-                    </Text>
-                  </View>
-                ))}
-              {linebreeding.common_ancestors.length > 5 && (
-                <Text
-                  style={{ fontSize: 8, color: "#666", marginTop: 4 } as const}
-                >
-                  ...and {linebreeding.common_ancestors.length - 5} more
-                </Text>
-              )}
-            </View>
-          ) : (
-            <Text style={{ fontSize: 9, color: "#666" } as const}>
-              No common ancestors detected in 5-generation pedigree.
-            </Text>
-          )}
-        </View>
-
-        {/* Footer */}
-        <View style={styles.footer}>
-          <Text>
-            Rhosyn German Shepherds • www.rhosyngsd.com • Pedigree Certificate
-          </Text>
-          <Text style={{ marginTop: 2 } as const}>
-            This document was generated automatically from the Rhosyn GSD
-            pedigree database.
-          </Text>
         </View>
       </Page>
     </Document>

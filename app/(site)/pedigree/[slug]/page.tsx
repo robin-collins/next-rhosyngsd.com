@@ -167,32 +167,35 @@ export default async function PedigreePage({ params }: PedigreePageProps) {
           </div>
           {/* Print-only compact hero */}
           <div className="pedigree-print-hero hidden print:flex">
-            {heroPhoto ? (
-              <Image
-                src={
-                  heroPhoto.fullsizeUrl ||
-                  heroPhoto.carouselUrl ||
-                  heroPhoto.url
-                }
-                alt={dogName}
-                width={200}
-                height={120}
-                className="pedigree-print-hero__photo"
-              />
-            ) : (
-              <Image
-                src="/icons/animal-image-placeholder.svg"
-                alt=""
-                width={200}
-                height={120}
-                className="pedigree-print-hero__photo"
-              />
-            )}
-            <h1 className="pedigree-print-hero__name">
-              {pedigree.target.titles
-                ? `${pedigree.target.titles} ${dogName}`
-                : dogName}
-            </h1>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={
+                heroPhoto
+                  ? heroPhoto.fullsizeUrl ||
+                    heroPhoto.carouselUrl ||
+                    heroPhoto.url
+                  : "/icons/animal-image-placeholder.svg"
+              }
+              alt=""
+              className="pedigree-print-hero__photo"
+            />
+            <div className="pedigree-print-hero__body">
+              <h1 className="pedigree-print-hero__name">
+                {pedigree.target.titles
+                  ? `${pedigree.target.titles} ${dogName}`
+                  : dogName}
+              </h1>
+              {pedigree.target.registration_number && (
+                <div className="pedigree-print-hero__meta">
+                  {pedigree.target.registration_number}
+                  {pedigree.target.sex
+                    ? ` · ${pedigree.target.sex === "M" ? "Male" : "Female"}`
+                    : ""}
+                  {pedigree.target.sire ? ` · Sire: ${pedigree.target.sire}` : ""}
+                  {pedigree.target.dam ? ` · Dam: ${pedigree.target.dam}` : ""}
+                </div>
+              )}
+            </div>
           </div>
         </header>
 

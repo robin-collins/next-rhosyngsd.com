@@ -964,106 +964,125 @@ html:not([data-theme]) h6 {
     break-inside: avoid;
   }
 
-  /* Print-only hero: small photo + name in a compact row */
+  /* Print-only hero: small photo + name/details in a compact row */
   .pedigree-print-hero {
     display: flex !important;
-    align-items: center !important;
+    align-items: flex-start !important;
     gap: 8pt !important;
-    margin: 0 !important;
+    margin: 0 0 4pt 0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
   .pedigree-print-hero__photo {
-    width: 90pt !important;
-    height: 54pt !important;
+    width: 100pt !important;
+    height: 60pt !important;
     object-fit: cover !important;
     flex: none !important;
+    display: block !important;
+  }
+  .pedigree-print-hero__body {
+    display: block !important;
   }
   .pedigree-print-hero__name {
     font-family: "Cormorant Garamond", Georgia, serif !important;
-    font-size: 13pt !important;
+    font-size: 16pt !important;
     font-weight: 600 !important;
-    line-height: 1.1 !important;
+    line-height: 1.05 !important;
     color: #000 !important;
-    margin: 0 !important;
+    margin: 0 0 2pt 0 !important;
   }
-
-  /* Page budget on A4 landscape with 8mm top/bottom, 10mm side margins:
-   * usable ≈ 281 × 194 mm (~797 × 550 pt). Hero 54pt + metadata 14pt +
-   * grid 460pt + gaps ≈ 540pt total. */
-
-  /* Metadata card — inline row, tiny */
-  .pedigree-hero + dl {
-    display: block !important;
-    clear: both !important;
-    padding: 0 !important;
-    margin: 0 0 6pt 0 !important;
-    border: 0 !important;
-    background: transparent !important;
+  .pedigree-print-hero__meta {
     font-size: 7.5pt !important;
     line-height: 1.2 !important;
-  }
-  .pedigree-hero + dl > div {
-    display: inline !important;
-    margin-right: 10pt !important;
-  }
-  .pedigree-hero + dl dt {
-    display: inline !important;
-    font-size: 6.5pt !important;
-    letter-spacing: 0.1em !important;
-    color: #555 !important;
-    margin-right: 3pt !important;
-  }
-  .pedigree-hero + dl dd {
-    display: inline !important;
-    margin: 0 !important;
-    font-size: 7.5pt !important;
-    font-weight: 600 !important;
-    color: #000 !important;
+    color: #333 !important;
   }
 
-  /* Rigid grid — locked height, 32 rows × ~14pt each */
+  /* Screen metadata card hidden in print (replaced by hero meta line) */
+  .pedigree-hero + dl {
+    display: none !important;
+  }
+
+  /* Rigid grid — flush cells, no gaps, no padding, fill remaining height */
   .pedigree-grid {
     width: 100% !important;
     min-width: 0 !important;
-    height: 460pt !important;
-    max-height: 460pt !important;
-    grid-template-rows: repeat(32, 14pt) !important;
-    gap: 1pt !important;
+    height: 470pt !important;
+    max-height: 470pt !important;
+    grid-template-rows: repeat(32, 1fr) !important;
+    gap: 0 !important;
     padding: 0 !important;
     page-break-inside: avoid;
     break-inside: avoid;
     overflow: hidden;
+    border: 0.5pt solid #000 !important;
   }
+  /* Every grid item — square, no rounding, no gap, hard borders */
   .pedigree-grid > div {
     page-break-inside: avoid;
+  }
+  .pedigree-grid [class*="rounded"],
+  .pedigree-grid > div > div,
+  .pedigree-grid [class*="ring"] {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  /* Individual ancestor card: flush edges, thin grey border on right+bottom
+   * so adjacent cells share a single hairline */
+  .pedigree-grid [class*="border-hairline"] {
+    border: 0 !important;
+    border-right: 0.5pt solid #000 !important;
+    border-bottom: 0.5pt solid #000 !important;
+    background: white !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
   }
   .pedigree-grid a,
   .pedigree-grid .font-display {
     color: #000 !important;
     background: transparent !important;
+    text-decoration: none !important;
   }
   .pedigree-grid [class*="bg-warm-white"],
   .pedigree-grid [class*="bg-soft-gray"] {
     background: white !important;
   }
-  .pedigree-grid [class*="border-hairline"] {
-    border-color: #555 !important;
-  }
   .pedigree-grid img {
-    max-width: none !important;
+    position: static !important;
+    max-width: 100% !important;
     max-height: 100% !important;
+    width: 100% !important;
+    height: 100% !important;
     object-fit: cover !important;
+    inset: auto !important;
   }
-  /* Shrink typography inside cells so everything fits */
+  /* Photo container: fill cell height, no padding */
+  .pedigree-grid a[aria-label*="profile"] {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    flex: none !important;
+    align-self: stretch !important;
+    background: white !important;
+  }
+  /* Text area: minimum padding */
+  .pedigree-grid div[class*="flex-col"] > div[class*="flex-col"],
+  .pedigree-grid div[class*="px-3"] {
+    padding: 0 2pt !important;
+    justify-content: flex-start !important;
+  }
+  /* Typography: small to fit */
   .pedigree-grid .font-display {
-    font-size: 7pt !important;
-    line-height: 1.1 !important;
+    font-size: 6.5pt !important;
+    line-height: 1.05 !important;
+    font-weight: 600 !important;
   }
   .pedigree-grid [class*="text-[15px]"],
   .pedigree-grid [class*="text-[13px]"] {
-    font-size: 7.5pt !important;
+    font-size: 7pt !important;
   }
   .pedigree-grid [class*="text-[11.5px]"] {
-    font-size: 6.5pt !important;
+    font-size: 6.2pt !important;
   }
   .pedigree-grid [class*="text-[10.5px]"] {
     font-size: 6pt !important;
